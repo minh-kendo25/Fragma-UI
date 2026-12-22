@@ -4,7 +4,6 @@ import { liftDemo } from "./demoMotion"
 import {
   Component,
   type ReactNode,
-  Suspense,
   useMemo,
   useState,
   useRef,
@@ -84,11 +83,17 @@ export function Stage({
   demoLang?: DemoLocale
   autoLanguage?: boolean
 }) {
-  const [ready, mount] = useState(wide || typeof IntersectionObserver === "undefined")
+  const [view, setView] = useState<{
+    load: Piece["loadView"]
+    Component?: Awaited<ReturnType<Piece["loadView"]>>
+  }>()
+  const ready = view?.load === piece.loadView
   const [event, report] = useState("")
   const canvas = useRef<HTMLDivElement>(null)
-  const nearby = useRef(ready)
-  const [frozen, freeze] = useState<{ lang?: DemoLocale } | null>(null)
+  const nearby = useRef(wide || typeof IntersectionObserver === "undefined")
+  const [frozen, freeze] = useState<{ lang?: DemoLocale } | null>(
+    nearby.current ? null : { lang: demoLang },
+  )
   const previousLang = useRef(demoLang)
   useLayoutEffect(() => {
     const changed = previousLang.current !== demoLang
@@ -98,18 +103,32 @@ export function Stage({
     }
   }, [demoLang, autoLanguage, paused, piece])
   useEffect(() => {
-    if (wide || typeof IntersectionObserver === "undefined") return
-    const node = canvas.current!
-    return watchPreview(
-      node,
-      () => mount(true),
-      (visible) => {
+    let current = true
+    const load = piece.loadView
+    // Import before rendering so each tile can appear as soon as its module
+    // resolves, independently of pending React Suspense boundaries.
+    const mount = () => {
+      load().then(
+        (Component) => {
+          if (current) setView({ load, Component })
+        },
+        () => {
+          if (current) setView({ load })
+        },
+      )
+    }
+    let stop: (() => void) | undefined
+    if (wide || typeof IntersectionObserver === "undefined") mount()
+    else
+      stop = watchPreview(canvas.current!, mount, (visible) => {
         nearby.current = visible
-        node.toggleAttribute("data-resting", !visible)
-        if (previousLang.current) freeze(visible ? null : { lang: previousLang.current })
-      },
-    )
-  }, [wide])
+        freeze(visible ? null : { lang: previousLang.current })
+      })
+    return () => {
+      current = false
+      stop?.()
+    }
+  }, [wide, piece.loadView])
   useEffect(() => {
     if (!ready || piece.background === "immersive") return
     const node = canvas.current!
@@ -130,8 +149,16 @@ export function Stage({
   }, [event])
   // The clock still advances every badge. Only redraw visible demos on each tick.
   const renderedLang = autoLanguage && frozen ? frozen.lang : demoLang
+  const resting = !!frozen || paused
   const preview = useMemo(() => {
-    if (!ready) return null
+    if (!ready) return <span aria-busy="true" />
+    const View = view.Component
+    if (!View)
+      return (
+        <button onClick={() => location.reload()}>
+          {translator(siteLanguage(document.documentElement.lang))("Reload page")}
+        </button>
+      )
     const props =
       piece.id === "SearchHeader" || piece.features.includes("site-search")
         ? {
@@ -141,11 +168,11 @@ export function Stage({
         : {}
 
     return (
-      <piece.View
+      <View
         key={String(startSignedIn)}
         startSignedIn={startSignedIn}
         {...props}
-        paused={paused}
+        paused={resting}
         speed={speed}
         bend={bend}
         bounce={bounce}
@@ -154,10 +181,23 @@ export function Stage({
         labels={demoLabels(piece.id, renderedLang)}
       />
     )
-  }, [ready, piece, startSignedIn, paused, speed, bend, bounce, intensity, wordmark, renderedLang])
+  }, [
+    ready,
+    view,
+    piece,
+    startSignedIn,
+    resting,
+    speed,
+    bend,
+    bounce,
+    intensity,
+    wordmark,
+    renderedLang,
+  ])
   return (
     <div
       ref={canvas}
+      data-resting={resting ? "" : undefined}
       className={"stage " + piece.background}
       onClick={(e) => {
         const link = (e.target as Element).closest("a")
@@ -169,9 +209,7 @@ export function Stage({
       }}
     >
       <div className="demo" lang={demoLang}>
-        <PreviewBoundary>
-          <Suspense fallback={<span aria-busy="true" />}>{preview}</Suspense>
-        </PreviewBoundary>
+        <PreviewBoundary>{preview}</PreviewBoundary>
       </div>
       {event && <output>{event}</output>}
     </div>

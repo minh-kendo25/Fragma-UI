@@ -327,9 +327,6 @@ kbd {
 .immersive {
   container-type: size;
 }
-body:has(dialog[open]) .grid .stage .demo *,
-body:has(dialog[open]) .grid .stage .demo *::before,
-body:has(dialog[open]) .grid .stage .demo *::after,
 .grid .stage[data-resting] .demo *,
 .grid .stage[data-resting] .demo *::before,
 .grid .stage[data-resting] .demo *::after {

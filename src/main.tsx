@@ -5,7 +5,17 @@ import { DemoPicker } from "./DemoPicker"
 import { headlineDemos, type DemoSelection } from "./demoLanguages"
 import { chooseDemo, initialDemos, useDemo, useDemoRotation } from "./demoRotation"
 import { fontRules } from "./fonts.mjs"
-import { lazy, memo, Suspense, useState, useEffect, useRef } from "react"
+import {
+  createContext,
+  useContext,
+  useCallback,
+  lazy,
+  memo,
+  Suspense,
+  useState,
+  useEffect,
+  useRef,
+} from "react"
 import { createRoot } from "react-dom/client"
 import { Analytics } from "@vercel/analytics/react"
 import {
@@ -288,7 +298,15 @@ function mixGallery(demos: DemoSelection) {
 
 const GalleryStage = memo(function GalleryStage(props: Parameters<typeof Stage>[0]) {
   const demo = useDemo(props.piece.id)
-  return <Stage {...props} demoLang={demo?.lang} autoLanguage={demo?.auto} />
+  const paused = useContext(GalleryPaused)
+  return (
+    <Stage
+      {...props}
+      paused={props.paused ?? paused}
+      demoLang={demo?.lang}
+      autoLanguage={demo?.auto}
+    />
+  )
 })
 
 function LanguageBadge({ piece, lang }: { piece: Piece; lang: Language }) {
@@ -305,6 +323,98 @@ function LanguageBadge({ piece, lang }: { piece: Piece; lang: Language }) {
     />
   )
 }
+
+const GalleryPaused = createContext(false)
+const GalleryCard = memo(function GalleryCard({
+  piece,
+  marked,
+  lang,
+  style,
+  startSignedIn,
+  open,
+  toggle,
+}: {
+  piece: Piece
+  marked: boolean
+  lang: Language
+  style: Theme | ""
+  startSignedIn: boolean
+  open: (next: Selection) => void
+  toggle: (id: string) => void
+}) {
+  const t = translator(lang)
+  const shell = piece.edition !== undefined || piece.background === "immersive"
+  const enlarge = (
+    <button
+      className={piece.edition !== undefined ? "icon previewAction" : "float expand"}
+      aria-label={t("Preview") + " " + piece.name}
+      onClick={() => open({ piece, tab: 0 })}
+    >
+      <Expand />
+    </button>
+  )
+  const bookmark = (
+    <button
+      className={shell ? "icon mark" : "float mark"}
+      aria-label={t("Save ") + piece.name}
+      aria-pressed={marked}
+      onClick={() => toggle(piece.id)}
+    >
+      <Bookmark fill={marked ? "currentColor" : "none"} />
+    </button>
+  )
+  return (
+    <article data-piece={piece.id}>
+      <div className="frame">
+        <GalleryStage startSignedIn={startSignedIn} piece={piece} />
+        {!shell && bookmark}
+        {piece.edition === undefined && enlarge}
+      </div>
+      <div className="meta">
+        <div className="cardName">
+          <h2>
+            <a
+              className="title"
+              href={offline ? "#piece-" + piece.slug : piecePath(piece.slug)}
+              onClick={(event) => {
+                if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return
+                event.preventDefault()
+                open({ piece, tab: 0 })
+              }}
+            >
+              {piece.name}
+            </a>
+          </h2>
+          <small>
+            {parts[piece.part][lang]}
+            <span className="swatches14">
+              {(Object.keys(piece.palette) as Color[]).map((id) => (
+                <i
+                  key={id}
+                  style={{ backgroundColor: piece.palette[id] }}
+                  title={colors[id][lang] + " · " + piece.palette[id]}
+                  aria-label={colors[id][lang]}
+                  role="img"
+                />
+              ))}
+            </span>
+            {themes[style || piece.themes[0]][lang]}
+            {initialDemos[piece.id] && <LanguageBadge piece={piece} lang={lang} />}
+          </small>
+        </div>
+        {piece.edition !== undefined && enlarge}
+        {shell && bookmark}
+        <button
+          className="icon source"
+          aria-label={t("Code") + " " + piece.name}
+          onClick={() => open({ piece, tab: 1 })}
+        >
+          <CodeXml />
+        </button>
+      </div>
+    </article>
+  )
+})
 
 function App() {
   const [discovery] = useState(() => mixGallery(initialDemos))
@@ -368,14 +478,14 @@ function App() {
       window.removeEventListener("hashchange", changePage)
     }
   }, [])
-  function open(next: Selection) {
+  const open = useCallback((next: Selection) => {
     if (location.protocol !== "file:") {
       const url = new URL(location.href)
       url.searchParams.set("piece", next.piece.slug)
       history.pushState({ fragmaTab: next.tab }, "", url)
     }
     select(next)
-  }
+  }, [])
   function close() {
     if (history.state?.fragmaTab !== undefined) {
       history.back()
@@ -414,9 +524,12 @@ function App() {
     window.addEventListener("keydown", focus)
     return () => window.removeEventListener("keydown", focus)
   }, [detail])
-  function toggle(id: string) {
-    save((ids) => (ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id]))
-  }
+  const toggle = useCallback(
+    (id: string) => {
+      save((ids) => (ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id]))
+    },
+    [save],
+  )
   function browse(bookmarks: boolean) {
     filterSaved(bookmarks)
     if (!offline) {
@@ -767,81 +880,20 @@ function App() {
             )}
           </div>
           <div className="grid">
-            {visible.map((piece) => {
-              const marked = saved.includes(piece.id)
-              const shell = piece.edition !== undefined || piece.background === "immersive"
-              const enlarge = (
-                <button
-                  className={piece.edition !== undefined ? "icon previewAction" : "float expand"}
-                  aria-label={t("Preview") + " " + piece.name}
-                  onClick={() => open({ piece, tab: 0 })}
-                >
-                  <Expand />
-                </button>
-              )
-              const bookmark = (
-                <button
-                  className={shell ? "icon mark" : "float mark"}
-                  aria-label={t("Save ") + piece.name}
-                  aria-pressed={marked}
-                  onClick={() => toggle(piece.id)}
-                >
-                  <Bookmark fill={marked ? "currentColor" : "none"} />
-                </button>
-              )
-              return (
-                <article key={piece.id} data-piece={piece.id}>
-                  <div className="frame">
-                    <GalleryStage startSignedIn={startSignedIn} piece={piece} paused={!!detail} />
-                    {!shell && bookmark}
-                    {piece.edition === undefined && enlarge}
-                  </div>
-                  <div className="meta">
-                    <div className="cardName">
-                      <h2>
-                        <a
-                          className="title"
-                          href={offline ? "#piece-" + piece.slug : piecePath(piece.slug)}
-                          onClick={(event) => {
-                            if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey)
-                              return
-                            event.preventDefault()
-                            open({ piece, tab: 0 })
-                          }}
-                        >
-                          {piece.name}
-                        </a>
-                      </h2>
-                      <small>
-                        {parts[piece.part][lang]}
-                        <span className="swatches14">
-                          {(Object.keys(piece.palette) as Color[]).map((id) => (
-                            <i
-                              key={id}
-                              style={{ backgroundColor: piece.palette[id] }}
-                              title={colors[id][lang] + " · " + piece.palette[id]}
-                              aria-label={colors[id][lang]}
-                              role="img"
-                            />
-                          ))}
-                        </span>
-                        {themes[style || piece.themes[0]][lang]}
-                        {initialDemos[piece.id] && <LanguageBadge piece={piece} lang={lang} />}
-                      </small>
-                    </div>
-                    {piece.edition !== undefined && enlarge}
-                    {shell && bookmark}
-                    <button
-                      className="icon source"
-                      aria-label={t("Code") + " " + piece.name}
-                      onClick={() => open({ piece, tab: 1 })}
-                    >
-                      <CodeXml />
-                    </button>
-                  </div>
-                </article>
-              )
-            })}
+            <GalleryPaused.Provider value={!!detail}>
+              {visible.map((piece) => (
+                <GalleryCard
+                  key={piece.id}
+                  piece={piece}
+                  marked={saved.includes(piece.id)}
+                  lang={lang}
+                  style={style}
+                  startSignedIn={startSignedIn}
+                  open={open}
+                  toggle={toggle}
+                />
+              ))}
+            </GalleryPaused.Provider>
           </div>
           {!visible.length && (
             <section className="empty">

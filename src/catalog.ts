@@ -1,5 +1,5 @@
 import registry from "./registry.json"
-import { lazy, type ComponentType } from "react"
+import type { ComponentType } from "react"
 import taxonomy from "./taxonomy.json"
 
 export type Part = keyof typeof taxonomy.parts
@@ -32,7 +32,7 @@ export const pieces = registry.map((entry) => {
     kind: entry.kind as Kind,
     themes: entry.themes as Theme[],
     slug: entry.name.toLowerCase().replaceAll(" ", "-"),
-    View: lazy(async () => ({ default: await load() })),
+    loadView: load,
   }
 })
 export type Piece = (typeof pieces)[number]

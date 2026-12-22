@@ -53,7 +53,9 @@ test("production gallery keeps the mobile working set small", async ({ page }) =
       }
     })
     await expect(first).toHaveAttribute("data-resting", "")
-    const active = await page.locator(".grid .stage:not([data-resting]) .demo > div").count()
+    const live = page.locator(".grid .stage:not([data-resting]) .demo > div")
+    await expect(live.first()).toBeVisible()
+    const active = await live.count()
     console.log(
       "::notice title=Mobile scroll (4x CPU slowdown)::" +
         JSON.stringify({ initial, active, ...stats }),

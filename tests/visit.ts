@@ -37,6 +37,14 @@ export async function visitPreviews(page: Page, first?: string, last?: string) {
       }
       await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
     }
+    // A row near the viewport edge can shift when a font arrives. Visit any
+    // missed tiles explicitly instead of waiting for an offscreen intersection.
+    for (const node of nodes) {
+      if (!ids.includes(node.getAttribute("data-piece")) || node.querySelector(".demo > div"))
+        continue
+      node.scrollIntoView({ block: "center", behavior: "instant" })
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+    }
     scrollTo({ top: 0, behavior: "instant" })
   }, selected)
   await expect(
