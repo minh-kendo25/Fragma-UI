@@ -117,7 +117,10 @@ test("drag a lamp, touch a prism and change ink shapes", async ({ browser }) => 
     await mobile.goto("/")
     await mobile.locator(".search input").fill("reworked")
     const lamp = mobile.locator(".fg-lightconsole").getByLabel("Amber lamp")
-    await lamp.scrollIntoViewIfNeeded()
+    // CDP sends raw coordinates. Wait for the lamp to settle clear of the sticky header.
+    await mobile.evaluate(() => document.fonts.ready)
+    await lamp.evaluate((button) => button.scrollIntoView({ block: "center", behavior: "instant" }))
+    await lamp.tap({ trial: true })
     const rect = (await lamp.boundingBox())!
     const cdp = await mobile.context().newCDPSession(mobile)
     for (const dx of [0, 6, 12, 18, 24]) {
@@ -127,6 +130,7 @@ test("drag a lamp, touch a prism and change ink shapes", async ({ browser }) => 
       })
     }
     await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] })
+    await expect(lamp).toHaveAttribute("aria-pressed", "true")
     await expect(lamp).not.toHaveAttribute("style", /left: 19%/)
     await visitPreviews(mobile, "ReedGlass", "ParticleRelay")
     const reed = mobile.locator(".fg-reedglass button")

@@ -1,3 +1,4 @@
+import catalog from "../src/registry.json" with { type: "json" }
 import { visitPreviews } from "./visit"
 import { test, expect } from "@playwright/test"
 
@@ -8,7 +9,8 @@ test.beforeEach(async ({ page }) => {
 })
 
 test("glass collection, navigation, keyboard and blur exports", async ({ page }) => {
-  await expect(page.locator("article")).toHaveCount(45)
+  const glass = catalog.filter((p) => p.themes.includes("glass"))
+  await expect(page.locator("article")).toHaveCount(glass.length)
   const dock = page.locator(".fg-liquiddock")
   await dock.getByLabel("Favorites").click()
   await expect(dock.getByLabel("Favorites")).toHaveAttribute("aria-pressed", "true")
@@ -41,7 +43,9 @@ test("glass collection, navigation, keyboard and blur exports", async ({ page })
     "true",
   )
   await page.getByLabel("Platform", { exact: true }).selectOption("Mobile")
-  await expect(page.locator("article")).toHaveCount(39)
+  await expect(page.locator("article")).toHaveCount(
+    glass.filter((p) => p.devices.includes("Mobile")).length,
+  )
 })
 
 test("drag the glass lens, toggle power and set water level on touch screens", async ({
