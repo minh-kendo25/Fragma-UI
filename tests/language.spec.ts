@@ -60,22 +60,23 @@ test("switching the site keeps the search and demo preference", async ({ page })
   }
 })
 
-test("letters spin on different axes, fall and settle before the zoom", () => {
+test("letters rise vertically from below and settle before the zoom", () => {
   for (const count of [2, 3, 4]) {
+    const delays = []
     for (let i = 0; i < count; i++) {
-      const { frames, delay, duration } = tossLetter(i, count, 0, 390, 780)
+      const { frames, delay, duration } = tossLetter(i, count)
+      delays.push(delay)
       expect(delay + duration).toBeLessThan(875)
-      const axis = ["X", "Z", "Y"][i % 3]
-      expect(frames[0].transform).toMatch(new RegExp("rotate" + axis + "\\(-?360deg\\)"))
-      expect(frames.at(-1)?.transform).toBe("none")
-      const y = frames
-        .slice(0, 33)
-        .map((f) => Number(String(f.transform).split(",")[1].replace("px", "")))
-      expect(y[0]).toBeGreaterThan(780)
-      expect(Math.min(...y)).toBeLessThan(-80)
-      expect(y.at(-1)).toBe(0)
-      for (let j = 2; j < y.length; j++)
-        expect(y[j] - y[j - 1]).toBeGreaterThan(y[j - 1] - y[j - 2])
+      expect(frames[0].transform).toContain("translateY(calc(50dvh +")
+      expect(frames[1].transform).toContain("translateY(max(-0.18em, -4dvh))")
+      expect(frames.at(-1)?.transform).toBe("translateY(0) rotateX(0deg) rotateZ(0deg)")
+      for (const frame of frames) {
+        const transform = String(frame.transform)
+        expect(transform).not.toMatch(/translate(?:X|Z|3d)\(|rotateY\(/)
+        for (const [, degrees] of transform.matchAll(/rotate[XZ]\((-?[\d.]+)deg\)/g))
+          expect(Math.abs(Number(degrees))).toBeLessThanOrEqual(12)
+      }
     }
+    expect(Math.max(...delays) - Math.min(...delays)).toBeLessThan(50)
   }
 })

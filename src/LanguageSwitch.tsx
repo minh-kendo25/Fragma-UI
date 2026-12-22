@@ -45,16 +45,8 @@ export function LanguageSwitch({
   useLayoutEffect(() => {
     if (!target || !word.current) return
     const letters = Array.from(word.current.querySelectorAll("span"))
-    const center = word.current.offsetWidth / 2
     const flights = letters.map((letter, index) => {
-      const home = letter.offsetLeft + letter.offsetWidth / 2 - center
-      const { frames, delay, duration } = tossLetter(
-        index,
-        letters.length,
-        home,
-        window.innerWidth,
-        window.innerHeight,
-      )
+      const { frames, delay, duration } = tossLetter(index, letters.length)
       return letter.animate(frames, { duration, delay, fill: "backwards" })
     })
     // Change the underlying page while the backdrop is fully opaque.
@@ -146,9 +138,7 @@ export function LanguageSwitch({
             data-long={labels[target][1].length > 3}
           >
             {Array.from(labels[target][1], (letter, i) => (
-              <span key={i} data-glyph={letter}>
-                {letter}
-              </span>
+              <span key={i}>{letter}</span>
             ))}
           </div>
         </div>
