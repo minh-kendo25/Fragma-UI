@@ -89,7 +89,7 @@ export default function RunwayOtp({ speed = 1 }: { speed?: number } = {}) {
 .fg-runwayotp {
   position:relative;width:100%;height:100%;container-type:size;isolation:isolate;overflow:hidden;
   & *, & *::before, & *::after{box-sizing:border-box}
-  & .scene{position:absolute;inset:0;overflow:auto;scrollbar-width:thin;display:grid;place-items:center;font:500 min(3.15cqw,4.6cqh,28px)/1.32 "Inter Variable",Inter,system-ui,sans-serif;letter-spacing:-.02em}
+  & .scene{position:absolute;inset:0;overflow:auto;scrollbar-width:thin;display:grid;place-items:center;font:500 min(3.15cqw,4.6cqh,28px)/1.32 var(--fg-sans, "Inter Variable",Inter,system-ui,sans-serif);letter-spacing:-.02em}
   & button,& input,& textarea{font:inherit;color:inherit;letter-spacing:inherit;border:0;padding:0;background:none;min-width:0}
   & button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.48em;transition:background calc(.22s / var(--fg-rate,1)),transform calc(.22s / var(--fg-rate,1))}
   & button:hover{filter:brightness(1.1)}
@@ -99,13 +99,13 @@ export default function RunwayOtp({ speed = 1 }: { speed?: number } = {}) {
   & svg.lucide{width:1.28em;height:1.28em;flex:none}
   & .row{display:flex;align-items:center;gap:.6em}
   & .spread{display:flex;align-items:center;justify-content:space-between;gap:.6em}
-  & .tiny{font:600 .74em/1.25 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}
+  & .tiny{font:600 .74em/1.25 var(--fg-mono, ui-monospace,monospace);letter-spacing:.09em;text-transform:uppercase}
 
 & .fg-code-entry{position:absolute;inset:0;isolation:isolate;display:grid;place-items:center;overflow:hidden}
 & .unit{position:relative;width:26em;z-index:1}
 & .stage11{position:relative;isolation:isolate;margin:1.45em 0 1em}
 & .info11{font-size:.91em;gap:.2em}
-& .ticket11 b{letter-spacing:.13em;font:700 1.08em monospace;margin-left:.4em}
+& .ticket11 b{letter-spacing:.13em;font:700 1.08em var(--fg-mono, monospace);margin-left:.4em}
 & .actions11{display:flex;gap:.64em;margin-top:1.36em;align-items:center}
 & .actions11 button{border-radius:2em;min-height:3.1em;font-size:.93em;font-weight:630;padding:0 1.18em}
 & .actions11 .go11{flex:1}
@@ -125,10 +125,10 @@ export default function RunwayOtp({ speed = 1 }: { speed?: number } = {}) {
 & .stage11{margin:.8em 0 1.42em}
 & .cell,& .reward b{background:linear-gradient(#434548 0%,#303133 49%,#191b1c 51%,#303235);border-radius:.3em;box-shadow:0 .15em .14em #0009,inset 0 1px #ffffff30;perspective:22em}
 & .cell:after,& .reward b:after{content:"";position:absolute;inset:50% 0 auto;height:1px;background:#101113;box-shadow:0 1px #ffffff16}
-& .cell b{font:bold 2.7em/1 monospace;animation:fgTicket calc(.4s / var(--fg-rate,1)) ease-out}
+& .cell b{font:bold 2.7em/1 var(--fg-mono, monospace);animation:fgTicket calc(.4s / var(--fg-rate,1)) ease-out}
 & .cell i{width:1.23em;height:.2em;border-radius:0}
 & .reward{grid-template-columns:repeat(6,1fr);gap:.5em;perspective:32em}
-& .reward b{display:grid;place-items:center;position:relative;width:100%;height:100%;font:700 2.18em monospace;background:var(--amber);color:#151717;border-radius:.14em}
+& .reward b{display:grid;place-items:center;position:relative;width:100%;height:100%;font:700 2.18em var(--fg-mono, monospace);background:var(--amber);color:#151717;border-radius:.14em}
 & [data-phase=success] .reward b{animation:fgTicket calc(.5s / var(--fg-rate,1)) ease-out both}
 & [data-phase=success] .cell{animation:fgDepart calc(.3s / var(--fg-rate,1)) calc(var(--i)*.098s / var(--fg-rate,1)) ease-in both}
 & .runway{position:absolute;top:calc(100% + .8em);height:1px;background:repeating-linear-gradient(90deg,#f9e8bb5e 0 .74em,transparent .74em 1.4em);width:100%}
@@ -136,7 +136,7 @@ export default function RunwayOtp({ speed = 1 }: { speed?: number } = {}) {
 & [data-phase=success] .runway svg{animation:fgFlyBy calc(1.13s / var(--fg-rate,1)) calc(.24s / var(--fg-rate,1)) ease-in both}
 & .actions11 button{border-radius:.45em}
 & .go11{background:var(--amber);color:#161818}
-& .ticket11{font-family:monospace}
+& .ticket11{font-family:var(--fg-mono, monospace)}
 
 }
 @media(prefers-reduced-motion:reduce){.fg-runwayotp *{animation:none!important;transition:none!important}}

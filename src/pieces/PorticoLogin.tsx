@@ -85,7 +85,7 @@ export default function PorticoLogin({ startSignedIn = false }: { startSignedIn?
 .fg-porticologin {
   position:relative;width:100%;height:100%;container-type:size;isolation:isolate;overflow:hidden;
   & *, & *::before, & *::after{box-sizing:border-box}
-  & .scene{position:absolute;inset:0;overflow:auto;scrollbar-width:thin;display:grid;place-items:center;font:500 min(3.15cqw,4.6cqh,28px)/1.32 "Inter Variable",Inter,system-ui,sans-serif;letter-spacing:-.02em}
+  & .scene{position:absolute;inset:0;overflow:auto;scrollbar-width:thin;display:grid;place-items:center;font:500 min(3.15cqw,4.6cqh,28px)/1.32 var(--fg-sans, "Inter Variable",Inter,system-ui,sans-serif);letter-spacing:-.02em}
   & button,& input,& textarea{font:inherit;color:inherit;letter-spacing:inherit;border:0;padding:0;background:none;min-width:0}
   & button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.48em;transition:background calc(.22s / var(--fg-rate,1)),transform calc(.22s / var(--fg-rate,1))}
   & button:hover{filter:brightness(1.1)}
@@ -95,7 +95,7 @@ export default function PorticoLogin({ startSignedIn = false }: { startSignedIn?
   & svg.lucide{width:1.28em;height:1.28em;flex:none}
   & .row{display:flex;align-items:center;gap:.6em}
   & .spread{display:flex;align-items:center;justify-content:space-between;gap:.6em}
-  & .tiny{font:600 .74em/1.25 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}
+  & .tiny{font:600 .74em/1.25 var(--fg-mono, ui-monospace,monospace);letter-spacing:.09em;text-transform:uppercase}
 
 background:#ede4cf;color:#113932;
 & .hall{display:flex;align-items:center;gap:2em}
@@ -111,7 +111,7 @@ background:#ede4cf;color:#113932;
 & [data-open=true] .door:last-child{transform:rotateY(81deg)}
 & [data-open=true] .sun{transform:none}
 & section{width:12em}
-& h2{font:normal 3em/.94 Georgia,serif;letter-spacing:-.06em;margin:.58em 0}
+& h2{font:normal 3em/.94 var(--fg-serif, Georgia,serif);letter-spacing:-.06em;margin:.58em 0}
 & p{font-size:.9em}
 & button{flex:1;font-size:.88em;border-radius:2em;padding:.68em .1em;border:1px solid #a49d88}
 & button[aria-pressed=true]{border-color:#194237;background:#ced8c6}

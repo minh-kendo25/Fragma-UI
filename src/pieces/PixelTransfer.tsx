@@ -53,14 +53,14 @@ export default function PixelTransfer({ progress }: { progress?: number } = {}) 
   position:relative;isolation:isolate;width:100%;height:100%;overflow:hidden;container-type:size;
   color:#fffddc;background:radial-gradient(#ffffff6b 1px,transparent 1.3px) 0 0/3.1em 3.1em,linear-gradient(#170f48,#4045bb);
   & *,& *::before,& *::after{box-sizing:border-box}
-  & .art{position:absolute;inset:0;display:grid;place-items:center;font:520 min(3.125cqw,4.6cqh)/1.3 "Inter Variable",system-ui,sans-serif;letter-spacing:-.025em;--rate:var(--fg-rate,1)}
+  & .art{position:absolute;inset:0;display:grid;place-items:center;font:520 min(3.125cqw,4.6cqh)/1.3 var(--fg-sans, "Inter Variable",system-ui,sans-serif);letter-spacing:-.025em;--rate:var(--fg-rate,1)}
   & :is(a,button,input){color:inherit;font:inherit;letter-spacing:inherit;text-decoration:none;background:none;border:0;padding:0;min-width:0}
   & :is(button,a){display:inline-flex;align-items:center;justify-content:center;gap:.55em;cursor:pointer}
   & :is(button,a):active{scale:.96}
   & :focus-visible{outline:2px solid currentColor;outline-offset:3px}
   & svg.lucide{width:1.2em;height:1.2em;flex:none}
 
-& section{width:26em;position:relative;background:#100e34;box-shadow:.34em .42em #080722,0 0 0 .17em #aaadff,inset 0 0 0 .28em #343875;padding:1.55em;font-family:Consolas,monospace}
+& section{width:26em;position:relative;background:#100e34;box-shadow:.34em .42em #080722,0 0 0 .17em #aaadff,inset 0 0 0 .28em #343875;padding:1.55em;font-family:var(--fg-mono, Consolas,monospace)}
 & .label{display:flex;justify-content:space-between;align-items:center}
 & .label strong{font-size:2.3em;color:#ffce42;letter-spacing:-.065em}
 & .label b{font-size:1.3em}

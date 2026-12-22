@@ -119,7 +119,7 @@ export default function MistPlayer({ paused = false }: { paused?: boolean } = {}
       <style>{`
 .fg-mistplayer{
   container-type:size;overflow:hidden;display:grid;place-items:center;width:100%;height:100%;min-height:180px;background:#feb5b5;position:relative;
-  font:500 14px/1.4 Inter,system-ui,sans-serif;color:#401b32;
+  font:500 14px/1.4 var(--fg-sans, Inter,system-ui,sans-serif);color:#401b32;
   & *{box-sizing:border-box}
   &:before{content:"";position:absolute;inset:-20%;background:radial-gradient(ellipse 55% 72% at 22% 20%,#ffeeda 12%,transparent 75%),radial-gradient(ellipse 56% 97% at 68% 105%,#b62367 16%,#ff789a 44%,#ffacc8 54%,transparent 71%),radial-gradient(ellipse 45% 82% at 26% 95%,#e0584c 18%,#ffbc89 58%,transparent 70%),linear-gradient(130deg,#fff2ea,#fd8f8d,#ffa3ce 68%,#ffc2ca);transition:filter .55s}
   &[data-track="1"]:before{filter:hue-rotate(238deg)}

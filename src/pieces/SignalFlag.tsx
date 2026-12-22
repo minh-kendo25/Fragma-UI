@@ -1,15 +1,25 @@
-import { useMemo } from "react"
+import * as React from "react"
 import { Surface } from "../fx/Surface"
 
-function artwork(wordmark: string) {
+function flagFonts(root: HTMLElement | null) {
+  const style = root && getComputedStyle(root)
+  return {
+    lang: root?.closest("[lang]")?.getAttribute("lang") || "en",
+    title: "900 390px " + (style?.getPropertyValue("--fg-sans").trim() || "Arial, sans-serif"),
+    caption: "bold 42px " + (style?.getPropertyValue("--fg-mono").trim() || "monospace"),
+  }
+}
+
+function artwork(wordmark: string, fonts: ReturnType<typeof flagFonts>) {
   const canvas = document.createElement("canvas")
+  canvas.setAttribute("lang", fonts.lang)
   canvas.width = 2048
   canvas.height = 1024
   const ctx = canvas.getContext("2d")!
   ctx.fillStyle = "black"
   ctx.fillRect(0, 0, 2048, 1024)
   ctx.fillStyle = "white"
-  ctx.font = "bold 42px monospace"
+  ctx.font = fonts.caption
   ctx.fillText(wordmark.toUpperCase() + "   /   DESIGN DIVISION", 92, 129, 1500)
   ctx.textAlign = "right"
   ctx.fillText("F—01", 1956, 129)
@@ -19,8 +29,11 @@ function artwork(wordmark: string) {
   ctx.transform(1, 0, -0.31, 1, 70, 0)
   for (let i = 0; i < 3; i++) ctx.fillRect(0, i * 111, 336 - i * 88, 85)
   ctx.restore()
-  ctx.font = "900 390px Arial, sans-serif"
-  ctx.letterSpacing = "-26px"
+  ctx.font = fonts.title
+  ctx.letterSpacing =
+    /[\p{Script=Han}\p{Script=Katakana}\p{Script=Hiragana}\p{Script=Hangul}]/u.test(wordmark)
+      ? "0px"
+      : "-26px"
   ctx.textAlign = "left"
   ctx.fillText(wordmark, 530, 655, 1330)
   ctx.font = "bold 95px Arial"
@@ -100,9 +113,32 @@ export default function SignalFlag({
   intensity = 1,
   wordmark = "Fragma",
 }: { paused?: boolean; speed?: number; intensity?: number; wordmark?: string } = {}) {
-  const printed = useMemo(() => ({ ...scene, texture: () => artwork(wordmark) }), [wordmark])
+  const root = React.useRef<HTMLDivElement>(null)
+  const [revision, redraw] = React.useReducer((n: number) => n + 1, 0)
+  const text = wordmark.normalize("NFC")
+  // WebGL stores the lettering as a texture, so a late font load needs a repaint.
+  React.useEffect(() => {
+    if (!document.fonts || !text) return
+    const { title, caption } = flagFonts(root.current)
+    const label = text.toUpperCase() + " / DESIGN DIVISION F—01"
+    if (document.fonts.check(title, text) && document.fonts.check(caption, label)) return
+    let active = true
+    Promise.allSettled([
+      document.fonts.load(title, text),
+      document.fonts.load(caption, label),
+    ]).then(() => {
+      if (active) redraw()
+    })
+    return () => {
+      active = false
+    }
+  }, [text])
+  const printed = React.useMemo(
+    () => ({ ...scene, texture: () => artwork(text, flagFonts(root.current)) }),
+    [text, revision],
+  )
   return (
-    <div className="fg-signalflag">
+    <div className="fg-signalflag" ref={root}>
       <Surface
         scene={printed}
         label="Switch flag colors"
@@ -116,7 +152,7 @@ export default function SignalFlag({
 .fg-signalflag{position:relative;width:100%;height:100%;min-height:180px;container-type:size;overflow:hidden;
 background:linear-gradient(150deg,#d3deeb,#f5f2ea 55%,#c4c9d2);
  & canvas{filter:drop-shadow(0 3.5cqmin 2.5cqmin #11194550)}
- & .fallback{width:82%;height:66%;background:linear-gradient(115deg,#102d99,#5363fc,#152299,#3f70ff);color:white;display:grid;place-items:center;font:800 14cqmin Arial,sans-serif;letter-spacing:-.075em;transform:rotate(-8deg) skew(-6deg)}
+ & .fallback{width:82%;height:66%;background:linear-gradient(115deg,#102d99,#5363fc,#152299,#3f70ff);color:white;display:grid;place-items:center;font:800 14cqmin var(--fg-sans, Arial,sans-serif);overflow-wrap:anywhere;line-height:1.2;letter-spacing:-.04em;transform:rotate(-8deg) skew(-6deg)}
  & [aria-pressed=true] .fallback{filter:hue-rotate(145deg)}
 }
  `}</style>

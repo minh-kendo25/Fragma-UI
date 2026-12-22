@@ -49,7 +49,7 @@ export default function LostSignal({ homeHref = "/" }: { homeHref?: string } = {
   position:relative;isolation:isolate;width:100%;height:100%;overflow:hidden;container-type:size;
   background:radial-gradient(ellipse at 56% 122%,#98438e 0,#392569 32%,#111032 64%,#06061a);color:#f0efff;
   & *,& *::before,& *::after{box-sizing:border-box}
-  & .art{position:absolute;inset:0;display:grid;place-items:center;font:520 min(3.125cqw,4.6cqh)/1.3 "Inter Variable",system-ui,sans-serif;letter-spacing:-.025em;--rate:var(--fg-rate,1)}
+  & .art{position:absolute;inset:0;display:grid;place-items:center;font:520 min(3.125cqw,4.6cqh)/1.3 var(--fg-sans, "Inter Variable",system-ui,sans-serif);letter-spacing:-.025em;--rate:var(--fg-rate,1)}
   & :is(a,button,input){color:inherit;font:inherit;letter-spacing:inherit;text-decoration:none;background:none;border:0;padding:0;min-width:0}
   & :is(button,a){display:inline-flex;align-items:center;justify-content:center;gap:.55em;cursor:pointer}
   & :is(button,a):active{scale:.96}
@@ -64,7 +64,7 @@ export default function LostSignal({ homeHref = "/" }: { homeHref?: string } = {
 & .planet{position:relative;width:.75em;height:.75em;transform:rotate(-22deg);border-radius:50%;background:linear-gradient(150deg,#ffe385,#ff8b60 32%,#ef4763 47%,#a43170 65%,#40164e);box-shadow:inset .03em .02em .025em #ffddad,0 0 .23em #ff616080}
 & .planet i{position:absolute;inset:35% -30%;border-radius:100%;border:.043em solid #ffcb94;clip-path:polygon(0 0,17% 0,19% 50%,81% 50%,83% 0,100% 0,100% 100%,0 100%);box-shadow:0 .02em .035em #ff6a57}
 & .pilot{position:absolute;right:.35em;top:.5em;width:4.35em;transform:rotate(22deg);animation:lostPilot calc(6s / var(--rate)) ease-in-out infinite alternate;pointer-events:none}
-& .label{font:600 .79em monospace;letter-spacing:.17em;color:#d2c8ff}
+& .label{font:600 .79em var(--fg-mono, monospace);letter-spacing:.17em;color:#d2c8ff}
 & strong{display:block;font-size:1.68em;letter-spacing:-.045em}
 & a{margin-top:1.1em;background:#fff4e0;color:#231737;font-weight:650;border-radius:2em;padding:.78em 1.22em}
 & a:hover{background:#ffc58e}

@@ -52,7 +52,7 @@ export default function WindowFrame({
       <style>{`
 .fg-windowframe {
   position:relative; width:100%; height:100%; min-height:180px; overflow:hidden; container-type:inline-size;
-  font:500 14px/1.45 Inter,system-ui,sans-serif;
+  font:500 14px/1.45 var(--fg-sans, Inter,system-ui,sans-serif);
   &, & * {box-sizing:border-box}
   & button, & input {color:inherit; font:inherit; border:none; background:none; padding:0}
   & button {cursor:pointer; display:flex; align-items:center; justify-content:center; gap:7px}
@@ -73,7 +73,7 @@ export default function WindowFrame({
   & [data-mac=false] header button:hover {background:#fff3}
   & [data-mac=false] header svg{opacity:1}
   & section>div{display:grid;place-items:center;align-content:center;gap:6px}
-  & strong{font:italic clamp(26px,11cqw,62px) Georgia;letter-spacing:-.05em}
+  & strong{font:italic clamp(26px,11cqw,62px) var(--fg-serif, Georgia);letter-spacing:-.05em}
   & section>div button,& .restore {background:#25192e8a;border:1px solid #ffffff42;border-radius:100px;padding:6px 11px;font-size:11px}
   & footer {justify-content:flex-start;gap:5px;font-size:10px}
   & footer button{width:30px;height:23px}

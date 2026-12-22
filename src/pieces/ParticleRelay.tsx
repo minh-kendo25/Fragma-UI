@@ -185,9 +185,9 @@ export default function ParticleRelay({
   height: 100%;
   min-height: 180px;
   font:
-    500 14px/1.3 "Inter Variable",
+    500 14px/1.3 var(--fg-sans, "Inter Variable",
     system-ui,
-    sans-serif;
+    sans-serif);
   color: #fff;
   & * {
     box-sizing: border-box;
@@ -241,7 +241,7 @@ export default function ParticleRelay({
     position: absolute;
     top: 6%;
     letter-spacing: 0.12em;
-    font: 600 clamp(9px, 2.55cqw, 16px) monospace;
+    font: 600 clamp(9px, 2.55cqw, 16px) var(--fg-mono, monospace);
   }
   & canvas {
     width: 100%;

@@ -25,7 +25,7 @@ export default function OrbitDock({ onChange }: { onChange?: (label: string) => 
       </nav>
       <style>{`
 .fg-orbitdock {
-  font: 500 14px/1.4 Inter, system-ui, sans-serif;
+  font: 500 14px/1.4 var(--fg-sans, Inter, system-ui, sans-serif);
   & * { box-sizing: border-box; }
   & button, & a { color: inherit; font: inherit; cursor: pointer; text-decoration: none; }
   & button { border: 0; padding: 0; background: transparent; }

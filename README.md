@@ -78,6 +78,26 @@ npm install -D ./fragma-ui-1.0.0.tgz
 npx --no-install fragma-ui add spring-menu
 ```
 
+## Vietnamese, Japanese, Korean and Chinese text
+
+In the **React** tab, choose **Export font** before copying or downloading the component. This controls typography, not translation. Replace the example labels with your own text and check longer labels on small screens.
+
+- **Use site language** (default) follows the nearest HTML `lang`, e.g. `<section lang="vi">` or `<html lang="ja">`. It uses fonts already available on the site or device. No font installation is required.
+- **Explicit language** adds `lang` to the component root and imports the corresponding Fontsource CSS. Run the displayed `npm i` command in your app. The preview uses local fonts, so it may differ from the installed version.
+
+For example, to use Japanese labels in a project with CSS imports:
+
+```sh
+node cli.mjs add bare-arc --font ja
+npm i @fontsource-variable/noto-sans-jp lucide-react
+```
+
+```tsx
+<BareArc label="読み込み中…" />
+```
+
+Use `vi` for Vietnamese (Inter, with Fraunces or JetBrains Mono where used), `ja` for Japanese, `ko` for Korean, `zh-Hans` for simplified Chinese or `zh-Hant` for traditional Chinese. Each East Asian option imports one regional Noto Sans family. Keep source files in UTF-8. For an app with a language switcher, use `auto` and load the fonts you need in your app.
+
 ## Build and verify
 
 ```sh

@@ -134,7 +134,7 @@ export default function WarpDrive({
   width:100%;height:100%;min-height:180px;display:grid;place-items:center;position:relative;overflow:hidden;
   background:radial-gradient(ellipse at center,#516e20 0%,#18270b 29%,#0a1007 52%,#050705 78%);
   & canvas {position:absolute;inset:0;width:100%;height:100%}
-  & button {display:flex;align-items:center;justify-content:center;gap:9px;position:relative;cursor:pointer;color:#142106;background:linear-gradient(#e9ffb1,var(--fg-accent,#acfd32));width:158px;height:54px;border:1px solid #f1ffc0;border-radius:40px;box-shadow:0 0 0 5px #0d110c,0 0 0 6px #c2ff6980,0 0 28px #bdff4b9c,0 0 70px #bbfa2955;font:650 17px/1 Inter,system-ui,sans-serif;transition:transform calc(.3s / var(--fg-rate,1))}
+  & button {display:flex;align-items:center;justify-content:center;gap:9px;position:relative;cursor:pointer;color:#142106;background:linear-gradient(#e9ffb1,var(--fg-accent,#acfd32));width:158px;height:54px;border:1px solid #f1ffc0;border-radius:40px;box-shadow:0 0 0 5px #0d110c,0 0 0 6px #c2ff6980,0 0 28px #bdff4b9c,0 0 70px #bbfa2955;font:650 17px/1 var(--fg-sans, Inter,system-ui,sans-serif);transition:transform calc(.3s / var(--fg-rate,1))}
   & button:hover {transform:scale(1.06)}
   & button:active {transform:scale(.9)}
   & button:disabled {animation:warpKick calc(.8s / var(--fg-rate,1)) both}

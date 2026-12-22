@@ -60,9 +60,9 @@ export default function NeonTrace() {
   min-height: 180px;
   color: #fff;
   font:
-    500 14px/1.3 "Inter Variable",
+    500 14px/1.3 var(--fg-sans, "Inter Variable",
     system-ui,
-    sans-serif;
+    sans-serif);
   & * {
     box-sizing: border-box;
   }
@@ -119,8 +119,8 @@ export default function NeonTrace() {
     align-items: center;
     white-space: pre;
     font:
-      italic 6em/1 Georgia,
-      serif;
+      italic 6em/1 var(--fg-serif, Georgia,
+      serif);
     letter-spacing: -0.055em;
   }
   & i {

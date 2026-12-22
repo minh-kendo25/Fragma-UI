@@ -51,7 +51,7 @@ export default function AstralMap({ homeHref = "/" }: { homeHref?: string } = {}
   position:relative;isolation:isolate;width:100%;height:100%;overflow:hidden;container-type:size;
   background:radial-gradient(ellipse at 50% 105%,#174456,#11182c 56%,#101021);color:#ffde98;
   & *,& *::before,& *::after{box-sizing:border-box}
-  & .art{position:absolute;inset:0;display:grid;place-items:center;font:520 min(3.125cqw,4.6cqh)/1.3 "Inter Variable",system-ui,sans-serif;letter-spacing:-.025em;--rate:var(--fg-rate,1)}
+  & .art{position:absolute;inset:0;display:grid;place-items:center;font:520 min(3.125cqw,4.6cqh)/1.3 var(--fg-sans, "Inter Variable",system-ui,sans-serif);letter-spacing:-.025em;--rate:var(--fg-rate,1)}
   & :is(a,button,input){color:inherit;font:inherit;letter-spacing:inherit;text-decoration:none;background:none;border:0;padding:0;min-width:0}
   & :is(button,a){display:inline-flex;align-items:center;justify-content:center;gap:.55em;cursor:pointer}
   & :is(button,a):active{scale:.96}
@@ -62,9 +62,9 @@ export default function AstralMap({ homeHref = "/" }: { homeHref?: string } = {}
 & .dial{transform-origin:160px 105px;animation:fgEphemeris calc(65s / var(--rate)) linear infinite}
 & .zodiac{position:relative;display:grid;justify-items:center;gap:.64em;background:radial-gradient(ellipse,#12182a 35%,transparent 72%)}
 & i{width:2.35em;aspect-ratio:1;border-radius:50%;box-shadow:-.65em .3em #ffe49a;transform:rotate(-31deg)}
-& strong{font:400 9.6em/.94 Georgia,serif;letter-spacing:-.075em;padding-right:.075em}
-& b{font:.89em Georgia,serif;text-transform:uppercase;letter-spacing:.22em}
-& a{font:italic 1.1em Georgia,serif;border-bottom:1px solid #eac98773;margin-top:.5em;padding-bottom:.3em}
+& strong{font:400 9.6em/.94 var(--fg-serif, Georgia,serif);letter-spacing:-.075em;padding-right:.075em}
+& b{font:.89em var(--fg-serif, Georgia,serif);text-transform:uppercase;letter-spacing:.22em}
+& a{font:italic 1.1em var(--fg-serif, Georgia,serif);border-bottom:1px solid #eac98773;margin-top:.5em;padding-bottom:.3em}
 & a:hover{color:white}
 }
 @keyframes fgEphemeris{to{transform:rotate(1turn)}}

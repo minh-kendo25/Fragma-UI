@@ -65,9 +65,9 @@ export default function StampFooter({
   min-height: 180px;
   color: #fff;
   font:
-    500 14px/1.3 "Inter Variable",
+    500 14px/1.3 var(--fg-sans, "Inter Variable",
     system-ui,
-    sans-serif;
+    sans-serif);
   & * {
     box-sizing: border-box;
   }
@@ -127,7 +127,7 @@ export default function StampFooter({
   }
   & strong {
     display: block;
-    font: italic 2.45em Georgia;
+    font: italic 2.45em var(--fg-serif, Georgia);
     letter-spacing: -0.068em;
     margin: 0.22em 0 0.5em;
   }

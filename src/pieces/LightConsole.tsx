@@ -266,9 +266,9 @@ export default function LightConsole({
   height: 100%;
   min-height: 180px;
   font:
-    500 14px/1.3 "Inter Variable",
+    500 14px/1.3 var(--fg-sans, "Inter Variable",
     system-ui,
-    sans-serif;
+    sans-serif);
   color: #fff;
   & * {
     box-sizing: border-box;
@@ -375,7 +375,7 @@ export default function LightConsole({
     cursor: grab;
     touch-action: none;
     user-select: none;
-    font: bold 0.85em monospace;
+    font: bold 0.85em var(--fg-mono, monospace);
     color: #fff;
     background: #131b1bb0;
     backdrop-filter: blur(var(--fg-frost,16px));

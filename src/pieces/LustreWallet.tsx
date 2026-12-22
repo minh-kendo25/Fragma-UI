@@ -105,9 +105,9 @@ export default function LustreWallet({ onSelect }: { onSelect?: (name: string) =
   min-height: 180px;
   color: #fff;
   font:
-    500 14px/1.3 "Inter Variable",
+    500 14px/1.3 var(--fg-sans, "Inter Variable",
     system-ui,
-    sans-serif;
+    sans-serif);
   & * {
     box-sizing: border-box;
   }
@@ -221,7 +221,7 @@ export default function LustreWallet({ onSelect }: { onSelect?: (name: string) =
     animation: foilSpin calc(14s / var(--fg-rate,1)) infinite alternate ease-in-out;
   }
   & strong {
-    font: italic 3.5em/1 Georgia;
+    font: italic 3.5em/1 var(--fg-serif, Georgia);
     letter-spacing: -0.06em;
   }
   & span {

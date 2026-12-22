@@ -108,7 +108,7 @@ export default function FirLights() {
 .fg-firlights{
   position:relative;width:100%;height:100%;container-type:size;isolation:isolate;overflow:hidden;
   display:grid;place-items:center;--rate:var(--fg-rate,1);
-  font:500 16px/1.35 "Inter Variable",system-ui,sans-serif;
+  font:500 16px/1.35 var(--fg-sans, "Inter Variable",system-ui,sans-serif);
   & *{box-sizing:border-box}
   & button{color:inherit;font:inherit;border:none;padding:0;background:none;cursor:pointer}
   & button:focus-visible{outline:3px solid currentColor;outline-offset:4px}

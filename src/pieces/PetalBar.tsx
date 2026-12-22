@@ -32,7 +32,7 @@ export default function PetalBar({ onSelect }: { onSelect?: (index: number) => v
 .fg-petalbar{
 position:relative;width:100%;height:100%;container-type:size;overflow:hidden;isolation:isolate;
 & *,& *::before,& *::after{box-sizing:border-box}
-& .scene14{position:absolute;inset:0;overflow:hidden;display:grid;place-items:center;font:520 min(3.15cqw,4.6cqh,30px)/1.28 "Inter Variable",system-ui,sans-serif;letter-spacing:-.025em;--rate:var(--fg-rate,1)}
+& .scene14{position:absolute;inset:0;overflow:hidden;display:grid;place-items:center;font:520 min(3.15cqw,4.6cqh,30px)/1.28 var(--fg-sans, "Inter Variable",system-ui,sans-serif);letter-spacing:-.025em;--rate:var(--fg-rate,1)}
 & button,& input,& select{font:inherit;letter-spacing:inherit;color:inherit;border:0;background:none;padding:0;min-width:0}
 & button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.52em;transition:transform calc(.22s / var(--rate)),background-color calc(.25s / var(--rate))}
 & button:hover{filter:brightness(1.08)}
@@ -41,7 +41,7 @@ position:relative;width:100%;height:100%;container-type:size;overflow:hidden;iso
 & svg.lucide{width:1.35em;height:1.35em;flex:none}
 & .row14,& .spread14{display:flex;align-items:center;gap:.64em}
 & .spread14{justify-content:space-between}
-& .tag14{font:650 .77em/1.3 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.09em}
+& .tag14{font:650 .77em/1.3 var(--fg-mono, ui-monospace,monospace);text-transform:uppercase;letter-spacing:.09em}
 & .headline14{font-size:2.22em;line-height:1.04;letter-spacing:-.06em}
 
 & .tracker14{text-align:center}
@@ -52,7 +52,7 @@ position:relative;width:100%;height:100%;container-type:size;overflow:hidden;iso
 & i{position:absolute;display:grid;place-items:center;transition:transform calc(.55s / var(--rate)) cubic-bezier(.25,1.38,.48,1)}
 & i:before{content:"";width:3.85em;height:3.85em}
 color:#562342;background:linear-gradient(125deg,#ffddd0,#ff9dbc);
-& strong{font-family:Georgia,serif;font-style:italic}
+& strong{font-family:var(--fg-serif, Georgia,serif);font-style:italic}
 & nav{background:#fff3dd}
 & i:before{border-radius:55% 48% 8%;background:#bc2551;rotate:45deg}
 & button[aria-pressed=true]{color:white}

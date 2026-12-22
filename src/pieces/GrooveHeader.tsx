@@ -76,7 +76,7 @@ export default function GrooveHeader() {
 .fg-grooveheader{
 position:relative;width:100%;height:100%;container-type:size;overflow:hidden;isolation:isolate;
 & *,& *::before,& *::after{box-sizing:border-box}
-& .scene14{position:absolute;inset:0;overflow:hidden;display:grid;place-items:center;font:520 min(3.15cqw,4.6cqh,30px)/1.28 "Inter Variable",system-ui,sans-serif;letter-spacing:-.025em;--rate:var(--fg-rate,1)}
+& .scene14{position:absolute;inset:0;overflow:hidden;display:grid;place-items:center;font:520 min(3.15cqw,4.6cqh,30px)/1.28 var(--fg-sans, "Inter Variable",system-ui,sans-serif);letter-spacing:-.025em;--rate:var(--fg-rate,1)}
 & button,& input,& select{font:inherit;letter-spacing:inherit;color:inherit;border:0;background:none;padding:0;min-width:0}
 & button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.52em;transition:transform calc(.22s / var(--rate)),background-color calc(.25s / var(--rate))}
 & button:hover{filter:brightness(1.08)}
@@ -89,7 +89,7 @@ position:relative;width:100%;height:100%;container-type:size;overflow:hidden;iso
 background:repeating-linear-gradient(0deg,#0001 0 1px,transparent 1px 5px),#ff703e;color:#efeae1;
 & section{width:28.9em}
 & header{padding:1.08em;background:#191615;border-radius:.4em}
-& header b{font:800 1.64em system-ui;letter-spacing:-.06em}
+& header b{font:800 1.64em var(--fg-sans, system-ui);letter-spacing:-.06em}
 & label{font-size:.93em;border-radius:2em;background:#8882;padding:.65em 1em;width:12em}
 & input{width:100%}
 & input::placeholder{color:inherit;opacity:.76}

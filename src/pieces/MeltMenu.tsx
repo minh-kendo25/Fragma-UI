@@ -58,7 +58,7 @@ export default function MeltMenu({
       </small>
       <style>{`
 .fg-meltmenu{
-position:relative;isolation:isolate;display:grid;place-items:center;overflow:hidden;container-type:size;width:100%;height:100%;min-height:180px;font:500 14px/1.35 "Inter Variable",system-ui,sans-serif;color:#fff;
+position:relative;isolation:isolate;display:grid;place-items:center;overflow:hidden;container-type:size;width:100%;height:100%;min-height:180px;font:500 14px/1.35 var(--fg-sans, "Inter Variable",system-ui,sans-serif);color:#fff;
 & *{box-sizing:border-box}& button,& input{font:inherit;color:inherit;border:0;background:none;padding:0}& button{cursor:pointer;display:flex;align-items:center;justify-content:center}& button:focus-visible,& input:focus-visible{outline:2px solid #3885ff;outline-offset:2px}
 
 background:radial-gradient(ellipse 46% 96% at 100% 12%,#f79dfc,#6437ed 49%,transparent 81%),radial-gradient(ellipse 65% 87% at 15% 109%,#32e9ff,#1756e3 56%,transparent 80%),#0b0a42;

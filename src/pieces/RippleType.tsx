@@ -183,9 +183,9 @@ export default function RippleType({
   min-height: 180px;
   color: #fff;
   font:
-    500 14px/1.3 "Inter Variable",
+    500 14px/1.3 var(--fg-sans, "Inter Variable",
     system-ui,
-    sans-serif;
+    sans-serif);
   & * {
     box-sizing: border-box;
   }

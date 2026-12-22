@@ -157,9 +157,9 @@ export default function RakedSound({
   height: 100%;
   min-height: 180px;
   font:
-    500 14px/1.3 "Inter Variable",
+    500 14px/1.3 var(--fg-sans, "Inter Variable",
     system-ui,
-    sans-serif;
+    sans-serif);
   color: #fff;
   & * {
     box-sizing: border-box;
@@ -248,7 +248,7 @@ export default function RakedSound({
   }
   & span {
     margin-left: auto;
-    font: 800 0.83em monospace;
+    font: 800 0.83em var(--fg-mono, monospace);
     text-align: right;
   }
   & .window {

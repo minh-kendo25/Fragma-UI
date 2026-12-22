@@ -88,10 +88,10 @@ export default function MercuryType({
       </Surface>
       <style>{`
 .fg-mercurytype{
-position:relative;isolation:isolate;display:grid;place-items:center;overflow:hidden;container-type:size;width:100%;height:100%;min-height:180px;font:500 14px/1.35 "Inter Variable",system-ui,sans-serif;color:#fff;
+position:relative;isolation:isolate;display:grid;place-items:center;overflow:hidden;container-type:size;width:100%;height:100%;min-height:180px;font:500 14px/1.35 var(--fg-sans, "Inter Variable",system-ui,sans-serif);color:#fff;
 & *{box-sizing:border-box}& button,& input{font:inherit;color:inherit;border:0;background:none;padding:0}& button{cursor:pointer;display:flex;align-items:center;justify-content:center}& button:focus-visible,& input:focus-visible{outline:2px solid #3885ff;outline-offset:2px}
 
-background:#173de4;& .fallback{font:900 46cqmin/1 Arial;letter-spacing:-.1em;color:#d9ff57}
+background:#173de4;& .fallback{font:900 46cqmin/1 var(--fg-sans, Arial);letter-spacing:-.1em;color:#d9ff57}
 & .fallback:before{content:"";position:absolute;inset:21% 32%;border-radius:100%;box-shadow:inset 3px 5px 7px white,0 12px 20px #0007;backdrop-filter:blur(4px)}
 & [aria-pressed=true] .fallback{filter:hue-rotate(180deg)}
 

@@ -68,13 +68,13 @@ export default function LucentHeader({ bend }: { bend?: number } = {}) {
       )}
       <style>{`
 .fg-lucentheader{
-position:relative;isolation:isolate;display:grid;place-items:center;overflow:hidden;container-type:size;width:100%;height:100%;min-height:180px;font:500 14px/1.35 "Inter Variable",system-ui,sans-serif;color:#fff;
+position:relative;isolation:isolate;display:grid;place-items:center;overflow:hidden;container-type:size;width:100%;height:100%;min-height:180px;font:500 14px/1.35 var(--fg-sans, "Inter Variable",system-ui,sans-serif);color:#fff;
 & *{box-sizing:border-box}& button,& input{font:inherit;color:inherit;border:0;background:none;padding:0}& button{cursor:pointer;display:flex;align-items:center;justify-content:center}& button:focus-visible,& input:focus-visible{outline:2px solid #3885ff;outline-offset:2px}
 
 background:#4a3425;
 & .pages{position:absolute;inset:0;overflow:auto;scroll-behavior:smooth;scroll-snap-type:y mandatory;scrollbar-width:none}
 & section{display:flex;align-items:flex-end;justify-content:space-between;height:100%;background-size:cover;background-position:center;padding:0 8% 8cqh;scroll-snap-align:start}
-& strong{font:italic clamp(44px,15cqw,95px)/1 Georgia;letter-spacing:-.06em}
+& strong{font:italic clamp(44px,15cqw,95px)/1 var(--fg-serif, Georgia);letter-spacing:-.06em}
 & button{width:42px;height:42px;border-radius:25px}
 & section button{border:1px solid #fffd;background:#0003}
 & header,& nav{isolation:isolate;position:absolute;display:flex;align-items:center;border-radius:50px}

@@ -83,7 +83,7 @@ export default function ReelDeck() {
  & img {position:absolute;height:88%;aspect-ratio:.78;object-fit:cover;pointer-events:none;box-shadow:0 15px 24px #08142380;border-radius:7%;transition:transform calc(.62s / var(--fg-rate,1)) var(--fg-curve,cubic-bezier(.2,.82,.22,1.12)),filter calc(.4s / var(--fg-rate,1))}
  & [data-drag=true] img{transition:none}
  & img[aria-hidden=true]{filter:brightness(.66)}
- & nav{position:absolute;bottom:3%;display:flex;align-items:center;justify-content:center;gap:13px;width:100%;font:11px monospace;letter-spacing:2px}
+ & nav{position:absolute;bottom:3%;display:flex;align-items:center;justify-content:center;gap:13px;width:100%;font:11px var(--fg-mono, monospace);letter-spacing:2px}
  & button{background:none;color:white;cursor:pointer;border:none;width:36px;height:36px;display:grid;place-items:center;border-radius:50%}
  & button:hover{background:#fff2}
 }

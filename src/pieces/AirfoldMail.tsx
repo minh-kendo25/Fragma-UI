@@ -79,7 +79,7 @@ export default function AirfoldMail({ speed = 1 }: { speed?: number } = {}) {
 .fg-airfoldmail {
   position:relative;width:100%;height:100%;container-type:size;isolation:isolate;overflow:hidden;
   & *, & *::before, & *::after{box-sizing:border-box}
-  & .scene{position:absolute;inset:0;overflow:auto;scrollbar-width:thin;display:grid;place-items:center;font:500 min(3.15cqw,4.6cqh,28px)/1.32 "Inter Variable",Inter,system-ui,sans-serif;letter-spacing:-.02em}
+  & .scene{position:absolute;inset:0;overflow:auto;scrollbar-width:thin;display:grid;place-items:center;font:500 min(3.15cqw,4.6cqh,28px)/1.32 var(--fg-sans, "Inter Variable",Inter,system-ui,sans-serif);letter-spacing:-.02em}
   & button,& input,& textarea{font:inherit;color:inherit;letter-spacing:inherit;border:0;padding:0;background:none;min-width:0}
   & button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.48em;transition:background calc(.22s / var(--fg-rate,1)),transform calc(.22s / var(--fg-rate,1))}
   & button:hover{filter:brightness(1.1)}
@@ -89,7 +89,7 @@ export default function AirfoldMail({ speed = 1 }: { speed?: number } = {}) {
   & svg.lucide{width:1.28em;height:1.28em;flex:none}
   & .row{display:flex;align-items:center;gap:.6em}
   & .spread{display:flex;align-items:center;justify-content:space-between;gap:.6em}
-  & .tiny{font:600 .74em/1.25 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}
+  & .tiny{font:600 .74em/1.25 var(--fg-mono, ui-monospace,monospace);letter-spacing:.09em;text-transform:uppercase}
 
 background:linear-gradient(#3985d1,#8ecdfa 68%,#ffe0b9);color:white;
 & .scene{overflow:hidden}
@@ -100,7 +100,7 @@ background:linear-gradient(#3985d1,#8ecdfa 68%,#ffe0b9);color:white;
 & .sheet{width:100%;height:100%;border-radius:.6em;padding:1em 1.4em;position:relative;color:#254268;text-align:left;background:linear-gradient(#fffaf0 0 0) padding-box,repeating-linear-gradient(-45deg,#ff6652 0 .8em,#fff .8em 1.6em,#4677d8 1.6em 2.4em,#fff 2.4em 3.2em) border-box;border:.36em solid transparent;box-shadow:0 .6em 1em #12519c3d;transform:rotate(-3deg)}
 & .sheet b{font-size:.9em}
 & .stamp{background:#ff644a;color:white;display:grid;place-items:center;font-size:1.75em;width:1.35em;height:1.35em;outline:1px dashed #e86142;outline-offset:.1em;transform:rotate(9deg)}
-& textarea{width:100%;height:4.6em;font:italic 1.18em/1.5 Georgia,serif;margin-top:.46em;resize:none;background:repeating-linear-gradient(transparent 0 calc(1.5em - 1px),#22478536 calc(1.5em - 1px) 1.5em)}
+& textarea{width:100%;height:4.6em;font:italic 1.18em/1.5 var(--fg-serif, Georgia,serif);margin-top:.46em;resize:none;background:repeating-linear-gradient(transparent 0 calc(1.5em - 1px),#22478536 calc(1.5em - 1px) 1.5em)}
 & button{background:#123263;padding:.87em 1.7em;border-radius:5em}
 & .post svg{position:absolute;width:12em;opacity:0;filter:drop-shadow(0 1em .7em #0c428a66)}
 & [data-phase=flight] .sheet{animation:fgAirFold calc(.65s / var(--fg-rate,1)) forwards}

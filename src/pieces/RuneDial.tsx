@@ -54,7 +54,7 @@ export default function RuneDial({
   position:relative;isolation:isolate;width:100%;height:100%;overflow:hidden;container-type:size;
   background:radial-gradient(circle,#49301d,#181210 76%);color:#ffe3a8;
   & *,& *::before,& *::after{box-sizing:border-box}
-  & .art{position:absolute;inset:0;display:grid;place-items:center;font:520 min(3.125cqw,4.6cqh)/1.3 "Inter Variable",system-ui,sans-serif;letter-spacing:-.025em;--rate:var(--fg-rate,1)}
+  & .art{position:absolute;inset:0;display:grid;place-items:center;font:520 min(3.125cqw,4.6cqh)/1.3 var(--fg-sans, "Inter Variable",system-ui,sans-serif);letter-spacing:-.025em;--rate:var(--fg-rate,1)}
   & :is(a,button,input){color:inherit;font:inherit;letter-spacing:inherit;text-decoration:none;background:none;border:0;padding:0;min-width:0}
   & :is(button,a){display:inline-flex;align-items:center;justify-content:center;gap:.55em;cursor:pointer}
   & :is(button,a):active{scale:.96}
@@ -71,7 +71,7 @@ export default function RuneDial({
 & g{transform-origin:60px 60px}
 & .seal{animation:fgRune calc(6.4s / var(--rate)) steps(16) infinite}
 & .gem{animation:fgRelic calc(2.4s / var(--rate)) ease-in-out infinite}
-& span{font:.94em Georgia,serif;text-transform:uppercase;letter-spacing:.22em}
+& span{font:.94em var(--fg-serif, Georgia,serif);text-transform:uppercase;letter-spacing:.22em}
 & [data-still=true] :is(*),& [data-still=true] *::before,& [data-still=true] *::after{animation-play-state:paused!important}
 }
 @keyframes fgRune{to{transform:rotate(1turn)}}@keyframes fgRelic{50%{transform:rotate(-90deg) scale(.7);opacity:.55}100%{transform:rotate(-180deg)}}

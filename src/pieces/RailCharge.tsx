@@ -36,7 +36,7 @@ export default function RailCharge({
   position:relative;isolation:isolate;width:100%;height:100%;overflow:hidden;container-type:size;
   background:linear-gradient(#ffffff08 1px,transparent 1px) center/1.9em 1.9em,linear-gradient(90deg,#ffffff08 1px,transparent 1px) center/1.9em 1.9em,#0a1918;color:#ceff84;
   & *,& *::before,& *::after{box-sizing:border-box}
-  & .art{position:absolute;inset:0;display:grid;place-items:center;font:520 min(3.125cqw,4.6cqh)/1.3 "Inter Variable",system-ui,sans-serif;letter-spacing:-.025em;--rate:var(--fg-rate,1)}
+  & .art{position:absolute;inset:0;display:grid;place-items:center;font:520 min(3.125cqw,4.6cqh)/1.3 var(--fg-sans, "Inter Variable",system-ui,sans-serif);letter-spacing:-.025em;--rate:var(--fg-rate,1)}
   & :is(a,button,input){color:inherit;font:inherit;letter-spacing:inherit;text-decoration:none;background:none;border:0;padding:0;min-width:0}
   & :is(button,a){display:inline-flex;align-items:center;justify-content:center;gap:.55em;cursor:pointer}
   & :is(button,a):active{scale:.96}
@@ -52,7 +52,7 @@ export default function RailCharge({
 & .visual b{width:100%;height:100%;border-radius:.13em;background:linear-gradient(#eeff92,#8ffc8f 57%,#29bbaa);animation:railSurge calc(1.8s / var(--rate)) ease-in-out infinite;transform:scaleY(.22);opacity:.47}
 & .visual b:nth-child(4n){transform:scaleY(.63);opacity:1}
 & .visual b:nth-child(4n+1){transform:scaleY(.4)}
-& span{font:600 1em/1.5 Consolas,monospace;letter-spacing:.18em;text-transform:uppercase}
+& span{font:600 1em/1.5 var(--fg-mono, Consolas,monospace);letter-spacing:.18em;text-transform:uppercase}
 & [data-still=true] :is(*),& [data-still=true] *::before,& [data-still=true] *::after{animation-play-state:paused}
 }
 @keyframes railSurge{0%,100%{transform:scaleY(.22);opacity:.28}60%{transform:scaleY(.24);opacity:.42}77%{transform:scaleY(1);opacity:1}88%{transform:scaleY(.4);opacity:.68}}

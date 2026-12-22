@@ -105,7 +105,7 @@ export default function SliceGallery() {
   & .land:active {cursor:grabbing}
   & .land:after {content:"";background:linear-gradient(#1218200d,#0a13233a 48%,#08132488)}
   & .slices img {animation-duration:calc(.72s / var(--fg-rate,1));animation-fill-mode:both;animation-timing-function:var(--fg-curve,cubic-bezier(.72,0,.18,1))}
-  & h3 {position:relative;z-index:1;margin:0;font:italic min(18cqw,27cqh) Georgia,serif;letter-spacing:-.065em;text-shadow:0 3px 12px #0002;animation:sliceHeading calc(.86s / var(--fg-rate,1)) var(--fg-curve,cubic-bezier(.25,.8,.3,1)) both}
+  & h3 {position:relative;z-index:1;margin:0;font:italic min(18cqw,27cqh) var(--fg-serif, Georgia,serif);letter-spacing:-.065em;text-shadow:0 3px 12px #0002;animation:sliceHeading calc(.86s / var(--fg-rate,1)) var(--fg-curve,cubic-bezier(.25,.8,.3,1)) both}
   & nav {position:absolute;bottom:9%;width:100%;display:flex;align-items:center;justify-content:center;gap:15px}
   & button {display:grid;place-items:center;width:34px;height:34px;border-radius:50%;color:white;border:1px solid #ffffff6b;background:#ffffff12;backdrop-filter:blur(10px);cursor:pointer;transition:calc(.25s / var(--fg-rate,1))}
   & button:hover {background:white;color:#192633}

@@ -58,7 +58,7 @@ export default function FossilFile({
   position:relative;isolation:isolate;width:100%;height:100%;overflow:hidden;container-type:size;
   background:#e9debe;color:#24382e;
   & *,& *::before,& *::after{box-sizing:border-box}
-  & .art{position:absolute;inset:0;display:grid;place-items:center;font:520 min(3.125cqw,4.6cqh)/1.3 "Inter Variable",system-ui,sans-serif;letter-spacing:-.025em;--rate:var(--fg-rate,1)}
+  & .art{position:absolute;inset:0;display:grid;place-items:center;font:520 min(3.125cqw,4.6cqh)/1.3 var(--fg-sans, "Inter Variable",system-ui,sans-serif);letter-spacing:-.025em;--rate:var(--fg-rate,1)}
   & :is(a,button,input){color:inherit;font:inherit;letter-spacing:inherit;text-decoration:none;background:none;border:0;padding:0;min-width:0}
   & :is(button,a){display:inline-flex;align-items:center;justify-content:center;gap:.55em;cursor:pointer}
   & :is(button,a):active{scale:.96}
@@ -66,11 +66,11 @@ export default function FossilFile({
   & svg.lucide{width:1.2em;height:1.2em;flex:none}
 & .art{background:repeating-linear-gradient(90deg,#2945330a 0 1px,transparent 1px 1.6em),repeating-linear-gradient(#2945330a 0 1px,transparent 1px 1.6em)}
 & .museum{width:27em;border-block:2px solid;padding:1em 0;position:relative}
-& span{font:700 .8em monospace;letter-spacing:.14em}
+& span{font:700 .8em var(--fg-mono, monospace);letter-spacing:.14em}
 & .specimen{display:flex;justify-content:space-between;align-items:center}
 & .specimen svg{width:10em;color:#a14723;animation:fgExcavate calc(1.5s / var(--rate)) ease-out}
-& strong{font:800 9em/1 Georgia,serif;letter-spacing:-.09em}
-& b{font:italic 1.5em Georgia,serif}
+& strong{font:800 9em/1 var(--fg-serif, Georgia,serif);letter-spacing:-.09em}
+& b{font:italic 1.5em var(--fg-serif, Georgia,serif)}
 & form{margin-top:1em;background:#fffae7;display:flex;border:1px solid}
 & input{flex:1;padding:.8em}
 & button{background:#24382e;color:#fff8de;padding:0 1.1em}

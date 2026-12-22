@@ -47,7 +47,7 @@ export default function GateClosed({
   position:relative;isolation:isolate;width:100%;height:100%;overflow:hidden;container-type:size;
   background:repeating-linear-gradient(-42deg,#fffae618 0 .1em,transparent .1em 1.2em),#ff6a32;color:#101f3c;
   & *,& *::before,& *::after{box-sizing:border-box}
-  & .art{position:absolute;inset:0;display:grid;place-items:center;font:520 min(3.125cqw,4.6cqh)/1.3 "Inter Variable",system-ui,sans-serif;letter-spacing:-.025em;--rate:var(--fg-rate,1)}
+  & .art{position:absolute;inset:0;display:grid;place-items:center;font:520 min(3.125cqw,4.6cqh)/1.3 var(--fg-sans, "Inter Variable",system-ui,sans-serif);letter-spacing:-.025em;--rate:var(--fg-rate,1)}
   & :is(a,button,input){color:inherit;font:inherit;letter-spacing:inherit;text-decoration:none;background:none;border:0;padding:0;min-width:0}
   & :is(button,a){display:inline-flex;align-items:center;justify-content:center;gap:.55em;cursor:pointer}
   & :is(button,a):active{scale:.96}
@@ -56,7 +56,7 @@ export default function GateClosed({
 
 & .ticket404{width:27.5em;position:relative;border-radius:1.15em;background:#fff9e7;overflow:hidden;box-shadow:0 1em 2em #6c210844}
 & .boarding{background:#102344;color:#fff7df;padding:.93em 1.45em;display:flex;align-items:center;gap:.75em;font-weight:720}
-& .boarding span{font:600 .83em monospace;letter-spacing:.12em;margin-left:auto}
+& .boarding span{font:600 .83em var(--fg-mono, monospace);letter-spacing:.12em;margin-left:auto}
 & .boarding svg{animation:gateFly calc(5s / var(--rate)) ease-in-out infinite}
 & .destination{display:flex;align-items:center;text-align:left;gap:1.3em;padding:.75em 1.15em;border-bottom:.12em dashed #9b9382}
 & strong{font-weight:870;font-size:8.15em;line-height:1.02;letter-spacing:-.095em}

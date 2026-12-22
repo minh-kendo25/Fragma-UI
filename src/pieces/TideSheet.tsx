@@ -62,7 +62,7 @@ export default function TideSheet() {
       <style>{`
 .fg-tidesheet {
   position:relative; width:100%; height:100%; min-height:180px; overflow:hidden; container-type:inline-size;
-  font:500 14px/1.45 Inter,system-ui,sans-serif;
+  font:500 14px/1.45 var(--fg-sans, Inter,system-ui,sans-serif);
   &, & * {box-sizing:border-box}
   & button, & input {color:inherit; font:inherit; border:none; background:none; padding:0}
   & button {cursor:pointer; display:flex; align-items:center; justify-content:center; gap:7px}

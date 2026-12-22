@@ -78,9 +78,9 @@ export default function WaxSeal({ onChange }: { onChange?: (sealed: boolean) => 
   min-height: 180px;
   color: #fff;
   font:
-    500 14px/1.3 "Inter Variable",
+    500 14px/1.3 var(--fg-sans, "Inter Variable",
     system-ui,
-    sans-serif;
+    sans-serif);
   & * {
     box-sizing: border-box;
   }
@@ -185,7 +185,7 @@ export default function WaxSeal({ onChange }: { onChange?: (sealed: boolean) => 
   & span {
     position: absolute;
     bottom: 1.7em;
-    font: italic 1.12em Georgia;
+    font: italic 1.12em var(--fg-serif, Georgia);
   }
 }
 @keyframes waxStamp {

@@ -74,9 +74,9 @@ export default function IndexHeader({ onNavigate }: { onNavigate?: (page: string
   min-height: 180px;
   color: #fff;
   font:
-    500 14px/1.3 "Inter Variable",
+    500 14px/1.3 var(--fg-sans, "Inter Variable",
     system-ui,
-    sans-serif;
+    sans-serif);
   & * {
     box-sizing: border-box;
   }
@@ -158,7 +158,7 @@ export default function IndexHeader({ onNavigate }: { onNavigate?: (page: string
     position: absolute;
     right: 0;
     top: 0;
-    font: italic 5em/0.9 Georgia;
+    font: italic 5em/0.9 var(--fg-serif, Georgia);
     color: #ffffff94;
   }
   & strong {

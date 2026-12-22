@@ -83,7 +83,7 @@ export default function SatinPalette({ bend }: { bend?: number } = {}) {
       </nav>
       <style>{`
 .fg-satinpalette{
-position:relative;isolation:isolate;display:grid;place-items:center;overflow:hidden;container-type:size;width:100%;height:100%;min-height:180px;font:500 14px/1.35 "Inter Variable",system-ui,sans-serif;color:#fff;
+position:relative;isolation:isolate;display:grid;place-items:center;overflow:hidden;container-type:size;width:100%;height:100%;min-height:180px;font:500 14px/1.35 var(--fg-sans, "Inter Variable",system-ui,sans-serif);color:#fff;
 & *{box-sizing:border-box}& button,& input{font:inherit;color:inherit;border:0;background:none;padding:0}& button{cursor:pointer;display:flex;align-items:center;justify-content:center}& button:focus-visible,& input:focus-visible{outline:2px solid #3885ff;outline-offset:2px}
 
 background:radial-gradient(#593c4938 .75px,transparent 1px) 0 0/13px 13px,linear-gradient(135deg,#fff9f4,#f4e6e8);color:#252b39;

@@ -70,9 +70,9 @@ export default function AtlasFooter({ domain = "studio.example" }: { domain?: st
   min-height: 180px;
   color: #fff;
   font:
-    500 14px/1.3 "Inter Variable",
+    500 14px/1.3 var(--fg-sans, "Inter Variable",
     system-ui,
-    sans-serif;
+    sans-serif);
   & * {
     box-sizing: border-box;
   }
@@ -123,7 +123,7 @@ export default function AtlasFooter({ domain = "studio.example" }: { domain?: st
   }
   & strong {
     position: absolute;
-    font: italic 2.4em/1 Georgia;
+    font: italic 2.4em/1 var(--fg-serif, Georgia);
     letter-spacing: -0.07em;
     z-index: 1;
   }

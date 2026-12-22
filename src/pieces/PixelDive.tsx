@@ -60,7 +60,7 @@ export default function PixelDive({
       <style>{`
 .fg-pixeldive{
 position:relative;isolation:isolate;overflow:hidden;container-type:size;width:100%;height:100%;
-& .scene{--w:16em;--h:4.7em;--r:var(--fg-rate,1);position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;font:550 min(3.15cqw,4.6cqh,32px)/1.25 "Inter Variable",Inter,system-ui,sans-serif;letter-spacing:-.025em}
+& .scene{--w:16em;--h:4.7em;--r:var(--fg-rate,1);position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;font:550 min(3.15cqw,4.6cqh,32px)/1.25 var(--fg-sans, "Inter Variable",Inter,system-ui,sans-serif);letter-spacing:-.025em}
 & .art12,& .screen12,& .sample12{position:absolute;inset:0;overflow:hidden;display:grid;place-items:center}
 & .scene *,& .scene *::before,& .scene *::after{box-sizing:border-box}
 & .art12,& .face12{pointer-events:none}
@@ -80,20 +80,20 @@ position:relative;isolation:isolate;overflow:hidden;container-type:size;width:10
 & .sample12{align-content:center;gap:.8em;padding-bottom:2.6em;text-align:center}
 & .face12 b{font-weight:710}
 & .sample12 strong{font-weight:750;font-size:2.8em;line-height:1;letter-spacing:-.065em}
-& .tiny12{font:650 .83em/1.2 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase}
+& .tiny12{font:650 .83em/1.2 var(--fg-mono, ui-monospace,monospace);letter-spacing:.14em;text-transform:uppercase}
 color:#ffd2ec;background:radial-gradient(circle at 50% 115%,#ff3b8e,#481679 49%,#12113b 85%);
-& .scene{--shape:.28em;font-family:ui-monospace,monospace}
+& .scene{--shape:.28em;font-family:var(--fg-mono, ui-monospace,monospace)}
 & .art12{background:repeating-linear-gradient(#07071222 0 .09em,transparent .1em .28em),radial-gradient(#fff8 .06em,transparent .08em) 0 0/3.3em 2.9em}
 & .skyline12{position:absolute;bottom:0;display:flex;align-items:end;width:100%}
 & .skyline12 i{flex:1;background:linear-gradient(#1a1138 50%,transparent 50%) 0 0/.65em .7em,linear-gradient(90deg,#ff91c0 36%,#191238 36%) 0 0/.64em .7em;border:.16em solid #191238}
 & .face12{background:#92ffe2;color:#1e1443;box-shadow:inset 0 .32em white,0 .5em #379d9e,0 .82em #151332,0 0 0 .27em #16132b}
 & .face12 svg{width:2.6em;height:2.6em}
-& .face12 b{font:bold 1.48em monospace}
+& .face12 b{font:bold 1.48em var(--fg-mono, monospace)}
 & [data-open=true] .face12{animation:fgPress8 calc(.47s / var(--r)) steps(5) both}
 & .pixel12{position:absolute;inset:0;display:flex}
 & .pixel12 i{flex:1;transform:translateY(105%);background:linear-gradient(#a8f7f1,#5a43db 45%,#ff5799);animation:fgWipe8 calc(.7s / var(--r)) steps(11) both}
 & .sample12{padding-bottom:3.8em}
-& .sample12 strong{font:900 3.75em/1 monospace;text-shadow:.07em .07em #ff488e,.13em .13em #26165f}
+& .sample12 strong{font:900 3.75em/1 var(--fg-mono, monospace);text-shadow:.07em .07em #ff488e,.13em .13em #26165f}
 & .sample12 .tiny12{font-size:1.2em;color:#93ffc9}
 & .sample12>*:not(.pixel12){animation:fgText8 calc(1.1s / var(--r)) steps(8) both}
 }

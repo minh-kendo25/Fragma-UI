@@ -32,7 +32,7 @@ export default function CocoaSwitch() {
 .fg-cocoaswitch{
   position:relative;width:100%;height:100%;container-type:size;isolation:isolate;overflow:hidden;
   display:grid;place-items:center;--rate:var(--fg-rate,1);
-  font:500 16px/1.35 "Inter Variable",system-ui,sans-serif;
+  font:500 16px/1.35 var(--fg-sans, "Inter Variable",system-ui,sans-serif);
   & *{box-sizing:border-box}
   & button{color:inherit;font:inherit;border:none;padding:0;background:none;cursor:pointer}
   & button:focus-visible{outline:3px solid currentColor;outline-offset:4px}
@@ -49,9 +49,9 @@ background:repeating-linear-gradient(45deg,#fff1 0 1px,transparent 1px 6px),radi
 & .drink i+i+i{left:49%;top:53%;rotate:12deg}
 & .drink b{position:absolute;right:7%;top:-26%;height:68%;width:14%;background:repeating-linear-gradient(35deg,#fb4847 0 .3em,white .32em .65em);rotate:30deg;border-radius:1em;box-shadow:.1em .08em .22em #76342288}
 & [data-hot=true] .saucer{transform:translateX(139%) rotate(188deg)}
-& .words{position:absolute;right:14%;top:50%;translate:0 -50%;color:#183953;font:italic bold 2em Georgia,serif}
+& .words{position:absolute;right:14%;top:50%;translate:0 -50%;color:#183953;font:italic bold 2em var(--fg-serif, Georgia,serif)}
 & [data-hot=true] .words{right:auto;left:13%;color:#fff2d9}
-& strong{position:absolute;top:76%;width:100%;text-align:center;font:600 1.11em "Inter Variable",sans-serif}
+& strong{position:absolute;top:76%;width:100%;text-align:center;font:600 1.11em var(--fg-sans, "Inter Variable",sans-serif)}
 & .steam{position:absolute;left:57%;top:9%;display:flex;gap:.55em;opacity:0}
 & [data-hot=true] .steam{opacity:1;transition:opacity .4s .4s}
 & .steam i{width:.84em;height:3em;border-left:.26em solid white;border-radius:50%;animation:fgSteam calc(1.6s / var(--rate)) infinite}

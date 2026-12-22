@@ -226,9 +226,9 @@ export default function VoiceAtlas({
   height: 100%;
   min-height: 180px;
   font:
-    500 14px/1.3 "Inter Variable",
+    500 14px/1.3 var(--fg-sans, "Inter Variable",
     system-ui,
-    sans-serif;
+    sans-serif);
   color: #fff;
   & * {
     box-sizing: border-box;
@@ -297,7 +297,7 @@ export default function VoiceAtlas({
   }
   & small {
     letter-spacing: 0.17em;
-    font: 600 0.93em monospace;
+    font: 600 0.93em var(--fg-mono, monospace);
   }
   & strong {
     font-size: 1.51em;
@@ -314,7 +314,7 @@ export default function VoiceAtlas({
     border: 1px solid #ffffff38;
     border-radius: 50%;
     aspect-ratio: 1;
-    font: 600 0.91em monospace;
+    font: 600 0.91em var(--fg-mono, monospace);
     color: white;
   }
   & nav button[aria-pressed="true"] {

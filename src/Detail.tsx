@@ -1,3 +1,4 @@
+import { fontPackages, fontProfiles, selectFont, type FontOption } from "./fonts.mjs"
 import { useState, useEffect, useRef, type CSSProperties } from "react"
 import {
   Bookmark,
@@ -206,6 +207,8 @@ export default function Detail({
   const [play, configure] = useState(false)
   const [cinema, expand] = useState(false)
   const [stack, target] = useState(platforms[0])
+  const [font, setFont] = useState<FontOption>("auto")
+  const install = "npm i " + fontPackages(font, piece.source).join(" ")
   const [language, translate] = useState(lang)
   const [include, choose] = useState(options.map(() => true))
   const [copied, confirm] = useState("")
@@ -230,7 +233,7 @@ export default function Detail({
   const content = specTab
     ? JSON.stringify(spec, null, 2)
     : tab === 1
-      ? tuned(piece, settings)
+      ? selectFont(tuned(piece, settings), piece.id, font)
       : tab === 2
         ? short
           ? JSON.stringify(recipe, null, 2)
@@ -410,7 +413,7 @@ export default function Detail({
               )}
             </div>
             {play && <Playground piece={piece} value={settings} change={adjust} vi={vi} />}
-            <div className="mat" data-light={light}>
+            <div className="mat" data-light={light} lang={font === "auto" ? undefined : font}>
               <Viewport
                 startSignedIn={startSignedIn}
                 key={reset}
@@ -423,6 +426,61 @@ export default function Detail({
           </div>
         ) : (
           <>
+            {tab === 1 && (
+              <div className="exportFont">
+                <label>
+                  <span>{vi ? "Font khi xuất" : "Export font"}</span>
+                  <select
+                    value={font}
+                    aria-label={vi ? "Font khi xuất" : "Export font"}
+                    onChange={(event) => {
+                      setFont(event.currentTarget.value as FontOption)
+                      confirm("")
+                    }}
+                  >
+                    <option value="auto">{vi ? "Theo trang web" : "Use site language"}</option>
+                    {Object.entries(fontProfiles).map(([key, profile]) => (
+                      <option key={key} value={key} lang={key}>
+                        {profile.name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                {font === "auto" ? (
+                  <small>
+                    {vi
+                      ? "Dùng font trên máy theo thuộc tính lang. Không cần cài thêm."
+                      : "Uses local fonts based on the page’s lang attribute. No install needed."}
+                  </small>
+                ) : (
+                  <>
+                    <span
+                      lang={font}
+                      style={{ fontFamily: fontProfiles[font].sans + ", system-ui, sans-serif" }}
+                    >
+                      {fontProfiles[font].sample}
+                    </span>
+                    <small>
+                      {vi
+                        ? "Mẫu chữ trên máy bạn. Mã xuất dùng Fontsource, giữ nguyên nội dung."
+                        : "Local type sample. Export uses Fontsource and keeps the original text."}
+                    </small>
+                    <div className="installFont">
+                      <code>{install}</code>
+                      <button
+                        type="button"
+                        className="icon"
+                        title={vi ? "Sao chép lệnh cài font" : "Copy font install command"}
+                        aria-label={vi ? "Sao chép lệnh cài font" : "Copy font install command"}
+                        onClick={() => copy(install)}
+                      >
+                        {copied === install ? <Check /> : <Copy />}
+                      </button>
+                    </div>
+                  </>
+                )}
+              </div>
+            )}
             {tab === 2 && (
               <div className="promptSetup">
                 <select

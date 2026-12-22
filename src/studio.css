@@ -1359,3 +1359,42 @@ dialog.pending {
     gap: 9px;
   }
 }
+
+.exportFont {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin-bottom: 16px;
+  border-block: 1px solid var(--line);
+  padding-block: 12px;
+  overflow-wrap: anywhere;
+}
+.exportFont label, .installFont {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+}
+.exportFont label { flex-wrap: wrap; font-weight: 600; }
+.exportFont select {
+  font: inherit;
+  font-weight: 500;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  max-width: 100%;
+  padding: 7px;
+}
+.exportFont small { color: var(--secondary); font-size: 13px; }
+.exportFont > span { font-size: 16px; line-height: 1.6; }
+.installFont {
+  width: 100%;
+  justify-content: space-between;
+  border-radius: 10px;
+  padding-left: 12px;
+  background: var(--surface);
+}
+.installFont code { font: 480 12px/1.65 var(--mono); padding-block: 8px; user-select: all; }
+.installFont button { flex: none; }

@@ -116,7 +116,7 @@ export default function LumenClock() {
       </button>
       <style>{`
 .fg-lumenclock{
-position:relative;isolation:isolate;display:grid;place-items:center;overflow:hidden;container-type:size;width:100%;height:100%;min-height:180px;font:500 14px/1.35 "Inter Variable",system-ui,sans-serif;color:#fff;
+position:relative;isolation:isolate;display:grid;place-items:center;overflow:hidden;container-type:size;width:100%;height:100%;min-height:180px;font:500 14px/1.35 var(--fg-sans, "Inter Variable",system-ui,sans-serif);color:#fff;
 & *{box-sizing:border-box}& button,& input{font:inherit;color:inherit;border:0;background:none;padding:0}& button{cursor:pointer;display:flex;align-items:center;justify-content:center}& button:focus-visible,& input:focus-visible{outline:2px solid #3885ff;outline-offset:2px}
 
  background:linear-gradient(#06173050,#172b4426 52%,#03162d80),url("/images/1464822759023-fed622ff2c3b.webp") center/cover;
@@ -126,7 +126,7 @@ position:relative;isolation:isolate;display:grid;place-items:center;overflow:hid
  & canvas{filter:drop-shadow(0 5px 5px #0315364d);transition:scale .34s}
  & button:active canvas{scale:.96}
  & canvas[data-ready]+b{display:none}
- & b{display:grid;place-items:center;font:bold min(33cqw,60cqh) Arial;letter-spacing:-.07em;color:#fffe}
+ & b{display:grid;place-items:center;font:bold min(33cqw,60cqh) var(--fg-sans, Arial);letter-spacing:-.07em;color:#fffe}
  & strong{font-weight:560;font-size:clamp(14px,4.6cqw,28px);letter-spacing:-.03em}
  & small{display:flex;align-items:center;gap:6px;background:#0b1b3470;backdrop-filter:blur(14px);font-size:12px;padding:6px 14px;border-radius:30px;box-shadow:inset 0 .8px .6px #fffa}
 

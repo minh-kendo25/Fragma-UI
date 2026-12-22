@@ -32,7 +32,7 @@ export default function PetalPulse({
   position:relative;isolation:isolate;width:100%;height:100%;overflow:hidden;container-type:size;
   background:radial-gradient(ellipse at 80% 10%,#fff7ce,transparent 65%),#ffe0c3;color:#731d13;
   & *,& *::before,& *::after{box-sizing:border-box}
-  & .art{position:absolute;inset:0;display:grid;place-items:center;font:520 min(3.125cqw,4.6cqh)/1.3 "Inter Variable",system-ui,sans-serif;letter-spacing:-.025em;--rate:var(--fg-rate,1)}
+  & .art{position:absolute;inset:0;display:grid;place-items:center;font:520 min(3.125cqw,4.6cqh)/1.3 var(--fg-sans, "Inter Variable",system-ui,sans-serif);letter-spacing:-.025em;--rate:var(--fg-rate,1)}
   & :is(a,button,input){color:inherit;font:inherit;letter-spacing:inherit;text-decoration:none;background:none;border:0;padding:0;min-width:0}
   & :is(button,a){display:inline-flex;align-items:center;justify-content:center;gap:.55em;cursor:pointer}
   & :is(button,a):active{scale:.96}
@@ -46,7 +46,7 @@ export default function PetalPulse({
 & .flower div:nth-child(3n) i{background:linear-gradient(#ffac32,#f35410)}
 & .flower[data-hold=true] i{animation-play-state:paused}
 & .flower:after{content:"";position:absolute;inset:36%;border-radius:50%;background:radial-gradient(circle at 40% 26%,#ffef9f,#ffbb2e 50%,#ff891c);box-shadow:0 .2em .3em #92250940}
-& span{font:italic 600 1.42em Georgia,serif;letter-spacing:-.035em}
+& span{font:italic 600 1.42em var(--fg-serif, Georgia,serif);letter-spacing:-.035em}
 & button{position:absolute;top:1.1em;right:1.1em;width:2.55em;aspect-ratio:1;border-radius:50%;border:1px solid #731d1344;background:#fff5}
 & button:hover{background:#fffb}
 }

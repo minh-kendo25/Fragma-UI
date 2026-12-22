@@ -28,7 +28,7 @@ export default function StoneGate({ homeHref = "/" }: { homeHref?: string } = {}
   position:relative;isolation:isolate;width:100%;height:100%;overflow:hidden;container-type:size;
   background:linear-gradient(#111a32 1%,#667692 45%,#ffb574 76%,#2b3443 90%);color:#fff6d5;
   & *,& *::before,& *::after{box-sizing:border-box}
-  & .art{position:absolute;inset:0;display:grid;place-items:center;font:520 min(3.125cqw,4.6cqh)/1.3 "Inter Variable",system-ui,sans-serif;letter-spacing:-.025em;--rate:var(--fg-rate,1)}
+  & .art{position:absolute;inset:0;display:grid;place-items:center;font:520 min(3.125cqw,4.6cqh)/1.3 var(--fg-sans, "Inter Variable",system-ui,sans-serif);letter-spacing:-.025em;--rate:var(--fg-rate,1)}
   & :is(a,button,input){color:inherit;font:inherit;letter-spacing:inherit;text-decoration:none;background:none;border:0;padding:0;min-width:0}
   & :is(button,a){display:inline-flex;align-items:center;justify-content:center;gap:.55em;cursor:pointer}
   & :is(button,a):active{scale:.96}
@@ -37,8 +37,8 @@ export default function StoneGate({ homeHref = "/" }: { homeHref?: string } = {}
 & .eclipse{position:absolute;width:17em;aspect-ratio:1;border-radius:50%;background:linear-gradient(#1d2034,#472d34);box-shadow:0 0 0 .13em #fff4bc,0 0 2.8em 1.3em #ffbb65;animation:fgSolstice calc(5s / var(--rate)) ease-in-out infinite alternate}
 & .stones{position:absolute;inset:0;width:100%;height:100%}
 & .portal{position:relative;display:grid;justify-items:center;margin-top:1.5em;gap:.45em}
-& strong{font:600 5.4em/1 Georgia,serif;letter-spacing:-.04em}
-& b{font:.95em Georgia,serif}
+& strong{font:600 5.4em/1 var(--fg-serif, Georgia,serif);letter-spacing:-.04em}
+& b{font:.95em var(--fg-serif, Georgia,serif)}
 & a{font-size:.88em;padding:.5em .8em;border-bottom:1px solid}
 & a:hover{color:#ffb26a}
 }

@@ -164,9 +164,9 @@ export default function FrostTrace() {
   height: 100%;
   min-height: 180px;
   font:
-    500 14px/1.3 "Inter Variable",
+    500 14px/1.3 var(--fg-sans, "Inter Variable",
     system-ui,
-    sans-serif;
+    sans-serif);
   color: #fff;
   & * {
     box-sizing: border-box;
@@ -231,7 +231,7 @@ export default function FrostTrace() {
     z-index: 1;
   }
   & small {
-    font: 600 0.8em monospace;
+    font: 600 0.8em var(--fg-mono, monospace);
     letter-spacing: 0.16em;
   }
   & button {
@@ -246,7 +246,7 @@ export default function FrostTrace() {
     letter-spacing: -0.04em;
   }
   & b {
-    font: italic 1.55em Georgia;
+    font: italic 1.55em var(--fg-serif, Georgia);
   }
   & .data div {
     display: flex;
@@ -305,7 +305,7 @@ export default function FrostTrace() {
     box-shadow: inset 0 1px 1px #fff5;
   }
   & span {
-    font: 600 1.15em monospace;
+    font: 600 1.15em var(--fg-mono, monospace);
   }
   & label div {
     flex: 1;

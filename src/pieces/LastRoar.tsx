@@ -39,7 +39,7 @@ export default function LastRoar({ homeHref = "/" }: { homeHref?: string } = {})
   position:relative;isolation:isolate;width:100%;height:100%;overflow:hidden;container-type:size;
   background:linear-gradient(#fbc26a,#f87742 62%,#ab3028);color:#422018;
   & *,& *::before,& *::after{box-sizing:border-box}
-  & .art{position:absolute;inset:0;display:grid;place-items:center;font:520 min(3.125cqw,4.6cqh)/1.3 "Inter Variable",system-ui,sans-serif;letter-spacing:-.025em;--rate:var(--fg-rate,1)}
+  & .art{position:absolute;inset:0;display:grid;place-items:center;font:520 min(3.125cqw,4.6cqh)/1.3 var(--fg-sans, "Inter Variable",system-ui,sans-serif);letter-spacing:-.025em;--rate:var(--fg-rate,1)}
   & :is(a,button,input){color:inherit;font:inherit;letter-spacing:inherit;text-decoration:none;background:none;border:0;padding:0;min-width:0}
   & :is(button,a){display:inline-flex;align-items:center;justify-content:center;gap:.55em;cursor:pointer}
   & :is(button,a):active{scale:.96}
@@ -49,8 +49,8 @@ export default function LastRoar({ homeHref = "/" }: { homeHref?: string } = {})
 & .ridge{position:absolute;width:100%;height:79%;bottom:0;left:0}
 & .flock{animation:fgFlock calc(7s / var(--rate)) ease-in-out infinite alternate}
 & .triassic{position:absolute;left:7%;top:10%;display:grid;justify-items:start}
-& small{font:800 .76em monospace;letter-spacing:.18em}
-& strong{font:950 8em/1 "Inter Variable",sans-serif;letter-spacing:-.09em}
+& small{font:800 .76em var(--fg-mono, monospace);letter-spacing:.18em}
+& strong{font:950 8em/1 var(--fg-sans, "Inter Variable",sans-serif);letter-spacing:-.09em}
 & b{font-size:1.35em}
 & a{background:#371a1d;color:#ffe7b4;border-radius:3em;padding:.69em 1.2em;margin-top:.94em;font-weight:760}
 & a:hover{background:#612728}

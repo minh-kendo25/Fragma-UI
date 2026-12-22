@@ -59,7 +59,7 @@ export default function IonBurst({
       <style>{`
 .fg-ionburst{
 position:relative;isolation:isolate;overflow:hidden;container-type:size;width:100%;height:100%;
-& .scene{--w:12.6em;--h:4.65em;--r:var(--fg-rate,1);position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;font:550 min(3.15cqw,4.6cqh,32px)/1.25 "Inter Variable",Inter,system-ui,sans-serif;letter-spacing:-.025em}
+& .scene{--w:12.6em;--h:4.65em;--r:var(--fg-rate,1);position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;font:550 min(3.15cqw,4.6cqh,32px)/1.25 var(--fg-sans, "Inter Variable",Inter,system-ui,sans-serif);letter-spacing:-.025em}
 & .art12,& .screen12,& .sample12{position:absolute;inset:0;overflow:hidden;display:grid;place-items:center}
 & .scene *,& .scene *::before,& .scene *::after{box-sizing:border-box}
 & .art12,& .face12{pointer-events:none}
@@ -79,7 +79,7 @@ position:relative;isolation:isolate;overflow:hidden;container-type:size;width:10
 & .sample12{align-content:center;gap:.8em;padding-bottom:2.6em;text-align:center}
 & .face12 b{font-weight:710}
 & .sample12 strong{font-weight:750;font-size:2.8em;line-height:1;letter-spacing:-.065em}
-& .tiny12{font:650 .83em/1.2 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase}
+& .tiny12{font:650 .83em/1.2 var(--fg-mono, ui-monospace,monospace);letter-spacing:.14em;text-transform:uppercase}
 background:#050315;color:#fff;
 & .art12{background:radial-gradient(ellipse,#8541ee66,transparent 55%),radial-gradient(#be9aff60 .04em, transparent .06em) 0 0 / 1.78em 2.1em}
 & .art12 i{position:absolute;height:.08em;transform-origin:left;left:50%;background:linear-gradient(90deg,transparent 38%,#ad8bff,white 99%);border-radius:100%;transform:translateX(1.8em)}

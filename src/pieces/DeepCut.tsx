@@ -38,7 +38,7 @@ export default function DeepCut({ homeHref = "/" }: { homeHref?: string } = {}) 
   position:relative;isolation:isolate;width:100%;height:100%;overflow:hidden;container-type:size;
   background:#0b211f;color:#f5fbe9;
   & *,& *::before,& *::after{box-sizing:border-box}
-  & .art{position:absolute;inset:0;display:grid;place-items:center;font:520 min(3.125cqw,4.6cqh)/1.3 "Inter Variable",system-ui,sans-serif;letter-spacing:-.025em;--rate:var(--fg-rate,1)}
+  & .art{position:absolute;inset:0;display:grid;place-items:center;font:520 min(3.125cqw,4.6cqh)/1.3 var(--fg-sans, "Inter Variable",system-ui,sans-serif);letter-spacing:-.025em;--rate:var(--fg-rate,1)}
   & :is(a,button,input){color:inherit;font:inherit;letter-spacing:inherit;text-decoration:none;background:none;border:0;padding:0;min-width:0}
   & :is(button,a){display:inline-flex;align-items:center;justify-content:center;gap:.55em;cursor:pointer}
   & :is(button,a):active{scale:.96}
@@ -48,7 +48,7 @@ export default function DeepCut({ homeHref = "/" }: { homeHref?: string } = {}) 
 & .terrain{position:absolute;inset:0;width:100%;height:100%}
 & .ping{transform-origin:406px 154px;animation:trailPing calc(2.4s / var(--rate)) ease-out infinite}
 & .copy404{position:relative;justify-self:start;margin-left:2.65em}
-& small{font:600 .83em monospace;letter-spacing:.14em}
+& small{font:600 .83em var(--fg-mono, monospace);letter-spacing:.14em}
 & strong{display:block;color:#daff6d;font-weight:850;font-size:10.6em;line-height:1.03;letter-spacing:-.1em;text-shadow:.016em .02em #0b211f}
 & b{display:block;font-size:1.82em;line-height:1.1;letter-spacing:-.055em}
 & a{margin-top:1.35em;padding:.68em 1.14em;border-radius:20em;border:.09em solid #efffea;font-weight:620}

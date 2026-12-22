@@ -91,7 +91,7 @@ export default function RingWorld({
 .fg-ringworld {
   position:relative;width:100%;height:100%;container-type:size;isolation:isolate;overflow:hidden;
   & *, & *::before, & *::after{box-sizing:border-box}
-  & .scene{position:absolute;inset:0;overflow:auto;scrollbar-width:thin;display:grid;place-items:center;font:500 min(3.1cqw,4.6cqh,24px)/1.32 "Inter Variable",Inter,system-ui,sans-serif;letter-spacing:-.02em}
+  & .scene{position:absolute;inset:0;overflow:auto;scrollbar-width:thin;display:grid;place-items:center;font:500 min(3.1cqw,4.6cqh,24px)/1.32 var(--fg-sans, "Inter Variable",Inter,system-ui,sans-serif);letter-spacing:-.02em}
   & button,& input,& textarea{font:inherit;color:inherit;letter-spacing:inherit;border:0;padding:0;background:none;min-width:0}
   & button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.48em;transition:background calc(.22s / var(--fg-rate,1)),transform calc(.22s / var(--fg-rate,1))}
   & button:hover{filter:brightness(1.1)}
@@ -101,14 +101,14 @@ export default function RingWorld({
   & svg.lucide{width:1.28em;height:1.28em;flex:none}
   & .row{display:flex;align-items:center;gap:.6em}
   & .spread{display:flex;align-items:center;justify-content:space-between;gap:.6em}
-  & .tiny{font:600 .74em/1.25 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}
+  & .tiny{font:600 .74em/1.25 var(--fg-mono, ui-monospace,monospace);letter-spacing:.09em;text-transform:uppercase}
 
  & .scene{background:#05060e;color:white;overflow:hidden}
  & .hud{position:absolute;inset:1.45em;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between}
  & .hud button{pointer-events:auto}
  & .pill{padding:.68em 1.02em;border:1px solid #ffffff4d;background:#ffffff12;border-radius:2em;backdrop-filter:blur(12px);font-size:.88em}
  & .hud strong{font-size:1.6em;font-weight:550;letter-spacing:-.055em}
- & .scene{background:linear-gradient(120deg,#152431,#04060f 80%)}& .hud strong{font:normal 2.35em Georgia}
+ & .scene{background:linear-gradient(120deg,#152431,#04060f 80%)}& .hud strong{font:normal 2.35em var(--fg-serif, Georgia)}
 }
 @media(prefers-reduced-motion:reduce){.fg-ringworld *{animation:none!important;transition:none!important}}
 `}</style>

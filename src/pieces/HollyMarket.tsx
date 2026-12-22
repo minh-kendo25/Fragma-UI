@@ -71,7 +71,7 @@ export default function HollyMarket() {
       </header>
       <style>{`
 
-.fg-hollymarket{position:relative;isolation:isolate;width:100%;height:100%;min-height:190px;overflow:hidden;container-type:size;display:grid;place-items:center;color:white;font:600 14px/1.3 "Inter Variable",system-ui,sans-serif}
+.fg-hollymarket{position:relative;isolation:isolate;width:100%;height:100%;min-height:190px;overflow:hidden;container-type:size;display:grid;place-items:center;color:white;font:600 14px/1.3 var(--fg-sans, "Inter Variable",system-ui,sans-serif)}
 .fg-hollymarket *{box-sizing:border-box}
 .fg-hollymarket button{cursor:pointer;font:inherit;border:0;background:none;padding:0;color:inherit}
 .fg-hollymarket button:focus-visible,.fg-hollymarket a:focus-visible{outline:3px solid #58e8ff;outline-offset:3px;box-shadow:0 0 0 4px #163057}
@@ -79,7 +79,7 @@ export default function HollyMarket() {
 
 .fg-hollymarket{background:repeating-linear-gradient(90deg,transparent 0 31px,#fff1 32px 47px),repeating-linear-gradient(0deg,transparent 0 31px,#fff1 32px 47px),radial-gradient(#235e43,#002e25)}
 .fg-hollymarket header{width:min(87%,540px);display:flex;position:relative;align-items:center;gap:2%;background:#fff5dc;color:#104434;border-radius:16px;padding:14px 4% 11px;box-shadow:inset 0 -4px #d0b989,0 10px 28px #001d19ab;transform:translateY(-10px);transition:transform .35s}
-.fg-hollymarket strong{font:800 clamp(18px,5.6cqw,33px)/1 Georgia,serif;letter-spacing:-.05em}
+.fg-hollymarket strong{font:800 clamp(18px,5.6cqw,33px)/1 var(--fg-serif, Georgia,serif);letter-spacing:-.05em}
 .fg-hollymarket em{color:#bf2031}
 .fg-hollymarket button{display:flex;align-items:center;justify-content:center;gap:6px;background:#b31930;color:white;height:38px;min-width:36px;border-radius:25px}
 .fg-hollymarket .bag{margin-left:auto;padding:0 13px}

@@ -33,7 +33,7 @@ export default function NoelHalo({
   position:relative;isolation:isolate;width:100%;height:100%;overflow:hidden;container-type:size;
   background:linear-gradient(138deg,#792137,#3b091b);color:#ffe6aa;
   & *,& *::before,& *::after{box-sizing:border-box}
-  & .art{position:absolute;inset:0;display:grid;place-items:center;font:520 min(3.125cqw,4.6cqh)/1.3 "Inter Variable",system-ui,sans-serif;letter-spacing:-.025em;--rate:var(--fg-rate,1)}
+  & .art{position:absolute;inset:0;display:grid;place-items:center;font:520 min(3.125cqw,4.6cqh)/1.3 var(--fg-sans, "Inter Variable",system-ui,sans-serif);letter-spacing:-.025em;--rate:var(--fg-rate,1)}
   & :is(a,button,input){color:inherit;font:inherit;letter-spacing:inherit;text-decoration:none;background:none;border:0;padding:0;min-width:0}
   & :is(button,a){display:inline-flex;align-items:center;justify-content:center;gap:.55em;cursor:pointer}
   & :is(button,a):active{scale:.96}
@@ -50,7 +50,7 @@ export default function NoelHalo({
 & .visual svg.lucide{width:4em;height:4em;stroke-width:1.3}
 & i{position:absolute;bottom:100%;width:1.8em;height:.78em;background:repeating-linear-gradient(90deg,#b46e32,#ffe7a4 .38em);border-radius:.24em .24em 0 0}
 & i:before{content:"";position:absolute;bottom:100%;width:.95em;height:1.12em;left:.425em;border:.15em solid #ffddaa;border-radius:50% 50% 0 0}
-& span{font:italic 1.4em Georgia,serif}
+& span{font:italic 1.4em var(--fg-serif, Georgia,serif)}
 & [data-still=true] :is(*),& [data-still=true] *::before,& [data-still=true] *::after{animation-play-state:paused!important}
 }
 @keyframes fgGilt{to{transform:rotate(1turn)}}

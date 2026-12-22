@@ -36,7 +36,7 @@ export default function VelvetParcel() {
 .fg-velvetparcel{
   position:relative;width:100%;height:100%;container-type:size;isolation:isolate;overflow:hidden;
   display:grid;place-items:center;--rate:var(--fg-rate,1);
-  font:500 16px/1.35 "Inter Variable",system-ui,sans-serif;
+  font:500 16px/1.35 var(--fg-sans, "Inter Variable",system-ui,sans-serif);
   & *{box-sizing:border-box}
   & button{color:inherit;font:inherit;border:none;padding:0;background:none;cursor:pointer}
   & button:focus-visible{outline:3px solid currentColor;outline-offset:4px}
@@ -53,8 +53,8 @@ background:radial-gradient(ellipse at 50% 35%,#e75045,#ad1623 55%,#730317);color
 & .lid i+i{left:50%;right:auto;transform-origin:left bottom;rotate:-19deg;border-radius:40% 80% 40% 70%}
 & .lid i+i:before{scale:-1 1}
 & .lid:before{content:"";position:absolute;left:40%;width:20%;bottom:96%;height:83%;z-index:1;background:var(--gold);border-radius:40%}
-& .letter{position:absolute;left:16%;width:68%;bottom:30%;padding:.45em 0 1.1em;border-radius:.25em;font:italic bold 1.88em/.97 Georgia,serif;letter-spacing:-.05em;background:#fff1c8;color:#b30c22;box-shadow:0 5px 18px #5d0a19aa;transform:scale(.6);transition:transform calc(.6s / var(--rate))}
-& small{display:block;margin-top:1em;font:700 .4em monospace;letter-spacing:.16em}
+& .letter{position:absolute;left:16%;width:68%;bottom:30%;padding:.45em 0 1.1em;border-radius:.25em;font:italic bold 1.88em/.97 var(--fg-serif, Georgia,serif);letter-spacing:-.05em;background:#fff1c8;color:#b30c22;box-shadow:0 5px 18px #5d0a19aa;transform:scale(.6);transition:transform calc(.6s / var(--rate))}
+& small{display:block;margin-top:1em;font:700 .4em var(--fg-mono, monospace);letter-spacing:.16em}
 & [data-open=true] .letter{transform:translateY(-70%) rotate(-6deg)}
 & [data-open=true] .lid{transform:translate(72%,126%) rotate(66deg) scale(.72)}
 & [data-open=true] .box{height:26%}

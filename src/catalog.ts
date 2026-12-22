@@ -1,3 +1,4 @@
+import { addFontRules } from "./fonts.mjs"
 import license from "../LICENSE?raw"
 import registry from "./registry.json"
 import { lazy, type ComponentType } from "react"
@@ -76,6 +77,10 @@ export async function loadPiece(piece: Piece) {
   )
   const withNotice = (text: string) =>
     ("/*\n" + license.trim() + "\n*/\n" + text).replaceAll("\r\n", "\n")
-  return { ...piece, source: withNotice(source), rustSource: rustSource && withNotice(rustSource) }
+  return {
+    ...piece,
+    source: withNotice(addFontRules(source, piece.id)),
+    rustSource: rustSource && withNotice(rustSource),
+  }
 }
 export type LoadedPiece = Awaited<ReturnType<typeof loadPiece>>

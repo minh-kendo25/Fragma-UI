@@ -25,7 +25,7 @@ export default function StarDoor({ homeHref = "/" }: { homeHref?: string } = {})
   position:relative;isolation:isolate;width:100%;height:100%;overflow:hidden;container-type:size;
   background:linear-gradient(#0d0826,#4c226e 59%,#e289ac 73%,#140b26 74%);color:#fff5ff;
   & *,& *::before,& *::after{box-sizing:border-box}
-  & .art{position:absolute;inset:0;display:grid;place-items:center;font:520 min(3.125cqw,4.6cqh)/1.3 "Inter Variable",system-ui,sans-serif;letter-spacing:-.025em;--rate:var(--fg-rate,1)}
+  & .art{position:absolute;inset:0;display:grid;place-items:center;font:520 min(3.125cqw,4.6cqh)/1.3 var(--fg-sans, "Inter Variable",system-ui,sans-serif);letter-spacing:-.025em;--rate:var(--fg-rate,1)}
   & :is(a,button,input){color:inherit;font:inherit;letter-spacing:inherit;text-decoration:none;background:none;border:0;padding:0;min-width:0}
   & :is(button,a){display:inline-flex;align-items:center;justify-content:center;gap:.55em;cursor:pointer}
   & :is(button,a):active{scale:.96}
@@ -40,8 +40,8 @@ export default function StarDoor({ homeHref = "/" }: { homeHref?: string } = {})
 & u:after{content:"";position:absolute;left:.05em;width:.62em;height:.7em;top:-.6em;background:#1d0f33;border-radius:50%}
 & .passage{position:absolute;left:7%;bottom:15%;display:grid;justify-items:start}
 & small{letter-spacing:.16em;font-size:.72em}
-& strong{font:600 8.3em/1.08 Georgia,serif;letter-spacing:-.08em}
-& b{font:italic bold 1.45em Georgia,serif;text-shadow:0 .12em .25em #280435}
+& strong{font:600 8.3em/1.08 var(--fg-serif, Georgia,serif);letter-spacing:-.08em}
+& b{font:italic bold 1.45em var(--fg-serif, Georgia,serif);text-shadow:0 .12em .25em #280435}
 & a{background:#fff2f7;color:#321843;border-radius:3em;padding:.7em 1.25em;margin-top:1.7em}
 & a:hover{background:#ffc0dc}
 @container (aspect-ratio < 1/1){& .passage{top:8%;bottom:auto}& .door{right:7%;font-size:.88em}}

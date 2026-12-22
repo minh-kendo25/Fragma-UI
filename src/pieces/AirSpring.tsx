@@ -51,7 +51,7 @@ export default function AirSpring({
       <style>{`
 .fg-airspring{
 position:relative;isolation:isolate;overflow:hidden;container-type:size;width:100%;height:100%;
-& .scene{--w:12.5em;--h:4.8em;--r:var(--fg-rate,1);position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;font:550 min(3.15cqw,4.6cqh,32px)/1.25 "Inter Variable",Inter,system-ui,sans-serif;letter-spacing:-.025em}
+& .scene{--w:12.5em;--h:4.8em;--r:var(--fg-rate,1);position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;font:550 min(3.15cqw,4.6cqh,32px)/1.25 var(--fg-sans, "Inter Variable",Inter,system-ui,sans-serif);letter-spacing:-.025em}
 & .art12,& .screen12,& .sample12{position:absolute;inset:0;overflow:hidden;display:grid;place-items:center}
 & .scene *,& .scene *::before,& .scene *::after{box-sizing:border-box}
 & .art12,& .face12{pointer-events:none}
@@ -71,7 +71,7 @@ position:relative;isolation:isolate;overflow:hidden;container-type:size;width:10
 & .sample12{align-content:center;gap:.8em;padding-bottom:2.6em;text-align:center}
 & .face12 b{font-weight:710}
 & .sample12 strong{font-weight:750;font-size:2.8em;line-height:1;letter-spacing:-.065em}
-& .tiny12{font:650 .83em/1.2 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase}
+& .tiny12{font:650 .83em/1.2 var(--fg-mono, ui-monospace,monospace);letter-spacing:.14em;text-transform:uppercase}
 background:linear-gradient(#83bfff,#edf7ff);color:#152656;
 & .spring12{position:absolute;top:52%;width:3.4em;height:52%;background:repeating-linear-gradient(13deg,transparent 0 .7em,#224587 .71em .84em,#416caa .86em 1.07em,transparent 1.1em 1.25em);border-radius:1em;transform-origin:bottom}
 & .art12 svg{position:absolute;fill:white;stroke:none;width:11em;height:11em;left:-4em;top:0}

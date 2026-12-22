@@ -51,7 +51,7 @@ export default function BrushLoop({
   position:relative;isolation:isolate;width:100%;height:100%;overflow:hidden;container-type:size;
   background:#ffe7cc;color:#832009;
   & *,& *::before,& *::after{box-sizing:border-box}
-  & .art{position:absolute;inset:0;display:grid;place-items:center;font:520 min(3.125cqw,4.6cqh)/1.3 "Inter Variable",system-ui,sans-serif;letter-spacing:-.025em;--rate:var(--fg-rate,1)}
+  & .art{position:absolute;inset:0;display:grid;place-items:center;font:520 min(3.125cqw,4.6cqh)/1.3 var(--fg-sans, "Inter Variable",system-ui,sans-serif);letter-spacing:-.025em;--rate:var(--fg-rate,1)}
   & :is(a,button,input){color:inherit;font:inherit;letter-spacing:inherit;text-decoration:none;background:none;border:0;padding:0;min-width:0}
   & :is(button,a){display:inline-flex;align-items:center;justify-content:center;gap:.55em;cursor:pointer}
   & :is(button,a):active{scale:.96}
@@ -67,7 +67,7 @@ export default function BrushLoop({
 & svg{width:100%;animation:fgBrush calc(2.2s / var(--rate)) linear infinite}
 & .brush{animation:fgStroke calc(1.6s / var(--rate)) ease-in-out infinite}
 & .brush:last-child{animation-direction:reverse}
-& span{font:italic bold 1.36em Georgia,serif}
+& span{font:italic bold 1.36em var(--fg-serif, Georgia,serif)}
 & [data-still=true] :is(*),& [data-still=true] *::before,& [data-still=true] *::after{animation-play-state:paused!important}
 }
 @keyframes fgBrush{to{transform:rotate(1turn)}}@keyframes fgStroke{0%{stroke-dasharray:4 258;stroke-dashoffset:0}50%{stroke-dasharray:155 258;stroke-dashoffset:-43}100%{stroke-dasharray:4 258;stroke-dashoffset:-258}}

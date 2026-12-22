@@ -73,7 +73,7 @@ export default function CodeCabin() {
 .fg-codecabin {
   position:relative;width:100%;height:100%;container-type:size;isolation:isolate;overflow:hidden;
   & *, & *::before, & *::after{box-sizing:border-box}
-  & .scene{position:absolute;inset:0;overflow:auto;scrollbar-width:thin;display:grid;place-items:center;font:500 min(3.1cqw,4.6cqh,24px)/1.32 "Inter Variable",Inter,system-ui,sans-serif;letter-spacing:-.02em}
+  & .scene{position:absolute;inset:0;overflow:auto;scrollbar-width:thin;display:grid;place-items:center;font:500 min(3.1cqw,4.6cqh,24px)/1.32 var(--fg-sans, "Inter Variable",Inter,system-ui,sans-serif);letter-spacing:-.02em}
   & button,& input,& textarea{font:inherit;color:inherit;letter-spacing:inherit;border:0;padding:0;background:none;min-width:0}
   & button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.48em;transition:background calc(.22s / var(--fg-rate,1)),transform calc(.22s / var(--fg-rate,1))}
   & button:hover{filter:brightness(1.1)}
@@ -83,7 +83,7 @@ export default function CodeCabin() {
   & svg.lucide{width:1.28em;height:1.28em;flex:none}
   & .row{display:flex;align-items:center;gap:.6em}
   & .spread{display:flex;align-items:center;justify-content:space-between;gap:.6em}
-  & .tiny{font:600 .74em/1.25 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}
+  & .tiny{font:600 .74em/1.25 var(--fg-mono, ui-monospace,monospace);letter-spacing:.09em;text-transform:uppercase}
 & .window{width:29.7em;height:18.8em;overflow:hidden;display:flex;flex-direction:column;border-radius:1em;box-shadow:0 1em 2.5em #0002}
 & .topline{height:3.35em;flex:none;padding:0 1.05em}
 & .workspace{display:flex;min-height:0;flex:1}
@@ -100,7 +100,7 @@ export default function CodeCabin() {
 & .rail{font-size:.93em;border-right:1px solid #343144;background:#1e1e2b}
 & .editor{flex:1;display:flex;flex-direction:column;min-width:0}
 & .pad{display:flex;min-height:0;flex:1;padding:1em}
-& .pad pre,& textarea{padding:0;margin:0;font:500 1.03em/1.65 monospace;background:none;color:#b8f2dc;border:none;overflow:auto;resize:none}
+& .pad pre,& textarea{padding:0;margin:0;font:500 1.03em/1.65 var(--fg-mono, monospace);background:none;color:#b8f2dc;border:none;overflow:auto;resize:none}
 & .pad pre{color:#9389ad;width:2em;overflow:hidden;max-height:100%;flex:none}
 & textarea{flex:1}
 & .log{padding:.82em 1em;border-top:1px solid #343144;color:#d3bee7}

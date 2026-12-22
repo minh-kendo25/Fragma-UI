@@ -40,7 +40,7 @@ export default function IrisDrive({
   position:relative;isolation:isolate;width:100%;height:100%;overflow:hidden;container-type:size;
   background:linear-gradient(135deg,#151515,#30302d 54%,#11110f);color:#eee8da;
   & *,& *::before,& *::after{box-sizing:border-box}
-  & .art{position:absolute;inset:0;display:grid;place-items:center;font:520 min(3.125cqw,4.6cqh)/1.3 "Inter Variable",system-ui,sans-serif;letter-spacing:-.025em;--rate:var(--fg-rate,1)}
+  & .art{position:absolute;inset:0;display:grid;place-items:center;font:520 min(3.125cqw,4.6cqh)/1.3 var(--fg-sans, "Inter Variable",system-ui,sans-serif);letter-spacing:-.025em;--rate:var(--fg-rate,1)}
   & :is(a,button,input){color:inherit;font:inherit;letter-spacing:inherit;text-decoration:none;background:none;border:0;padding:0;min-width:0}
   & :is(button,a){display:inline-flex;align-items:center;justify-content:center;gap:.55em;cursor:pointer}
   & :is(button,a):active{scale:.96}
@@ -59,7 +59,7 @@ export default function IrisDrive({
 & .dial i:nth-child(4n):before{height:.8em;background:#ff6f36;width:.21em}
 & .iris{width:10em;aspect-ratio:1;position:relative;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 42% 39%,#ffeb92 0%,#ff7335 25%,#ff3600 60%);animation:irisReel calc(5.4s / var(--rate)) linear infinite}
 & b{position:absolute;inset:0;clip-path:polygon(0 0,91% 0,48% 56%,0 39%);background:linear-gradient(127deg,#8d8d84 0%,#464846 33%,#212121 52%,#070705 63%);animation:irisBlades calc(1.8s / var(--rate)) ease-in-out infinite;transform:translateY(-19%)}
-& span{font:600 .94em/1.4 Consolas,monospace;letter-spacing:.13em;text-transform:uppercase}
+& span{font:600 .94em/1.4 var(--fg-mono, Consolas,monospace);letter-spacing:.13em;text-transform:uppercase}
 & [data-still=true] :is(*),& [data-still=true] *::before,& [data-still=true] *::after{animation-play-state:paused}
 }
 @keyframes irisTicks{to{transform:rotate(-1turn)}}

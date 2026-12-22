@@ -102,9 +102,9 @@ export default function MorphRail({ onChange }: { onChange?: (section: string) =
   height: 100%;
   min-height: 180px;
   font:
-    500 14px/1.3 "Inter Variable",
+    500 14px/1.3 var(--fg-sans, "Inter Variable",
     system-ui,
-    sans-serif;
+    sans-serif);
   color: #fff;
   & * {
     box-sizing: border-box;
@@ -245,7 +245,7 @@ export default function MorphRail({ onChange }: { onChange?: (section: string) =
     filter: drop-shadow(0 0 0.5em currentColor);
   }
   & small {
-    font: 600 0.88em monospace;
+    font: 600 0.88em var(--fg-mono, monospace);
     letter-spacing: 0.12em;
   }
   & strong {

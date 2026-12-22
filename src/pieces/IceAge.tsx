@@ -32,7 +32,7 @@ export default function IceAge({ homeHref = "/" }: { homeHref?: string } = {}) {
   position:relative;isolation:isolate;width:100%;height:100%;overflow:hidden;container-type:size;
   background:linear-gradient(175deg,#96c7ce,#e6f4eb 74%,#a5c5d7);color:#133345;
   & *,& *::before,& *::after{box-sizing:border-box}
-  & .art{position:absolute;inset:0;display:grid;place-items:center;font:520 min(3.125cqw,4.6cqh)/1.3 "Inter Variable",system-ui,sans-serif;letter-spacing:-.025em;--rate:var(--fg-rate,1)}
+  & .art{position:absolute;inset:0;display:grid;place-items:center;font:520 min(3.125cqw,4.6cqh)/1.3 var(--fg-sans, "Inter Variable",system-ui,sans-serif);letter-spacing:-.025em;--rate:var(--fg-rate,1)}
   & :is(a,button,input){color:inherit;font:inherit;letter-spacing:inherit;text-decoration:none;background:none;border:0;padding:0;min-width:0}
   & :is(button,a){display:inline-flex;align-items:center;justify-content:center;gap:.55em;cursor:pointer}
   & :is(button,a):active{scale:.96}
@@ -40,7 +40,7 @@ export default function IceAge({ homeHref = "/" }: { homeHref?: string } = {}) {
   & svg.lucide{width:1.2em;height:1.2em;flex:none}
 & .ice{position:absolute;left:7%;top:11%;display:grid;justify-items:start;z-index:1}
 & .tundra{position:absolute;width:100%;height:74%;bottom:0}
-& strong{font:1000 8.6em/.98 system-ui,sans-serif;letter-spacing:-.1em}
+& strong{font:1000 8.6em/.98 var(--fg-sans, system-ui,sans-serif);letter-spacing:-.1em}
 & b{font-weight:770;font-size:1.25em}
 & a{background:#173748;color:white;border-radius:.6em;margin-top:.9em;padding:.75em 1em}
 & a:hover{background:#375f72}

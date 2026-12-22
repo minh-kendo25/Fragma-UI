@@ -146,7 +146,7 @@ export default function SilkField({
  & button {position:absolute;inset:0;width:100%;height:100%;display:grid;place-items:center;overflow:hidden;border:0;color:white;cursor:pointer;background:linear-gradient(145deg,#21115a,#9152f1,#272579 52%,#fb92cd 66%,#352482)}
  & button[aria-pressed=true]{background:linear-gradient(145deg,#082947,#10aaa5,#9deb80,#083140)}
  & canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0}
- & span{position:relative;font:italic min(27cqw,42cqh) Georgia,serif;letter-spacing:-.085em;text-shadow:0 5px 35px #13063888;transition:transform calc(.6s / var(--fg-rate,1)) var(--fg-curve,cubic-bezier(.24,.8,.26,1.5))}
+ & span{position:relative;font:italic min(27cqw,42cqh) var(--fg-serif, Georgia,serif);letter-spacing:-.085em;text-shadow:0 5px 35px #13063888;transition:transform calc(.6s / var(--fg-rate,1)) var(--fg-curve,cubic-bezier(.24,.8,.26,1.5))}
  & button:hover span{transform:skewX(-7deg) scale(1.09)}
 }
 @media(prefers-reduced-motion:reduce){.fg-silkfield button:hover span{transform:none}}

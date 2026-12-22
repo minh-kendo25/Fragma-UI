@@ -89,9 +89,9 @@ export default function StayHeader({
   min-height: 180px;
   color: #fff;
   font:
-    500 14px/1.3 "Inter Variable",
+    500 14px/1.3 var(--fg-sans, "Inter Variable",
     system-ui,
-    sans-serif;
+    sans-serif);
   & * {
     box-sizing: border-box;
   }
@@ -157,12 +157,12 @@ export default function StayHeader({
     border-radius: 50px;
   }
   & b {
-    font: italic 2.2em Georgia;
+    font: italic 2.2em var(--fg-serif, Georgia);
   }
   & strong {
     display: block;
     margin-top: 0.62em;
-    font: 400 4.2em/0.94 Georgia;
+    font: 400 4.2em/0.94 var(--fg-serif, Georgia);
     letter-spacing: -0.06em;
   }
   & form {

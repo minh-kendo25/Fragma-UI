@@ -117,7 +117,7 @@ export default function TideGauge({
   & [aria-valuenow="100"] .sea{top:-6%}
   & .sea svg:first-child{top:-12cqw;opacity:.55;animation-duration:calc(4.5s / var(--fg-rate,1));animation-direction:reverse}
   & .sea i{position:absolute;top:0;aspect-ratio:1;border-radius:50%;box-shadow:inset 1px 1px 1px #edffffad,inset -1px -1px 2px #57eeff77;animation:tideRise calc(5s / var(--fg-rate,1)) linear infinite}
-  & strong{position:relative;display:flex;align-items:baseline;font:550 28cqw/1 system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.08em;text-shadow:0 2px 6px #00356e99,0 1px 14px #00335f}
+  & strong{position:relative;display:flex;align-items:baseline;font:550 28cqw/1 var(--fg-sans, system-ui,sans-serif);font-variant-numeric:tabular-nums;letter-spacing:-.08em;text-shadow:0 2px 6px #00356e99,0 1px 14px #00335f}
   & small{font-size:11cqw;margin-left:.22em;letter-spacing:0}
 }
 @keyframes tideFlow{to{translate:-50%}}

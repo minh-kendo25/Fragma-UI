@@ -144,7 +144,7 @@ export default function SolsticeVale() {
       </button>
       <style>{`
 
-.fg-solsticevale{position:relative;isolation:isolate;width:100%;height:100%;min-height:190px;overflow:hidden;container-type:size;display:grid;place-items:center;color:white;font:600 14px/1.3 "Inter Variable",system-ui,sans-serif}
+.fg-solsticevale{position:relative;isolation:isolate;width:100%;height:100%;min-height:190px;overflow:hidden;container-type:size;display:grid;place-items:center;color:white;font:600 14px/1.3 var(--fg-sans, "Inter Variable",system-ui,sans-serif)}
 .fg-solsticevale *{box-sizing:border-box}
 .fg-solsticevale button{cursor:pointer;font:inherit;border:0;background:none;padding:0;color:inherit}
 .fg-solsticevale button:focus-visible,.fg-solsticevale a:focus-visible{outline:3px solid #58e8ff;outline-offset:3px;box-shadow:0 0 0 4px #163057}

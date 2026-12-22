@@ -115,7 +115,7 @@ export default function PixelStamp() {
       </section>
       <style>{`
 .fg-pixelstamp{
-position:relative;isolation:isolate;display:grid;place-items:center;overflow:hidden;container-type:size;width:100%;height:100%;min-height:180px;font:500 14px/1.35 "Inter Variable",system-ui,sans-serif;color:#fff;
+position:relative;isolation:isolate;display:grid;place-items:center;overflow:hidden;container-type:size;width:100%;height:100%;min-height:180px;font:500 14px/1.35 var(--fg-sans, "Inter Variable",system-ui,sans-serif);color:#fff;
 & *{box-sizing:border-box}& button,& input{font:inherit;color:inherit;border:0;background:none;padding:0}& button{cursor:pointer;display:flex;align-items:center;justify-content:center}& button:focus-visible,& input:focus-visible{outline:2px solid #3885ff;outline-offset:2px}
 
 background:linear-gradient(140deg,#e4ff79,#80bd43);color:#eef2db;
@@ -125,7 +125,7 @@ background:linear-gradient(140deg,#e4ff79,#80bd43);color:#eef2db;
 & div button:after{pointer-events:none;content:"";position:absolute;inset:15%;border-radius:50%;background:#272922;transition:background calc(.24s / var(--fg-rate,1)),box-shadow .25s}
 & div button[aria-pressed=true]:after{background:var(--fg-accent,#d1ff47);box-shadow:0 0 8px #b6ff32a8,inset 0 1px 1px #fff}
 & aside{width:24%;display:grid;place-items:center;gap:clamp(4px,2cqw,14px)}
-& b{font:600 clamp(9px,2.6cqw,14px) monospace}
+& b{font:600 clamp(9px,2.6cqw,14px) var(--fg-mono, monospace)}
 & aside button{border-radius:50%;background:#343833;box-shadow:0 2px 4px #000,inset 0 1px 1px #727772;width:clamp(36px,11cqw,57px);aspect-ratio:1}
 & aside button:active{scale:.91}
 }

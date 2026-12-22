@@ -22,7 +22,7 @@ export default function VoidWake({ homeHref = "/" }: { homeHref?: string } = {})
   position:relative;isolation:isolate;width:100%;height:100%;overflow:hidden;container-type:size;
   background:radial-gradient(ellipse at 50% 46%,#78200f,#240a0b 35%,#07050a 76%);color:#fff5e1;
   & *,& *::before,& *::after{box-sizing:border-box}
-  & .art{position:absolute;inset:0;display:grid;place-items:center;font:520 min(3.125cqw,4.6cqh)/1.3 "Inter Variable",system-ui,sans-serif;letter-spacing:-.025em;--rate:var(--fg-rate,1)}
+  & .art{position:absolute;inset:0;display:grid;place-items:center;font:520 min(3.125cqw,4.6cqh)/1.3 var(--fg-sans, "Inter Variable",system-ui,sans-serif);letter-spacing:-.025em;--rate:var(--fg-rate,1)}
   & :is(a,button,input){color:inherit;font:inherit;letter-spacing:inherit;text-decoration:none;background:none;border:0;padding:0;min-width:0}
   & :is(button,a){display:inline-flex;align-items:center;justify-content:center;gap:.55em;cursor:pointer}
   & :is(button,a):active{scale:.96}
@@ -33,7 +33,7 @@ export default function VoidWake({ homeHref = "/" }: { homeHref?: string } = {})
 & i{position:absolute;width:245%;height:43%;top:34%;left:-72.5%;border:.14em solid #ffdfa2;border-radius:50%;box-shadow:0 0 .8em #ff6116,inset 0 .13em 1.1em #ff6216;clip-path:inset(48% 0 0);animation:fgGravity calc(4.1s / var(--rate)) ease-in-out infinite alternate}
 & i+i{clip-path:polygon(0 0,29% 0,29% 50%,71% 50%,71% 0,100% 0,100% 100%,0 100%);animation-delay:-2s;opacity:.72}
 & .lost{position:relative;text-align:center;display:grid;justify-items:center;gap:.8em;transform:translateY(1.7em)}
-& strong{font:830 8.9em/1.1 "Inter Variable",sans-serif;letter-spacing:-.09em;padding-right:.09em;text-shadow:0 .035em .1em #060409}
+& strong{font:830 8.9em/1.1 var(--fg-sans, "Inter Variable",sans-serif);letter-spacing:-.09em;padding-right:.09em;text-shadow:0 .035em .1em #060409}
 & b{margin-top:.96em;text-transform:uppercase;letter-spacing:.23em;font-size:.87em}
 & a{padding:.58em 1.1em;border:1px solid #ff9a55;color:#ffce9d;border-radius:3em}
 & a:hover{background:#742302}

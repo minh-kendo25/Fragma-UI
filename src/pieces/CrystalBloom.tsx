@@ -106,7 +106,7 @@ export default function CrystalBloom({
       </Surface>
       <style>{`
 .fg-crystalbloom{position:relative;width:100%;height:100%;min-height:180px;container-type:size;background:#fff9ed;
-& .fallback{font:italic bold 40cqmin Georgia;color:#161412;background:radial-gradient(circle at 56%,#ff4c12 34%,transparent 35%);padding-block:20cqmin}
+& .fallback{font:italic bold 40cqmin var(--fg-serif, Georgia);color:#161412;background:radial-gradient(circle at 56%,#ff4c12 34%,transparent 35%);padding-block:20cqmin}
 & .fallback:after{content:"";position:absolute;width:57cqmin;height:57cqmin;top:50%;left:50%;translate:-50% -50%;rotate:35deg;border-radius:40%;box-shadow:inset 4px 6px 7px white,inset -6px -9px 12px #ffe6ddaa,4px 16px 16px #42130344;backdrop-filter:blur(2px)}
 & [aria-pressed=true] .fallback{filter:hue-rotate(210deg)}
 & [aria-pressed=true] .fallback:after{border-radius:50%}

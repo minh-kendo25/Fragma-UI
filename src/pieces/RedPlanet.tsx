@@ -53,7 +53,7 @@ export default function RedPlanet({
   position:relative;isolation:isolate;width:100%;height:100%;overflow:hidden;container-type:size;
   background:linear-gradient(#190f29,#733348 49%,#ff8357 85%);color:#fff4de;
   & *,& *::before,& *::after{box-sizing:border-box}
-  & .art{position:absolute;inset:0;display:grid;place-items:center;font:520 min(3.125cqw,4.6cqh)/1.3 "Inter Variable",system-ui,sans-serif;letter-spacing:-.025em;--rate:var(--fg-rate,1)}
+  & .art{position:absolute;inset:0;display:grid;place-items:center;font:520 min(3.125cqw,4.6cqh)/1.3 var(--fg-sans, "Inter Variable",system-ui,sans-serif);letter-spacing:-.025em;--rate:var(--fg-rate,1)}
   & :is(a,button,input){color:inherit;font:inherit;letter-spacing:inherit;text-decoration:none;background:none;border:0;padding:0;min-width:0}
   & :is(button,a){display:inline-flex;align-items:center;justify-content:center;gap:.55em;cursor:pointer}
   & :is(button,a):active{scale:.96}
@@ -64,8 +64,8 @@ export default function RedPlanet({
 & i{position:absolute;inset:-10%;background:repeating-linear-gradient(-18deg,transparent 0 .32em,#ffbe6b29 .34em .55em,transparent .68em 1.05em);animation:fgMars calc(10s / var(--rate)) ease-in-out infinite alternate}
 & .crags{position:absolute;bottom:0;width:100%;height:52%}
 & .flight{position:absolute;left:8%;top:13%;display:grid;justify-items:start}
-& small{font:bold .83em monospace;letter-spacing:.16em}
-& strong{font:900 8.3em/1.1 "Inter Variable",sans-serif;letter-spacing:-.08em}
+& small{font:bold .83em var(--fg-mono, monospace);letter-spacing:.16em}
+& strong{font:900 8.3em/1.1 var(--fg-sans, "Inter Variable",sans-serif);letter-spacing:-.08em}
 & b{font-size:1.34em}
 & form{position:relative;display:flex;align-items:center;margin-top:1.1em;max-width:100%;width:19em;background:#060716a3;border:1px solid #ffffff73;padding:.22em;border-radius:3em}
 & input{flex:1;width:0;padding:.5em .95em}

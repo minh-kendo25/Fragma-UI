@@ -84,9 +84,9 @@ export default function PearlBar({
   min-height: 180px;
   color: #fff;
   font:
-    500 14px/1.3 "Inter Variable",
+    500 14px/1.3 var(--fg-sans, "Inter Variable",
     system-ui,
-    sans-serif;
+    sans-serif);
   & * {
     box-sizing: border-box;
   }
@@ -138,7 +138,7 @@ export default function PearlBar({
   }
   & strong {
     display: block;
-    font: italic 4em Georgia;
+    font: italic 4em var(--fg-serif, Georgia);
     letter-spacing: -0.055em;
     text-shadow: 0 0.14em 0.3em #13162477;
     animation: pearlPop calc(0.45s / var(--fg-rate,1));

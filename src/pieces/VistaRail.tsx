@@ -62,7 +62,7 @@ export default function VistaRail({ onChange }: { onChange?: (name: string) => v
       </div>
       <style>{`
 .fg-vistarail{
-  display:flex;isolation:isolate;overflow:hidden;align-items:center;position:relative;container-type:size;width:100%;height:100%;min-height:190px;color:white;background:#1c2927;font:500 14px/1.5 Inter,system-ui,sans-serif;
+  display:flex;isolation:isolate;overflow:hidden;align-items:center;position:relative;container-type:size;width:100%;height:100%;min-height:190px;color:white;background:#1c2927;font:500 14px/1.5 var(--fg-sans, Inter,system-ui,sans-serif);
   & *{box-sizing:border-box}
   & img,&:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
   & img{opacity:0;transition:opacity calc(.68s / var(--fg-rate,1)),scale calc(1.8s / var(--fg-rate,1));scale:1.12}
@@ -78,7 +78,7 @@ export default function VistaRail({ onChange }: { onChange?: (name: string) => v
   & button[aria-pressed=true]{background:#f2fffaef;color:var(--fg-accent,#17362c);box-shadow:0 3px 10px #08272257,inset 0 1px 1px white}
   & button:focus-visible{outline:2px solid white;outline-offset:-3px}
   & div{position:absolute;right:7%;bottom:15%;text-align:right;text-shadow:0 1px 15px #05120ec9;animation:vistaEnter calc(.6s / var(--fg-rate,1)) ease-out;transition:opacity .25s}
-  & strong{display:block;font:italic clamp(32px,12cqw,95px)/1.1 Georgia,serif;letter-spacing:-.05em}
+  & strong{display:block;font:italic clamp(32px,12cqw,95px)/1.1 var(--fg-serif, Georgia,serif);letter-spacing:-.05em}
   & small{font-size:clamp(9px,2.4cqw,13px);letter-spacing:.22em;font-weight:600}
   @container(max-width:440px){&[data-open=true] div{opacity:0}}
 }

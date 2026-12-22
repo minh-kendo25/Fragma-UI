@@ -107,17 +107,17 @@ export default function VectorSpring({ paused = false }: { paused?: boolean } = 
       </div>
       <style>{`
 .fg-vectorspring{
-position:relative;isolation:isolate;display:grid;place-items:center;overflow:hidden;container-type:size;width:100%;height:100%;min-height:180px;font:500 14px/1.35 "Inter Variable",system-ui,sans-serif;color:#fff;
+position:relative;isolation:isolate;display:grid;place-items:center;overflow:hidden;container-type:size;width:100%;height:100%;min-height:180px;font:500 14px/1.35 var(--fg-sans, "Inter Variable",system-ui,sans-serif);color:#fff;
 & *{box-sizing:border-box}& button,& input{font:inherit;color:inherit;border:0;background:none;padding:0}& button{cursor:pointer;display:flex;align-items:center;justify-content:center}& button:focus-visible,& input:focus-visible{outline:2px solid #3885ff;outline-offset:2px}
 
 background:repeating-linear-gradient(0deg,transparent 0 23px,#fff1 23px 24px),repeating-linear-gradient(90deg,transparent 0 23px,#fff1 23px 24px),#393de9;
 & .arm{position:absolute;top:0;left:50%;width:min(31cqw,45cqh,235px);height:100%;translate:-50%;display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;pointer-events:none}
-& i{flex:none;writing-mode:vertical-rl;padding-top:2px;font:bold min(3cqw,4cqh,15px) monospace;white-space:nowrap;overflow:hidden;background:repeating-linear-gradient(#fff1 0 1px,transparent 1px 3px),#15151e;display:block;text-align:center;height:24%;padding-inline:2px;border-inline:4px solid #15151e}
+& i{flex:none;writing-mode:vertical-rl;padding-top:2px;font:bold min(3cqw,4cqh,15px) var(--fg-mono, monospace);white-space:nowrap;overflow:hidden;background:repeating-linear-gradient(#fff1 0 1px,transparent 1px 3px),#15151e;display:block;text-align:center;height:24%;padding-inline:2px;border-inline:4px solid #15151e}
 & button{position:relative;pointer-events:auto;touch-action:none;cursor:grab;flex-direction:column;align-items:flex-start;padding:10%;width:100%;aspect-ratio:.76;transform-origin:50% 0;border-radius:9%;background:linear-gradient(134deg,#ffffff38,transparent 44%),var(--fg-accent,#ff5933);box-shadow:0 15px 23px -5px #0e10489c,inset 0 2px 2px #fffd,inset 0 -1px 2px #9d2d07;container-type:inline-size;color:#191124}
 & button:before{content:"";position:absolute;top:-6%;left:43%;width:14%;height:14%;border-radius:3px;background:linear-gradient(90deg,#555,#fbfbfd 35%,#9a9a9a 79%,#2b2b2b);box-shadow:0 3px 3px #0005}
-& b{display:flex;width:100%;justify-content:space-between;align-items:center;font:900 20cqw Arial;letter-spacing:-.07em}
+& b{display:flex;width:100%;justify-content:space-between;align-items:center;font:900 20cqw var(--fg-sans, Arial);letter-spacing:-.07em}
 & span{font-size:40cqw}
-& small{margin-top:auto;font:700 9cqw monospace}
+& small{margin-top:auto;font:700 9cqw var(--fg-mono, monospace)}
 & strong{letter-spacing:-.06em;font-size:21cqw;line-height:1.2;white-space:nowrap}
 & button div{margin-top:9%;height:15cqw;width:100%;background:repeating-linear-gradient(90deg,#18151e 0 2%,transparent 2% 4%,#18151e 4% 7%,transparent 7% 8%,#18151e 8% 9%,transparent 9% 11%)}
 

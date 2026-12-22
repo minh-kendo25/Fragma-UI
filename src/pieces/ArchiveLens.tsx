@@ -7,7 +7,7 @@ export default function ArchiveLens() {
   const print = (
     <div className="sheet">
       <small>FORM No. 0{font + 1}</small>
-      <strong style={{ fontFamily: ["Georgia", "system-ui", "monospace"][font] }}>Rêve</strong>
+      <strong style={{ fontFamily: ["var(--fg-serif, Georgia)", "var(--fg-sans, system-ui)", "var(--fg-mono, monospace)"][font] }}>Rêve</strong>
       <span>PARIS • ÉDITION 26</span>
     </div>
   )
@@ -66,9 +66,9 @@ export default function ArchiveLens() {
   min-height: 180px;
   color: #fff;
   font:
-    500 14px/1.3 "Inter Variable",
+    500 14px/1.3 var(--fg-sans, "Inter Variable",
     system-ui,
-    sans-serif;
+    sans-serif);
   & * {
     box-sizing: border-box;
   }

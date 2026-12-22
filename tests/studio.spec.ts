@@ -29,7 +29,14 @@ test("platform filters and shell behaviors", async ({ page }) => {
   await visitPreviews(page)
   await page.locator(".fg-commanddeck .launch").focus()
   await page.keyboard.press("Control+k")
-  await page.getByLabel("Find command").fill("new")
+  const command = page.getByLabel("Find command")
+  await command.fill("new")
+  await command.evaluate((input) => {
+    input.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "Enter", isComposing: true, bubbles: true }),
+    )
+  })
+  await expect(command).toBeVisible()
   await page.keyboard.press("Enter")
   await expect(page.locator(".fg-commanddeck strong")).toHaveText("Untitled 2")
   await platform.selectOption("Mobile")

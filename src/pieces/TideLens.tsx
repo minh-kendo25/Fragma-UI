@@ -53,7 +53,7 @@ export default function TideLens({
       <style>{`
 .fg-tidelens{
 position:relative;isolation:isolate;overflow:hidden;container-type:size;width:100%;height:100%;
-& .scene{--w:13em;--h:4.9em;--r:var(--fg-rate,1);position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;font:550 min(3.15cqw,4.6cqh,32px)/1.25 "Inter Variable",Inter,system-ui,sans-serif;letter-spacing:-.025em}
+& .scene{--w:13em;--h:4.9em;--r:var(--fg-rate,1);position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;font:550 min(3.15cqw,4.6cqh,32px)/1.25 var(--fg-sans, "Inter Variable",Inter,system-ui,sans-serif);letter-spacing:-.025em}
 & .art12,& .screen12,& .sample12{position:absolute;inset:0;overflow:hidden;display:grid;place-items:center}
 & .scene *,& .scene *::before,& .scene *::after{box-sizing:border-box}
 & .art12,& .face12{pointer-events:none}
@@ -73,7 +73,7 @@ position:relative;isolation:isolate;overflow:hidden;container-type:size;width:10
 & .sample12{align-content:center;gap:.8em;padding-bottom:2.6em;text-align:center}
 & .face12 b{font-weight:710}
 & .sample12 strong{font-weight:750;font-size:2.8em;line-height:1;letter-spacing:-.065em}
-& .tiny12{font:650 .83em/1.2 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase}
+& .tiny12{font:650 .83em/1.2 var(--fg-mono, ui-monospace,monospace);letter-spacing:.14em;text-transform:uppercase}
 color:#fff;background:linear-gradient(128deg,#003854,#12c5d6 46%,#00416c 79%,#080d3e);
 & .foam12{position:absolute;inset:-50%;background:repeating-radial-gradient(ellipse at bottom,#bcffff66 0 .2em,#007aa52b .75em,transparent 1.6em 3em);transform:skew(-45deg) rotate(27deg);filter:blur(.17em)}
 & .art12 i{position:absolute;border:.14em solid #d6ffff;width:5em;height:5em;border-radius:50%;opacity:0}

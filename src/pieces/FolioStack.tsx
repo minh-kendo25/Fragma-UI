@@ -115,9 +115,9 @@ export default function FolioStack() {
   height: 100%;
   min-height: 180px;
   font:
-    500 14px/1.3 "Inter Variable",
+    500 14px/1.3 var(--fg-sans, "Inter Variable",
     system-ui,
-    sans-serif;
+    sans-serif);
   color: #fff;
   & * {
     box-sizing: border-box;
@@ -197,7 +197,7 @@ export default function FolioStack() {
     outline-offset: -3px;
   }
   & .inspect span {
-    font: 700 0.9em monospace;
+    font: 700 0.9em var(--fg-mono, monospace);
     background: #14121366;
     border-radius: 2em;
     padding: 0.5em 0.74em;
@@ -205,7 +205,7 @@ export default function FolioStack() {
     margin-bottom: auto;
   }
   & .inspect strong {
-    font: italic 3em/0.9 Georgia;
+    font: italic 3em/0.9 var(--fg-serif, Georgia);
     letter-spacing: -0.06em;
   }
   & small {

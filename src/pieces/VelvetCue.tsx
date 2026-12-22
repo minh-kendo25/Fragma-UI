@@ -50,7 +50,7 @@ export default function VelvetCue({
       <style>{`
 .fg-velvetcue{
 position:relative;isolation:isolate;overflow:hidden;container-type:size;width:100%;height:100%;
-& .scene{--w:8.8em;--h:8.8em;--r:var(--fg-rate,1);--ease:var(--fg-curve,cubic-bezier(.54,0,.16,1));position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;font:550 min(3.15cqw,4.6cqh,32px)/1.25 "Inter Variable",Inter,system-ui,sans-serif;letter-spacing:-.025em}
+& .scene{--w:8.8em;--h:8.8em;--r:var(--fg-rate,1);--ease:var(--fg-curve,cubic-bezier(.54,0,.16,1));position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;font:550 min(3.15cqw,4.6cqh,32px)/1.25 var(--fg-sans, "Inter Variable",Inter,system-ui,sans-serif);letter-spacing:-.025em}
 & .art12,& .screen12,& .sample12{position:absolute;inset:0;overflow:hidden;display:grid;place-items:center}
 & .scene *,& .scene *::before,& .scene *::after{box-sizing:border-box}
 & .art12,& .face12{pointer-events:none}
@@ -70,18 +70,18 @@ position:relative;isolation:isolate;overflow:hidden;container-type:size;width:10
 & .sample12{align-content:center;gap:.8em;padding-bottom:2.6em;text-align:center}
 & .face12 b{font-weight:710}
 & .sample12 strong{font-weight:750;font-size:2.8em;line-height:1;letter-spacing:-.065em}
-& .tiny12{font:650 .83em/1.2 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase}
+& .tiny12{font:650 .83em/1.2 var(--fg-mono, ui-monospace,monospace);letter-spacing:.14em;text-transform:uppercase}
 background:#1f0c16;color:#ffd490;
 & .art12{z-index:1;display:flex}
 & .art12 i{width:50%;height:100%;background:linear-gradient(#38011577,transparent,#14010ccc),repeating-linear-gradient(92deg,#270210,#7e0d2a .8em,#b82d42 1.43em,#6e091e 2em,#250310 2.7em);border-right:.1em solid #e6a358;box-shadow:0 0 2em black}
 & .art12 i:last-child{scale:-1 1}
-& .face12{z-index:2;flex-direction:column;font-family:Georgia,serif;color:#53250b;background:linear-gradient(145deg,#a06027,#ffe39a 33%,#d39842 66%,#ffe6b0);outline:.1em solid #fccb80;outline-offset:.3em;box-shadow:0 1em 2em #0009,inset 0 0 0 .28em #ad6a32,inset 0 0 0 .36em #ffe7a2}
+& .face12{z-index:2;flex-direction:column;font-family:var(--fg-serif, Georgia,serif);color:#53250b;background:linear-gradient(145deg,#a06027,#ffe39a 33%,#d39842 66%,#ffe6b0);outline:.1em solid #fccb80;outline-offset:.3em;box-shadow:0 1em 2em #0009,inset 0 0 0 .28em #ad6a32,inset 0 0 0 .36em #ffe7a2}
 & .face12 svg{width:3em;height:3em}
 & [data-open=true] .face12{animation:fgCue calc(.72s / var(--r)) both}
 & [data-open=true] .art12 i{animation:fgDrape calc(1.35s / var(--r)) var(--ease) both;transform:translateX(-104%)}
 & .sample12{background:conic-gradient(from -30deg at 50% -10%,transparent,#ffc17b66 30deg,transparent 60deg),radial-gradient(ellipse at bottom,#8e2222,transparent 58%);color:#ffddab}
-& .sample12 strong{font:italic 4.05em/1.2 Georgia,serif}
-& .sample12 em{border-top:1px solid;padding:.9em 2em;font:1.04em Georgia,serif}
+& .sample12 strong{font:italic 4.05em/1.2 var(--fg-serif, Georgia,serif)}
+& .sample12 em{border-top:1px solid;padding:.9em 2em;font:1.04em var(--fg-serif, Georgia,serif)}
 }
 @keyframes VelvetCueBack{from{opacity:0;transform:translateY(.75em)}}
 @keyframes fgCue{0%{opacity:1}45%{opacity:1;transform:rotate(30deg) scale(1.1)}100%{opacity:0;transform:rotate(-55deg) scale(.05)}}

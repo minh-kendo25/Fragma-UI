@@ -64,7 +64,7 @@ export default function TangledLights({
   position:relative;isolation:isolate;width:100%;height:100%;overflow:hidden;container-type:size;
   background:#100d28;color:#fff7d8;
   & *,& *::before,& *::after{box-sizing:border-box}
-  & .art{position:absolute;inset:0;display:grid;place-items:center;font:520 min(3.125cqw,4.6cqh)/1.3 "Inter Variable",system-ui,sans-serif;letter-spacing:-.025em;--rate:var(--fg-rate,1)}
+  & .art{position:absolute;inset:0;display:grid;place-items:center;font:520 min(3.125cqw,4.6cqh)/1.3 var(--fg-sans, "Inter Variable",system-ui,sans-serif);letter-spacing:-.025em;--rate:var(--fg-rate,1)}
   & :is(a,button,input){color:inherit;font:inherit;letter-spacing:inherit;text-decoration:none;background:none;border:0;padding:0;min-width:0}
   & :is(button,a){display:inline-flex;align-items:center;justify-content:center;gap:.55em;cursor:pointer}
   & :is(button,a):active{scale:.96}
@@ -73,7 +73,7 @@ export default function TangledLights({
 & .string{position:absolute;inset:0 0 auto;width:100%;height:24%}
 & ellipse{filter:drop-shadow(0 0 5px currentColor);animation:fgBulbs calc(2s / var(--rate)) ease-in-out infinite alternate}
 & .neon{display:grid;justify-items:center;margin-top:3.7em}
-& strong{font:830 9.7em/1 "Inter Variable",system-ui,sans-serif;letter-spacing:-.055em;padding-right:.055em;color:#24132d;-webkit-text-stroke:.024em #ffedef;text-shadow:0 0 .045em #fe828d,0 0 .18em #ff316d}
+& strong{font:830 9.7em/1 var(--fg-sans, "Inter Variable",system-ui,sans-serif);letter-spacing:-.055em;padding-right:.055em;color:#24132d;-webkit-text-stroke:.024em #ffedef;text-shadow:0 0 .045em #fe828d,0 0 .18em #ff316d}
 & b{font-size:1.25em}
 & form{display:flex;width:20em;align-items:center;border:1px solid #c7adea88;border-radius:2em;background:#312645;margin-top:1.25em;padding:.27em}
 & input{padding:0 .8em;flex:1}

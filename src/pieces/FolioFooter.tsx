@@ -24,7 +24,7 @@ export default function FolioFooter() {
       <style>{`
 .fg-foliofooter {
   position:relative; width:100%; height:100%; min-height:180px; overflow:hidden; container-type:inline-size;
-  font:500 14px/1.45 Inter,system-ui,sans-serif;
+  font:500 14px/1.45 var(--fg-sans, Inter,system-ui,sans-serif);
   &, & * {box-sizing:border-box}
   & button, & input {color:inherit; font:inherit; border:none; background:none; padding:0}
   & button {cursor:pointer; display:flex; align-items:center; justify-content:center; gap:7px}
@@ -33,8 +33,8 @@ export default function FolioFooter() {
   display:grid;place-items:center;background:var(--fg-accent,#f6fa88);color:#242417;
   & footer {width:82%}
   & span, & button, & nav{display:flex;justify-content:space-between;align-items:center;width:100%;gap:6px;flex-wrap:wrap}
-  & span{font:12px monospace}
-  & button {font:italic clamp(45px,21cqw,130px) Georgia;letter-spacing:-.075em;border-bottom:1px solid;margin:8px 0 12px;padding-bottom:5px}
+  & span{font:12px var(--fg-mono, monospace)}
+  & button {font:italic clamp(45px,21cqw,130px) var(--fg-serif, Georgia);letter-spacing:-.075em;border-bottom:1px solid;margin:8px 0 12px;padding-bottom:5px}
   & button svg {transition:rotate calc(.42s / var(--fg-rate,1))}
   & [aria-expanded=true] svg {rotate:180deg}
   & nav{justify-content:start;gap:4%}

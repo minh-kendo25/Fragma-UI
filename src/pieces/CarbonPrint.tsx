@@ -57,7 +57,7 @@ export default function CarbonPrint({
       <style>{`
 .fg-carbonprint{
 position:relative;isolation:isolate;overflow:hidden;container-type:size;width:100%;height:100%;
-& .scene{--w:15em;--h:4.4em;--r:var(--fg-rate,1);position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;font:550 min(3.15cqw,4.6cqh,32px)/1.25 "Inter Variable",Inter,system-ui,sans-serif;letter-spacing:-.025em}
+& .scene{--w:15em;--h:4.4em;--r:var(--fg-rate,1);position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;font:550 min(3.15cqw,4.6cqh,32px)/1.25 var(--fg-sans, "Inter Variable",Inter,system-ui,sans-serif);letter-spacing:-.025em}
 & .art12,& .screen12,& .sample12{position:absolute;inset:0;overflow:hidden;display:grid;place-items:center}
 & .scene *,& .scene *::before,& .scene *::after{box-sizing:border-box}
 & .art12,& .face12{pointer-events:none}
@@ -77,7 +77,7 @@ position:relative;isolation:isolate;overflow:hidden;container-type:size;width:10
 & .sample12{align-content:center;gap:.8em;padding-bottom:2.6em;text-align:center}
 & .face12 b{font-weight:710}
 & .sample12 strong{font-weight:750;font-size:2.8em;line-height:1;letter-spacing:-.065em}
-& .tiny12{font:650 .83em/1.2 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase}
+& .tiny12{font:650 .83em/1.2 var(--fg-mono, ui-monospace,monospace);letter-spacing:.14em;text-transform:uppercase}
 color:#27251d;background:repeating-linear-gradient(90deg,#ffffff0a 0 .1em,#0001 .1em .2em),linear-gradient(145deg,#dad8cd,#aaa69b);
 & .scene{--shape:.9em}
 & .slot12{width:17em;height:1em;border-radius:1em;background:#131512;box-shadow:0 .12em white,inset 0 .17em .18em #0008}
@@ -87,7 +87,7 @@ color:#27251d;background:repeating-linear-gradient(90deg,#ffffff0a 0 .1em,#0001 
 & [data-open=true] .face12{animation:fgKeyPrint calc(.54s / var(--r)) both}
 & [data-open=true] .slot12{transform:translateY(-8em);transition:transform calc(.44s / var(--r)) calc(.24s / var(--r))}
 & .sample12{inset:calc(50% - 8em) 0 auto;padding:0;height:14.1em}
-& .paper12{display:grid;place-items:center;gap:.7em;background:#fffef5;font:1em ui-monospace,monospace;width:14em;padding:1em 0 1.45em;clip-path:polygon(0 0,100% 0,100% 100%,100% 100%,97.5% 98%,95% 100%,92.5% 98%,90% 100%,87.5% 98%,85% 100%,82.5% 98%,80% 100%,77.5% 98%,75% 100%,72.5% 98%,70% 100%,67.5% 98%,65% 100%,62.5% 98%,60% 100%,57.5% 98%,55% 100%,52.5% 98%,50% 100%,47.5% 98%,45% 100%,42.5% 98%,40% 100%,37.5% 98%,35% 100%,32.5% 98%,30% 100%,27.5% 98%,25% 100%,22.5% 98%,20% 100%,17.5% 98%,15% 100%,12.5% 98%,10% 100%,7.5% 98%,5% 100%,2.5% 98%,0% 100%);animation:fgReceipt calc(1.43s / var(--r)) steps(19) both}
+& .paper12{display:grid;place-items:center;gap:.7em;background:#fffef5;font:1em var(--fg-mono, ui-monospace,monospace);width:14em;padding:1em 0 1.45em;clip-path:polygon(0 0,100% 0,100% 100%,100% 100%,97.5% 98%,95% 100%,92.5% 98%,90% 100%,87.5% 98%,85% 100%,82.5% 98%,80% 100%,77.5% 98%,75% 100%,72.5% 98%,70% 100%,67.5% 98%,65% 100%,62.5% 98%,60% 100%,57.5% 98%,55% 100%,52.5% 98%,50% 100%,47.5% 98%,45% 100%,42.5% 98%,40% 100%,37.5% 98%,35% 100%,32.5% 98%,30% 100%,27.5% 98%,25% 100%,22.5% 98%,20% 100%,17.5% 98%,15% 100%,12.5% 98%,10% 100%,7.5% 98%,5% 100%,2.5% 98%,0% 100%);animation:fgReceipt calc(1.43s / var(--r)) steps(19) both}
 & .paper12 b{font-size:1.35em}
 & .paper12 i{width:9em;height:1.4em;background:repeating-linear-gradient(90deg,#1c1c1c 0 .14em,transparent .14em .23em,#222 .24em .32em,transparent .32em .56em)}
 & .paper12 svg{width:1em;height:1em}

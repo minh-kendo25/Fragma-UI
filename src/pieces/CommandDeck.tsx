@@ -27,6 +27,7 @@ export default function CommandDeck() {
   useEffect(() => {
     const root = launch.current!.closest(".fg-commanddeck")!
     function shortcut(e: KeyboardEvent) {
+      if (e.isComposing || e.keyCode === 229) return
       if (!(e.ctrlKey || e.metaKey) || e.key.toLowerCase() !== "k") return
       const dialog = document.querySelector("dialog[open]")
       if (dialog ? !dialog.contains(root) : !root.matches(":focus-within,:hover")) return
@@ -43,7 +44,7 @@ export default function CommandDeck() {
       <section
         data-dark={dark}
         onKeyDown={(e) => {
-          if (!open) return
+          if (!open || e.nativeEvent.isComposing || e.keyCode === 229) return
           if (e.key === "Escape") {
             e.preventDefault()
             e.stopPropagation()
@@ -107,7 +108,7 @@ export default function CommandDeck() {
       <style>{`
 .fg-commanddeck {
   position:relative; width:100%; height:100%; min-height:180px; overflow:hidden; container-type:inline-size;
-  font:500 14px/1.45 Inter,system-ui,sans-serif;
+  font:500 14px/1.45 var(--fg-sans, Inter,system-ui,sans-serif);
   &, & * {box-sizing:border-box}
   & button, & input {color:inherit; font:inherit; border:none; background:none; padding:0}
   & button {cursor:pointer; display:flex; align-items:center; justify-content:center; gap:7px}
@@ -116,7 +117,7 @@ export default function CommandDeck() {
   & section {--panel:#fff;--bg:#e7e7ed;--ink:#202027;color:var(--ink);background:radial-gradient(ellipse at 40% 100%,#8e79ef66,transparent 70%),var(--bg);display:grid;place-items:center;height:100%}
   & [data-dark=true]{--panel:#24242c;--bg:#111119;--ink:#f3f2ff}
   & .sheet {text-align:center;margin-bottom:62px;max-width:90%}
-  & small {font:10px monospace;letter-spacing:.15em;opacity:.72}
+  & small {font:10px var(--fg-mono, monospace);letter-spacing:.15em;opacity:.72}
   & strong{font-size:clamp(24px,8cqw,48px);letter-spacing:-.06em;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   & .launch,& .palette {background:var(--panel);border:1px solid #9893b54a;position:absolute;border-radius:14px;box-shadow:0 14px 34px #09062644}
   & .launch {padding:12px 16px;gap:11px;top:56%;width:min(235px,90%);font-size:13px}

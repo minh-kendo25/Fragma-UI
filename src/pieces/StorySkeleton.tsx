@@ -68,7 +68,7 @@ export default function StorySkeleton({
   position:relative;isolation:isolate;width:100%;height:100%;overflow:hidden;container-type:size;
   background:linear-gradient(135deg,#bee0c7,#f7f2d9);color:#173f35;
   & *,& *::before,& *::after{box-sizing:border-box}
-  & .art{position:absolute;inset:0;display:grid;place-items:center;font:520 min(3.125cqw,4.6cqh)/1.3 "Inter Variable",system-ui,sans-serif;letter-spacing:-.025em;--rate:var(--fg-rate,1)}
+  & .art{position:absolute;inset:0;display:grid;place-items:center;font:520 min(3.125cqw,4.6cqh)/1.3 var(--fg-sans, "Inter Variable",system-ui,sans-serif);letter-spacing:-.025em;--rate:var(--fg-rate,1)}
   & :is(a,button,input){color:inherit;font:inherit;letter-spacing:inherit;text-decoration:none;background:none;border:0;padding:0;min-width:0}
   & :is(button,a){display:inline-flex;align-items:center;justify-content:center;gap:.55em;cursor:pointer}
   & :is(button,a):active{scale:.96}
@@ -77,7 +77,7 @@ export default function StorySkeleton({
 
 & .stack{width:26em;border-radius:1.4em;padding:1.35em;background:#fffef7;box-shadow:0 .8em 2em #214c3526}
 & .storyBar{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.1em}
-& .storyBar b{font:700 1.6em Georgia;letter-spacing:-.045em}
+& .storyBar b{font:700 1.6em var(--fg-serif, Georgia);letter-spacing:-.045em}
 & button{font-size:.85em;padding:.62em .85em;border-radius:2em;background:#164435;color:white}
 & button:hover{background:#28715a}
 & .cards{display:grid;gap:.95em;position:relative;overflow:hidden}
@@ -88,7 +88,7 @@ export default function StorySkeleton({
 & s:nth-child(2){height:1.1em;width:98%;background:#c7dcd0}
 & s:last-child{width:42%}
 & strong{font-size:1.16em;letter-spacing:-.04em}
-& small{font:600 .74em monospace;letter-spacing:.11em}
+& small{font:600 .74em var(--fg-mono, monospace);letter-spacing:.11em}
 & span{font-size:.86em}
 & [aria-busy=true]:after{content:"";position:absolute;inset:0;background:linear-gradient(112deg,transparent 30%,#fffe 48%,transparent 66%);animation:noteSheen calc(1.55s / var(--rate)) linear infinite}
 }

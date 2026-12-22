@@ -148,7 +148,7 @@ export default function MidnightExpress() {
       </button>
       <style>{`
 
-.fg-midnightexpress{position:relative;isolation:isolate;width:100%;height:100%;min-height:190px;overflow:hidden;container-type:size;display:grid;place-items:center;color:white;font:600 14px/1.3 "Inter Variable",system-ui,sans-serif}
+.fg-midnightexpress{position:relative;isolation:isolate;width:100%;height:100%;min-height:190px;overflow:hidden;container-type:size;display:grid;place-items:center;color:white;font:600 14px/1.3 var(--fg-sans, "Inter Variable",system-ui,sans-serif)}
 .fg-midnightexpress *{box-sizing:border-box}
 .fg-midnightexpress button{cursor:pointer;font:inherit;border:0;background:none;padding:0;color:inherit}
 .fg-midnightexpress button:focus-visible,.fg-midnightexpress a:focus-visible{outline:3px solid #58e8ff;outline-offset:3px;box-shadow:0 0 0 4px #163057}

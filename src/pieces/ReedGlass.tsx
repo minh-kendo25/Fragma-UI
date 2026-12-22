@@ -162,9 +162,9 @@ export default function ReedGlass({
   height: 100%;
   min-height: 180px;
   font:
-    500 14px/1.3 "Inter Variable",
+    500 14px/1.3 var(--fg-sans, "Inter Variable",
     system-ui,
-    sans-serif;
+    sans-serif);
   color: #fff;
   & * {
     box-sizing: border-box;
@@ -228,12 +228,12 @@ export default function ReedGlass({
   & button:focus-visible {
     outline-offset: -4px;
   }
-  & strong {position:absolute;left:6%;top:41%;font:italic min(15cqw,21cqh)/1 Georgia;letter-spacing:-.055em;text-shadow:0 .06em .2em #16131b85}
+  & strong {position:absolute;left:6%;top:41%;font:italic min(15cqw,21cqh)/1 var(--fg-serif, Georgia);letter-spacing:-.055em;text-shadow:0 .06em .2em #16131b85}
   & span,
   & b {
     position: absolute;
     bottom: 7%;
-    font: 600 clamp(8px, 2.6cqw, 16px) monospace;
+    font: 600 clamp(8px, 2.6cqw, 16px) var(--fg-mono, monospace);
     text-shadow: 0 1px 4px #0008;
     letter-spacing: 0.1em;
   }

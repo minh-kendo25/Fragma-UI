@@ -78,9 +78,9 @@ export default function ContrastBench() {
   min-height: 180px;
   color: #fff;
   font:
-    500 14px/1.3 "Inter Variable",
+    500 14px/1.3 var(--fg-sans, "Inter Variable",
     system-ui,
-    sans-serif;
+    sans-serif);
   & * {
     box-sizing: border-box;
   }
@@ -147,7 +147,7 @@ export default function ContrastBench() {
     transition: background-color calc(0.24s / var(--fg-rate,1));
   }
   & strong {
-    font: 7em Georgia;
+    font: 7em var(--fg-serif, Georgia);
     letter-spacing: -0.09em;
   }
   & b {
@@ -164,7 +164,7 @@ export default function ContrastBench() {
     margin: 0.8em 0.3em 0;
   }
   & label {
-    font: 1em monospace;
+    font: 1em var(--fg-mono, monospace);
   }
   & input {
     width: 2.2em;

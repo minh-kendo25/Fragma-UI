@@ -25,7 +25,7 @@ export default function SegmentTabs({ onChange }: { onChange?: (value: string) =
       </div>
       <style>{`
 .fg-segmenttabs {
-  font: 500 14px/1.4 Inter, system-ui, sans-serif;
+  font: 500 14px/1.4 var(--fg-sans, Inter, system-ui, sans-serif);
   & * { box-sizing: border-box; }
   & [role=radiogroup] { display:flex; padding:5px; position:relative; color:#514837; background:var(--fg-accent,#e1d9c9); border-radius:14px }
   & label { width:84px; height:36px; position:relative; display:grid; place-items:center }

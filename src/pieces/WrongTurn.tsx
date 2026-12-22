@@ -62,7 +62,7 @@ export default function WrongTurn({ homeHref = "/" }: { homeHref?: string } = {}
   position:relative;isolation:isolate;width:100%;height:100%;overflow:hidden;container-type:size;
   background:#ebe8d8;color:#0c4039;
   & *,& *::before,& *::after{box-sizing:border-box}
-  & .art{position:absolute;inset:0;display:grid;place-items:center;font:520 min(3.125cqw,4.6cqh)/1.3 "Inter Variable",system-ui,sans-serif;letter-spacing:-.025em;--rate:var(--fg-rate,1)}
+  & .art{position:absolute;inset:0;display:grid;place-items:center;font:520 min(3.125cqw,4.6cqh)/1.3 var(--fg-sans, "Inter Variable",system-ui,sans-serif);letter-spacing:-.025em;--rate:var(--fg-rate,1)}
   & :is(a,button,input){color:inherit;font:inherit;letter-spacing:inherit;text-decoration:none;background:none;border:0;padding:0;min-width:0}
   & :is(button,a){display:inline-flex;align-items:center;justify-content:center;gap:.55em;cursor:pointer}
   & :is(button,a):active{scale:.96}
@@ -74,7 +74,7 @@ export default function WrongTurn({ homeHref = "/" }: { homeHref?: string } = {}
 & .route{animation:wrongRoute calc(2s / var(--rate)) linear infinite}
 & .pin{filter:drop-shadow(0 6px 4px #52230945)}
 & .ticket{position:relative;justify-self:start;margin-left:1.7em;background:#fffdf2;padding:1.16em 1.4em 1.3em;border-radius:.55em;box-shadow:0 .6em 1.2em #38533a35;transform:rotate(-3deg);border-top:.38em solid #10453d}
-& span{letter-spacing:.15em;font:750 .84em monospace}
+& span{letter-spacing:.15em;font:750 .84em var(--fg-mono, monospace)}
 & strong{display:block;font-size:8.5em;line-height:1;letter-spacing:-.09em;color:#d84522}
 & b{font-size:1.52em;letter-spacing:-.06em}
 & p{font:inherit;letter-spacing:inherit;color:#30514a;font-size:.96em;margin:.2em 0 1.15em}

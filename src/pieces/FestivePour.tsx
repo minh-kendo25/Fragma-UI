@@ -165,7 +165,7 @@ export default function FestivePour({
   position:relative;isolation:isolate;width:100%;height:100%;overflow:hidden;container-type:size;
   background:radial-gradient(ellipse at 50% 135%,#b74b0d,#42180c 50%,#180b0b);color:#fff4cc;
   & *,& *::before,& *::after{box-sizing:border-box}
-  & .art{position:absolute;inset:0;display:grid;place-items:center;font:520 min(3.125cqw,4.6cqh)/1.3 "Inter Variable",system-ui,sans-serif;letter-spacing:-.025em;--rate:var(--fg-rate,1)}
+  & .art{position:absolute;inset:0;display:grid;place-items:center;font:520 min(3.125cqw,4.6cqh)/1.3 var(--fg-sans, "Inter Variable",system-ui,sans-serif);letter-spacing:-.025em;--rate:var(--fg-rate,1)}
   & :is(a,button,input){color:inherit;font:inherit;letter-spacing:inherit;text-decoration:none;background:none;border:0;padding:0;min-width:0}
   & :is(button,a){display:inline-flex;align-items:center;justify-content:center;gap:.55em;cursor:pointer}
   & :is(button,a):active{scale:.96}
@@ -190,7 +190,7 @@ export default function FestivePour({
 & button.control:hover{background:#59260b}
 & .arrival{position:relative;display:grid;place-items:center;gap:.65em;text-align:center;width:100%;height:100%;align-content:center;background:radial-gradient(ellipse at 50% 20%,#176251,#082f2a);animation:fgTap .45s ease-out}
 & .arrival>svg.lucide{width:3.3em;height:3.3em;color:#ffcc5e}
-& b{font:italic 700 4.2em/1 Georgia,serif}
+& b{font:italic 700 4.2em/1 var(--fg-serif, Georgia,serif)}
 & button.expand{border-radius:.8em;padding:0;cursor:pointer;position:absolute;top:1em;right:1em;width:2.6em;height:2.6em;font-size:min(3.125cqw,4.6cqh);color:#fff2ce;background:#351917;border:1px solid #fff2ce80}
 & button.expand:hover{background:#6a2b1d}
 & .arrival button{margin-top:1em}

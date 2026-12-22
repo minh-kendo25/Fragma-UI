@@ -81,7 +81,7 @@ export default function SpringMenu({ onSelect }: { onSelect?: (action: string) =
   & .fan[data-open=true] button:first-child {top:calc(50% + 42px - 32.5px)}
   & .fan button {top:calc(50% - 25.5px);transition-property:transform,top,opacity,scale}
   & .fan button:first-child {top:calc(50% - 32.5px);transition:top calc(.5s / var(--fg-rate,1)),transform calc(.52s / var(--fg-rate,1)) var(--fg-curve,cubic-bezier(.24,1.55,.4,1))}
-  & output {position:absolute;top:73%;bottom:auto;padding:0;background:none;color:#3d302a;font:600 14px system-ui}
+  & output {position:absolute;top:73%;bottom:auto;padding:0;background:none;color:#3d302a;font:600 14px var(--fg-sans, system-ui)}
 }
 @media(prefers-reduced-motion:reduce){.fg-springmenu *{transition:none!important}}
     `}</style>

@@ -73,7 +73,7 @@ export default function SantaSearch({ onSelect }: { onSelect?: (name: string) =>
       </header>
       <style>{`
 
-.fg-santasearch{position:relative;isolation:isolate;width:100%;height:100%;min-height:190px;overflow:hidden;container-type:size;display:grid;place-items:center;color:white;font:600 14px/1.3 "Inter Variable",system-ui,sans-serif}
+.fg-santasearch{position:relative;isolation:isolate;width:100%;height:100%;min-height:190px;overflow:hidden;container-type:size;display:grid;place-items:center;color:white;font:600 14px/1.3 var(--fg-sans, "Inter Variable",system-ui,sans-serif)}
 .fg-santasearch *{box-sizing:border-box}
 .fg-santasearch button{cursor:pointer;font:inherit;border:0;background:none;padding:0;color:inherit}
 .fg-santasearch button:focus-visible,.fg-santasearch a:focus-visible{outline:3px solid #58e8ff;outline-offset:3px;box-shadow:0 0 0 4px #163057}
@@ -82,7 +82,7 @@ export default function SantaSearch({ onSelect }: { onSelect?: (name: string) =>
 .fg-santasearch{background:radial-gradient(ellipse at 47% 43%,#eb4c4e,#aa0826 66%,#6e0520)}
 .fg-santasearch .crystal{position:absolute;height:auto;color:#fff5;stroke-width:1;animation:fgPostFlake calc(23s / var(--fg-rate,1)) linear infinite}
 .fg-santasearch header{position:relative;display:flex;align-items:center;gap:3%;color:#9e1523;width:min(88%,530px);background:linear-gradient(#fff4db,#fff4db) padding-box,repeating-linear-gradient(-50deg,#be1432 0 9px,#fff 9px 17px,#165850 17px 26px,#fff 26px 34px) border-box;border:6px solid transparent;box-shadow:0 9px 26px #4a001e7d;padding:10px 3% 8px;border-radius:14px;transition:transform .3s}
-.fg-santasearch strong{font:800 clamp(17px,5.4cqw,29px)/1 Georgia,serif;letter-spacing:-.04em}
+.fg-santasearch strong{font:800 clamp(17px,5.4cqw,29px)/1 var(--fg-serif, Georgia,serif);letter-spacing:-.04em}
 .fg-santasearch i{color:#00604e}
 .fg-santasearch header>svg:first-child{top:-13px!important}
 .fg-santasearch header>button{border-radius:50%;background:#106352;color:white;display:grid;place-items:center;width:37px;height:37px;margin-left:auto}

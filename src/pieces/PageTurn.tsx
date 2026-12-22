@@ -51,7 +51,7 @@ export default function PageTurn() {
 .fg-pageturn {
   position:relative;width:100%;height:100%;container-type:size;isolation:isolate;overflow:hidden;
   & *, & *::before, & *::after{box-sizing:border-box}
-  & .scene{position:absolute;inset:0;overflow:auto;scrollbar-width:thin;display:grid;place-items:center;font:500 min(3.1cqw,4.6cqh,24px)/1.32 "Inter Variable",Inter,system-ui,sans-serif;letter-spacing:-.02em}
+  & .scene{position:absolute;inset:0;overflow:auto;scrollbar-width:thin;display:grid;place-items:center;font:500 min(3.1cqw,4.6cqh,24px)/1.32 var(--fg-sans, "Inter Variable",Inter,system-ui,sans-serif);letter-spacing:-.02em}
   & button,& input,& textarea{font:inherit;color:inherit;letter-spacing:inherit;border:0;padding:0;background:none;min-width:0}
   & button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.48em;transition:background calc(.22s / var(--fg-rate,1)),transform calc(.22s / var(--fg-rate,1))}
   & button:hover{filter:brightness(1.1)}
@@ -61,7 +61,7 @@ export default function PageTurn() {
   & svg.lucide{width:1.28em;height:1.28em;flex:none}
   & .row{display:flex;align-items:center;gap:.6em}
   & .spread{display:flex;align-items:center;justify-content:space-between;gap:.6em}
-  & .tiny{font:600 .74em/1.25 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}
+  & .tiny{font:600 .74em/1.25 var(--fg-mono, ui-monospace,monospace);letter-spacing:.09em;text-transform:uppercase}
 & .window{width:29.7em;height:18.8em;overflow:hidden;display:flex;flex-direction:column;border-radius:1em;box-shadow:0 1em 2.5em #0002}
 & .topline{height:3.35em;flex:none;padding:0 1.05em}
 & .workspace{display:flex;min-height:0;flex:1}
@@ -78,9 +78,9 @@ export default function PageTurn() {
 & .topline{border-bottom:1px solid #7d92794d}
 & .rail{border-right:1px solid #7d92794d;font-size:.88em;min-width:9.6em}
 & .surface{animation:fgPage calc(.45s / var(--fg-rate,1))}
-& .story{font:1.09em/1.42 Georgia;max-width:31em}
+& .story{font:1.09em/1.42 var(--fg-serif, Georgia);max-width:31em}
 & .surface button{font-size:.87em;margin-top:.8em}
-& .title9{font:italic 2em Georgia;margin:.12em 0}
+& .title9{font:italic 2em var(--fg-serif, Georgia);margin:.12em 0}
 
 }
 @media(prefers-reduced-motion:reduce){.fg-pageturn *{animation:none!important;transition:none!important}}

@@ -1,3 +1,4 @@
+import { fontRules } from "./fonts.mjs"
 import { useState, useEffect, useRef } from "react"
 import { createRoot } from "react-dom/client"
 import { Analytics } from "@vercel/analytics/react"
@@ -451,6 +452,7 @@ function App() {
   const savedLabel = vi ? "Đã lưu" : "Saved"
   return (
     <div className={"app" + (light ? " light" : "")}>
+      <style>{fontRules(".demo")}</style>
       <header className="bar">
         <div className="wrap">
           <button className="brand" aria-label="Fragma UI" onClick={() => goHome(false)}>

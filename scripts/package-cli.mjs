@@ -13,6 +13,7 @@ const files = [
   "CHANGELOG.md",
   "THIRD_PARTY.md",
   "src/registry.json",
+  "src/fonts.mjs",
   "src/taxonomy.json",
   "src/fx/Snowfall.tsx",
   "src/fx/Surface.tsx",

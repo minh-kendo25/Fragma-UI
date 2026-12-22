@@ -197,7 +197,7 @@ export default function GravityWell({
  position:relative;display:grid;place-items:center;width:100%;height:100%;min-height:180px;background:radial-gradient(#1613161a 1px,transparent 1px) center / 14px 14px,var(--fg-accent,#f4f0e6);container-type:size;
  & canvas{position:absolute;width:min(100cqw,155.55cqh);height:min(64.28cqw,100cqh);cursor:grab;touch-action:none}
  & canvas:active{cursor:grabbing}
- & button{position:relative;background:#181719;color:#fcfcff;border:none;padding:11px 19px;border-radius:25px;font:600 14px Inter,system-ui;cursor:pointer;box-shadow:0 4px 12px #1112;transition:transform calc(.25s / var(--fg-rate,1))}
+ & button{position:relative;background:#181719;color:#fcfcff;border:none;padding:11px 19px;border-radius:25px;font:600 14px var(--fg-sans, Inter,system-ui);cursor:pointer;box-shadow:0 4px 12px #1112;transition:transform calc(.25s / var(--fg-rate,1))}
  & button:active{transform:scale(.91)}
 }
 @media(prefers-reduced-motion:reduce){.fg-gravitywell button{transition:none}}

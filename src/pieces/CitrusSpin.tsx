@@ -52,7 +52,7 @@ export default function CitrusSpin({
   position:relative;isolation:isolate;width:100%;height:100%;overflow:hidden;container-type:size;
   background:radial-gradient(ellipse at 50% 45%,#fffadc 0%,#ffedb2 45%,#ffca75);color:#7b310c;
   & *,& *::before,& *::after{box-sizing:border-box}
-  & .art{position:absolute;inset:0;display:grid;place-items:center;font:520 min(3.125cqw,4.6cqh)/1.3 "Inter Variable",system-ui,sans-serif;letter-spacing:-.025em;--rate:var(--fg-rate,1)}
+  & .art{position:absolute;inset:0;display:grid;place-items:center;font:520 min(3.125cqw,4.6cqh)/1.3 var(--fg-sans, "Inter Variable",system-ui,sans-serif);letter-spacing:-.025em;--rate:var(--fg-rate,1)}
   & :is(a,button,input){color:inherit;font:inherit;letter-spacing:inherit;text-decoration:none;background:none;border:0;padding:0;min-width:0}
   & :is(button,a){display:inline-flex;align-items:center;justify-content:center;gap:.55em;cursor:pointer}
   & :is(button,a):active{scale:.96}
@@ -69,7 +69,7 @@ export default function CitrusSpin({
 & i{position:absolute;left:99%;top:22%;width:.66em;height:1.1em;border-radius:60% 60% 60% 5%;background:#fa791e;rotate:46deg;animation:citrusSplash calc(1.2s / var(--rate)) ease-out infinite}
 & i:nth-last-child(2){left:15%;top:87%;rotate:-139deg;scale:.74}
 & i:last-child{left:3%;top:29%;rotate:-73deg;scale:.56}
-& span{font:italic 700 1.55em Georgia,serif;letter-spacing:-.04em}
+& span{font:italic 700 1.55em var(--fg-serif, Georgia,serif);letter-spacing:-.04em}
 & [data-still=true] :is(*),& [data-still=true] *::before,& [data-still=true] *::after{animation-play-state:paused}
 }
 @keyframes citrusTwist{0%{transform:rotate(-16deg)}45%,52%{transform:rotate(164deg) scale(.92)}100%{transform:rotate(344deg)}}

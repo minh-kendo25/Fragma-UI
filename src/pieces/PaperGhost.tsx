@@ -49,7 +49,7 @@ export default function PaperGhost({ homeHref = "/" }: { homeHref?: string } = {
   position:relative;isolation:isolate;width:100%;height:100%;overflow:hidden;container-type:size;
   background:radial-gradient(ellipse at 50% 22%,#bfa1ff,#9976e6 80%);color:#221837;
   & *,& *::before,& *::after{box-sizing:border-box}
-  & .art{position:absolute;inset:0;display:grid;place-items:center;font:520 min(3.125cqw,4.6cqh)/1.3 "Inter Variable",system-ui,sans-serif;letter-spacing:-.025em;--rate:var(--fg-rate,1)}
+  & .art{position:absolute;inset:0;display:grid;place-items:center;font:520 min(3.125cqw,4.6cqh)/1.3 var(--fg-sans, "Inter Variable",system-ui,sans-serif);letter-spacing:-.025em;--rate:var(--fg-rate,1)}
   & :is(a,button,input){color:inherit;font:inherit;letter-spacing:inherit;text-decoration:none;background:none;border:0;padding:0;min-width:0}
   & :is(button,a){display:inline-flex;align-items:center;justify-content:center;gap:.55em;cursor:pointer}
   & :is(button,a):active{scale:.96}
@@ -59,7 +59,7 @@ export default function PaperGhost({ homeHref = "/" }: { homeHref?: string } = {
 & .confetti{position:absolute;width:100%;height:100%;pointer-events:none}
 & .notice404{position:relative;text-align:center;padding-top:3.95em}
 & .ghost{position:absolute;top:0;left:calc(50% - 3.6em);width:7.2em;animation:peekGhost calc(3.6s / var(--rate)) ease-in-out infinite}
-& strong{position:relative;display:block;font:900 10.1em/.88 "Inter Variable",system-ui,sans-serif;letter-spacing:-.09em;padding-right:.08em;color:#fff9ec;-webkit-text-stroke:.03em #221837;paint-order:stroke fill;text-shadow:0 .047em #221837}
+& strong{position:relative;display:block;font:900 10.1em/.88 var(--fg-sans, "Inter Variable",system-ui,sans-serif);letter-spacing:-.09em;padding-right:.08em;color:#fff9ec;-webkit-text-stroke:.03em #221837;paint-order:stroke fill;text-shadow:0 .047em #221837}
 & b{display:block;font-size:1.58em;font-weight:790;letter-spacing:-.05em;margin:.45em 0 .65em}
 & a{background:#ffea8b;border:.15em solid;border-radius:3em;padding:.66em 1.26em;font-weight:720;box-shadow:0 .26em #221837}
 & a:hover{background:#fff5bf}

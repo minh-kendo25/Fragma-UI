@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { addFontRules, fontPackages, selectFont } from "./src/fonts.mjs"
 import { mkdir, readFile, writeFile } from "node:fs/promises"
 import { join, resolve } from "node:path"
 import { parseArgs } from "node:util"
@@ -8,7 +9,7 @@ const registry = JSON.parse(await read("./src/registry.json"))
 const slug = (piece) => piece.name.toLowerCase().replaceAll(" ", "-")
 const help = `fragma-ui list
 fragma-ui info <component>
-fragma-ui add <component> [--dir src/components] [--rust]
+fragma-ui add <component> [--dir src/components] [--font auto|vi|ja|ko|zh-Hans|zh-Hant] [--rust]
 fragma-ui add sliding-tabs --rust --dir src`
 
 async function main() {
@@ -16,6 +17,7 @@ async function main() {
     allowPositionals: true,
     options: {
       dir: { type: "string", short: "d" },
+      font: { type: "string" },
       rust: { type: "boolean" },
       help: { type: "boolean", short: "h" },
     },
@@ -70,6 +72,9 @@ async function main() {
     const optic = await read("./src/fx/Optic.tsx")
     code = code.replace(/import \{ Optic \} from ["']\.\.\/fx\/Optic["']/, () => optic)
   }
+  if (values.rust && values.font) throw new Error("--font is for React components only.")
+  const locale = values.font ?? "auto"
+  if (!values.rust) code = selectFont(addFontRules(code, piece.id), piece.id, locale)
   const license = await read("./LICENSE")
   const file = join(directory, filename)
   await mkdir(directory, { recursive: true })
@@ -80,6 +85,7 @@ async function main() {
     throw error
   }
   console.log("Added " + file)
+  if (locale !== "auto") console.log("npm i " + fontPackages(locale, code).join(" "))
   if (values.rust) console.log("Requires Dioxus 0.7")
   else if (code.includes("lucide-react"))
     console.log("Requires lucide-react. Install with npm i lucide-react")

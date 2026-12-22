@@ -57,7 +57,7 @@ export default function ColumnDesk() {
 .fg-columndesk {
   position:relative;width:100%;height:100%;container-type:size;isolation:isolate;overflow:hidden;
   & *, & *::before, & *::after{box-sizing:border-box}
-  & .scene{position:absolute;inset:0;overflow:auto;scrollbar-width:thin;display:grid;place-items:center;font:500 min(3.1cqw,4.6cqh,24px)/1.32 "Inter Variable",Inter,system-ui,sans-serif;letter-spacing:-.02em}
+  & .scene{position:absolute;inset:0;overflow:auto;scrollbar-width:thin;display:grid;place-items:center;font:500 min(3.1cqw,4.6cqh,24px)/1.32 var(--fg-sans, "Inter Variable",Inter,system-ui,sans-serif);letter-spacing:-.02em}
   & button,& input,& textarea{font:inherit;color:inherit;letter-spacing:inherit;border:0;padding:0;background:none;min-width:0}
   & button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.48em;transition:background calc(.22s / var(--fg-rate,1)),transform calc(.22s / var(--fg-rate,1))}
   & button:hover{filter:brightness(1.1)}
@@ -67,7 +67,7 @@ export default function ColumnDesk() {
   & svg.lucide{width:1.28em;height:1.28em;flex:none}
   & .row{display:flex;align-items:center;gap:.6em}
   & .spread{display:flex;align-items:center;justify-content:space-between;gap:.6em}
-  & .tiny{font:600 .74em/1.25 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}
+  & .tiny{font:600 .74em/1.25 var(--fg-mono, ui-monospace,monospace);letter-spacing:.09em;text-transform:uppercase}
 & .window{width:29.7em;height:18.8em;overflow:hidden;display:flex;flex-direction:column;border-radius:1em;box-shadow:0 1em 2.5em #0002}
 & .topline{height:3.35em;flex:none;padding:0 1.05em}
 & .workspace{display:flex;min-height:0;flex:1}
@@ -89,7 +89,7 @@ export default function ColumnDesk() {
 & .lane button{display:grid;grid-template-columns:1fr;text-align:left;width:100%;background:#ffd9cb;border-radius:.6em;padding:.6em;margin-top:.5em;font-size:.92em;animation:deskup calc(.35s / var(--fg-rate,1))}
 & .lane:nth-child(2) button{background:#d6ccff}
 & .lane:last-child button{background:var(--hot)}
-& i{font:700 .87em/1.9 monospace;width:1.9em;border-radius:50%;background:white;text-align:center}
+& i{font:700 .87em/1.9 var(--fg-mono, monospace);width:1.9em;border-radius:50%;background:white;text-align:center}
 
 }
 @media(prefers-reduced-motion:reduce){.fg-columndesk *{animation:none!important;transition:none!important}}

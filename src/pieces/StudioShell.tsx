@@ -68,7 +68,7 @@ export default function StudioShell() {
                       />
                     ))
                   ) : (
-                    <text x="8" y="116" fill="currentColor" fontFamily="Georgia" fontSize="121">
+                    <text x="8" y="116" fill="currentColor" fontFamily="var(--fg-serif, Georgia)" fontSize="121">
                       Aa
                     </text>
                   )}
@@ -109,7 +109,7 @@ export default function StudioShell() {
 .fg-studioshell {
   position:relative;width:100%;height:100%;container-type:size;isolation:isolate;overflow:hidden;
   & *, & *::before, & *::after{box-sizing:border-box}
-  & .scene{position:absolute;inset:0;overflow:auto;scrollbar-width:thin;display:grid;place-items:center;font:500 min(3.1cqw,4.6cqh,24px)/1.32 "Inter Variable",Inter,system-ui,sans-serif;letter-spacing:-.02em}
+  & .scene{position:absolute;inset:0;overflow:auto;scrollbar-width:thin;display:grid;place-items:center;font:500 min(3.1cqw,4.6cqh,24px)/1.32 var(--fg-sans, "Inter Variable",Inter,system-ui,sans-serif);letter-spacing:-.02em}
   & button,& input,& textarea{font:inherit;color:inherit;letter-spacing:inherit;border:0;padding:0;background:none;min-width:0}
   & button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.48em;transition:background calc(.22s / var(--fg-rate,1)),transform calc(.22s / var(--fg-rate,1))}
   & button:hover{filter:brightness(1.1)}
@@ -119,7 +119,7 @@ export default function StudioShell() {
   & svg.lucide{width:1.28em;height:1.28em;flex:none}
   & .row{display:flex;align-items:center;gap:.6em}
   & .spread{display:flex;align-items:center;justify-content:space-between;gap:.6em}
-  & .tiny{font:600 .74em/1.25 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}
+  & .tiny{font:600 .74em/1.25 var(--fg-mono, ui-monospace,monospace);letter-spacing:.09em;text-transform:uppercase}
 & .window{width:29.7em;height:18.8em;overflow:hidden;display:flex;flex-direction:column;border-radius:1em;box-shadow:0 1em 2.5em #0002}
 & .topline{height:3.35em;flex:none;padding:0 1.05em}
 & .workspace{display:flex;min-height:0;flex:1}
@@ -136,7 +136,7 @@ export default function StudioShell() {
 & .paper{flex:1;display:grid;place-items:center;background:radial-gradient(#bdbecc 1px,transparent 1px) 0 0/.74em .74em,#eaeaef}
 & .poster{width:10.25em;background:#fffbe0;padding:.75em;box-shadow:0 .3em 1em #03003030;transform:rotate(-6deg);transition:color .45s}
 & .poster svg{width:100%;margin:.5em 0;animation:formaIn calc(.62s / var(--fg-rate,1)) both}
-& .poster b{font:900 1.84em/1 system-ui;letter-spacing:-.1em}
+& .poster b{font:900 1.84em/1 var(--fg-sans, system-ui);letter-spacing:-.1em}
 & .inspector{width:9em;padding:.92em;display:grid;gap:.38em;font-size:.92em}
 & .inspector>button{justify-content:start;padding:.4em;border-radius:.4em}
 & .inspector>button[aria-pressed=true]{background:#e8e7ff}
