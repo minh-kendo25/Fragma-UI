@@ -1,3 +1,4 @@
+import {chooseSiteLanguage} from "./visit"
 import { expect, test } from "@playwright/test"
 
 test("Loading controls work without motion and support switching features", async ({ page }) => {
@@ -106,7 +107,7 @@ test("404 previews keep search and home actions inside the gallery", async ({ pa
     }
     await expect(page).toHaveURL(/\?part=not-found$/)
   }
-  await page.locator(".locale").click()
+  await chooseSiteLanguage(page,"vi")
   await page.locator(".featureFilters").getByRole("button", { name: "Tìm trang" }).click()
   await expect(page.locator("article")).toHaveCount(8)
   await page.locator(".partFilters").getByText("Đang tải").click()

@@ -1,5 +1,6 @@
+import { deviceName, translator, type Language } from "./siteText"
 import { DemoPicker } from "./DemoPicker"
-import { demoSource, type DemoLocale } from "./demoLanguages"
+import { demoLanguages, demoSource, type DemoLocale } from "./demoLanguages"
 import { fontPackages, fontProfiles, selectFont, type FontOption } from "./fonts.mjs"
 import { useState, useEffect, useRef, type CSSProperties } from "react"
 import {
@@ -100,13 +101,14 @@ function Playground({
   piece,
   value,
   change,
-  vi,
+  lang,
 }: {
   piece: Piece
   value: Settings
   change: (v: Settings) => void
-  vi: boolean
+  lang: Language
 }) {
+  const t = translator(lang)
   const available = controls(piece)
   function slider(
     key: "speed" | "bounce" | "stiffness" | "damping" | "intensity" | "frost" | "bend",
@@ -136,16 +138,16 @@ function Playground({
   }
   return (
     <div className="adjust">
-      {available.rate && slider("speed", vi ? "Tốc độ" : "Speed", 0.25, 2, 0.25)}
-      {available.bend && slider("bend", vi ? "Khúc xạ" : "Refraction", 0, 60, 1)}
-      {available.frost && slider("frost", vi ? "Độ mờ kính" : "Glass blur", 0, 40, 1)}
-      {available.intensity && slider("intensity", vi ? "Độ nhạy" : "Pointer gain", 0, 1.5, 0.1)}
+      {available.rate && slider("speed", t("Speed"), 0.25, 2, 0.25)}
+      {available.bend && slider("bend", t("Refraction"), 0, 60, 1)}
+      {available.frost && slider("frost", t("Glass blur"), 0, 40, 1)}
+      {available.intensity && slider("intensity", t("Pointer gain"), 0, 1.5, 0.1)}
       {piece.id === "SignalFlag" && (
         <label>
-          {vi ? "Chữ trên cờ" : "Flag text"}
+          {t("Flag text")}
           <input
             className="flagText"
-            aria-label="Flag text"
+            aria-label={t("Flag text")}
             maxLength={14}
             value={value.wordmark}
             onChange={(e) => change({ ...value, wordmark: e.target.value })}
@@ -154,17 +156,17 @@ function Playground({
       )}
       {available.accent && (
         <label>
-          {vi ? "Màu" : "Accent"}
+          {t("Accent")}
           <input
             type="color"
-            aria-label="Accent color"
+            aria-label={t("Accent color")}
             value={value.accent || available.accent}
             onChange={(e) => change({ ...value, accent: e.target.value })}
           />
           {value.accent || available.accent}
         </label>
       )}
-      {available.bounce && slider("bounce", vi ? "Độ nảy" : "Bounce", 0.2, 1, 0.02)}
+      {available.bounce && slider("bounce", t("Bounce"), 0.2, 1, 0.02)}
       {available.curve && (
         <label>
           <input
@@ -172,16 +174,16 @@ function Playground({
             checked={value.spring}
             onChange={(e) => change({ ...value, spring: e.target.checked })}
           />
-          Spring
+          {t("Spring")}
         </label>
       )}
       {available.curve && value.spring && (
         <>
-          {slider("stiffness", vi ? "Độ cứng" : "Stiffness", 100, 400, 5)}
-          {slider("damping", vi ? "Giảm chấn" : "Damping", 9, 32, 1)}
+          {slider("stiffness", t("Stiffness"), 100, 400, 5)}
+          {slider("damping", t("Damping"), 9, 32, 1)}
         </>
       )}
-      <button onClick={() => change(defaults)}>{vi ? "Mặc định" : "Defaults"}</button>
+      <button onClick={() => change(defaults)}>{t("Defaults")}</button>
     </div>
   )
 }
@@ -200,7 +202,7 @@ export default function Detail({
   piece: Piece
   demoLang?: DemoLocale
   setDemoLang: (lang: DemoLocale) => void
-  lang: "vi" | "en"
+  lang: Language
   close: () => void
   startSignedIn: boolean
   initial: number
@@ -227,21 +229,14 @@ export default function Detail({
   const [reference, attach] = useState(false)
   const [short, compact] = useState(false)
   const code = useRef<HTMLPreElement>(null)
-  const vi = lang === "vi"
+  const t = translator(lang)
   const rust = !!piece.rustSource
   const link = location.protocol === "file:" ? "" : location.origin + piecePath(piece.slug)
-  const linkLabel =
-    copied === link ? (vi ? "Đã chép" : "Copied") : vi ? "Sao chép liên kết" : "Copy link"
-  const tabs = [
-    vi ? "Xem thử" : "Preview",
-    "React",
-    vi ? "Prompt AI" : "AI prompt",
-    ...(rust ? ["Rust"] : []),
-    vi ? "Thông số" : "Design spec",
-  ]
+  const linkLabel = copied === link ? t("Copied") : t("Copy link")
+  const tabs = [t("Preview"), "React", t("AI prompt"), ...(rust ? ["Rust"] : []), t("Design spec")]
   const specTab = tab === tabs.length - 1
-  const spec = design(piece, settings, vi)
-  const recipe = design(piece, settings, language === "vi")
+  const spec = design(piece, settings, lang)
+  const recipe = design(piece, settings, language)
   const content = specTab
     ? JSON.stringify(spec, null, 2)
     : tab === 1
@@ -249,7 +244,7 @@ export default function Detail({
       : tab === 2
         ? short
           ? JSON.stringify(recipe, null, 2)
-          : prompt(piece, settings, language === "vi", stack, include, reference)
+          : prompt(piece, settings, language, stack, include, reference)
         : (piece.rustSource ?? "")
   const suffix =
     specTab || (tab === 2 && short) ? ".json" : tab === 1 ? ".tsx" : tab === 2 ? ".txt" : ".rs"
@@ -269,7 +264,7 @@ export default function Detail({
       confirm(value)
     } catch {
       if (value === content && code.current) window.getSelection()?.selectAllChildren(code.current)
-      window.prompt(vi ? "Sao chép thủ công" : "Copy manually", value)
+      window.prompt(t("Copy manually"), value)
     }
   }
   const hint = specTab
@@ -316,15 +311,10 @@ export default function Detail({
               {copied === link ? <Check /> : <Link2 />}
             </button>
           )}
-          <button
-            className="icon"
-            aria-label={vi ? "Lưu mẫu" : "Bookmark"}
-            aria-pressed={saved}
-            onClick={toggle}
-          >
+          <button className="icon" aria-label={t("Bookmark")} aria-pressed={saved} onClick={toggle}>
             <Bookmark fill={saved ? "currentColor" : "none"} />
           </button>
-          <button className="icon" aria-label={vi ? "Đóng" : "Close"} onClick={close}>
+          <button className="icon" aria-label={t("Close")} onClick={close}>
             <X />
           </button>
         </div>
@@ -348,7 +338,7 @@ export default function Detail({
           {demoLang && tab < 2 && (
             <DemoPicker
               value={demoLang}
-              vi={vi}
+              lang={lang}
               change={(next) => {
                 setDemoLang(next)
                 if (font !== "auto") setFont(next === "en" ? "auto" : next)
@@ -378,8 +368,8 @@ export default function Detail({
                   <button
                     className="icon"
                     key={key}
-                    aria-label={key}
-                    title={key}
+                    aria-label={t(key)}
+                    title={t(key)}
                     aria-pressed={device === key}
                     onClick={() => view(key)}
                   >
@@ -391,16 +381,8 @@ export default function Detail({
               {piece.background === "immersive" && (
                 <button
                   className="icon cinemaSwitch"
-                  title={
-                    cinema
-                      ? vi
-                        ? "Thoát toàn màn hình"
-                        : "Exit cinema"
-                      : vi
-                        ? "Xem tràn màn hình"
-                        : "Cinema view"
-                  }
-                  aria-label={cinema ? "Exit cinema" : "Cinema view"}
+                  title={cinema ? t("Exit cinema") : t("Cinema view")}
+                  aria-label={t(cinema ? "Exit cinema" : "Cinema view")}
                   aria-pressed={cinema}
                   onClick={() => expand(!cinema)}
                 >
@@ -409,7 +391,7 @@ export default function Detail({
               )}
               <button
                 className="icon"
-                aria-label="Preview background"
+                aria-label={t("Preview background")}
                 aria-pressed={light}
                 onClick={() => theme(!light)}
               >
@@ -417,8 +399,8 @@ export default function Detail({
               </button>
               <button
                 className="icon"
-                title="Replay"
-                aria-label="Reset"
+                title={t("Replay")}
+                aria-label={t("Reset")}
                 onClick={() => restart(reset + 1)}
               >
                 <RotateCcw />
@@ -426,16 +408,16 @@ export default function Detail({
               {adjustable && (
                 <button
                   className="tune"
-                  aria-label="Playground"
+                  aria-label={t("Playground")}
                   aria-pressed={play}
                   onClick={() => configure(!play)}
                 >
                   <SlidersHorizontal />
-                  <span>Playground</span>
+                  <span>{t("Playground")}</span>
                 </button>
               )}
             </div>
-            {play && <Playground piece={piece} value={settings} change={adjust} vi={vi} />}
+            {play && <Playground piece={piece} value={settings} change={adjust} lang={lang} />}
             <div className="mat" data-light={light} lang={font === "auto" ? undefined : font}>
               <Viewport
                 demoLang={demoLang}
@@ -453,10 +435,10 @@ export default function Detail({
             {tab === 1 && (
               <div className="exportFont">
                 <label>
-                  <span>{vi ? "Font khi xuất" : "Export font"}</span>
+                  <span>{t("Export font")}</span>
                   <select
                     value={font}
-                    aria-label={vi ? "Font khi xuất" : "Export font"}
+                    aria-label={t("Export font")}
                     onChange={(event) => {
                       const next = event.currentTarget.value as FontOption
                       setFont(next)
@@ -465,13 +447,7 @@ export default function Detail({
                     }}
                   >
                     <option value="auto">
-                      {demoLang
-                        ? vi
-                          ? "Font trên máy"
-                          : "Local fonts"
-                        : vi
-                          ? "Theo trang web"
-                          : "Use site language"}
+                      {demoLang ? t("Local fonts") : t("Use site language")}
                     </option>
                     {Object.entries(fontProfiles).map(([key, profile]) => (
                       <option key={key} value={key} lang={key}>
@@ -482,9 +458,7 @@ export default function Detail({
                 </label>
                 {font === "auto" ? (
                   <small>
-                    {vi
-                      ? "Dùng font có sẵn theo thuộc tính lang. Không cần cài thêm."
-                      : "Uses available fonts based on the HTML lang attribute. No install needed."}
+                    {t("Uses available fonts based on the HTML lang attribute. No install needed.")}
                   </small>
                 ) : (
                   <>
@@ -494,18 +468,14 @@ export default function Detail({
                     >
                       {fontProfiles[font].sample}
                     </span>
-                    <small>
-                      {vi
-                        ? "Mẫu chữ trên máy bạn. Mã xuất dùng Fontsource."
-                        : "Local type sample. Export uses Fontsource."}
-                    </small>
+                    <small>{t("Local type sample. Export uses Fontsource.")}</small>
                     <div className="installFont">
                       <code>{install}</code>
                       <button
                         type="button"
                         className="icon"
-                        title={vi ? "Sao chép lệnh cài font" : "Copy font install command"}
-                        aria-label={vi ? "Sao chép lệnh cài font" : "Copy font install command"}
+                        title={t("Copy font install command")}
+                        aria-label={t("Copy font install command")}
                         onClick={() => copy(install)}
                       >
                         {copied === install ? <Check /> : <Copy />}
@@ -518,7 +488,7 @@ export default function Detail({
             {tab === 2 && (
               <div className="promptSetup">
                 <select
-                  aria-label="Framework"
+                  aria-label={t("Framework")}
                   disabled={short}
                   value={stack}
                   onChange={(e) => target(e.target.value)}
@@ -528,15 +498,18 @@ export default function Detail({
                   ))}
                 </select>
                 <select
-                  aria-label="Prompt language"
+                  aria-label={t("Prompt language")}
                   value={language}
                   onChange={(e) => translate(e.target.value as typeof lang)}
                 >
-                  <option value="en">English</option>
-                  <option value="vi">Tiếng Việt</option>
+                  {Object.entries(demoLanguages).map(([code, label]) => (
+                    <option key={code} lang={code} value={code}>
+                      {label}
+                    </option>
+                  ))}
                 </select>
                 <button onClick={() => compact(!short)} aria-pressed={short}>
-                  {short ? (vi ? "Prompt đầy đủ" : "Full prompt") : vi ? "Spec gọn" : "Short spec"}
+                  {short ? t("Full prompt") : t("Short spec")}
                 </button>
                 {!short && (
                   <div>
@@ -547,7 +520,7 @@ export default function Detail({
                           checked={include[i]}
                           onChange={() => choose(include.map((x, j) => (i === j ? !x : x)))}
                         />
-                        {labels[vi ? 1 : 0]}
+                        {t(labels)}
                       </label>
                     ))}
                     <label>
@@ -556,7 +529,7 @@ export default function Detail({
                         checked={reference}
                         onChange={(e) => attach(e.target.checked)}
                       />
-                      {vi ? "Kèm mã React tham chiếu" : "Include React reference"}
+                      {t("Include React reference")}
                     </label>
                   </div>
                 )}
@@ -567,15 +540,15 @@ export default function Detail({
                 {spec.palette.map((color) => (
                   <i key={color} title={color} style={{ background: color }} />
                 ))}
-                <span>{spec.devices.join(" · ")}</span>
+                <span>{spec.devices.map((d) => deviceName(d, lang)).join(" · ")}</span>
               </div>
             )}
             <div className="line hint">
               <span>{hint}</span>
               <button
                 className="icon"
-                aria-label="Download"
-                title="Download"
+                aria-label={t("Download")}
+                title={t("Download")}
                 onClick={() =>
                   download(tab === 3 && piece.rust ? piece.rust : piece.id + suffix, content)
                 }
@@ -584,7 +557,7 @@ export default function Detail({
               </button>
               <button className="cta" onClick={() => copy()}>
                 {copied === content ? <Check /> : <Copy />}
-                {copied === content ? (vi ? "Đã chép" : "Copied") : vi ? "Sao chép" : "Copy"}
+                {copied === content ? t("Copied") : t("Copy")}
               </button>
             </div>
             <pre tabIndex={0} ref={code}>

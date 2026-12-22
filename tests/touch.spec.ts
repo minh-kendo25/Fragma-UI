@@ -1,3 +1,4 @@
+import {chooseSiteLanguage} from "./visit"
 import catalog from "../src/registry.json" with { type: "json" }
 import { englishDemo, visitPreviews } from "./visit"
 import { test, expect } from "@playwright/test"
@@ -88,7 +89,7 @@ test("standalone HTML renders without network", async ({ page }) => {
   expect(
     await page.locator("img").evaluateAll((imgs) => imgs.every((img) => img.naturalWidth > 0)),
   ).toBe(true)
-  await page.locator(".locale").tap()
+  await chooseSiteLanguage(page,"vi",true)
   await page.evaluate(() => document.fonts.ready)
   await expect(page.locator(".intro h1")).toHaveText("Thư viện UI.")
   await expect(page.locator(".intro h1")).toHaveCSS("font-family", /Fraunces/)
@@ -103,7 +104,7 @@ test("standalone HTML renders without network", async ({ page }) => {
   expect(loaded).toEqual(
     expect.arrayContaining(["Fraunces Variable", "Inter Variable", "JetBrains Mono Variable"]),
   )
-  await page.locator(".locale").tap()
+  await chooseSiteLanguage(page,"en",true)
   await page.getByLabel("Code Photo Stack").tap()
   await expect(page.locator("pre")).toContainText("images.unsplash.com")
 })

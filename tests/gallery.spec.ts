@@ -1,3 +1,4 @@
+import {chooseSiteLanguage} from "./visit"
 import catalog from "../src/registry.json" with { type: "json" }
 import { visitPreviews } from "./visit"
 import { test, expect } from "@playwright/test"
@@ -28,7 +29,7 @@ test("gallery, filtering, preferences and saved items", async ({ page }) => {
   await page.keyboard.type("orbit")
   await expect(cards).toHaveCount(1)
   await page.locator(".mark").click()
-  await page.locator(".locale").click()
+  await chooseSiteLanguage(page,"vi")
   await page.locator(".theme").click()
   await page.reload()
   await page.getByText("Đã lưu", { exact: false }).first().click()

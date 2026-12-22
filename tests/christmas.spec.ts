@@ -1,3 +1,4 @@
+import {chooseSiteLanguage} from "./visit"
 import { test, expect } from "@playwright/test"
 import { englishDemo, visitPreviews } from "./visit"
 test("Christmas filter, replay, calendar, lights, cocoa and unsent greeting", async ({ page }) => {
@@ -31,7 +32,7 @@ test("Christmas filter, replay, calendar, lights, cocoa and unsent greeting", as
   await mail.locator("button").click()
   await expect(mail.getByRole("status")).toContainText("local demo")
   await expect(mail.locator("input")).toHaveAttribute("readonly", "")
-  await page.locator(".locale").click()
+  await chooseSiteLanguage(page,"vi")
   await page.locator(".themeFilters").getByText("Giáng sinh").click()
   await expect(page).toHaveURL(/\/$/)
   for (const q of ["noel", "giang sinh", "xmas"]) {
@@ -43,7 +44,7 @@ test("Project links and keyboard navigation on a narrow screen", async ({ page }
   test.setTimeout(75000)
   await page.setViewportSize({ width: 320, height: 780 })
   await page.goto("/")
-  await page.locator(".locale").click()
+  await chooseSiteLanguage(page,"vi")
   await expect(page.locator(".repoLink")).toHaveAttribute(
     "href",
     "https://github.com/minh-kendo25/Fragma-UI",

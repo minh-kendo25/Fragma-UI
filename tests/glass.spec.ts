@@ -1,3 +1,4 @@
+import { chooseSiteLanguage } from "./visit"
 import catalog from "../src/registry.json" with { type: "json" }
 import { englishDemo, visitPreviews } from "./visit"
 import { test, expect } from "@playwright/test"
@@ -38,12 +39,12 @@ test("glass collection, navigation, keyboard and blur exports", async ({ page })
     expect(JSON.parse(await dialog.locator("pre").innerText()).glassBlur).toBe("40px")
     await page.keyboard.press("Escape")
   }
-  await page.getByLabel("Tiếng Việt").click()
+  await chooseSiteLanguage(page, "vi")
   await expect(page.getByRole("button", { name: "Kính", exact: true })).toHaveAttribute(
     "aria-pressed",
     "true",
   )
-  await page.getByLabel("Platform", { exact: true }).selectOption("Mobile")
+  await page.getByLabel("Nền tảng", { exact: true }).selectOption("Mobile")
   await expect(page.locator("article")).toHaveCount(
     glass.filter((p) => p.devices.includes("Mobile")).length,
   )

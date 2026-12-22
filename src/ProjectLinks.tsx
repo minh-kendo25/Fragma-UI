@@ -1,9 +1,11 @@
+import { translator, type Language } from "./siteText"
 import { useRef, useState, useEffect } from "react"
 import { ArrowUpRight, CodeXml, Globe, BookOpen, Star, LockKeyhole, X } from "lucide-react"
 import { pieces, parts, themes } from "./catalog"
 import { author, repo, ocean } from "./Site"
 
-export function ProjectLinks({ vi }: { vi: boolean }) {
+export function ProjectLinks({ lang }: { lang: Language }) {
+  const t = translator(lang)
   const [stars, setStars] = useState<number | null>(null)
   useEffect(() => {
     if (location.hostname !== "fragmaui.io.vn" && !location.hostname.endsWith(".vercel.app")) return
@@ -32,27 +34,19 @@ export function ProjectLinks({ vi }: { vi: boolean }) {
       <button
         className="aboutLink"
         aria-haspopup="dialog"
-        aria-label={vi ? "Giới thiệu" : "About"}
+        aria-label={t("About")}
         onClick={() => show(true)}
       >
         <BookOpen aria-hidden="true" />
-        <span>{vi ? "Giới thiệu" : "About"}</span>
+        <span>{t("About")}</span>
       </button>
       <a
         className="repoLink"
         href={repo}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={
-          stars !== null ? "GitHub" : vi ? "GitHub · Kho riêng tư" : "GitHub · Private repository"
-        }
-        title={
-          stars !== null
-            ? "Fragma UI"
-            : vi
-              ? "Repo riêng tư, cần quyền truy cập"
-              : "Private repository · access required"
-        }
+        aria-label={stars !== null ? "GitHub" : t("GitHub · Private repository")}
+        title={stars !== null ? "Fragma UI" : t("Private repository · access required")}
       >
         GitHub{" "}
         {stars === null ? (
@@ -78,7 +72,7 @@ export function ProjectLinks({ vi }: { vi: boolean }) {
             <button
               type="button"
               className="icon closeAbout"
-              aria-label={vi ? "Đóng" : "Close"}
+              aria-label={t("Close")}
               onClick={() => panel.current?.close()}
             >
               <X />
@@ -86,23 +80,23 @@ export function ProjectLinks({ vi }: { vi: boolean }) {
             <section className="aboutCopy">
               <div className="aboutTitle">
                 <img className="aboutLogo" src="/mark.svg" alt="" />
-                <h2 id="projectHeading">{vi ? "Về Fragma UI" : "About Fragma UI"}</h2>
+                <h2 id="projectHeading">{t("About Fragma UI")}</h2>
               </div>
               <p>
-                {vi
-                  ? "Fragma UI là thư viện các thành phần giao diện tương tác, từ thanh điều hướng đến những hiệu ứng phủ toàn màn hình."
-                  : "Fragma UI is a library of interactive interface components, from navigation bars to full-screen effects."}
+                {t(
+                  "Fragma UI is a library of interactive interface components, from navigation bars to full-screen effects.",
+                )}
               </p>
               <p>
-                {vi
-                  ? "Xem thử trên từng thiết bị, chỉnh chuyển động rồi sao chép mã React hoặc prompt AI cho dự án của bạn."
-                  : "Try each piece at different screen sizes, tune the motion and copy the React code or AI prompt for your project."}
+                {t(
+                  "Try each piece at different screen sizes, tune the motion and copy the React code or AI prompt for your project.",
+                )}
               </p>
               <dl>
                 {[
-                  [pieces.length, vi ? "Mẫu React" : "Components"],
-                  [Object.keys(parts).length, vi ? "Phần UI" : "UI parts"],
-                  [Object.keys(themes).length, vi ? "Chủ đề" : "Themes"],
+                  [pieces.length, t("Components")],
+                  [Object.keys(parts).length, t("UI parts")],
+                  [Object.keys(themes).length, t("Themes")],
                 ].map(([n, name]) => (
                   <div key={name}>
                     <dt>{name}</dt>
@@ -119,7 +113,7 @@ export function ProjectLinks({ vi }: { vi: boolean }) {
                 ) : (
                   <>
                     <LockKeyhole aria-hidden="true" />
-                    {vi ? "Fragma-UI · Repo riêng tư" : "Fragma-UI · Private repository"}
+                    {t("Fragma-UI · Private repository")}
                   </>
                 )}
                 <ArrowUpRight aria-hidden="true" />
@@ -149,7 +143,7 @@ export function ProjectLinks({ vi }: { vi: boolean }) {
                     "PM"
                   )}
                 </div>
-                <small>{vi ? "Tác giả và người duy trì" : "Creator & maintainer"}</small>
+                <small>{t("Creator & maintainer")}</small>
                 <h3 id="authorName">Pham Hoang Bao Minh</h3>
                 <a href={author} className="authorHandle" target="_blank" rel="noopener noreferrer">
                   @minh-kendo25
@@ -159,7 +153,7 @@ export function ProjectLinks({ vi }: { vi: boolean }) {
                     <Globe aria-hidden="true" /> The Ocean Dev <ArrowUpRight aria-hidden="true" />
                   </a>
                   <a href={author} target="_blank" rel="noopener noreferrer">
-                    <CodeXml aria-hidden="true" /> {vi ? "Hồ sơ GitHub" : "GitHub profile"}{" "}
+                    <CodeXml aria-hidden="true" /> {t("GitHub profile")}{" "}
                     <ArrowUpRight aria-hidden="true" />
                   </a>
                 </div>

@@ -56,7 +56,7 @@ try {
   const { pages, pagePath, piecePath, InfoPage, PiecePage, Footer } =
     await server.ssrLoadModule("/src/Site.tsx")
   const { pieces, parts, kinds } = await server.ssrLoadModule("/src/catalog.ts")
-  const footer = render(h(Footer, { vi: false }))
+  const footer = render(h(Footer, { lang: "en" }))
   const groups = Object.keys(parts)
     .map(
       (id) =>
@@ -81,8 +81,8 @@ try {
       "</main>" +
       footer,
   )
-  for (const [name, [title]] of Object.entries(pages)) {
-    const content = render(h(InfoPage, { name, vi: false }))
+  for (const [name, title] of Object.entries(pages)) {
+    const content = render(h(InfoPage, { name, lang: "en" }))
     const intro = {
       about:
         "Meet Pham Hoang Bao Minh, creator of Fragma UI, and explore the interactive React component library.",
@@ -109,7 +109,7 @@ try {
       piecePath(piece.slug),
       title,
       description,
-      render(h(PiecePage, { piece, vi: false })) + footer,
+      render(h(PiecePage, { piece, lang: "en" })) + footer,
     )
   }
   assert.equal(urls.size, pieces.length + Object.keys(pages).length + 1)

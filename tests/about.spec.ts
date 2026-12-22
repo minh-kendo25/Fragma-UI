@@ -1,3 +1,4 @@
+import {chooseSiteLanguage} from "./visit"
 import { test, expect } from "@playwright/test"
 
 test("About fits both themes, respects reduced motion and restores focus", async ({ page }) => {
@@ -9,7 +10,7 @@ test("About fits both themes, respects reduced motion and restores focus", async
   const art = panel.locator(".authorArt")
   for (const width of [1280, 821, 390, 320]) {
     await page.setViewportSize({ width, height: 760 })
-    if (width === 390) await page.locator(".locale").click()
+    if (width === 390) await chooseSiteLanguage(page,"vi")
     await page.locator(".theme").click()
     await trigger.press("Enter")
     await expect(panel).toBeVisible()

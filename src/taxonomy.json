@@ -2,684 +2,1236 @@
   "parts": {
     "header": {
       "en": "Header",
-      "vi": "Đầu trang"
+      "vi": "Đầu trang",
+      "ja": "ヘッダー",
+      "ko": "헤더",
+      "zh-Hans": "页头",
+      "zh-Hant": "頁首"
     },
     "content": {
       "en": "Content",
-      "vi": "Nội dung"
+      "vi": "Nội dung",
+      "ja": "コンテンツ",
+      "ko": "콘텐츠",
+      "zh-Hans": "内容",
+      "zh-Hant": "內容"
     },
     "footer": {
       "en": "Footer",
-      "vi": "Chân trang"
+      "vi": "Chân trang",
+      "ja": "フッター",
+      "ko": "푸터",
+      "zh-Hans": "页脚",
+      "zh-Hant": "頁尾"
     },
     "menu": {
       "en": "Menu Bar",
-      "vi": "Thanh menu"
+      "vi": "Thanh menu",
+      "ja": "メニュー",
+      "ko": "메뉴 바",
+      "zh-Hans": "菜单栏",
+      "zh-Hant": "選單列"
     },
     "access": {
       "en": "Access",
-      "vi": "Tiện ích"
+      "vi": "Tiện ích",
+      "ja": "操作パーツ",
+      "ko": "조작 요소",
+      "zh-Hans": "控件",
+      "zh-Hant": "控制項"
     },
     "background": {
       "en": "Background",
-      "vi": "Hình nền"
+      "vi": "Hình nền",
+      "ja": "背景",
+      "ko": "배경",
+      "zh-Hans": "背景",
+      "zh-Hant": "背景"
     },
     "loading": {
       "en": "Loading",
-      "vi": "Đang tải"
+      "vi": "Đang tải",
+      "ja": "読み込み",
+      "ko": "로딩",
+      "zh-Hans": "加载",
+      "zh-Hant": "載入"
     },
     "not-found": {
       "en": "404",
-      "vi": "404"
+      "vi": "404",
+      "ja": "404",
+      "ko": "404",
+      "zh-Hans": "404",
+      "zh-Hant": "404"
     }
   },
   "themes": {
     "christmas": {
       "en": "Christmas",
-      "vi": "Giáng sinh"
+      "vi": "Giáng sinh",
+      "ja": "クリスマス",
+      "ko": "크리스마스",
+      "zh-Hans": "圣诞节",
+      "zh-Hant": "聖誕節"
     },
     "glass": {
       "en": "Glass",
-      "vi": "Kính"
+      "vi": "Kính",
+      "ja": "ガラス",
+      "ko": "유리",
+      "zh-Hans": "玻璃",
+      "zh-Hant": "玻璃"
     },
     "cosmos": {
       "en": "Cosmos",
-      "vi": "Vũ trụ"
+      "vi": "Vũ trụ",
+      "ja": "宇宙",
+      "ko": "우주",
+      "zh-Hans": "宇宙",
+      "zh-Hant": "宇宙"
     },
     "light": {
       "en": "Light",
-      "vi": "Ánh sáng"
+      "vi": "Ánh sáng",
+      "ja": "光",
+      "ko": "빛",
+      "zh-Hans": "光影",
+      "zh-Hant": "光影"
     },
     "minimal": {
       "en": "Minimal",
-      "vi": "Tối giản"
+      "vi": "Tối giản",
+      "ja": "ミニマル",
+      "ko": "미니멀",
+      "zh-Hans": "极简",
+      "zh-Hant": "極簡"
     },
     "editorial": {
       "en": "Editorial",
-      "vi": "Tạp chí"
+      "vi": "Tạp chí",
+      "ja": "雑誌風",
+      "ko": "매거진",
+      "zh-Hans": "杂志风",
+      "zh-Hant": "雜誌風"
     },
     "retro": {
       "en": "Retro",
-      "vi": "Hoài cổ"
+      "vi": "Hoài cổ",
+      "ja": "レトロ",
+      "ko": "레트로",
+      "zh-Hans": "复古",
+      "zh-Hant": "復古"
     },
     "playful": {
       "en": "Playful",
-      "vi": "Vui nhộn"
+      "vi": "Vui nhộn",
+      "ja": "遊び心",
+      "ko": "유쾌함",
+      "zh-Hans": "趣味",
+      "zh-Hant": "趣味"
     },
     "nature": {
       "en": "Nature",
-      "vi": "Thiên nhiên"
+      "vi": "Thiên nhiên",
+      "ja": "自然",
+      "ko": "자연",
+      "zh-Hans": "自然",
+      "zh-Hant": "自然"
     }
   },
   "kinds": {
     "site-header": {
       "part": "header",
       "en": "Site header",
-      "vi": "Đầu trang web"
+      "vi": "Đầu trang web",
+      "ja": "サイトヘッダー",
+      "ko": "사이트 헤더",
+      "zh-Hans": "网站页头",
+      "zh-Hant": "網站頁首"
     },
     "app-bar": {
       "part": "header",
       "en": "App bar",
-      "vi": "Thanh ứng dụng"
+      "vi": "Thanh ứng dụng",
+      "ja": "アプリバー",
+      "ko": "앱 바",
+      "zh-Hans": "应用栏",
+      "zh-Hant": "應用程式列"
     },
     "app-shell": {
       "part": "content",
       "en": "App shells",
-      "vi": "Khung ứng dụng"
+      "vi": "Khung ứng dụng",
+      "ja": "アプリの枠組み",
+      "ko": "앱 레이아웃",
+      "zh-Hans": "应用布局",
+      "zh-Hant": "應用程式版面"
     },
     "account": {
       "part": "content",
       "en": "Account & mail",
-      "vi": "Tài khoản & email"
+      "vi": "Tài khoản & email",
+      "ja": "アカウントとメール",
+      "ko": "계정과 메일",
+      "zh-Hans": "账号与邮件",
+      "zh-Hant": "帳號與郵件"
     },
     "section": {
       "part": "content",
       "en": "Page sections",
-      "vi": "Khối nội dung"
+      "vi": "Khối nội dung",
+      "ja": "ページセクション",
+      "ko": "페이지 섹션",
+      "zh-Hans": "页面区块",
+      "zh-Hant": "頁面區塊"
     },
     "gallery": {
       "part": "content",
       "en": "Gallery",
-      "vi": "Thư viện ảnh"
+      "vi": "Thư viện ảnh",
+      "ja": "ギャラリー",
+      "ko": "갤러리",
+      "zh-Hans": "图库",
+      "zh-Hant": "圖庫"
     },
     "card": {
       "part": "content",
       "en": "Cards",
-      "vi": "Thẻ"
+      "vi": "Thẻ",
+      "ja": "カード",
+      "ko": "카드",
+      "zh-Hans": "卡片",
+      "zh-Hant": "卡片"
     },
     "media": {
       "part": "content",
       "en": "Media",
-      "vi": "Đa phương tiện"
+      "vi": "Đa phương tiện",
+      "ja": "メディア",
+      "ko": "미디어",
+      "zh-Hans": "媒体",
+      "zh-Hant": "媒體"
     },
     "interactive": {
       "part": "content",
       "en": "Interactive exhibits",
-      "vi": "Trải nghiệm tương tác"
+      "vi": "Trải nghiệm tương tác",
+      "ja": "体験型展示",
+      "ko": "체험형 전시",
+      "zh-Hans": "交互展示",
+      "zh-Hant": "互動展示"
     },
     "site-footer": {
       "part": "footer",
       "en": "Site footer",
-      "vi": "Chân trang web"
+      "vi": "Chân trang web",
+      "ja": "サイトフッター",
+      "ko": "사이트 푸터",
+      "zh-Hans": "网站页脚",
+      "zh-Hant": "網站頁尾"
     },
     "chat-footer": {
       "part": "footer",
       "en": "Chat composer",
-      "vi": "Thanh soạn tin"
+      "vi": "Thanh soạn tin",
+      "ja": "チャット入力",
+      "ko": "채팅 작성기",
+      "zh-Hans": "聊天编辑器",
+      "zh-Hant": "聊天編輯器"
     },
     "sidebar": {
       "part": "menu",
       "en": "Sidebar",
-      "vi": "Menu bên"
+      "vi": "Menu bên",
+      "ja": "サイドバー",
+      "ko": "사이드바",
+      "zh-Hans": "侧边栏",
+      "zh-Hant": "側邊欄"
     },
     "dock": {
       "part": "menu",
       "en": "Dock & bottom bar",
-      "vi": "Dock & thanh dưới"
+      "vi": "Dock & thanh dưới",
+      "ja": "ドックと下部バー",
+      "ko": "독 및 하단 바",
+      "zh-Hans": "程序坞与底栏",
+      "zh-Hant": "Dock 與底部列"
     },
     "tabs": {
       "part": "menu",
       "en": "Tabs & paths",
-      "vi": "Tab & đường dẫn"
+      "vi": "Tab & đường dẫn",
+      "ja": "タブと階層",
+      "ko": "탭과 경로",
+      "zh-Hans": "标签与路径",
+      "zh-Hant": "分頁與路徑"
     },
     "action-menu": {
       "part": "menu",
       "en": "Action menus",
-      "vi": "Menu thao tác"
+      "vi": "Menu thao tác",
+      "ja": "操作メニュー",
+      "ko": "작업 메뉴",
+      "zh-Hans": "操作菜单",
+      "zh-Hant": "操作選單"
     },
     "button": {
       "part": "access",
       "en": "Buttons",
-      "vi": "Nút bấm"
+      "vi": "Nút bấm",
+      "ja": "ボタン",
+      "ko": "버튼",
+      "zh-Hans": "按钮",
+      "zh-Hant": "按鈕"
     },
     "switch": {
       "part": "access",
       "en": "Switches & selectors",
-      "vi": "Công tắc & lựa chọn"
+      "vi": "Công tắc & lựa chọn",
+      "ja": "スイッチと選択",
+      "ko": "스위치와 선택기",
+      "zh-Hans": "开关与选择器",
+      "zh-Hant": "開關與選擇器"
     },
     "controls": {
       "part": "access",
       "en": "Controls",
-      "vi": "Bộ điều khiển"
+      "vi": "Bộ điều khiển",
+      "ja": "コントロール",
+      "ko": "컨트롤",
+      "zh-Hans": "控制组件",
+      "zh-Hant": "控制元件"
     },
     "overlay": {
       "part": "access",
       "en": "Sheets & pickers",
-      "vi": "Bảng nổi & bộ chọn"
+      "vi": "Bảng nổi & bộ chọn",
+      "ja": "シートと選択",
+      "ko": "시트와 선택기",
+      "zh-Hans": "面板与选择器",
+      "zh-Hant": "面板與選擇器"
     },
     "scene": {
       "part": "background",
       "en": "Animated scenes",
-      "vi": "Cảnh chuyển động"
+      "vi": "Cảnh chuyển động",
+      "ja": "動く風景",
+      "ko": "애니메이션 장면",
+      "zh-Hans": "动态场景",
+      "zh-Hant": "動態場景"
     },
     "texture": {
       "part": "background",
       "en": "Textures",
-      "vi": "Chất liệu"
+      "vi": "Chất liệu",
+      "ja": "質感",
+      "ko": "질감",
+      "zh-Hans": "纹理",
+      "zh-Hant": "紋理"
     },
     "widget": {
       "part": "access",
       "en": "Status & time",
-      "vi": "Trạng thái & đồng hồ"
+      "vi": "Trạng thái & đồng hồ",
+      "ja": "状態と時刻",
+      "ko": "상태와 시간",
+      "zh-Hans": "状态与时间",
+      "zh-Hant": "狀態與時間"
     },
     "loader": {
       "part": "loading",
       "en": "Loaders",
-      "vi": "Trình tải"
+      "vi": "Trình tải",
+      "ja": "ローダー",
+      "ko": "로더",
+      "zh-Hans": "加载动画",
+      "zh-Hant": "載入動畫"
     },
     "error-page": {
       "part": "not-found",
       "en": "404 pages",
-      "vi": "Trang lỗi 404"
+      "vi": "Trang lỗi 404",
+      "ja": "404 ページ",
+      "ko": "404 페이지",
+      "zh-Hans": "404 页面",
+      "zh-Hant": "404 頁面"
     }
   },
   "features": {
     "search": {
       "part": "header",
       "en": "Search",
-      "vi": "Tìm kiếm"
+      "vi": "Tìm kiếm",
+      "ja": "検索",
+      "ko": "검색",
+      "zh-Hans": "搜索",
+      "zh-Hant": "搜尋"
     },
     "title": {
       "part": "header",
       "en": "Title",
-      "vi": "Tiêu đề"
+      "vi": "Tiêu đề",
+      "ja": "タイトル",
+      "ko": "제목",
+      "zh-Hans": "标题",
+      "zh-Hant": "標題"
     },
     "menu": {
       "part": "header",
       "en": "Show menu",
-      "vi": "Mở menu"
+      "vi": "Mở menu",
+      "ja": "メニュー表示",
+      "ko": "메뉴 표시",
+      "zh-Hans": "显示菜单",
+      "zh-Hant": "顯示選單"
     },
     "collapse": {
       "part": "header",
       "en": "Shrink on scroll",
-      "vi": "Thu khi cuộn"
+      "vi": "Thu khi cuộn",
+      "ja": "スクロールで縮小",
+      "ko": "스크롤 시 축소",
+      "zh-Hans": "滚动收起",
+      "zh-Hant": "捲動收合"
     },
     "cart": {
       "part": "header",
       "en": "Shopping bag",
-      "vi": "Giỏ hàng"
+      "vi": "Giỏ hàng",
+      "ja": "買い物かご",
+      "ko": "장바구니",
+      "zh-Hans": "购物袋",
+      "zh-Hant": "購物袋"
     },
     "back-to-top": {
       "part": "header",
       "en": "Back to top",
-      "vi": "Về đầu trang"
+      "vi": "Về đầu trang",
+      "ja": "先頭へ",
+      "ko": "맨 위로",
+      "zh-Hans": "回到顶部",
+      "zh-Hant": "回到頂端"
     },
     "login": {
       "part": "content",
       "en": "Login",
-      "vi": "Đăng nhập"
+      "vi": "Đăng nhập",
+      "ja": "ログイン",
+      "ko": "로그인",
+      "zh-Hans": "登录",
+      "zh-Hant": "登入"
     },
     "logout": {
       "part": "content",
       "en": "Logout",
-      "vi": "Đăng xuất"
+      "vi": "Đăng xuất",
+      "ja": "ログアウト",
+      "ko": "로그아웃",
+      "zh-Hans": "退出登录",
+      "zh-Hant": "登出"
     },
     "otp": {
       "part": "content",
       "en": "OTP code",
-      "vi": "Mã OTP"
+      "vi": "Mã OTP",
+      "ja": "認証コード",
+      "ko": "인증 코드",
+      "zh-Hans": "验证码",
+      "zh-Hant": "驗證碼"
     },
     "mail": {
       "part": "content",
       "en": "Mail",
-      "vi": "Thư điện tử"
+      "vi": "Thư điện tử",
+      "ja": "メール",
+      "ko": "메일",
+      "zh-Hans": "邮件",
+      "zh-Hant": "郵件"
     },
     "register": {
       "part": "content",
       "en": "Sign up",
-      "vi": "Đăng ký"
+      "vi": "Đăng ký",
+      "ja": "新規登録",
+      "ko": "회원가입",
+      "zh-Hans": "注册",
+      "zh-Hant": "註冊"
     },
     "reset-password": {
       "part": "content",
       "en": "Reset password",
-      "vi": "Đổi mật khẩu"
+      "vi": "Đổi mật khẩu",
+      "ja": "パスワード再設定",
+      "ko": "비밀번호 재설정",
+      "zh-Hans": "重置密码",
+      "zh-Hant": "重設密碼"
     },
     "magic-link": {
       "part": "content",
       "en": "Magic link",
-      "vi": "Link đăng nhập"
+      "vi": "Link đăng nhập",
+      "ja": "ログインリンク",
+      "ko": "로그인 링크",
+      "zh-Hans": "登录链接",
+      "zh-Hant": "登入連結"
     },
     "compose": {
       "part": "content",
       "en": "Compose",
-      "vi": "Soạn thư"
+      "vi": "Soạn thư",
+      "ja": "作成",
+      "ko": "작성",
+      "zh-Hans": "撰写",
+      "zh-Hant": "撰寫"
     },
     "inbox": {
       "part": "content",
       "en": "Inbox",
-      "vi": "Hộp thư"
+      "vi": "Hộp thư",
+      "ja": "受信箱",
+      "ko": "받은편지함",
+      "zh-Hans": "收件箱",
+      "zh-Hant": "收件匣"
     },
     "invite": {
       "part": "content",
       "en": "Invite",
-      "vi": "Mời thành viên"
+      "vi": "Mời thành viên",
+      "ja": "招待",
+      "ko": "초대",
+      "zh-Hans": "邀请",
+      "zh-Hant": "邀請"
     },
     "workspace": {
       "part": "content",
       "en": "Workspace",
-      "vi": "Không gian làm việc"
+      "vi": "Không gian làm việc",
+      "ja": "ワークスペース",
+      "ko": "작업 공간",
+      "zh-Hans": "工作区",
+      "zh-Hant": "工作區"
     },
     "kanban": {
       "part": "content",
       "en": "Task board",
-      "vi": "Bảng việc"
+      "vi": "Bảng việc",
+      "ja": "タスクボード",
+      "ko": "작업 보드",
+      "zh-Hans": "任务看板",
+      "zh-Hant": "任務看板"
     },
     "editor": {
       "part": "content",
       "en": "Editor",
-      "vi": "Trình chỉnh sửa"
+      "vi": "Trình chỉnh sửa",
+      "ja": "エディター",
+      "ko": "편집기",
+      "zh-Hans": "编辑器",
+      "zh-Hant": "編輯器"
     },
     "reader": {
       "part": "content",
       "en": "Reader",
-      "vi": "Đọc sách"
+      "vi": "Đọc sách",
+      "ja": "リーダー",
+      "ko": "리더",
+      "zh-Hans": "阅读器",
+      "zh-Hant": "閱讀器"
     },
     "planner": {
       "part": "content",
       "en": "Planner",
-      "vi": "Lịch cá nhân"
+      "vi": "Lịch cá nhân",
+      "ja": "予定表",
+      "ko": "일정표",
+      "zh-Hans": "日程",
+      "zh-Hant": "行事曆"
     },
     "map": {
       "part": "content",
       "en": "Maps & routes",
-      "vi": "Bản đồ"
+      "vi": "Bản đồ",
+      "ja": "地図と経路",
+      "ko": "지도와 경로",
+      "zh-Hans": "地图与路线",
+      "zh-Hant": "地圖與路線"
     },
     "window": {
       "part": "content",
       "en": "Window controls",
-      "vi": "Cửa sổ"
+      "vi": "Cửa sổ",
+      "ja": "ウィンドウ操作",
+      "ko": "창 제어",
+      "zh-Hans": "窗口控制",
+      "zh-Hant": "視窗控制"
     },
     "hero": {
       "part": "content",
       "en": "Hero",
-      "vi": "Mở đầu trang"
+      "vi": "Mở đầu trang",
+      "ja": "メインビジュアル",
+      "ko": "히어로",
+      "zh-Hans": "首屏横幅",
+      "zh-Hant": "主視覺"
     },
     "pricing": {
       "part": "content",
       "en": "Pricing",
-      "vi": "Bảng giá"
+      "vi": "Bảng giá",
+      "ja": "料金",
+      "ko": "요금",
+      "zh-Hans": "定价",
+      "zh-Hant": "定價"
     },
     "chart": {
       "part": "content",
       "en": "Analytics",
-      "vi": "Thống kê"
+      "vi": "Thống kê",
+      "ja": "アクセス分析",
+      "ko": "분석",
+      "zh-Hans": "数据分析",
+      "zh-Hant": "資料分析"
     },
     "faq": {
       "part": "content",
       "en": "FAQ",
-      "vi": "Hỏi đáp"
+      "vi": "Hỏi đáp",
+      "ja": "よくある質問",
+      "ko": "자주 묻는 질문",
+      "zh-Hans": "常见问题",
+      "zh-Hant": "常見問題"
     },
     "carousel": {
       "part": "content",
       "en": "Carousel",
-      "vi": "Trình chiếu"
+      "vi": "Trình chiếu",
+      "ja": "カルーセル",
+      "ko": "캐러셀",
+      "zh-Hans": "轮播",
+      "zh-Hant": "輪播"
     },
     "inspect": {
       "part": "content",
       "en": "Zoom & compare",
-      "vi": "Soi & so sánh"
+      "vi": "Soi & so sánh",
+      "ja": "拡大と比較",
+      "ko": "확대 및 비교",
+      "zh-Hans": "缩放对比",
+      "zh-Hant": "縮放比較"
     },
     "weather": {
       "part": "content",
       "en": "Weather",
-      "vi": "Thời tiết"
+      "vi": "Thời tiết",
+      "ja": "天気",
+      "ko": "날씨",
+      "zh-Hans": "天气",
+      "zh-Hant": "天氣"
     },
     "pass": {
       "part": "content",
       "en": "Tickets & passes",
-      "vi": "Vé & thẻ"
+      "vi": "Vé & thẻ",
+      "ja": "チケットとパス",
+      "ko": "티켓과 패스",
+      "zh-Hans": "票券",
+      "zh-Hant": "票券"
     },
     "tracking": {
       "part": "content",
       "en": "Shipment tracking",
-      "vi": "Theo dõi đơn"
+      "vi": "Theo dõi đơn",
+      "ja": "配送追跡",
+      "ko": "배송 추적",
+      "zh-Hans": "物流追踪",
+      "zh-Hant": "物流追蹤"
     },
     "audio": {
       "part": "content",
       "en": "Audio player",
-      "vi": "Phát nhạc"
+      "vi": "Phát nhạc",
+      "ja": "音楽プレーヤー",
+      "ko": "오디오 플레이어",
+      "zh-Hans": "音频播放器",
+      "zh-Hant": "音訊播放器"
     },
     "visualizer": {
       "part": "content",
       "en": "Voice visualizer",
-      "vi": "Hiển thị giọng nói"
+      "vi": "Hiển thị giọng nói",
+      "ja": "音声の可視化",
+      "ko": "음성 시각화",
+      "zh-Hans": "语音可视化",
+      "zh-Hant": "語音視覺化"
     },
     "lettering": {
       "part": "content",
       "en": "Typography",
-      "vi": "Chữ động"
+      "vi": "Chữ động",
+      "ja": "タイポグラフィ",
+      "ko": "타이포그래피",
+      "zh-Hans": "字体排版",
+      "zh-Hant": "文字排版"
     },
     "particles": {
       "part": "content",
       "en": "Particles & physics",
-      "vi": "Hạt & vật lý"
+      "vi": "Hạt & vật lý",
+      "ja": "粒子と物理",
+      "ko": "입자와 물리",
+      "zh-Hans": "粒子与物理",
+      "zh-Hant": "粒子與物理"
     },
     "poster": {
       "part": "content",
       "en": "Interactive poster",
-      "vi": "Áp phích"
+      "vi": "Áp phích",
+      "ja": "動くポスター",
+      "ko": "인터랙티브 포스터",
+      "zh-Hans": "交互海报",
+      "zh-Hant": "互動海報"
     },
     "buttons": {
       "part": "access",
       "en": "Buttons",
-      "vi": "Nút bấm"
+      "vi": "Nút bấm",
+      "ja": "ボタン",
+      "ko": "버튼",
+      "zh-Hans": "按钮",
+      "zh-Hant": "按鈕"
     },
     "switches": {
       "part": "access",
       "en": "Switches",
-      "vi": "Công tắc"
+      "vi": "Công tắc",
+      "ja": "スイッチ",
+      "ko": "스위치",
+      "zh-Hans": "开关",
+      "zh-Hant": "開關"
     },
     "clock": {
       "part": "access",
       "en": "Clock",
-      "vi": "Đồng hồ"
+      "vi": "Đồng hồ",
+      "ja": "時計",
+      "ko": "시계",
+      "zh-Hans": "时钟",
+      "zh-Hant": "時鐘"
     },
     "timer": {
       "part": "access",
       "en": "Timer",
-      "vi": "Đếm ngược"
+      "vi": "Đếm ngược",
+      "ja": "タイマー",
+      "ko": "타이머",
+      "zh-Hans": "计时器",
+      "zh-Hant": "計時器"
     },
     "status": {
       "part": "access",
       "en": "Live status",
-      "vi": "Trạng thái"
+      "vi": "Trạng thái",
+      "ja": "リアルタイム状態",
+      "ko": "실시간 상태",
+      "zh-Hans": "实时状态",
+      "zh-Hant": "即時狀態"
     },
     "picker": {
       "part": "access",
       "en": "Pickers",
-      "vi": "Bộ chọn"
+      "vi": "Bộ chọn",
+      "ja": "選択ツール",
+      "ko": "선택기",
+      "zh-Hans": "选择器",
+      "zh-Hant": "選擇器"
     },
     "transitions": {
       "part": "access",
       "en": "Open a screen",
-      "vi": "Chuyển cảnh"
+      "vi": "Chuyển cảnh",
+      "ja": "画面を開く",
+      "ko": "화면 열기",
+      "zh-Hans": "打开页面",
+      "zh-Hant": "開啟頁面"
     },
     "launch": {
       "part": "access",
       "en": "Launch",
-      "vi": "Khởi chạy"
+      "vi": "Khởi chạy",
+      "ja": "起動",
+      "ko": "실행",
+      "zh-Hans": "启动",
+      "zh-Hant": "啟動"
     },
     "copy": {
       "part": "access",
       "en": "Copy link",
-      "vi": "Sao chép link"
+      "vi": "Sao chép link",
+      "ja": "リンクをコピー",
+      "ko": "링크 복사",
+      "zh-Hans": "复制链接",
+      "zh-Hant": "複製連結"
     },
     "like": {
       "part": "access",
       "en": "Like",
-      "vi": "Thả tim"
+      "vi": "Thả tim",
+      "ja": "いいね",
+      "ko": "좋아요",
+      "zh-Hans": "点赞",
+      "zh-Hant": "按讚"
     },
     "hold": {
       "part": "access",
       "en": "Press & hold",
-      "vi": "Nhấn giữ"
+      "vi": "Nhấn giữ",
+      "ja": "長押し",
+      "ko": "길게 누르기",
+      "zh-Hans": "长按",
+      "zh-Hant": "長按"
     },
     "sliders": {
       "part": "access",
       "en": "Sliders & dials",
-      "vi": "Thanh trượt & núm"
+      "vi": "Thanh trượt & núm",
+      "ja": "スライダーとダイヤル",
+      "ko": "슬라이더와 다이얼",
+      "zh-Hans": "滑块与旋钮",
+      "zh-Hant": "滑桿與旋鈕"
     },
     "adjust": {
       "part": "access",
       "en": "Quick settings",
-      "vi": "Cài đặt nhanh"
+      "vi": "Cài đặt nhanh",
+      "ja": "クイック設定",
+      "ko": "빠른 설정",
+      "zh-Hans": "快捷设置",
+      "zh-Hant": "快速設定"
     },
     "instrument": {
       "part": "access",
       "en": "Music tools",
-      "vi": "Tạo nhạc"
+      "vi": "Tạo nhạc",
+      "ja": "音楽ツール",
+      "ko": "음악 도구",
+      "zh-Hans": "音乐工具",
+      "zh-Hant": "音樂工具"
     },
     "drawing": {
       "part": "access",
       "en": "Drawing",
-      "vi": "Vẽ"
+      "vi": "Vẽ",
+      "ja": "お絵描き",
+      "ko": "그리기",
+      "zh-Hans": "绘图",
+      "zh-Hant": "繪圖"
     },
     "color": {
       "part": "access",
       "en": "Contrast",
-      "vi": "Độ tương phản"
+      "vi": "Độ tương phản",
+      "ja": "コントラスト",
+      "ko": "대비",
+      "zh-Hans": "对比度",
+      "zh-Hant": "對比度"
     },
     "time-zone": {
       "part": "access",
       "en": "Time zones",
-      "vi": "Múi giờ"
+      "vi": "Múi giờ",
+      "ja": "タイムゾーン",
+      "ko": "시간대",
+      "zh-Hans": "时区",
+      "zh-Hant": "時區"
     },
     "trim": {
       "part": "access",
       "en": "Trim video",
-      "vi": "Cắt video"
+      "vi": "Cắt video",
+      "ja": "動画のトリミング",
+      "ko": "동영상 자르기",
+      "zh-Hans": "裁剪视频",
+      "zh-Hant": "裁剪影片"
     },
     "sheet": {
       "part": "access",
       "en": "Bottom sheet",
-      "vi": "Bảng trượt"
+      "vi": "Bảng trượt",
+      "ja": "ボトムシート",
+      "ko": "하단 시트",
+      "zh-Hans": "底部面板",
+      "zh-Hant": "底部面板"
     },
     "tabs": {
       "part": "menu",
       "en": "Tabs",
-      "vi": "Thẻ điều hướng"
+      "vi": "Thẻ điều hướng",
+      "ja": "タブ",
+      "ko": "탭",
+      "zh-Hans": "标签页",
+      "zh-Hant": "分頁"
     },
     "bottom": {
       "part": "menu",
       "en": "Bottom navigation",
-      "vi": "Thanh dưới"
+      "vi": "Thanh dưới",
+      "ja": "下部ナビ",
+      "ko": "하단 탐색",
+      "zh-Hans": "底部导航",
+      "zh-Hant": "底部導覽"
     },
     "sidebar": {
       "part": "menu",
       "en": "Sidebar",
-      "vi": "Menu bên"
+      "vi": "Menu bên",
+      "ja": "サイドバー",
+      "ko": "사이드바",
+      "zh-Hans": "侧边栏",
+      "zh-Hant": "側邊欄"
     },
     "actions": {
       "part": "menu",
       "en": "Quick actions",
-      "vi": "Thao tác nhanh"
+      "vi": "Thao tác nhanh",
+      "ja": "クイック操作",
+      "ko": "빠른 작업",
+      "zh-Hans": "快捷操作",
+      "zh-Hant": "快速操作"
     },
     "command": {
       "part": "menu",
       "en": "Command palette",
-      "vi": "Bảng lệnh"
+      "vi": "Bảng lệnh",
+      "ja": "コマンドパレット",
+      "ko": "명령 팔레트",
+      "zh-Hans": "命令面板",
+      "zh-Hant": "命令選單"
     },
     "path": {
       "part": "menu",
       "en": "Breadcrumbs",
-      "vi": "Đường dẫn"
+      "vi": "Đường dẫn",
+      "ja": "パンくず",
+      "ko": "탐색 경로",
+      "zh-Hans": "面包屑导航",
+      "zh-Hant": "麵包屑導覽"
     },
     "tree": {
       "part": "menu",
       "en": "File tree",
-      "vi": "Cây thư mục"
+      "vi": "Cây thư mục",
+      "ja": "ファイルツリー",
+      "ko": "파일 트리",
+      "zh-Hans": "文件树",
+      "zh-Hant": "檔案樹"
     },
     "mega": {
       "part": "menu",
       "en": "Mega menu",
-      "vi": "Menu mở rộng"
+      "vi": "Menu mở rộng",
+      "ja": "メガメニュー",
+      "ko": "메가 메뉴",
+      "zh-Hans": "大型菜单",
+      "zh-Hant": "大型選單"
     },
     "steps": {
       "part": "menu",
       "en": "Step tracker",
-      "vi": "Các bước"
+      "vi": "Các bước",
+      "ja": "ステップ表示",
+      "ko": "단계 표시",
+      "zh-Hans": "步骤指示",
+      "zh-Hant": "步驟指示"
     },
     "tools": {
       "part": "menu",
       "en": "Tool rail",
-      "vi": "Thanh công cụ"
+      "vi": "Thanh công cụ",
+      "ja": "ツールバー",
+      "ko": "도구 모음",
+      "zh-Hans": "工具栏",
+      "zh-Hant": "工具列"
     },
     "links": {
       "part": "footer",
       "en": "Link groups",
-      "vi": "Nhóm liên kết"
+      "vi": "Nhóm liên kết",
+      "ja": "リンク集",
+      "ko": "링크 모음",
+      "zh-Hans": "链接组",
+      "zh-Hant": "連結群組"
     },
     "contact": {
       "part": "footer",
       "en": "Contact",
-      "vi": "Liên hệ"
+      "vi": "Liên hệ",
+      "ja": "お問い合わせ",
+      "ko": "문의",
+      "zh-Hans": "联系",
+      "zh-Hant": "聯絡"
     },
     "newsletter": {
       "part": "footer",
       "en": "Newsletter",
-      "vi": "Đăng ký nhận tin"
+      "vi": "Đăng ký nhận tin",
+      "ja": "ニュースレター",
+      "ko": "뉴스레터",
+      "zh-Hans": "订阅通讯",
+      "zh-Hant": "電子報"
     },
     "locale": {
       "part": "footer",
       "en": "Language",
-      "vi": "Ngôn ngữ"
+      "vi": "Ngôn ngữ",
+      "ja": "言語",
+      "ko": "언어",
+      "zh-Hans": "语言",
+      "zh-Hant": "語言"
     },
     "chat": {
       "part": "footer",
       "en": "Chat input",
-      "vi": "Nhập tin nhắn"
+      "vi": "Nhập tin nhắn",
+      "ja": "チャット入力",
+      "ko": "채팅 입력",
+      "zh-Hans": "聊天输入",
+      "zh-Hant": "聊天輸入"
     },
     "black-hole": {
       "part": "background",
       "en": "Black hole",
-      "vi": "Lỗ đen"
+      "vi": "Lỗ đen",
+      "ja": "ブラックホール",
+      "ko": "블랙홀",
+      "zh-Hans": "黑洞",
+      "zh-Hant": "黑洞"
     },
     "space": {
       "part": "background",
       "en": "Space scenes",
-      "vi": "Cảnh vũ trụ"
+      "vi": "Cảnh vũ trụ",
+      "ja": "宇宙の風景",
+      "ko": "우주 풍경",
+      "zh-Hans": "宇宙场景",
+      "zh-Hant": "宇宙場景"
     },
     "aurora": {
       "part": "background",
       "en": "Aurora",
-      "vi": "Cực quang"
+      "vi": "Cực quang",
+      "ja": "オーロラ",
+      "ko": "오로라",
+      "zh-Hans": "极光",
+      "zh-Hant": "極光"
     },
     "optics": {
       "part": "background",
       "en": "Light paths",
-      "vi": "Đường sáng"
+      "vi": "Đường sáng",
+      "ja": "光の軌跡",
+      "ko": "빛의 궤적",
+      "zh-Hans": "光轨",
+      "zh-Hant": "光軌"
     },
     "fabric": {
       "part": "background",
       "en": "Fabric",
-      "vi": "Vải"
+      "vi": "Vải",
+      "ja": "布",
+      "ko": "직물",
+      "zh-Hans": "织物",
+      "zh-Hant": "織物"
     },
     "metal": {
       "part": "background",
       "en": "Metal",
-      "vi": "Kim loại"
+      "vi": "Kim loại",
+      "ja": "金属",
+      "ko": "금속",
+      "zh-Hans": "金属",
+      "zh-Hant": "金屬"
     },
     "snow": {
       "part": "background",
       "en": "Snowfall",
-      "vi": "Tuyết rơi"
+      "vi": "Tuyết rơi",
+      "ja": "降雪",
+      "ko": "눈 내림",
+      "zh-Hans": "飘雪",
+      "zh-Hant": "飄雪"
     },
     "progress": {
       "part": "loading",
       "en": "Progress",
-      "vi": "Tiến độ"
+      "vi": "Tiến độ",
+      "ja": "進捗",
+      "ko": "진행률",
+      "zh-Hans": "进度",
+      "zh-Hant": "進度"
     },
     "waiting": {
       "part": "loading",
       "en": "Waiting",
-      "vi": "Chờ tải"
+      "vi": "Chờ tải",
+      "ja": "待機",
+      "ko": "대기",
+      "zh-Hans": "等待",
+      "zh-Hant": "等待"
     },
     "return-home": {
       "part": "not-found",
       "en": "Home link",
-      "vi": "Về trang chủ"
+      "vi": "Về trang chủ",
+      "ja": "ホームリンク",
+      "ko": "홈 링크",
+      "zh-Hans": "首页链接",
+      "zh-Hant": "首頁連結"
     },
     "site-search": {
       "part": "not-found",
       "en": "Site search",
-      "vi": "Tìm trang"
+      "vi": "Tìm trang",
+      "ja": "サイト内検索",
+      "ko": "사이트 검색",
+      "zh-Hans": "站内搜索",
+      "zh-Hant": "站內搜尋"
     },
     "spinner": {
       "part": "loading",
       "en": "Spinner",
-      "vi": "Vòng xoay"
+      "vi": "Vòng xoay",
+      "ja": "スピナー",
+      "ko": "스피너",
+      "zh-Hans": "旋转加载",
+      "zh-Hant": "旋轉載入"
     },
     "linear": {
       "part": "loading",
       "en": "Linear",
-      "vi": "Thanh ngang"
+      "vi": "Thanh ngang",
+      "ja": "バー",
+      "ko": "선형",
+      "zh-Hans": "线性",
+      "zh-Hant": "線性"
     }
   },
   "colors": {
     "red": {
       "en": "Red",
       "vi": "Đỏ",
-      "hex": "#e3413c"
+      "hex": "#e3413c",
+      "ja": "赤",
+      "ko": "빨강",
+      "zh-Hans": "红色",
+      "zh-Hant": "紅色"
     },
     "orange": {
       "en": "Orange",
       "vi": "Cam",
-      "hex": "#ff873e"
+      "hex": "#ff873e",
+      "ja": "オレンジ",
+      "ko": "주황",
+      "zh-Hans": "橙色",
+      "zh-Hant": "橘色"
     },
     "yellow": {
       "en": "Yellow",
       "vi": "Vàng",
-      "hex": "#ffda55"
+      "hex": "#ffda55",
+      "ja": "黄色",
+      "ko": "노랑",
+      "zh-Hans": "黄色",
+      "zh-Hant": "黃色"
     },
     "green": {
       "en": "Green",
       "vi": "Xanh lá",
-      "hex": "#80c747"
+      "hex": "#80c747",
+      "ja": "緑",
+      "ko": "초록",
+      "zh-Hans": "绿色",
+      "zh-Hant": "綠色"
     },
     "teal": {
       "en": "Teal",
       "vi": "Xanh ngọc",
-      "hex": "#39d7c8"
+      "hex": "#39d7c8",
+      "ja": "青緑",
+      "ko": "청록",
+      "zh-Hans": "青色",
+      "zh-Hant": "青色"
     },
     "blue": {
       "en": "Blue",
       "vi": "Xanh dương",
-      "hex": "#4a86ed"
+      "hex": "#4a86ed",
+      "ja": "青",
+      "ko": "파랑",
+      "zh-Hans": "蓝色",
+      "zh-Hant": "藍色"
     },
     "purple": {
       "en": "Purple",
       "vi": "Tím",
-      "hex": "#ab76ef"
+      "hex": "#ab76ef",
+      "ja": "紫",
+      "ko": "보라",
+      "zh-Hans": "紫色",
+      "zh-Hant": "紫色"
     },
     "pink": {
       "en": "Pink",
       "vi": "Hồng",
-      "hex": "#ff8bbb"
+      "hex": "#ff8bbb",
+      "ja": "ピンク",
+      "ko": "분홍",
+      "zh-Hans": "粉色",
+      "zh-Hant": "粉紅"
     },
     "brown": {
       "en": "Brown",
       "vi": "Nâu",
-      "hex": "#9c674e"
+      "hex": "#9c674e",
+      "ja": "茶色",
+      "ko": "갈색",
+      "zh-Hans": "棕色",
+      "zh-Hant": "棕色"
     },
     "cream": {
       "en": "Cream",
       "vi": "Kem",
-      "hex": "#f0dfbc"
+      "hex": "#f0dfbc",
+      "ja": "クリーム",
+      "ko": "크림",
+      "zh-Hans": "米色",
+      "zh-Hant": "米色"
     },
     "white": {
       "en": "White",
       "vi": "Trắng",
-      "hex": "#fbfbff"
+      "hex": "#fbfbff",
+      "ja": "白",
+      "ko": "흰색",
+      "zh-Hans": "白色",
+      "zh-Hant": "白色"
     },
     "gray": {
       "en": "Gray",
       "vi": "Xám",
-      "hex": "#989ba6"
+      "hex": "#989ba6",
+      "ja": "グレー",
+      "ko": "회색",
+      "zh-Hans": "灰色",
+      "zh-Hant": "灰色"
     },
     "black": {
       "en": "Black",
       "vi": "Đen",
-      "hex": "#1b1b20"
+      "hex": "#1b1b20",
+      "ja": "黒",
+      "ko": "검정",
+      "zh-Hans": "黑色",
+      "zh-Hant": "黑色"
     }
   }
 }

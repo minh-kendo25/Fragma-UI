@@ -1,3 +1,4 @@
+import { translator, siteLanguage } from "./siteText"
 import { demoLabels, type DemoLocale } from "./demoLanguages"
 import { liftDemo } from "./demoMotion"
 import {
@@ -19,7 +20,7 @@ class PreviewBoundary extends Component<{ children: ReactNode }> {
   render() {
     return this.state.failed ? (
       <button onClick={() => location.reload()}>
-        {document.documentElement.lang === "vi" ? "Tải lại trang" : "Reload page"}
+        {translator(siteLanguage(document.documentElement.lang))("Reload page")}
       </button>
     ) : (
       this.props.children
@@ -95,7 +96,10 @@ export function Stage({
   }, [event])
   const props =
     piece.id === "SearchHeader" || piece.features.includes("site-search")
-      ? { onSearch: (q: string) => report("Search · " + q) }
+      ? {
+          onSearch: (q: string) =>
+            report(translator(siteLanguage(document.documentElement.lang))("Search") + " · " + q),
+        }
       : {}
   return (
     <div

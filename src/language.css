@@ -1,0 +1,241 @@
+.bar .locale {
+  position: relative;
+}
+.bar .localeTrigger {
+  min-height: 40px;
+  min-width: 36px;
+  color: var(--secondary);
+}
+.bar .localeTrigger:hover,
+.bar .localeTrigger[aria-expanded="true"] {
+  color: var(--accent);
+}
+.localeMenu {
+  position: absolute;
+  z-index: 100;
+  top: calc(100% + 8px);
+  right: -12px;
+  width: 208px;
+  max-height: calc(100dvh - 84px);
+  overflow: auto;
+  padding: 6px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow:
+    0 16px 60px #0003,
+    0 3px 8px #0001;
+  color: var(--text);
+}
+.bar .localeMenu button {
+  display: grid;
+  grid-template-columns: 30px 1fr 20px;
+  width: 100%;
+  padding: 0 10px;
+  min-height: 44px;
+  border-radius: 12px;
+  text-align: left;
+  font: 550 14px/1.5 var(--ui);
+}
+.bar .localeMenu small {
+  font: 500 12px var(--mono);
+  color: var(--muted);
+}
+.bar .localeMenu button:is(:hover, :focus-visible) {
+  background: var(--hover);
+  outline-offset: -2px;
+}
+.bar .localeMenu button[aria-checked="true"] {
+  background: color-mix(in srgb, var(--accent) 11%, transparent);
+  color: var(--accent);
+}
+.bar .localeMenu svg {
+  display: block;
+  width: 17px;
+  height: 17px;
+}
+.localeFlight {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: 10000;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  perspective: 800px;
+  isolation: isolate;
+  color: #caff78;
+}
+.localeFlight::before,
+.localeRays,
+.localeOrbit,
+.localeWord {
+  grid-area: 1/1;
+}
+.localeFlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, #394c25 0%, #172011 32%, #0c0c0e 68%);
+  animation: localeVeil 920ms both;
+}
+.localeRays {
+  position: absolute;
+  inset: -8%;
+  background: repeating-conic-gradient(
+    from 11deg,
+    #e4ffc7a6 0 0.11deg,
+    transparent 0.15deg 7deg,
+    #bafb6655 7.1deg 7.4deg,
+    transparent 7.5deg 17deg
+  );
+  mask-image: radial-gradient(ellipse, transparent 24%, black 54%, transparent 71%);
+  animation: localeRush 490ms 330ms ease-in both;
+}
+.localeOrbit {
+  width: 72vmin;
+  aspect-ratio: 1;
+  border: 2px solid #dcffae;
+  border-radius: 50%;
+  box-shadow:
+    0 0 40px #bafb6650,
+    inset 0 0 40px #bafb6644,
+    0 0 0 20px #bafb6614;
+  animation: localeRing 670ms 80ms cubic-bezier(0.16, 0.68, 0.52, 1) both;
+}
+.localeWord {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  font: 950 min(23vw, 32vh)/1.2 var(--ui);
+  transform-style: preserve-3d;
+  animation: localeZoom 410ms 440ms cubic-bezier(0.55, 0, 0.88, 0.49) both;
+}
+.localeWord[data-long="true"] {
+  font-size: min(18vw, 30vh);
+}
+.localeWord[data-latin="true"] {
+  font-size: min(29vw, 40vh);
+  letter-spacing: -0.075em;
+  padding-right: 0.075em;
+  font-style: italic;
+}
+.localeWord span {
+  display: inline-block;
+  text-shadow:
+    0 0.025em 0 #709b39,
+    0 0.06em 0.18em #bbff672b;
+  animation: localeJump 370ms calc(30ms + var(--i) * 32ms) cubic-bezier(0.2, 0.7, 0.24, 1) both;
+}
+@keyframes localeVeil {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  23%,
+  66% {
+    opacity: 1;
+  }
+}
+@keyframes localeJump {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 55vh, -320px) rotateX(-68deg) rotate(-9deg);
+  }
+  48% {
+    opacity: 1;
+    transform: translate3d(0, -0.09em, 30px) rotateX(12deg) rotate(2deg);
+  }
+  75% {
+    transform: translate3d(0, 0.022em, 0) rotateX(-3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes localeRing {
+  0% {
+    opacity: 0;
+    transform: scale(0.15);
+  }
+  30% {
+    opacity: 0.52;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+}
+@keyframes localeRush {
+  0% {
+    opacity: 0;
+    transform: scale(0.45);
+  }
+  56% {
+    opacity: 0.56;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+@keyframes localeZoom {
+  0% {
+    transform: translateZ(0);
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateZ(752px);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .localeFlight {
+    display: none;
+  }
+}
+
+/* Leave enough space for full-width glyphs, especially in the phone filter grid. */
+html:is(:lang(ja), :lang(ko), :lang(zh)) .intro h1 {
+  font-family: var(--ui);
+  font-weight: 800;
+  font-size: clamp(32px, min(10.6vw, 6.5vh), 60px);
+  line-height: 1.23;
+  letter-spacing: -0.035em;
+}
+html:is(:lang(ja), :lang(ko), :lang(zh)) .readingPage p {
+  line-height: 1.85;
+}
+html:is(:lang(ja), :lang(ko), :lang(zh)) .platform select {
+  min-width: 0;
+}
+@media (max-width: 640px) {
+  html:is(:lang(ja), :lang(ko), :lang(zh)) .app :is(.partFilters, .themeFilters) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  html:is(:lang(ja), :lang(ko), :lang(zh))
+    .app
+    :is(.partFilters, .themeFilters)
+    button:not(:first-child) {
+    white-space: normal;
+    line-height: 1.25;
+    min-height: 42px;
+    height: auto;
+    padding: 5px 2px;
+  }
+  html:is(:lang(ja), :lang(ko), :lang(zh)) .platform {
+    padding-inline: 6px;
+  }
+}
+@media (max-width: 390px) {
+  html:is(:lang(ja), :lang(ko), :lang(zh)) .platform svg {
+    display: none;
+  }
+  html:is(:lang(ja), :lang(ko), :lang(zh)) .platform select {
+    font-size: 12px;
+  }
+}

@@ -1,3 +1,4 @@
+import {chooseSiteLanguage} from "./visit"
 import { test, expect } from "@playwright/test"
 import { readFileSync, existsSync } from "node:fs"
 import { pathToFileURL } from "node:url"
@@ -21,7 +22,7 @@ test("Footer links work after filtering and on saved items", async ({ page }) =>
   await expect(foot).toBeVisible()
   await foot.getByText("Privacy policy").click()
   await expect(page.locator(".readingPage h1")).toHaveText("Privacy policy")
-  await page.locator(".locale").click()
+  await chooseSiteLanguage(page,"vi")
   await expect(page.locator(".readingPage h1")).toHaveText("Chính sách bảo mật")
   for (const width of [320, 390, 768, 1320]) {
     await page.setViewportSize({ width, height: 750 })

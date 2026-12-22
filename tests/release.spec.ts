@@ -1,3 +1,4 @@
+import {chooseSiteLanguage} from "./visit"
 import { headlineDemos } from "../src/demoLanguages"
 import catalog from "../src/registry.json" with { type: "json" }
 import { test, expect } from "@playwright/test"
@@ -32,7 +33,7 @@ test("All mixes themes on reload and restores the same order after filtering", a
   expect(mixed.slice(0, 3).some((id) => christmas.includes(id))).toBe(false)
   await themes.getByText("Christmas", { exact: true }).click()
   await themes.getByText("All", { exact: true }).click()
-  await page.locator(".locale").click()
+  await chooseSiteLanguage(page,"vi")
   expect(await order()).toEqual(mixed)
 })
 

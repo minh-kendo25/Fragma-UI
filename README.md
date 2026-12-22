@@ -18,7 +18,7 @@
 
 ![Version 1.0.0, React 19, TypeScript, MIT](docs/badges.svg)
 
-243 interactive interface examples for React and TypeScript. Preview headers, docks, forms, [loading states](https://fragmaui.io.vn/?part=loading), [404 pages](https://fragmaui.io.vn/?part=not-found) and animated scenes at different screen sizes. Tune the motion, copy the code or generate a prompt for another framework. The gallery speaks English and Vietnamese.
+243 interactive interface examples for React and TypeScript. Preview headers, docks, forms, [loading states](https://fragmaui.io.vn/?part=loading), [404 pages](https://fragmaui.io.vn/?part=not-found) and animated scenes at different screen sizes. Tune the motion, copy the code or generate a prompt for another framework. The gallery supports English, Vietnamese, Japanese, Korean, Simplified Chinese and Traditional Chinese.
 
 **[Open Fragma UI](https://fragmaui.io.vn/)** · Built by [Pham Hoang Bao Minh](https://github.com/minh-kendo25) at [The Ocean Dev](https://theoceandev.com/).
 
@@ -79,6 +79,8 @@ npx --no-install fragma-ui add spring-menu
 ```
 
 ## Vietnamese, Japanese, Korean and Chinese text
+
+Choose **Site language** in the header to change the gallery, filters, guides and component instructions. Your browser remembers the choice. The transition skips motion when reduced motion is enabled. AI prompts start in your site language and have their own language selector. Component names and code identifiers stay unchanged.
 
 60 featured demos switch between six languages every three seconds. Rotation pauses while the tab is hidden or a preview dialog is open. Typing in a demo holds its language. Search for [`bigtype`](https://fragmaui.io.vn/?q=bigtype) to browse the 38 demos with large, localized headlines, including Ripple Type, Neon Trace and Echo Hero. Use the language badge on a card or **Demo language** in its preview to change just that component. Your choice stays with the card while you browse. Choose **Auto · 3 seconds** on its badge to resume. React copies and downloads include only the selected labels. CLI templates keep English defaults.
 

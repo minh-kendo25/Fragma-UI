@@ -1,3 +1,4 @@
+import {chooseSiteLanguage} from "./visit"
 import { visitPreviews } from "./visit"
 import { test, expect } from "@playwright/test"
 import { readFileSync } from "node:fs"
@@ -31,7 +32,7 @@ test("all functions have alternatives and chips represent preview colors indepen
       await page.locator("article").evaluateAll((nodes) => nodes.map((n) => n.dataset.piece)),
     ).toEqual(pieces.filter((p) => p.palette[key]).map((p) => p.id))
   }
-  await page.locator(".locale").click()
+  await chooseSiteLanguage(page,"vi")
   await expect(colors.getByRole("button", { name: "Đen" })).toHaveAttribute("aria-pressed", "true")
   await page.locator(".search input").fill("butom")
   await page.getByText("Xem cả 24 nút").click()

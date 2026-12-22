@@ -1,3 +1,4 @@
+import {chooseSiteLanguage} from "./visit"
 import { test, expect, type Page } from "@playwright/test"
 import { readFileSync } from "node:fs"
 
@@ -35,7 +36,7 @@ test("part-specific functions combine with themes, language and component type",
   expect(await ids()).toEqual(["FusionOtp"])
   await page.locator(".themeFilters").getByText("All", { exact: true }).click()
   expect(await ids()).toEqual(["FusionOtp", "RunwayOtp", "AsterOtp", "BloomOtp", "CipherOtp"])
-  await page.locator(".locale").click()
+  await chooseSiteLanguage(page,"vi")
   await expect(feature("Mã OTP")).toHaveAttribute("aria-pressed", "true")
   await feature("Thêm").click()
   await feature("Hộp thư").click()
@@ -87,7 +88,7 @@ test("functions wrap on phones, retain selected labels and respect reduced motio
   await page.emulateMedia({ reducedMotion: "reduce" })
   await page.goto("/")
   const { part, feature, actions } = filters(page)
-  await page.locator(".locale").click()
+  await chooseSiteLanguage(page,"vi")
   for (const p of ["Nội dung", "Tiện ích", "Đầu trang", "Thanh menu", "Chân trang", "Hình nền"]) {
     await part(p)
     if (await feature("Thêm").count()) await feature("Thêm").click()

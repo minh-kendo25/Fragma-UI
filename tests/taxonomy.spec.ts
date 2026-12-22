@@ -1,3 +1,4 @@
+import {chooseSiteLanguage} from "./visit"
 import catalog from "../src/registry.json" with { type: "json" }
 import { expect, test } from "@playwright/test"
 
@@ -29,7 +30,7 @@ test("part, type, theme and language remain independent", async ({ page }) => {
     "Lucent Header",
     "Glacier Header",
   ])
-  await page.locator(".locale").click()
+  await chooseSiteLanguage(page,"vi")
   await expect(themes.getByText("Kính")).toHaveAttribute("aria-pressed", "true")
   await part.getByText("Chân trang").click()
   await expect(cards).toHaveCount(1)
@@ -46,7 +47,7 @@ test("part, type, theme and language remain independent", async ({ page }) => {
 test("headings, captions and filter labels fit in both languages", async ({ page }) => {
   await page.goto("/")
   for (const lang of ["en", "vi"]) {
-    if (lang === "vi") await page.locator(".locale").click()
+    if (lang === "vi") await chooseSiteLanguage(page,"vi")
     await page.evaluate(() => document.fonts.ready)
     for (const width of [320, 360, 375, 414, 600, 768, 1024, 1101, 1280, 1536]) {
       await page.setViewportSize({ width, height: 760 })

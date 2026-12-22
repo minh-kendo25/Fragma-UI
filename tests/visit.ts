@@ -48,3 +48,17 @@ export async function visitPreviews(page: Page, first?: string, last?: string) {
 export async function englishDemo(page: Page, id: string) {
   await page.locator('[data-piece="' + id + '"] .demoBadge select').selectOption("en")
 }
+
+export async function chooseSiteLanguage(page: Page, lang: string, touch = false) {
+  const trigger = page.locator(".localeTrigger")
+  const option = page.locator('[data-site-lang="' + lang + '"]')
+  if (touch) {
+    await trigger.tap()
+    await option.tap()
+  } else {
+    await trigger.click()
+    await option.click()
+  }
+  await expect(page.locator("html")).toHaveAttribute("lang", lang)
+  await expect(page.locator(".localeFlight")).toHaveCount(0)
+}

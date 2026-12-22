@@ -1,3 +1,4 @@
+import { translator, type Language } from "./siteText"
 import { Languages } from "lucide-react"
 import { demoLanguages, type DemoLocale } from "./demoLanguages"
 
@@ -6,20 +7,21 @@ const codes = { en: "EN", vi: "VI", ja: "JA", ko: "KO", "zh-Hans": "简", "zh-Ha
 export function DemoPicker({
   value,
   change,
-  vi,
+  lang,
   card,
   automatic,
   resume,
 }: {
   value: DemoLocale
   change: (next: DemoLocale) => void
-  vi: boolean
+  lang: Language
   card?: string
   automatic?: boolean
   resume?: () => void
 }) {
-  const label = vi ? "Ngôn ngữ mẫu" : "Demo language"
-  const autoLabel = vi ? "Tự đổi · 3 giây" : "Auto · 3 seconds"
+  const t = translator(lang)
+  const label = t("Demo language")
+  const autoLabel = t("Auto · 3 seconds")
   return (
     <label
       className={card ? "demoBadge" : "demoPicker"}

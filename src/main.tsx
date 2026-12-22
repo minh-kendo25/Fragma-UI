@@ -1,3 +1,5 @@
+import { translator, type Language, siteLanguage } from "./siteText"
+import { LanguageSwitch } from "./LanguageSwitch"
 import { DemoPicker } from "./DemoPicker"
 import { headlineDemos, type DemoSelection } from "./demoLanguages"
 import { chooseDemo, initialDemos, useDemo, useDemoRotation } from "./demoRotation"
@@ -14,7 +16,6 @@ import {
   Search,
   X,
   CodeXml,
-  Languages,
   Expand,
   ArrowLeft,
   MonitorSmartphone,
@@ -92,7 +93,6 @@ function useStored<T>(key: string, initial: T) {
   return [value, set] as const
 }
 
-type Language = "en" | "vi"
 const icons = {
   header: PanelTop,
   content: PanelsTopLeft,
@@ -119,8 +119,21 @@ const colorIds = Object.keys(colors) as Color[]
 const themeIds = Object.keys(themes) as Theme[]
 const featureIds = Object.keys(features) as Feature[]
 const kindIds = Object.keys(kinds) as Kind[]
+const terms = ({ en, vi, ja, ko, "zh-Hans": cn, "zh-Hant": tw }: Record<Language, string>) => [
+  en,
+  vi,
+  ja,
+  ko,
+  cn,
+  tw,
+]
 const normalize = (s: string) =>
-  s.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replaceAll("đ", "d")
+  s
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/(\p{Script=Latin})\p{M}+/gu, "$1")
+    .normalize("NFC")
+    .replaceAll("đ", "d")
 const keywords = new Map(
   pieces.map((p) => [
     p.id,
@@ -132,11 +145,12 @@ const keywords = new Map(
         p.behavior,
         p.vi,
         ...p.devices,
-        parts[p.part].en,
-        parts[p.part].vi,
-        p.kind === "account" ? "account tài khoản" : kinds[p.kind].en + " " + kinds[p.kind].vi,
-        ...p.features.flatMap((id) => [features[id].en, features[id].vi]),
-        ...p.themes.flatMap((t) => [themes[t].en, themes[t].vi]),
+        ...terms(parts[p.part]),
+        ...(p.kind === "account"
+          ? ["account tài khoản", ...terms(kinds[p.kind]).slice(2)]
+          : terms(kinds[p.kind])),
+        ...p.features.flatMap((id) => terms(features[id])),
+        ...p.themes.flatMap((t) => terms(themes[t])),
         p.edition === 16 ? "snow tuyết snowfall rc16" : "",
         p.themes.includes("christmas") ? "noel xmas holiday mùa đông" : "",
         p.edition === 14 ? "spectrum rc14" : "",
@@ -150,7 +164,9 @@ const keywords = new Map(
               ? "rc6"
               : "",
         p.part === "loading" ? "loader preloader loading screen màn hình chờ" : "",
-        p.part === "not-found" ? "404 not found not-found notfound page error lỗi không tìm thấy trang" : "",
+        p.part === "not-found"
+          ? "404 not found not-found notfound page error lỗi không tìm thấy trang"
+          : "",
         p.part === "menu" ? "navigation điều hướng" : "",
         p.kind === "button"
           ? "button butom nút bấm"
@@ -184,7 +200,7 @@ function Inspector({
   const [loaded, setLoaded] = useState<LoadedPiece>()
   const [failed, fail] = useState(false)
   const [attempt, retry] = useState(0)
-  const vi = props.lang === "vi"
+  const t = translator(props.lang)
   const pending = useRef<HTMLDialogElement>(null)
   useEffect(() => {
     let active = true
@@ -224,15 +240,7 @@ function Inspector({
   }
   return (
     <dialog ref={pending} className="pending" onCancel={props.close} aria-label={piece.name}>
-      <span role="status">
-        {failed
-          ? vi
-            ? "Không tải được mã nguồn"
-            : "Could not load source"
-          : vi
-            ? "Đang tải…"
-            : "Loading…"}
-      </span>
+      <span role="status">{failed ? t("Could not load source") : t("Loading…")}</span>
       {failed && (
         <button
           onClick={() => {
@@ -240,10 +248,10 @@ function Inspector({
             retry(attempt + 1)
           }}
         >
-          {vi ? "Thử lại" : "Retry"}
+          {t("Retry")}
         </button>
       )}
-      <button aria-label={vi ? "Đóng" : "Close"} onClick={props.close}>
+      <button aria-label={t("Close")} onClick={props.close}>
         <X />
       </button>
     </dialog>
@@ -280,13 +288,13 @@ function GalleryStage(props: Parameters<typeof Stage>[0]) {
   return <Stage {...props} demoLang={demo?.lang} autoLanguage={demo?.auto} />
 }
 
-function LanguageBadge({ piece, vi }: { piece: Piece; vi: boolean }) {
+function LanguageBadge({ piece, lang }: { piece: Piece; lang: Language }) {
   const demo = useDemo(piece.id)
   if (!demo) return null
   return (
     <DemoPicker
       card={piece.name}
-      vi={vi}
+      lang={lang}
       value={demo.lang}
       automatic={demo.auto}
       resume={() => chooseDemo(piece.id, "auto")}
@@ -297,7 +305,8 @@ function LanguageBadge({ piece, vi }: { piece: Piece; vi: boolean }) {
 
 function App() {
   const [discovery] = useState(() => mixGallery(initialDemos))
-  const [lang, localize] = useStored<Language>("fragma.lang", "en")
+  const [stored, localize] = useStored<Language>("fragma.lang", "en")
+  const lang = siteLanguage(stored)
   const [light, theme] = useStored("fragma.light", false)
   const [saved, save] = useStored<string[]>("fragma.saved", [])
   const [info, setInfo] = useState(() => infoName(route()))
@@ -378,7 +387,7 @@ function App() {
     select(null)
   }
   const field = useRef<HTMLInputElement>(null)
-  const vi = lang === "vi"
+  const t = translator(lang)
   useEffect(() => {
     document.documentElement.lang = lang
   }, [lang])
@@ -442,7 +451,16 @@ function App() {
     search("")
   }
   const normalized = normalize(query.trim())
-  const buttonQuery = ["button", "buttons", "butom", "nut bam"].includes(normalized)
+  const buttonQuery = [
+    "button",
+    "buttons",
+    "butom",
+    "nut bam",
+    "ボタン",
+    "버튼",
+    "按钮",
+    "按鈕",
+  ].includes(normalized)
   const words = normalized.split(/\s+/)
   const active = !!(part || style || color || device || technology || query)
   const collection = active || onlySaved ? pieces : discovery
@@ -488,7 +506,7 @@ function App() {
       location.href = savedOnly ? (offline ? "#saved" : "/?saved=1") : home
     } else browse(savedOnly)
   }
-  const savedLabel = vi ? "Đã lưu" : "Saved"
+  const savedLabel = t("Saved")
   return (
     <div className={"app" + (light ? " light" : "")}>
       <style>{fontRules(".demo")}</style>
@@ -501,7 +519,7 @@ function App() {
           <nav>
             <button aria-pressed={!direct && !info && !onlySaved} onClick={() => goHome(false)}>
               <LayoutGrid />
-              {vi ? "Khám phá" : "Explore"}
+              {t("Explore")}
             </button>
             <button aria-pressed={onlySaved} onClick={() => goHome(!onlySaved)}>
               <Bookmark />
@@ -509,18 +527,11 @@ function App() {
               {saved.length > 0 && <small>{saved.length}</small>}
             </button>
           </nav>
-          <ProjectLinks vi={vi} />
-          <button
-            className="locale"
-            aria-label={vi ? "English" : "Tiếng Việt"}
-            onClick={() => localize(vi ? "en" : "vi")}
-          >
-            <Languages />
-            {vi ? "VI" : "EN"}
-          </button>
+          <ProjectLinks lang={lang} />
+          <LanguageSwitch lang={lang} change={localize} />
           <button
             className="icon theme"
-            aria-label={light ? "Dark mode" : "Light mode"}
+            aria-label={t(light ? "Dark mode" : "Light mode")}
             onClick={() => theme(!light)}
           >
             {light ? <Moon /> : <Sun />}
@@ -528,11 +539,11 @@ function App() {
         </div>
       </header>
       {info ? (
-        <InfoPage name={info} vi={vi} />
+        <InfoPage name={info} lang={lang} />
       ) : direct ? (
         <PiecePage
           piece={direct}
-          vi={vi}
+          lang={lang}
           preview={<GalleryStage piece={direct} wide paused={!!detail} />}
           open={(tab) => open({ piece: direct, tab })}
           saved={saved.includes(direct.id)}
@@ -543,22 +554,16 @@ function App() {
           <div className="intro">
             <div>
               <h1>
-                {onlySaved ? savedLabel : vi ? "Thư viện UI" : "Components"}
+                {onlySaved ? savedLabel : t("Components")}
                 <em>.</em>
               </h1>
               <p>
                 {onlySaved ? (
-                  vi ? (
-                    "Các mẫu đã lưu trên trình duyệt này."
-                  ) : (
-                    "Your collection in this browser."
-                  )
+                  t("Your collection in this browser.")
                 ) : (
                   <>
                     <strong>{pieces.length}</strong>{" "}
-                    {vi
-                      ? "mẫu React tương tác, có sẵn mã nguồn và prompt AI."
-                      : "interactive React components with code and AI prompts."}
+                    {t("interactive React components with code and AI prompts.")}
                   </>
                 )}
               </p>
@@ -570,14 +575,14 @@ function App() {
                   type="text"
                   ref={field}
                   value={query}
-                  placeholder={vi ? "Tìm mẫu giao diện…" : "Search components…"}
+                  placeholder={t("Search components…")}
                   onKeyDown={(e) => {
                     if (e.key === "Escape") search("")
                   }}
                   onChange={(e) => search(e.target.value)}
                 />
                 {query ? (
-                  <button aria-label="Clear" onClick={() => search("")}>
+                  <button aria-label={t("Clear")} onClick={() => search("")}>
                     <X />
                   </button>
                 ) : (
@@ -586,34 +591,30 @@ function App() {
               </label>
               <label
                 className="platform technology"
-                title={
-                  vi
-                    ? "Mẫu CSS chỉ dùng CSS cho hiệu ứng, mã xuất vẫn là React"
-                    : "CSS effects use no JS handlers. Exports are React components."
-                }
+                title={t("CSS effects use no JS handlers. Exports are React components.")}
               >
                 <CodeXml />
                 <select
-                  aria-label={vi ? "Công nghệ" : "Technology"}
+                  aria-label={t("Technology")}
                   value={technology}
                   onChange={(e) => setTechnology(e.target.value)}
                 >
-                  <option value="">{vi ? "Công nghệ" : "Technology"}</option>
-                  <option value="rust">Rust ready</option>
+                  <option value="">{t("Technology")}</option>
+                  <option value="rust">{t("Rust ready")}</option>
                   <option value="webgl">WebGL</option>
-                  <option value="css">{vi ? "Hiệu ứng CSS" : "CSS effects"}</option>
+                  <option value="css">{t("CSS effects")}</option>
                 </select>
               </label>
               <label className="platform">
                 <MonitorSmartphone />
                 <select
-                  aria-label="Platform"
+                  aria-label={t("Platform")}
                   value={device}
                   onChange={(e) => platform(e.target.value)}
                 >
-                  <option value="">{vi ? "Mọi nền tảng" : "All platforms"}</option>
-                  <option>Mobile</option>
-                  <option>Desktop</option>
+                  <option value="">{t("All platforms")}</option>
+                  <option value="Mobile">{t("Mobile")}</option>
+                  <option value="Desktop">{t("Desktop")}</option>
                   <option>Web</option>
                 </select>
               </label>
@@ -621,11 +622,11 @@ function App() {
           </div>
           <div className="browsePanel">
             <div className="filterRow">
-              <b id="partLabel">{vi ? "Phần giao diện" : "UI part"}</b>
+              <b id="partLabel">{t("UI part")}</b>
               <div className="filters partFilters" role="group" aria-labelledby="partLabel">
                 <button aria-pressed={!part} onClick={() => choosePart("")}>
                   <LayoutGrid />
-                  {vi ? "Tất cả" : "All"}
+                  {t("All")}
                 </button>
                 {partIds.map((id) => {
                   const Icon = icons[id]
@@ -644,10 +645,10 @@ function App() {
             </div>
             {part && (
               <div className="filterRow featureRow">
-                <b id="featureLabel">{vi ? "Chức năng" : "Function"}</b>
+                <b id="featureLabel">{t("Function")}</b>
                 <div className="filters featureFilters" role="group" aria-labelledby="featureLabel">
                   <button aria-pressed={!feature} onClick={() => setFeature("")}>
-                    {vi ? "Tất cả" : "All"}
+                    {t("All")}
                   </button>
                   {shownFeatures.map((id) => {
                     const count = counts.get(id) ?? 0
@@ -670,7 +671,7 @@ function App() {
                       aria-expanded={expanded}
                       onClick={() => expand(!expanded)}
                     >
-                      {expanded ? (vi ? "Thu gọn" : "Less") : vi ? "Thêm" : "More"}
+                      {expanded ? t("Less") : t("More")}
                       <ChevronDown aria-hidden="true" />
                     </button>
                   )}
@@ -678,10 +679,10 @@ function App() {
               </div>
             )}
             <div className="filterRow">
-              <b id="themeLabel">{vi ? "Chủ đề" : "Theme"}</b>
+              <b id="themeLabel">{t("Theme")}</b>
               <div className="filters themeFilters" role="group" aria-labelledby="themeLabel">
                 <button aria-pressed={!style} onClick={() => setStyle("")}>
-                  {vi ? "Tất cả" : "All"}
+                  {t("All")}
                 </button>
                 {themeIds.map((id) => {
                   const Icon = themeIcons[id]
@@ -700,10 +701,10 @@ function App() {
               </div>
             </div>
             <div className="filterRow paletteRow">
-              <b id="paletteLabel">{vi ? "Màu sắc" : "Color"}</b>
+              <b id="paletteLabel">{t("Color")}</b>
               <div className="paletteFilters" role="group" aria-labelledby="paletteLabel">
                 <button aria-pressed={!color} onClick={() => setColor("")}>
-                  {vi ? "Tất cả" : "All"}
+                  {t("All")}
                 </button>
                 {colorIds.map((id) => (
                   <button
@@ -725,11 +726,11 @@ function App() {
               <div className="filterSummary">
                 {part && (
                   <select
-                    aria-label={vi ? "Loại thành phần" : "Component type"}
+                    aria-label={t("Component type")}
                     value={kind}
                     onChange={(e) => chooseKind(e.target.value as Kind | "")}
                   >
-                    <option value="">{vi ? "Tất cả loại" : "All types"}</option>
+                    <option value="">{t("All types")}</option>
                     {kindIds
                       .filter((k) => kinds[k].part === part)
                       .map((k) => (
@@ -740,16 +741,16 @@ function App() {
                   </select>
                 )}
                 <span role="status">
-                  {visible.length} {vi ? "mẫu" : visible.length === 1 ? "result" : "results"}
+                  {visible.length} {t(visible.length === 1 ? "result" : "results")}
                 </span>
                 {buttonScope && visible.length < allButtons && (
                   <button className="clearExtras14" onClick={showAllButtons}>
-                    {vi ? "Xem cả " + allButtons + " nút" : "Show all " + allButtons + " buttons"}
+                    {t("Show all {n} buttons").replace("{n}", String(allButtons))}
                   </button>
                 )}
                 <button onClick={resetFilters}>
                   <RotateCcw />
-                  {vi ? "Xóa lọc" : "Reset filters"}
+                  {t("Reset filters")}
                 </button>
               </div>
             )}
@@ -761,7 +762,7 @@ function App() {
               const enlarge = (
                 <button
                   className={piece.edition !== undefined ? "icon previewAction" : "float expand"}
-                  aria-label={"Preview " + piece.name}
+                  aria-label={t("Preview") + " " + piece.name}
                   onClick={() => open({ piece, tab: 0 })}
                 >
                   <Expand />
@@ -770,7 +771,7 @@ function App() {
               const bookmark = (
                 <button
                   className={shell ? "icon mark" : "float mark"}
-                  aria-label={(vi ? "Lưu " : "Save ") + piece.name}
+                  aria-label={t("Save ") + piece.name}
                   aria-pressed={marked}
                   onClick={() => toggle(piece.id)}
                 >
@@ -780,11 +781,7 @@ function App() {
               return (
                 <article key={piece.id} data-piece={piece.id}>
                   <div className="frame">
-                    <GalleryStage
-                      startSignedIn={startSignedIn}
-                      piece={piece}
-                      paused={!!detail}
-                    />
+                    <GalleryStage startSignedIn={startSignedIn} piece={piece} paused={!!detail} />
                     {!shell && bookmark}
                     {piece.edition === undefined && enlarge}
                   </div>
@@ -818,14 +815,14 @@ function App() {
                           ))}
                         </span>
                         {themes[style || piece.themes[0]][lang]}
-                        {initialDemos[piece.id] && <LanguageBadge piece={piece} vi={vi} />}
+                        {initialDemos[piece.id] && <LanguageBadge piece={piece} lang={lang} />}
                       </small>
                     </div>
                     {piece.edition !== undefined && enlarge}
                     {shell && bookmark}
                     <button
                       className="icon source"
-                      aria-label={"Code " + piece.name}
+                      aria-label={t("Code") + " " + piece.name}
                       onClick={() => open({ piece, tab: 1 })}
                     >
                       <CodeXml />
@@ -839,32 +836,22 @@ function App() {
             <section className="empty">
               <h2>
                 {onlySaved && !saved.length
-                  ? vi
-                    ? "Chưa có mẫu đã lưu"
-                    : "No saved components yet"
-                  : vi
-                    ? "Không tìm thấy mẫu phù hợp"
-                    : "No matching components"}
+                  ? t("No saved components yet")
+                  : t("No matching components")}
               </h2>
               <button
                 className="cta"
                 onClick={() => (onlySaved && saved.length ? resetFilters() : browse(false))}
               >
                 <ArrowLeft />
-                {onlySaved && saved.length
-                  ? vi
-                    ? "Xem mẫu đã lưu"
-                    : "View saved"
-                  : vi
-                    ? "Xem tất cả"
-                    : "Browse all"}
+                {onlySaved && saved.length ? t("View saved") : t("Browse all")}
               </button>
             </section>
           )}
         </main>
       )}
       <Footer
-        vi={vi}
+        lang={lang}
         filter={
           info || direct
             ? undefined
