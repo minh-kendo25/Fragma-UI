@@ -106,5 +106,5 @@ test("standalone HTML renders without network", async ({ page }) => {
   )
   await chooseSiteLanguage(page,"en",true)
   await page.getByLabel("Code Photo Stack").tap()
-  await expect(page.locator("pre")).toContainText("images.unsplash.com")
+  await expect(page.getByRole("dialog").locator("pre")).toContainText("images.unsplash.com")
 })

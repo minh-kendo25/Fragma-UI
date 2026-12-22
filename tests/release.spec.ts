@@ -84,7 +84,7 @@ test("technology choices combine with platform, search and category filters", as
   await expect(day).toBeChecked()
   await page.locator(".source").click()
   await page.locator("dialog .tools").getByText("Rust").click()
-  await expect(page.locator("pre")).toContainText('r#type: "radio"')
+  await expect(page.getByRole("dialog").locator("pre")).toContainText('r#type: "radio"')
 })
 
 test("links open directly, support history and avoid leaking query strings", async ({ page }) => {
@@ -111,11 +111,11 @@ test("links open directly, support history and avoid leaking query strings", asy
   await page.keyboard.press("Escape")
   await expect(page).toHaveURL(/\?lang=vi#demo$/)
   await page.locator('[data-piece="LightConsole"] .source').click()
-  await expect(page.locator("pre")).toContainText("function LightConsole")
+  await expect(page.getByRole("dialog").locator("pre")).toContainText("function LightConsole")
   await page.goBack()
   await expect(modal).toHaveCount(0)
   await page.goForward()
-  await expect(page.locator("pre")).toContainText("function LightConsole")
+  await expect(page.getByRole("dialog").locator("pre")).toContainText("function LightConsole")
   await page.goto("/?piece=missing")
   await expect(page.locator("article")).toHaveCount(catalog.length)
   await expect(modal).toHaveCount(0)
