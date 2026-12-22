@@ -1,0 +1,142 @@
+<p align="center">
+  <a href="https://fragmaui.io.vn/"><img src="../fragma.svg" width="100%" alt="Fragma UI — 瀏覽元件庫" /></a>
+</p>
+<p align="center">
+  <a href="https://fragmaui.io.vn/"><img src="../open.svg" width="212" alt="開啟 Fragma UI" /></a>
+  &nbsp;
+  <a href="https://theoceandev.com/"><img src="../ocean.svg" width="212" alt="前往 The Ocean Dev" /></a>
+</p>
+<p align="center">
+  <a href="../../README.md">English</a> ·
+  <a href="README.vi.md">Tiếng Việt</a> ·
+  <a href="README.ja.md">日本語</a> ·
+  <a href="README.ko.md">한국어</a> ·
+  <a href="README.zh-CN.md">简体中文</a> ·
+  <strong>繁體中文</strong>
+</p>
+<p align="center">
+  <a href="https://fragmaui.io.vn/guide/">使用指南</a> ·
+  <a href="https://fragmaui.io.vn/changelog/">更新紀錄</a> ·
+  <a href="https://theoceandev.com/feedback">提供意見</a> ·
+  <a href="https://github.com/minh-kendo25/Fragma-UI/actions/workflows/verify.yml">自動測試</a> ·
+  <a href="../../LICENSE">MIT 授權條款</a>
+</p>
+
+# Fragma UI
+
+![1.0.0 · React 19 · TypeScript · MIT](../badges.svg) [![CI](https://github.com/minh-kendo25/Fragma-UI/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/minh-kendo25/Fragma-UI/actions/workflows/verify.yml)
+
+這裡有 243 個可互動的 React 與 TypeScript 範例。你可以在不同螢幕尺寸下體驗導覽列、表單、載入動畫、404 頁面和動態場景，調整動效後複製程式碼，或為其他框架產生提示詞。
+
+**[開啟 Fragma UI](https://fragmaui.io.vn/)** · 作者 [Pham Hoang Bao Minh](https://github.com/minh-kendo25) · 團隊 [The Ocean Dev](https://theoceandev.com/)
+
+## 30 秒體驗一個元件
+
+1. 開啟 [Liquid Dock](https://fragmaui.io.vn/components/liquid-dock/)，選擇**預覽**。
+2. 切換至**行動裝置**，在 **Playground** 中調整玻璃的模糊程度，試著切換導覽項目。
+3. 選擇 **React** 複製調整後的程式碼，或在 **AI 提示詞**中選擇使用的技術。
+
+<p align="center"><a href="https://fragmaui.io.vn/components/stocking-dock/"><img src="../dock.gif" width="420" alt="Stocking Dock" /></a></p>
+
+## 瀏覽元件庫
+
+[![瀏覽元件庫](../gallery.jpg)](https://fragmaui.io.vn/)
+
+| 介面類型 | 線上體驗 |
+| --- | --- |
+| [頁首](https://fragmaui.io.vn/?part=header) | [Alpine Header](https://fragmaui.io.vn/components/alpine-header/) |
+| [內容](https://fragmaui.io.vn/?part=content) | [Fusion OTP](https://fragmaui.io.vn/components/fusion-otp/) |
+| [頁尾](https://fragmaui.io.vn/?part=footer) | [Studio Contact](https://fragmaui.io.vn/components/studio-contact/) |
+| [選單列](https://fragmaui.io.vn/?part=menu) | [Orbit Dock](https://fragmaui.io.vn/components/orbit-dock/) |
+| [互動控制項](https://fragmaui.io.vn/?part=access) | [Ion Burst](https://fragmaui.io.vn/components/ion-burst/) |
+| [背景](https://fragmaui.io.vn/?part=background) | [Midnight Express](https://fragmaui.io.vn/components/midnight-express/) |
+| [載入動畫](https://fragmaui.io.vn/?part=loading) | [Bare Arc](https://fragmaui.io.vn/components/bare-arc/) |
+| [404 頁面](https://fragmaui.io.vn/?part=not-found) | [Last Roar](https://fragmaui.io.vn/components/last-roar/) |
+
+試試 [Glass](https://fragmaui.io.vn/?theme=glass) · [Christmas](https://fragmaui.io.vn/?theme=christmas) · [Cosmos](https://fragmaui.io.vn/?theme=cosmos) 主題。範例使用本機資料。上線前請串接自己的身分驗證、電子郵件、導覽及應用程式服務。
+
+元件接近可視範圍時才會載入。螢幕外的 CSS 動畫會暫停，效能較低的裝置也會降低 WebGL 算圖解析度。
+
+## 在本機執行
+
+需要 Node.js 22.12 以上版本及 npm。此版本已在 Node 24 上測試。
+
+```sh
+git clone https://github.com/minh-kendo25/Fragma-UI.git
+cd Fragma-UI
+npm ci
+npm run dev
+```
+
+## 使用 CLI
+
+請在儲存庫根目錄執行以下指令。CLI 不會覆寫現有檔案。
+
+```sh
+node cli.mjs list
+node cli.mjs info orbit-dock
+node cli.mjs add orbit-dock --dir src/components
+node cli.mjs add sliding-tabs --rust --dir rust-examples
+```
+
+透過**複製**或 CLI 取得獨立檔案，匯出時會將 `src/fx` 中需要的輔助函式一併寫入。如果檔案引用 `lucide-react`，請安裝該套件。沉浸式場景的父元素需要明確的高度，例如 320px。離線使用時請將範例照片換成自己的圖片。
+
+CLI 匯出基本範本，Playground 匯出調整後的 React 程式碼。**Sliding Tabs** 另有適用於 Dioxus 0.7 的 Rust 版本。
+
+若要在其他專案使用 CLI，請先在這裡執行 `npm run pack:cli`，將 `dist` 中的壓縮檔複製到目標專案，再執行以下指令。
+
+```sh
+npm install -D ./fragma-ui-1.0.0.tgz
+npx --no-install fragma-ui add spring-menu
+```
+
+## 語言與字型
+
+透過頁首的**網站語言**切換元件庫、篩選器、指南和元件說明的語言。瀏覽器會記住選擇。啟用減少動態效果後會略過切換動畫。AI 提示詞預設使用網站語言，也可個別變更。元件名稱和程式碼識別字維持不變。
+
+60 個精選範例每 3 秒在 6 種語言間切換。分頁隱藏或預覽視窗開啟時會暫停切換。正在輸入文字的範例也會維持目前的語言。搜尋 [`bigtype`](https://fragmaui.io.vn/?q=bigtype) 可找到 38 個大標題範例，包含 Ripple Type、Neon Trace 和 Echo Hero。
+
+使用卡片上的語言標記或預覽中的**範例語言**，即可在瀏覽期間固定該元件的語言。選擇**自動 · 3 秒**恢復切換。複製或下載的 React 程式碼只包含所選語言的文案。CLI 範本預設為英文。
+
+在 **React** 分頁選擇匯出字型。上述 60 個範例會切換至對應語言，其他元件保留原有內容。請在小螢幕上檢查較長的文字。
+
+- **使用網站語言**（預設）依據最近的 `lang` 屬性（例如 `<section lang="vi">` / `<html lang="ja">`）使用網站或裝置已有的字型。
+- **指定語言**會在根元素加上 `lang` 屬性並匯入 Fontsource CSS。請執行畫面顯示的 `npm i` 指令。預覽使用本機字型，可能與安裝後的效果略有不同。
+
+在支援匯入 CSS 的專案中使用日文的範例
+
+```sh
+node cli.mjs add bare-arc --font ja
+npm i @fontsource-variable/noto-sans-jp lucide-react
+```
+
+```tsx
+<BareArc label="読み込み中…" />
+```
+
+`vi` (Tiếng Việt) · `ja` (日本語) · `ko` (한국어) · `zh-Hans` (简体中文) · `zh-Hant` (繁體中文)。越南語使用 Inter，部分元件另用 Fraunces 或 JetBrains Mono。每種東亞語言只匯入對應地區的一套 Noto Sans 字型。請以 UTF-8 儲存原始檔。如果應用程式支援切換語言，請使用 `auto` 並自行載入需要的字型。
+
+## 建置與驗證
+
+```sh
+npx playwright install chromium
+npm run verify
+```
+
+在 Windows 使用 Chrome 時，請在 PowerShell 設定 `$env:CHROME_CHANNEL = "chrome"`。單獨檢查 Rust 可執行 `cargo check --locked --manifest-path rust/Cargo.toml`。
+
+| 指令 | 輸出 |
+| --- | --- |
+| `npm run build` | 型別檢查、相依套件聲明、網站 HTML 和網站地圖 |
+| `npm run offline` | 獨立檔案 `dist/Fragma UI.html` |
+| `npm run pack:cli` | 本機 CLI 壓縮檔 |
+| `npm test` | Playwright 測試 |
+
+Vite 會重新產生 `dist`，請先建置網站，再產生離線 HTML 和 CLI。伺服器需支援目錄下的 `index.html`。修改元件清單後，請重新建置並提交更新的網站地圖。每個元件都有靜態頁面，`?piece=morph-rail` 等舊連結仍可開啟預覽。
+
+## 社群
+
+- [參與貢獻](../../CONTRIBUTING.md) · [版本說明](../../CHANGELOG.md) · [私下回報安全問題](../../SECURITY.md)
+- [The Ocean Dev](https://theoceandev.com/) · [意見與支援](https://theoceandev.com/feedback) · [theocean2505@gmail.com](mailto:theocean2505@gmail.com)
+
+原創程式碼採用 [MIT](../../LICENSE) 授權條款。重新散布軟體或其重要部分時，請保留著作權及授權聲明。照片、字型和相依套件的資訊請參閱 [第三方聲明](../../THIRD_PARTY.md)。

@@ -7,6 +7,14 @@
   <a href="https://theoceandev.com/"><img src="docs/ocean.svg" width="212" alt="Visit The Ocean Dev" /></a>
 </p>
 <p align="center">
+  <strong>English</strong> ·
+  <a href="docs/translations/README.vi.md">Tiếng Việt</a> ·
+  <a href="docs/translations/README.ja.md">日本語</a> ·
+  <a href="docs/translations/README.ko.md">한국어</a> ·
+  <a href="docs/translations/README.zh-CN.md">简体中文</a> ·
+  <a href="docs/translations/README.zh-TW.md">繁體中文</a>
+</p>
+<p align="center">
   <a href="https://fragmaui.io.vn/guide/">Guide</a> ·
   <a href="https://fragmaui.io.vn/changelog/">Changelog</a> ·
   <a href="https://theoceandev.com/feedback">Feedback</a> ·
@@ -16,7 +24,7 @@
 
 # Fragma UI
 
-![Version 1.0.0, React 19, TypeScript, MIT](docs/badges.svg)
+![Version 1.0.0, React 19, TypeScript, MIT](docs/badges.svg) [![CI](https://github.com/minh-kendo25/Fragma-UI/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/minh-kendo25/Fragma-UI/actions/workflows/verify.yml)
 
 243 interactive interface examples for React and TypeScript. Preview headers, docks, forms, [loading states](https://fragmaui.io.vn/?part=loading), [404 pages](https://fragmaui.io.vn/?part=not-found) and animated scenes at different screen sizes. Tune the motion, copy the code or generate a prompt for another framework. The gallery supports English, Vietnamese, Japanese, Korean, Simplified Chinese and Traditional Chinese.
 
@@ -42,8 +50,12 @@
 | [Menu bars](https://fragmaui.io.vn/?part=menu) | [Orbit Dock](https://fragmaui.io.vn/components/orbit-dock/) |
 | [Access](https://fragmaui.io.vn/?part=access) | [Ion Burst](https://fragmaui.io.vn/components/ion-burst/) |
 | [Backgrounds](https://fragmaui.io.vn/?part=background) | [Midnight Express](https://fragmaui.io.vn/components/midnight-express/) |
+| [Loading](https://fragmaui.io.vn/?part=loading) | [Bare Arc](https://fragmaui.io.vn/components/bare-arc/) |
+| [404](https://fragmaui.io.vn/?part=not-found) | [Last Roar](https://fragmaui.io.vn/components/last-roar/) |
 
 Browse [Glass](https://fragmaui.io.vn/?theme=glass), [Christmas](https://fragmaui.io.vn/?theme=christmas) or [Cosmos](https://fragmaui.io.vn/?theme=cosmos). Components use local demo data. Connect your own authentication, mail, navigation and application services before shipping.
+
+The gallery loads previews as they approach the viewport, pauses offscreen CSS animations and reduces WebGL resolution on lower-end devices.
 
 ## Run locally
 
