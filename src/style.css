@@ -729,15 +729,12 @@ pre {
   }
 }
 
-/* Keep completion handlers functional, including when a preview has its own CSS. */
 @media (prefers-reduced-motion: reduce) {
-  body *,
-  body *::before,
-  body *::after {
+  *,
+  *::before,
+  *::after {
     transition: none !important;
-    animation-delay: 0s !important;
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
+    animation: none !important;
     scroll-behavior: auto !important;
   }
 }

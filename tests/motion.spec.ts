@@ -70,8 +70,19 @@ test("reduced motion keeps actions operable and both canvases still", async ({ p
   await page.waitForTimeout(200)
   expect(await snapshot()).toEqual(stills)
   expect(
-    await page.evaluate(
-      () => document.getAnimations().filter((a) => a.playState === "running").length,
+    await page.evaluate(() =>
+      document
+        .getAnimations()
+        .filter((a) => a.playState === "running")
+        .map((a) => ({
+          name:
+            a instanceof CSSAnimation
+              ? a.animationName
+              : a instanceof CSSTransition
+                ? a.transitionProperty
+                : a.id,
+          target: ((a.effect as KeyframeEffect)?.target as Element)?.outerHTML?.slice(0, 160),
+        })),
     ),
-  ).toBe(0)
+  ).toEqual([])
 })
