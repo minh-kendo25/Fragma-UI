@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test"
-import { visitPreviews } from "./visit"
+import { englishDemo, visitPreviews } from "./visit"
 test("Christmas filter, replay, calendar, lights, cocoa and unsent greeting", async ({ page }) => {
   await page.goto("/?theme=christmas")
   await expect(page.locator("article")).toHaveCount(25)
@@ -16,12 +16,14 @@ test("Christmas filter, replay, calendar, lights, cocoa and unsent greeting", as
   const fir = page.locator(".fg-firlights")
   await fir.getByText("Frost").click()
   await expect(fir.getByText("Frost")).toHaveAttribute("aria-pressed", "true")
+  await englishDemo(page, "AdventHouse")
   const advent = page.locator(".fg-adventhouse")
   await advent.getByText("Reset").click()
   for (const btn of await advent.locator(".doors button").all()) await btn.click()
   await expect(advent.getByRole("status")).toHaveText("Merry Christmas!")
   await page.getByRole("switch", { name: "Warm cocoa" }).click()
   await expect(page.getByRole("switch", { name: "Warm cocoa" })).toBeChecked()
+  await englishDemo(page, "PolarPost")
   const mail = page.locator(".fg-polarpost")
   await mail.locator("input").fill("   ")
   await expect(mail.locator("button")).toBeDisabled()

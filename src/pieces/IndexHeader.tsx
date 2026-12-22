@@ -59,7 +59,7 @@ export default function IndexHeader({
                 }}
               >
                 <small>0{j + 1}</small>
-                {name}
+                <span>{name}</span>
                 <ArrowUpRight />
               </button>
             ))}

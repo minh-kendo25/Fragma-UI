@@ -1,10 +1,23 @@
 import { useState, useId, type ReactNode } from "react"
 import { ArrowLeft, Drama } from "lucide-react"
 
+const defaultLabels = {
+  action: "Raise curtain",
+  title: "Arabesque",
+  detail: "The Grand　·　Act I",
+  time: "Tonight at eight",
+  back: "Back",
+}
+
 export default function VelvetCue({
+  labels = defaultLabels,
   children,
   onOpenChange,
-}: { children?: ReactNode; onOpenChange?: (open: boolean) => void } = {}) {
+}: {
+  labels?: typeof defaultLabels
+  children?: ReactNode
+  onOpenChange?: (open: boolean) => void
+} = {}) {
   const [open, setOpen] = useState(false)
   const panel = useId()
   return (
@@ -18,22 +31,22 @@ export default function VelvetCue({
           {open &&
             (children ?? (
               <div className="sample12">
-                <div className="tiny12">The Grand　·　Act I</div>
-                <strong>Arabesque</strong>
-                <em>Tonight at eight</em>
+                <div className="tiny12">{labels.detail}</div>
+                <strong>{labels.title}</strong>
+                <em>{labels.time}</em>
               </div>
             ))}
         </div>
         <div className="face12" aria-hidden="true">
           <Drama />
-          <b>Raise curtain</b>
+          <b>{labels.action}</b>
         </div>
         <button
           type="button"
           className="tap12"
           aria-controls={panel}
           aria-expanded={open}
-          aria-label={open ? "Back" : "Raise curtain"}
+          aria-label={open ? labels.back : labels.action}
           onClick={() => {
             setOpen(!open)
             onOpenChange?.(!open)
@@ -42,7 +55,7 @@ export default function VelvetCue({
           {open && (
             <>
               <ArrowLeft />
-              Back
+              {labels.back}
             </>
           )}
         </button>
@@ -82,6 +95,8 @@ background:#1f0c16;color:#ffd490;
 & .sample12{background:conic-gradient(from -30deg at 50% -10%,transparent,#ffc17b66 30deg,transparent 60deg),radial-gradient(ellipse at bottom,#8e2222,transparent 58%);color:#ffddab}
 & .sample12 strong{font:italic 4.05em/1.2 var(--fg-serif, Georgia,serif)}
 & .sample12 em{border-top:1px solid;padding:.9em 2em;font:1.04em var(--fg-serif, Georgia,serif)}
+
+& .sample12 strong:not(:lang(en)){line-height:1.2;letter-spacing:-.025em} & .face12 b{white-space:nowrap;line-height:1.25}
 }
 @keyframes VelvetCueBack{from{opacity:0;transform:translateY(.75em)}}
 @keyframes fgCue{0%{opacity:1}45%{opacity:1;transform:rotate(30deg) scale(1.1)}100%{opacity:0;transform:rotate(-55deg) scale(.05)}}

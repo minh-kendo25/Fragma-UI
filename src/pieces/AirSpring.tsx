@@ -1,10 +1,22 @@
 import { useState, useId, type ReactNode } from "react"
 import { ArrowLeft, Rocket, Cloud } from "lucide-react"
 
+const defaultLabels = {
+  action: "Lift off",
+  title: "In flight",
+  detail: "Altitude　/　12,400 m",
+  back: "Back",
+}
+
 export default function AirSpring({
+  labels = defaultLabels,
   children,
   onOpenChange,
-}: { children?: ReactNode; onOpenChange?: (open: boolean) => void } = {}) {
+}: {
+  labels?: typeof defaultLabels
+  children?: ReactNode
+  onOpenChange?: (open: boolean) => void
+} = {}) {
   const [open, setOpen] = useState(false)
   const panel = useId()
   return (
@@ -20,21 +32,21 @@ export default function AirSpring({
             (children ?? (
               <div className="sample12">
                 <Rocket />
-                <strong>In flight</strong>
-                <span className="tiny12">Altitude　/　12,400 m</span>
+                <strong>{labels.title}</strong>
+                <span className="tiny12">{labels.detail}</span>
               </div>
             ))}
         </div>
         <div className="face12" aria-hidden="true">
           <Rocket />
-          <b>Lift off</b>
+          <b>{labels.action}</b>
         </div>
         <button
           type="button"
           className="tap12"
           aria-controls={panel}
           aria-expanded={open}
-          aria-label={open ? "Back" : "Lift off"}
+          aria-label={open ? labels.back : labels.action}
           onClick={() => {
             setOpen(!open)
             onOpenChange?.(!open)
@@ -43,7 +55,7 @@ export default function AirSpring({
           {open && (
             <>
               <ArrowLeft />
-              Back
+              {labels.back}
             </>
           )}
         </button>
@@ -85,6 +97,8 @@ background:linear-gradient(#83bfff,#edf7ff);color:#152656;
 & [data-open=true] .screen12{animation:fgCloud12 calc(1.27s / var(--r)) both}
 & .sample12{gap:1.22em}
 & .sample12 svg{width:5.5em;height:5.5em;stroke-width:1.25}
+
+& .sample12 strong:not(:lang(en)){line-height:1.2;letter-spacing:-.025em} & .face12 b{white-space:nowrap;line-height:1.25}
 }
 @keyframes AirSpringBack{from{opacity:0;transform:translateY(.75em)}}
 @keyframes fgLift12{0%,50%{opacity:1}44%{transform:translateY(3em) scale(1.12,.85)}95%{opacity:1}100%{transform:translateY(-17em) scale(.7);opacity:0}}

@@ -1,9 +1,22 @@
 import { useState } from "react"
 import { Send, RotateCcw } from "lucide-react"
 
+const defaultLabels = {
+  title: "Letters from Huế",
+  post: "FIELD NOTES / POST",
+  demo: "DEMO",
+  stamped: "Preview stamped",
+  edit: "Edit",
+  week: "Weekly",
+  month: "Monthly",
+  email: "Newsletter email",
+  stamp: "Stamp preview",
+}
+
 export default function StampFooter({
+  labels = defaultLabels,
   onSubmit,
-}: { onSubmit?: (email: string, weekly: boolean) => void } = {}) {
+}: { labels?: typeof defaultLabels; onSubmit?: (email: string, weekly: boolean) => void } = {}) {
   const [weekly, choose] = useState(true),
     [signed, stamp] = useState(false)
 
@@ -11,15 +24,15 @@ export default function StampFooter({
     <div className="fg-stampfooter">
       <section>
         <footer>
-          <small>FIELD NOTES / POST</small>
-          <strong>Letters from Huế</strong>
+          <small>{labels.post}</small>
+          <strong>{labels.title}</strong>
           {signed ? (
             <div>
-              <b>DEMO ✓</b>
-              <span>Preview stamped</span>
+              <b>{labels.demo} ✓</b>
+              <span>{labels.stamped}</span>
               <button type="button" onClick={() => stamp(false)}>
                 <RotateCcw />
-                Edit
+                {labels.edit}
               </button>
             </div>
           ) : (
@@ -31,20 +44,20 @@ export default function StampFooter({
               }}
             >
               <button type="button" aria-pressed={weekly} onClick={() => choose(true)}>
-                Weekly
+                {labels.week}
               </button>
               <button type="button" aria-pressed={!weekly} onClick={() => choose(false)}>
-                Monthly
+                {labels.month}
               </button>
               <label>
                 <input
-                  aria-label="Newsletter email"
+                  aria-label={labels.email}
                   name="email"
                   type="email"
                   required
                   placeholder="name@example.com"
                 />
-                <button type="submit" aria-label="Stamp preview">
+                <button type="submit" aria-label={labels.stamp}>
                   <Send />
                 </button>
               </label>

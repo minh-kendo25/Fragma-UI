@@ -1,7 +1,23 @@
 import { useState } from "react"
 import { PenTool, Type, MousePointer2, Layers, PanelLeft, Shapes, Palette } from "lucide-react"
 
-export default function StudioShell() {
+const defaultLabels = {
+  poster: "Poster",
+  tools: "Tools",
+  rosette: "Rosette",
+  curves: "Curves",
+  type: "Type",
+  radii: "Radii",
+  waves: "Waves",
+  letters: "Letters",
+  boards: "Artboards",
+  color: "Colour",
+  ink: "Ink",
+}
+
+export default function StudioShell({
+  labels = defaultLabels,
+}: { labels?: typeof defaultLabels } = {}) {
   const [mode, pick] = useState(0),
     [hue, paint] = useState(0),
     [open, toggle] = useState(true)
@@ -15,8 +31,10 @@ export default function StudioShell() {
               <Shapes />
               Forma
             </b>
-            <span>Poster　/　0{mode + 1}</span>
-            <button aria-label="Tools" aria-pressed={open} onClick={() => toggle(!open)}>
+            <span>
+              {labels.poster}　/　0{mode + 1}
+            </span>
+            <button aria-label={labels.tools} aria-pressed={open} onClick={() => toggle(!open)}>
               <PanelLeft />
             </button>
           </div>
@@ -26,7 +44,7 @@ export default function StudioShell() {
                 {[MousePointer2, PenTool, Type].map((Icon, i) => (
                   <button
                     key={i}
-                    aria-label={["Rosette", "Curves", "Type"][i]}
+                    aria-label={[labels.rosette, labels.curves, labels.type][i]}
                     aria-pressed={mode === i}
                     onClick={() => pick(i)}
                   >
@@ -68,32 +86,38 @@ export default function StudioShell() {
                       />
                     ))
                   ) : (
-                    <text x="8" y="116" fill="currentColor" fontFamily="var(--fg-serif, Georgia)" fontSize="121">
+                    <text
+                      x="8"
+                      y="116"
+                      fill="currentColor"
+                      fontFamily="var(--fg-serif, Georgia)"
+                      fontSize="121"
+                    >
                       Aa
                     </text>
                   )}
                 </svg>
-                <b>{["Radii", "Waves", "Letters"][mode]}®</b>
+                <b>{[labels.radii, labels.waves, labels.letters][mode]}®</b>
               </div>
             </div>
             <div className="inspector">
               <b className="row">
                 <Layers />
-                Artboards
+                {labels.boards}
               </b>
-              {["Radii", "Waves", "Letters"].map((v, i) => (
-                <button key={v} aria-pressed={mode === i} onClick={() => pick(i)}>
+              {[labels.radii, labels.waves, labels.letters].map((v, i) => (
+                <button key={i} aria-pressed={mode === i} onClick={() => pick(i)}>
                   0{i + 1}　{v}
                 </button>
               ))}
               <b className="row">
                 <Palette />
-                Colour
+                {labels.color}
               </b>
               <div className="row">
                 {colors.map((color, i) => (
                   <button
-                    aria-label={"Ink " + (i + 1)}
+                    aria-label={labels.ink + " " + (i + 1)}
                     style={{ background: color }}
                     key={color}
                     aria-pressed={hue === i}
@@ -142,6 +166,8 @@ export default function StudioShell() {
 & .inspector>button[aria-pressed=true]{background:#e8e7ff}
 & .inspector .row button{width:1.2em;height:1.2em;border-radius:50%}
 & .inspector .row [aria-pressed=true]{outline:1px solid;outline-offset:.16em}
+
+& .poster b:not(:lang(en)){letter-spacing:-.03em;line-height:1.18}
 }
 @media(prefers-reduced-motion:reduce){.fg-studioshell *{animation:none!important;transition:none!important}}
 @keyframes formaIn{from{transform:scale(.74) rotate(-22deg);opacity:.21}}`}</style>

@@ -1,6 +1,16 @@
 import { useState } from "react"
 
-export default function VelvetParcel() {
+const defaultLabels = {
+  first: "Merry",
+  second: "Christmas",
+  date: "25 DEC",
+  wrap: "Wrap again",
+  open: "Open gift",
+}
+
+export default function VelvetParcel({
+  labels = defaultLabels,
+}: { labels?: typeof defaultLabels } = {}) {
   const [open, set] = useState(false)
   return (
     <div className="fg-velvetparcel">
@@ -20,16 +30,17 @@ export default function VelvetParcel() {
         ))}
         <button type="button" aria-expanded={open} onClick={() => set(!open)}>
           <span className="letter" aria-hidden={!open}>
-            Merry
+            {labels.first}
             <br />
-            Christmas<small>✶ 25 DEC ✶</small>
+            {labels.second}
+            <small>✶ {labels.date} ✶</small>
           </span>
           <span className="box" />
           <span className="lid">
             <i />
             <i />
           </span>
-          <b>{open ? "Wrap again" : "Open gift"}</b>
+          <b>{open ? labels.wrap : labels.open}</b>
         </button>
       </div>
       <style>{`
@@ -62,6 +73,8 @@ background:radial-gradient(ellipse at 50% 35%,#e75045,#ad1623 55%,#730317);color
 & button:hover b{filter:brightness(1.1)}
 & [data-open=true]>span{animation-duration:.4s}
 
+
+& .letter:lang(vi){font-size:1.62em;line-height:1.14} & .letter:is(:lang(ja),:lang(ko),:lang(zh)){font-style:normal;line-height:1.12}
 }
 @keyframes fgParcelGlow{from{opacity:.25;scale:.4}to{opacity:1;scale:1.15}}
 @media(prefers-reduced-motion:reduce){.fg-velvetparcel *,.fg-velvetparcel *::before,.fg-velvetparcel *::after{animation:none!important;transition:none!important}}

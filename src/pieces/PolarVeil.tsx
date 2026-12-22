@@ -69,10 +69,18 @@ function paint({ c, t, mix: m, x, y, random: r, glow }: SkyFrame) {
     )
   }
 }
+const defaultLabels = {
+  night: "Polar night",
+  violet: "Violet hour",
+  arctic: "Arctic",
+  change: "Change aurora",
+}
+
 export default function PolarVeil({
+  labels = defaultLabels,
   paused,
   speed,
-}: { paused?: boolean; speed?: number } = {}) {
+}: { labels?: typeof defaultLabels; paused?: boolean; speed?: number } = {}) {
   const [active, toggle] = useState(false)
   return (
     <div className="fg-polarveil">
@@ -80,13 +88,13 @@ export default function PolarVeil({
         <Observatory draw={paint} active={active} speed={speed} paused={paused} />
         <div className="hud">
           <div className="row tiny">
-            <Waves /> Arctic / 68° N
+            <Waves /> {labels.arctic} / 68° N
           </div>
           <div className="spread">
-            <strong>{active ? "Violet hour" : "Polar night"}</strong>
+            <strong>{active ? labels.violet : labels.night}</strong>
             <button
               className="pill"
-              aria-label="Change aurora"
+              aria-label={labels.change}
               aria-pressed={active}
               onClick={() => toggle(!active)}
               type="button"

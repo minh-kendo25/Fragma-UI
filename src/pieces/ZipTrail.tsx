@@ -1,10 +1,22 @@
 import { useState, useId, type ReactNode } from "react"
 import { ArrowLeft, ChevronsDown, Mountain } from "lucide-react"
 
+const defaultLabels = {
+  action: "Unzip trail",
+  title: "North ridge",
+  detail: "Day 03 / 1,860 m",
+  back: "Back",
+}
+
 export default function ZipTrail({
+  labels = defaultLabels,
   children,
   onOpenChange,
-}: { children?: ReactNode; onOpenChange?: (open: boolean) => void } = {}) {
+}: {
+  labels?: typeof defaultLabels
+  children?: ReactNode
+  onOpenChange?: (open: boolean) => void
+} = {}) {
   const [open, setOpen] = useState(false)
   const panel = useId()
   return (
@@ -19,8 +31,8 @@ export default function ZipTrail({
             (children ?? (
               <div className="sample12">
                 <Mountain />
-                <span className="tiny12">Day 03 / 1,860 m</span>
-                <strong>North ridge</strong>
+                <span className="tiny12">{labels.detail}</span>
+                <strong>{labels.title}</strong>
                 <div className="ridge12" />
                 <div className="ridge12" />
               </div>
@@ -30,14 +42,14 @@ export default function ZipTrail({
           <span>
             <ChevronsDown />
           </span>
-          <b>Unzip trail</b>
+          <b>{labels.action}</b>
         </div>
         <button
           type="button"
           className="tap12"
           aria-controls={panel}
           aria-expanded={open}
-          aria-label={open ? "Back" : "Unzip trail"}
+          aria-label={open ? labels.back : labels.action}
           onClick={() => {
             setOpen(!open)
             onOpenChange?.(!open)
@@ -46,7 +58,7 @@ export default function ZipTrail({
           {open && (
             <>
               <ArrowLeft />
-              Back
+              {labels.back}
             </>
           )}
         </button>
@@ -93,6 +105,8 @@ background:#173e2f;color:#fff8d0;
 & .sample12 svg{width:2em;height:2em}
 & .ridge12{position:absolute;inset:52% 0 0;background:#438071;clip-path:polygon(0 28%,26% 0,57% 55%,80% 12%,93% 23%,100% 7%,100% 100%,0 100%)}
 & .ridge12:last-child{inset:55% 0 0;scale:-1 1;background:#173731}
+
+& .sample12 strong:not(:lang(en)){line-height:1.2;letter-spacing:-.025em} & .face12 b{white-space:nowrap;line-height:1.25}
 }
 @keyframes ZipTrailBack{from{opacity:0;transform:translateY(.75em)}}
 @keyframes fgZipDrop{0%,34%{opacity:1}25%{transform:translateY(-1em)}100%{opacity:1;transform:translateY(17em)}}

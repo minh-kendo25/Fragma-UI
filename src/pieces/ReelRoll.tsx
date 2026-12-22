@@ -1,10 +1,22 @@
 import { useState, useId, type ReactNode } from "react"
 import { ArrowLeft, Play, AudioLines } from "lucide-react"
 
+const defaultLabels = {
+  action: "Drop the needle",
+  title: "Velvet Radio",
+  detail: "Side A　•　03:48",
+  back: "Back",
+}
+
 export default function ReelRoll({
+  labels = defaultLabels,
   children,
   onOpenChange,
-}: { children?: ReactNode; onOpenChange?: (open: boolean) => void } = {}) {
+}: {
+  labels?: typeof defaultLabels
+  children?: ReactNode
+  onOpenChange?: (open: boolean) => void
+} = {}) {
   const [open, setOpen] = useState(false)
   const panel = useId()
   return (
@@ -24,8 +36,8 @@ export default function ReelRoll({
                 <div className="cover12">
                   <div className="disc12" />
                 </div>
-                <span className="tiny12">Side A　•　03:48</span>
-                <strong>Velvet Radio</strong>
+                <span className="tiny12">{labels.detail}</span>
+                <strong>{labels.title}</strong>
                 <div className="sound12">
                   <AudioLines />
                   <AudioLines />
@@ -38,14 +50,14 @@ export default function ReelRoll({
           <span className="disc12">
             <Play fill="currentColor" />
           </span>
-          <b>Drop the needle</b>
+          <b>{labels.action}</b>
         </div>
         <button
           type="button"
           className="tap12"
           aria-controls={panel}
           aria-expanded={open}
-          aria-label={open ? "Back" : "Drop the needle"}
+          aria-label={open ? labels.back : labels.action}
           onClick={() => {
             setOpen(!open)
             onOpenChange?.(!open)
@@ -54,7 +66,7 @@ export default function ReelRoll({
           {open && (
             <>
               <ArrowLeft />
-              Back
+              {labels.back}
             </>
           )}
         </button>
@@ -102,6 +114,8 @@ background:#ffd463;color:#16130f;
 & .cover12 .disc12::before{background:radial-gradient(#111 7%,#ffe4ad 8% 58%,#f6942f 59%)}
 & .sound12{display:flex;gap:.18em}
 & .sound12 svg{width:1.32em;height:1.32em}
+
+& .sample12 strong:not(:lang(en)){line-height:1.2;letter-spacing:-.025em} & .face12 b{white-space:nowrap;line-height:1.25}
 }
 @keyframes ReelRollBack{from{opacity:0;transform:translateY(.75em)}}
 @keyframes fgRollNow{0%{opacity:1}29%,40%{width:5em;opacity:1;transform:translateX(-3.2em) rotate(-32deg)}50%{width:5em;opacity:1;transform:translateX(-3.6em) rotate(-44deg)}98%{opacity:1}100%{width:5em;opacity:0;transform:translateX(27em) rotate(658deg)}}

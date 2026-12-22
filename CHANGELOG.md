@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added 25 six-language demos for 60 total, including 38 large-type previews. Keep handwritten greetings and selected chapters while switching languages.
+- Fixed a collapsed Contact Footer preview and overlapping slide and title keys in Slice Gallery.
 - Give auto-rotating demo lettering a gentle lift on each language change. Respect reduced motion and keep manual switches still.
 - Rotate all 35 multilingual demos every three seconds without reordering the gallery. Choose a language to pin it or select Auto to resume.
 - Added localized lettering and controls to 20 more demos, bringing the collection to 35 multilingual examples, including 23 in the `bigtype` search.

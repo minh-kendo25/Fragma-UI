@@ -1,28 +1,41 @@
 import { useState } from "react"
 import { BookOpen, PanelLeft, Sun, Moon, ArrowRight } from "lucide-react"
 
-export default function PageTurn() {
+const defaultLabels = {
+  reef: "The reef",
+  wind: "Salt wind",
+  pools: "Tide pools",
+  dawn: "At dawn the sea was glass. Under the skiff, a city of coral woke to a narrow shaft of gold.",
+  map: "A gust lifted the map from my lap. It drew a small white arc before it settled on the waves.",
+  sky: "On the last day we found a second sky in the rocks. Tiny shells moved among the clouds.",
+  contents: "Contents",
+  notes: "Field notes",
+  night: "Night reading",
+  chapter: "CHAPTER",
+  next: "Next",
+  nextChapter: "Next chapter",
+}
+
+export default function PageTurn({
+  labels = defaultLabels,
+}: { labels?: typeof defaultLabels } = {}) {
   const [page, turn] = useState(0),
     [dark, shade] = useState(false),
     [menu, fold] = useState(true)
-  const names = ["The reef", "Salt wind", "Tide pools"]
-  const text = [
-    "At dawn the sea was glass. Under the skiff, a city of coral woke to a narrow shaft of gold.",
-    "A gust lifted the map from my lap. It drew a small white arc before it settled on the waves.",
-    "On the last day we found a second sky in the rocks. Tiny shells moved among the clouds.",
-  ]
+  const names = [labels.reef, labels.wind, labels.pools]
+  const text = [labels.dawn, labels.map, labels.sky]
   return (
     <div className="fg-pageturn">
       <div className="scene">
         <div className="window" data-night={dark}>
           <div className="spread topline">
-            <button aria-label="Contents" aria-pressed={menu} onClick={() => fold(!menu)}>
+            <button aria-label={labels.contents} aria-pressed={menu} onClick={() => fold(!menu)}>
               <PanelLeft />
             </button>
             <b className="row">
-              <BookOpen /> Field notes
+              <BookOpen /> {labels.notes}
             </b>
-            <button aria-label="Night reading" aria-pressed={dark} onClick={() => shade(!dark)}>
+            <button aria-label={labels.night} aria-pressed={dark} onClick={() => shade(!dark)}>
               {dark ? <Sun /> : <Moon />}
             </button>
           </div>
@@ -30,18 +43,20 @@ export default function PageTurn() {
             {menu && (
               <div className="rail">
                 {names.map((v, i) => (
-                  <button key={v} aria-pressed={i === page} onClick={() => turn(i)}>
+                  <button key={i} aria-pressed={i === page} onClick={() => turn(i)}>
                     0{i + 1}　{v}
                   </button>
                 ))}
               </div>
             )}
             <div className="surface" key={page}>
-              <span className="tiny">CHAPTER 0{page + 1}</span>
+              <span className="tiny">
+                {labels.chapter} 0{page + 1}
+              </span>
               <div className="title9">{names[page]}</div>
               <div className="story">{text[page]}</div>
-              <button aria-label="Next chapter" onClick={() => turn((page + 1) % 3)}>
-                Next <ArrowRight />
+              <button aria-label={labels.nextChapter} onClick={() => turn((page + 1) % 3)}>
+                {labels.next} <ArrowRight />
               </button>
             </div>
           </div>

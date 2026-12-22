@@ -27,6 +27,8 @@ test("Kinetic buttons are in Access and keep focus through a reduced motion roun
   for (const id of buttons) {
     const card = page.locator('[data-piece="' + id + '"]')
     await card.scrollIntoViewIfNeeded()
+    const language = card.locator(".demoBadge select")
+    if (await language.count()) await language.selectOption("en")
     const action = card.locator(".demo button")
     const screen = card.locator(".screen12")
     await expect(action).toHaveAttribute("aria-expanded", "false")
@@ -98,6 +100,7 @@ test("button motion runs on touch, survives rapid replay and copies a usable des
   })
   await page.goto("/?piece=ion-burst")
   const dialog = page.locator("dialog")
+  await dialog.getByLabel("Demo language", { exact: true }).selectOption("en")
   const action = dialog.locator(".tap12")
   await action.tap()
   await expect(action).toHaveAttribute("aria-expanded", "true")

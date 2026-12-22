@@ -1,10 +1,22 @@
 import { useState, useId, type ReactNode } from "react"
 import { ArrowLeft, Citrus } from "lucide-react"
 
+const defaultLabels = {
+  action: "Squeeze",
+  title: "Yuzu fizz",
+  detail: "Yuzu　·　Mint　·　Soda",
+  back: "Back",
+}
+
 export default function LemonPress({
+  labels = defaultLabels,
   children,
   onOpenChange,
-}: { children?: ReactNode; onOpenChange?: (open: boolean) => void } = {}) {
+}: {
+  labels?: typeof defaultLabels
+  children?: ReactNode
+  onOpenChange?: (open: boolean) => void
+} = {}) {
   const [open, setOpen] = useState(false)
   const panel = useId()
   return (
@@ -26,21 +38,21 @@ export default function LemonPress({
             (children ?? (
               <div className="sample12">
                 <Citrus />
-                <strong>Yuzu fizz</strong>
-                <span className="tiny12">Yuzu　·　Mint　·　Soda</span>
+                <strong>{labels.title}</strong>
+                <span className="tiny12">{labels.detail}</span>
               </div>
             ))}
         </div>
         <div className="face12" aria-hidden="true">
           <Citrus />
-          <b>Squeeze</b>
+          <b>{labels.action}</b>
         </div>
         <button
           type="button"
           className="tap12"
           aria-controls={panel}
           aria-expanded={open}
-          aria-label={open ? "Back" : "Squeeze"}
+          aria-label={open ? labels.back : labels.action}
           onClick={() => {
             setOpen(!open)
             onOpenChange?.(!open)
@@ -49,7 +61,7 @@ export default function LemonPress({
           {open && (
             <>
               <ArrowLeft />
-              Back
+              {labels.back}
             </>
           )}
         </button>
@@ -91,6 +103,8 @@ background:#214b33;color:#203824;
 & [data-open=true] .screen12{animation:fgRise calc(1.2s / var(--r)) both}
 & .sample12 svg{width:5em;height:5em}
 & .sample12 strong{font-size:3.7em}
+
+& .sample12 strong:not(:lang(en)){line-height:1.2;letter-spacing:-.025em} & .face12 b{white-space:nowrap;line-height:1.25}
 }
 @keyframes LemonPressBack{from{opacity:0;transform:translateY(.75em)}}
 @keyframes fgJuice{0%,42%{opacity:1}42%{transform:translateY(1em) scale(1.36,.5)}100%{opacity:0;transform:translateY(3em) scale(.1)}}

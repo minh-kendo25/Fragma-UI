@@ -23,12 +23,11 @@ export default function SliceGallery({
   const [slide, show] = useState({ index: 0, last: 0, direction: 1, step: 0 })
   const start = useRef<number | null>(null)
   function change(direction: number) {
-    show((prev) => ({
-      index: (prev.index + direction + scenes.length) % scenes.length,
-      last: prev.index,
-      direction,
-      step: prev.step + 1,
-    }))
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches
+    show((prev) => {
+      const index = (prev.index + direction + scenes.length) % scenes.length
+      return { index, last: still ? index : prev.index, direction, step: prev.step + 1 }
+    })
   }
   const title = [labels.alpine, labels.coast, labels.dunes][slide.index]
   const scene = scenes[slide.index]
@@ -93,7 +92,7 @@ export default function SliceGallery({
             ))}
           </div>
         )}
-        <h3 key={slide.step} aria-live="polite">
+        <h3 key={"title-" + slide.step} aria-live="polite">
           {title}
         </h3>
       </div>

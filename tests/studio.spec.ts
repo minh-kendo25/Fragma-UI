@@ -42,6 +42,7 @@ test("platform filters and shell behaviors", async ({ page }) => {
   await platform.selectOption("Mobile")
   await page.getByLabel("Component type").selectOption("dock")
   await visitPreviews(page)
+  await englishDemo(page, "DriftTabs")
   await page.locator(".fg-drifttabs button").nth(1).click()
   await expect(page.locator(".fg-drifttabs strong")).toHaveText("Explore")
   await page.locator(".partFilters").getByText("Access", { exact: true }).click()

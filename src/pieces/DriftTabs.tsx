@@ -1,9 +1,20 @@
 import { useState } from "react"
 import { House, Compass, Heart, UserRound } from "lucide-react"
 
-export default function DriftTabs({ onChange }: { onChange?: (name: string) => void } = {}) {
+const defaultLabels = {
+  home: "Home",
+  explore: "Explore",
+  saved: "Saved",
+  profile: "Profile",
+  travel: "Travel",
+}
+
+export default function DriftTabs({
+  labels = defaultLabels,
+  onChange,
+}: { labels?: typeof defaultLabels; onChange?: (name: string) => void } = {}) {
   const [index, set] = useState(0)
-  const names = ["Home", "Explore", "Saved", "Profile"]
+  const names = [labels.home, labels.explore, labels.saved, labels.profile]
   const photos = [
     "/images/1507525428034-b723cf961d3e.webp",
     "/images/1464822759023-fed622ff2c3b.webp",
@@ -14,7 +25,7 @@ export default function DriftTabs({ onChange }: { onChange?: (name: string) => v
     <div className="fg-drifttabs">
       <img key={index} src={photos[index]} alt="" />
       <strong aria-live="polite">{names[index]}</strong>
-      <nav aria-label="Travel">
+      <nav aria-label={labels.travel}>
         <i style={{ transform: "translateX(" + index * 100 + "%)" }} />
         {[House, Compass, Heart, UserRound].map((Icon, i) => (
           <button
@@ -23,7 +34,7 @@ export default function DriftTabs({ onChange }: { onChange?: (name: string) => v
             aria-label={names[i]}
             onClick={() => {
               set(i)
-              onChange?.(names[i])
+              onChange?.(["Home", "Explore", "Saved", "Profile"][i])
             }}
           >
             <Icon size={19} />

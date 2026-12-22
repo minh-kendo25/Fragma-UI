@@ -1,11 +1,21 @@
 import { useState } from "react"
 import { ArrowUpRight } from "lucide-react"
 
-export default function AtlasFooter({ domain = "studio.example" }: { domain?: string } = {}) {
+const defaultLabels = {
+  title: "Find us.",
+  lisbon: "Lisbon",
+  hanoi: "Hà Nội",
+  lima: "Lima",
+}
+
+export default function AtlasFooter({
+  labels = defaultLabels,
+  domain = "studio.example",
+}: { labels?: typeof defaultLabels; domain?: string } = {}) {
   const cities = [
-    ["Lisbon", "lis", 0.44, 0.34],
-    ["Hà Nội", "han", 0.78, 0.49],
-    ["Lima", "lim", 0.26, 0.68],
+    [labels.lisbon, "lis", 0.44, 0.34],
+    [labels.hanoi, "han", 0.78, 0.49],
+    [labels.lima, "lim", 0.26, 0.68],
   ] as const
   const [i, visit] = useState(1)
   const land = [
@@ -21,7 +31,7 @@ export default function AtlasFooter({ domain = "studio.example" }: { domain?: st
     <div className="fg-atlasfooter">
       <section>
         <footer>
-          <strong>Find us.</strong>
+          <strong>{labels.title}</strong>
           <div className="map">
             <svg viewBox="0 0 300 140" aria-hidden="true">
               {land.map(([x, y, w, h], n) => (
@@ -38,7 +48,7 @@ export default function AtlasFooter({ domain = "studio.example" }: { domain?: st
             {cities.map(([name, , x, y], j) => (
               <button
                 type="button"
-                key={name}
+                key={j}
                 aria-label={name}
                 aria-pressed={i === j}
                 style={{ left: x * 100 + "%", top: y * 100 + "%" }}
@@ -121,6 +131,7 @@ export default function AtlasFooter({ domain = "studio.example" }: { domain?: st
   & section {
     width: 24em;
   }
+  & strong:lang(vi) { font-size: 1.94em; line-height: 1.2; }
   & strong {
     position: absolute;
     font: italic 2.4em/1 var(--fg-serif, Georgia);

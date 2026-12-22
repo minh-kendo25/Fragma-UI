@@ -1,10 +1,24 @@
 import { useState } from "react"
 import { ChevronLeft, ChevronRight, X } from "lucide-react"
 
-export default function FolioStack() {
+const defaultLabels = {
+  land: "Terrain",
+  glow: "Afterglow",
+  sea: "Pacific",
+  enlarge: "Enlarge selected photo",
+  print: "print",
+  collection: "collection",
+  prev: "Previous photograph",
+  close: "Close photograph",
+  next: "Next photograph",
+}
+
+export default function FolioStack({
+  labels = defaultLabels,
+}: { labels?: typeof defaultLabels } = {}) {
   const [open, choose] = useState(1)
   const [print, show] = useState(-1)
-  const names = ["Terrain", "Afterglow", "Pacific"]
+  const names = [labels.land, labels.glow, labels.sea]
   const [large, pick] = useState(0)
   const photos = [
     "/images/1470770841072-f978cf4d019e.webp",
@@ -24,7 +38,7 @@ export default function FolioStack() {
           <button
             type="button"
             className="inspect"
-            aria-label="Enlarge selected photo"
+            aria-label={labels.enlarge}
             onClick={() => show(large)}
           >
             <span>F / {String(open + 1).padStart(2, "0")}</span>
@@ -37,7 +51,7 @@ export default function FolioStack() {
             <button
               type="button"
               key={k}
-              aria-label={names[open] + " print " + (k + 1)}
+              aria-label={names[open] + " " + labels.print + " " + (k + 1)}
               aria-pressed={k === large}
               onClick={() => pick(k)}
               onDoubleClick={() => show(k)}
@@ -50,8 +64,8 @@ export default function FolioStack() {
           {names.map((name, i) => (
             <button
               type="button"
-              key={name}
-              aria-label={name + " collection"}
+              key={i}
+              aria-label={name + " " + labels.collection}
               aria-pressed={open === i}
               onClick={() => {
                 choose(i)
@@ -80,14 +94,14 @@ export default function FolioStack() {
           <button
             type="button"
             autoFocus
-            aria-label="Previous photograph"
+            aria-label={labels.prev}
             onClick={() => show((print + 2) % 3)}
           >
             <ChevronLeft />
           </button>
           <button
             className="full"
-            aria-label="Close photograph"
+            aria-label={labels.close}
             type="button"
             onClick={() => {
               pick(print)
@@ -97,7 +111,7 @@ export default function FolioStack() {
             <img key={print} src={photo(open, print)} alt={names[open]} />
             <X size={16} />
           </button>
-          <button type="button" aria-label="Next photograph" onClick={() => show((print + 1) % 3)}>
+          <button type="button" aria-label={labels.next} onClick={() => show((print + 1) % 3)}>
             <ChevronRight />
           </button>
         </div>
@@ -239,6 +253,7 @@ export default function FolioStack() {
     padding: 0.54em 1.45em;
     border-radius: 2em;
   }
+  & nav button:lang(vi) { padding-inline: .7em; font-size: .91em; }
   & nav [aria-pressed="true"] {
     background: #25221e;
     color: white;
@@ -271,6 +286,8 @@ export default function FolioStack() {
     background: #0009;
     border-radius: 100%;
   }
+
+& .inspect strong:lang(vi){font-size:2.15em;line-height:1.18} & .inspect strong:is(:lang(ja),:lang(ko),:lang(zh)){line-height:1.16;letter-spacing:0}
 }
 @keyframes folioShutter {
   from {

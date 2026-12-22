@@ -1,10 +1,22 @@
 import { useState, useId, type ReactNode } from "react"
 import { ArrowLeft, Gamepad2 } from "lucide-react"
 
+const defaultLabels = {
+  action: "PRESS START",
+  title: "NEON CITY",
+  detail: "LEVEL 01",
+  back: "Back",
+}
+
 export default function PixelDive({
+  labels = defaultLabels,
   children,
   onOpenChange,
-}: { children?: ReactNode; onOpenChange?: (open: boolean) => void } = {}) {
+}: {
+  labels?: typeof defaultLabels
+  children?: ReactNode
+  onOpenChange?: (open: boolean) => void
+} = {}) {
   const [open, setOpen] = useState(false)
   const panel = useId()
   return (
@@ -21,8 +33,8 @@ export default function PixelDive({
           {open &&
             (children ?? (
               <div className="sample12">
-                <span className="tiny12">LEVEL 01</span>
-                <strong>NEON CITY</strong>
+                <span className="tiny12">{labels.detail}</span>
+                <strong>{labels.title}</strong>
                 <div className="pixel12">
                   {Array.from({ length: 16 }, (_, i) => (
                     <i
@@ -36,14 +48,14 @@ export default function PixelDive({
         </div>
         <div className="face12" aria-hidden="true">
           <Gamepad2 />
-          <b>PRESS START</b>
+          <b>{labels.action}</b>
         </div>
         <button
           type="button"
           className="tap12"
           aria-controls={panel}
           aria-expanded={open}
-          aria-label={open ? "Back" : "Press start"}
+          aria-label={open ? labels.back : labels.action}
           onClick={() => {
             setOpen(!open)
             onOpenChange?.(!open)
@@ -52,7 +64,7 @@ export default function PixelDive({
           {open && (
             <>
               <ArrowLeft />
-              Back
+              {labels.back}
             </>
           )}
         </button>
@@ -96,6 +108,8 @@ color:#ffd2ec;background:radial-gradient(circle at 50% 115%,#ff3b8e,#481679 49%,
 & .sample12 strong{font:900 3.75em/1 var(--fg-mono, monospace);text-shadow:.07em .07em #ff488e,.13em .13em #26165f}
 & .sample12 .tiny12{font-size:1.2em;color:#93ffc9}
 & .sample12>*:not(.pixel12){animation:fgText8 calc(1.1s / var(--r)) steps(8) both}
+
+& .sample12 strong:not(:lang(en)){line-height:1.2;letter-spacing:-.025em} & .face12 b{white-space:nowrap;line-height:1.25}
 }
 @keyframes PixelDiveBack{from{opacity:0;transform:translateY(.75em)}}
 @keyframes fgPress8{0%{opacity:1}70%{opacity:1;transform:translateY(.48em)}100%{opacity:0}}

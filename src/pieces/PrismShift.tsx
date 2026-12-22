@@ -49,10 +49,19 @@ function paint({ c, t, mix: m, x, y, random: r, glow }: SkyFrame) {
   glow(63, -4 + Y * 0.22, 45, "#e7f7ff8f")
   glow(-9, -106, 16, "#dcfcfff0")
 }
+const defaultLabels = {
+  title: "SPECTRA",
+  disperse: "Disperse",
+  combine: "Recombine",
+  white: "WHITE LIGHT",
+  visible: "VISIBLE LIGHT",
+}
+
 export default function PrismShift({
+  labels = defaultLabels,
   paused,
   speed,
-}: { paused?: boolean; speed?: number } = {}) {
+}: { labels?: typeof defaultLabels; paused?: boolean; speed?: number } = {}) {
   const [active, toggle] = useState(false)
   return (
     <div className="fg-prismshift">
@@ -61,7 +70,7 @@ export default function PrismShift({
         <div className="hud">
           <div className="row">
             <Triangle />
-            <b>SPECTRA</b>
+            <b>{labels.title}</b>
             <span className="tiny">/ 380–740 nm</span>
           </div>
           <div className="spread">
@@ -72,9 +81,9 @@ export default function PrismShift({
               className="pill"
             >
               <Combine />
-              {active ? "Disperse" : "Recombine"}
+              {active ? labels.disperse : labels.combine}
             </button>
-            <span className="tiny">{active ? "WHITE" : "VISIBLE"} LIGHT</span>
+            <span className="tiny">{active ? labels.white : labels.visible}</span>
           </div>
         </div>
       </div>
@@ -100,6 +109,8 @@ export default function PrismShift({
  & .pill{padding:.68em 1.02em;border:1px solid #ffffff4d;background:#ffffff12;border-radius:2em;backdrop-filter:blur(12px);font-size:.88em}
  & .hud strong{font-size:1.6em;font-weight:550;letter-spacing:-.055em}
  & .scene{background:radial-gradient(ellipse at bottom,#141637,#05050a 75%)}& b{letter-spacing:.15em}
+
+& .hud .row b{font-size:1.88em;line-height:1.18;letter-spacing:-.035em}
 }
 @media(prefers-reduced-motion:reduce){.fg-prismshift *{animation:none!important;transition:none!important}}
 `}</style>

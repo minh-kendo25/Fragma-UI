@@ -23,10 +23,17 @@ function paint({ c, t, mix: m, x, y, random: r, glow }: SkyFrame) {
   }
   glow(0, 0, 200, m > 0.5 ? "#c12bff22" : "#00eeee1f")
 }
+const defaultLabels = {
+  title: "Flux",
+  wave: "Wave",
+  weave: "Reweave",
+}
+
 export default function FluxGarden({
+  labels = defaultLabels,
   paused,
   speed,
-}: { paused?: boolean; speed?: number } = {}) {
+}: { labels?: typeof defaultLabels; paused?: boolean; speed?: number } = {}) {
   const [active, toggle] = useState(false)
   return (
     <div className="fg-fluxgarden">
@@ -35,10 +42,12 @@ export default function FluxGarden({
         <div className="hud">
           <div className="row">
             <Loop />
-            <b>Flux</b>
+            <b>{labels.title}</b>
           </div>
           <div className="spread">
-            <span className="tiny">Wave / {active ? "05" : "03"}</span>
+            <span className="tiny">
+              {labels.wave} / {active ? "05" : "03"}
+            </span>
             <button
               className="pill"
               aria-pressed={active}
@@ -46,7 +55,7 @@ export default function FluxGarden({
               type="button"
             >
               <Shuffle />
-              Reweave
+              {labels.weave}
             </button>
           </div>
         </div>
@@ -73,6 +82,8 @@ export default function FluxGarden({
  & .pill{padding:.68em 1.02em;border:1px solid #ffffff4d;background:#ffffff12;border-radius:2em;backdrop-filter:blur(12px);font-size:.88em}
  & .hud strong{font-size:1.6em;font-weight:550;letter-spacing:-.055em}
  & .scene{background:radial-gradient(ellipse at top,#10232e,#020811)}
+
+& .hud .row b{font-size:2.25em;line-height:1.15;letter-spacing:-.045em}
 }
 @media(prefers-reduced-motion:reduce){.fg-fluxgarden *{animation:none!important;transition:none!important}}
 `}</style>

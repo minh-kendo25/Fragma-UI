@@ -14,7 +14,17 @@ import {
   Mail,
 } from "lucide-react"
 
-export default function AdventHouse() {
+const defaultLabels = {
+  title: "Advent",
+  reset: "Reset",
+  day: "December",
+  merry: "Merry Christmas!",
+  surprises: "surprises",
+}
+
+export default function AdventHouse({
+  labels = defaultLabels,
+}: { labels?: typeof defaultLabels } = {}) {
   const [opened, change] = useState<number[]>([2, 6])
   const icons = [
     Bell,
@@ -34,8 +44,8 @@ export default function AdventHouse() {
     <div className="fg-adventhouse">
       <div className="art">
         <div className="head">
-          <strong>Advent</strong>
-          <button onClick={() => change([])}>Reset</button>
+          <strong>{labels.title}</strong>
+          <button onClick={() => change([])}>{labels.reset}</button>
         </div>
         <div className="doors">
           {icons.map((Icon, i) => {
@@ -43,7 +53,7 @@ export default function AdventHouse() {
             return (
               <button
                 key={i}
-                aria-label={"December " + (i + 13)}
+                aria-label={labels.day + " " + (i + 13)}
                 aria-pressed={open}
                 onClick={() =>
                   change((list) => (open ? list.filter((n) => n !== i) : [...list, i]))
@@ -56,7 +66,7 @@ export default function AdventHouse() {
           })}
         </div>
         <div className="count" role="status">
-          {opened.length === 12 ? "Merry Christmas!" : opened.length + " / 12 surprises"}
+          {opened.length === 12 ? labels.merry : opened.length + " / 12 " + labels.surprises}
         </div>
       </div>
       <style>{`

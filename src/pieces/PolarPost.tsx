@@ -1,9 +1,24 @@
 import { useState } from "react"
 import { Send, Stamp, TreePine, RotateCcw } from "lucide-react"
 
-export default function PolarPost() {
+const defaultLabels = {
+  title: "North Pole",
+  greeting: "Season’s greetings",
+  input: "Your greeting",
+  wish: "Wish you were here!",
+  posted: "POSTED",
+  again: "Write again",
+  send: "Send preview",
+  stamped: "Stamped · local demo",
+  express: "Polar express · 90° N",
+}
+
+export default function PolarPost({
+  labels = defaultLabels,
+}: { labels?: typeof defaultLabels } = {}) {
   const [sent, send] = useState(false)
-  const [note, edit] = useState("Wish you were here!")
+  const [custom, edit] = useState<string | null>(null)
+  const note = custom ?? labels.wish
   return (
     <div className="fg-polarpost">
       <div className="art" data-sent={sent}>
@@ -12,11 +27,11 @@ export default function PolarPost() {
             <TreePine />
             <small>25¢</small>
           </div>
-          <strong>North Pole</strong>
+          <strong>{labels.title}</strong>
           <label>
-            Season’s greetings
+            {labels.greeting}
             <input
-              aria-label="Your greeting"
+              aria-label={labels.input}
               maxLength={29}
               value={note}
               onChange={(e) => edit(e.target.value)}
@@ -25,14 +40,20 @@ export default function PolarPost() {
           </label>
           <div className="seal" aria-hidden="true">
             <Stamp />
-            POSTED
+            {labels.posted}
           </div>
         </div>
-        <button disabled={!note.trim()} onClick={() => send(!sent)}>
+        <button
+          disabled={!note.trim()}
+          onClick={() => {
+            edit(note)
+            send(!sent)
+          }}
+        >
           {sent ? <RotateCcw /> : <Send />}
-          {sent ? "Write again" : "Send preview"}
+          {sent ? labels.again : labels.send}
         </button>
-        <span role="status">{sent ? "Stamped · local demo" : "Polar express · 90° N"}</span>
+        <span role="status">{sent ? labels.stamped : labels.express}</span>
       </div>
       <style>{`
 .fg-polarpost{
@@ -60,6 +81,8 @@ background:repeating-linear-gradient(115deg,#ffffff07 0 3px,transparent 4px 7px)
 & button svg{width:1em;height:1em}
 & button:disabled{opacity:.55}
 & [role=status]{position:absolute;bottom:12%;left:10%;font:bold .86em var(--fg-mono, monospace)}
+
+& strong{line-height:1.13} & strong:is(:lang(ja),:lang(ko),:lang(zh)){font-style:normal;letter-spacing:0}
 }
 
 @media(prefers-reduced-motion:reduce){.fg-polarpost *,.fg-polarpost *::before,.fg-polarpost *::after{animation:none!important;transition:none!important}}

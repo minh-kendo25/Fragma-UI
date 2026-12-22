@@ -15,8 +15,8 @@ test("each featured demo exports a standalone set of labels and a matching lang"
   const locales = Object.keys(demoLanguages) as DemoLocale[]
   const selected = Array.from(headlineDemos, (id) => demos[id])
   expect(new Set(selected).size).toBe(locales.length)
-  expect(headlineDemos.size).toBe(23)
-  expect(Object.keys(demos)).toHaveLength(35)
+  expect(headlineDemos.size).toBe(38)
+  expect(Object.keys(demos)).toHaveLength(60)
   for (const lang of locales) {
     const count = Object.values(demos).filter((current) => current === lang).length
     const average = Object.keys(demos).length / locales.length
@@ -181,7 +181,8 @@ test("all automatic cards change together every three seconds, except pinned and
   const badge = poster.locator(".demoBadge select")
   await badge.selectOption("vi")
   const neon = page.locator('[data-piece="NeonTrace"] .demo')
-  await neon.scrollIntoViewIfNeeded()
+  await neon.evaluate((node) => node.scrollIntoView({ block: "center", behavior: "instant" }))
+  await page.clock.runFor(100)
   await neon.locator("input").fill("Huế")
   const editing = await neon.getAttribute("lang")
   await page.clock.fastForward(3000)
@@ -219,4 +220,36 @@ test("automatic language changes lift the lettering gently and respect reduced m
   await card.locator(".demoBadge select").selectOption("auto")
   await expect(card.locator(".demo")).not.toHaveAttribute("lang", "vi")
   expect(await duration()).toBeUndefined()
+})
+
+test("translated buttons, reading progress and a custom greeting survive language changes", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await page.goto("/")
+  const select = async (id: string, value: DemoLocale) => {
+    const card = page.locator('[data-piece="' + id + '"]')
+    await card.scrollIntoViewIfNeeded()
+    await card.locator(".demoBadge select").selectOption(value)
+    return card.locator(".demo")
+  }
+
+  const rocket = await select("AirSpring", "vi")
+  await expect(rocket.locator(".face12 b")).toHaveText("Cất cánh")
+  await rocket.getByRole("button", { name: "Cất cánh" }).click()
+  await select("AirSpring", "ja")
+  await expect(rocket.locator("strong")).toHaveText("飛行中")
+  await expect(rocket.locator(".tap12")).toHaveAccessibleName("戻る")
+
+  const book = await select("PageTurn", "vi")
+  await book.getByLabel("Chương tiếp").click()
+  await select("PageTurn", "ko")
+  await expect(book.locator(".title9")).toHaveText("바닷바람")
+  await expect(book.locator(".story")).toContainText("지도")
+
+  const post = await select("PolarPost", "zh-Hans")
+  await post.locator("input").fill("Nhớ Huế!")
+  await select("PolarPost", "zh-Hant")
+  await expect(post.locator("input")).toHaveValue("Nhớ Huế!")
+  await expect(post.locator("button")).toHaveText("模擬寄送")
 })

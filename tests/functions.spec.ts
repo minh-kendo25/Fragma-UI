@@ -109,6 +109,7 @@ test("functions wrap on phones, retain selected labels and respect reduced motio
 test("the upper light stays concentric when the lens tilts", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" })
   await page.goto("/?piece=event-horizon")
+  await page.locator("dialog").getByLabel("Demo language", { exact: true }).selectOption("en")
   const demo = page.locator("dialog .demo")
   const canvas = demo.locator("canvas")
   for (const shift of [false, true]) {

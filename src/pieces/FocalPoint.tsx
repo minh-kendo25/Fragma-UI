@@ -31,19 +31,27 @@ function paint({ c, t, mix: m, x, y, random: r, glow }: SkyFrame) {
   glow(focus, F, 106, m > 0.5 ? "#ff51da35" : "#14dfff94")
   glow(focus, F, 32, m > 0.5 ? "#ffaad455" : "#dcffff")
 }
+const defaultLabels = {
+  focus: "Converge",
+  diffuse: "Diffuse",
+  lab: "OPTICAL BENCH",
+  adjust: "Adjust focus",
+}
+
 export default function FocalPoint({
+  labels = defaultLabels,
   paused,
   speed,
-}: { paused?: boolean; speed?: number } = {}) {
+}: { labels?: typeof defaultLabels; paused?: boolean; speed?: number } = {}) {
   const [active, toggle] = useState(false)
   return (
     <div className="fg-focalpoint">
       <div className="scene">
         <Observatory draw={paint} active={active} speed={speed} paused={paused} />
         <div className="hud">
-          <div className="tiny">OPTICAL BENCH　/　F.08</div>
+          <div className="tiny">{labels.lab}　/　F.08</div>
           <div className="spread">
-            <strong>{active ? "Diffuse" : "Converge"}</strong>
+            <strong>{active ? labels.diffuse : labels.focus}</strong>
             <button
               className="pill"
               aria-pressed={active}
@@ -51,7 +59,7 @@ export default function FocalPoint({
               type="button"
             >
               <Focus />
-              Adjust focus
+              {labels.adjust}
             </button>
           </div>
         </div>
@@ -78,6 +86,8 @@ export default function FocalPoint({
  & .pill{padding:.68em 1.02em;border:1px solid #ffffff4d;background:#ffffff12;border-radius:2em;backdrop-filter:blur(12px);font-size:.88em}
  & .hud strong{font-size:1.6em;font-weight:550;letter-spacing:-.055em}
  & .tiny{color:#a1f9fc}& .hud strong{letter-spacing:-.06em}
+
+& .hud strong{font-size:2.25em;line-height:1.18}
 }
 @media(prefers-reduced-motion:reduce){.fg-focalpoint *{animation:none!important;transition:none!important}}
 `}</style>

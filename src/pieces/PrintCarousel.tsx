@@ -1,11 +1,25 @@
 import { useState } from "react"
 import { Heart, ArrowRight, ArrowLeft } from "lucide-react"
 
-export default function PrintCarousel() {
+const defaultLabels = {
+  noon: "High noon",
+  river: "Estuary",
+  stone: "Sandstone",
+  print: "PRINT",
+  paper: "Giclée on cotton",
+  saved: "Saved",
+  save: "Save print",
+  prev: "Previous artwork",
+  next: "Next artwork",
+}
+
+export default function PrintCarousel({
+  labels = defaultLabels,
+}: { labels?: typeof defaultLabels } = {}) {
   const [index, pick] = useState(0),
     [saved, save] = useState<number[]>([])
   const liked = saved.includes(index)
-  const titles = ["High noon", "Estuary", "Sandstone"]
+  const titles = [labels.noon, labels.river, labels.stone]
   return (
     <div className="fg-printcarousel">
       <div className="scene">
@@ -35,10 +49,12 @@ export default function PrintCarousel() {
             </svg>
           </div>
           <div className="desc">
-            <span className="tiny">PRINT　0{index + 1} / 03</span>
+            <span className="tiny">
+              {labels.print}　0{index + 1} / 03
+            </span>
             <strong>{titles[index]}</strong>
             <span>
-              Giclée on cotton
+              {labels.paper}
               <br />
               30 × 40 cm
             </span>
@@ -48,13 +64,13 @@ export default function PrintCarousel() {
               onClick={() => save(liked ? saved.filter((i) => i !== index) : [...saved, index])}
             >
               <Heart fill={liked ? "currentColor" : "none"} />
-              {liked ? "Saved" : "Save print"}
+              {liked ? labels.saved : labels.save}
             </button>
             <div className="row">
-              <button aria-label="Previous artwork" onClick={() => pick((index + 2) % 3)}>
+              <button aria-label={labels.prev} onClick={() => pick((index + 2) % 3)}>
                 <ArrowLeft />
               </button>
-              <button aria-label="Next artwork" onClick={() => pick((index + 1) % 3)}>
+              <button aria-label={labels.next} onClick={() => pick((index + 1) % 3)}>
                 <ArrowRight />
               </button>
             </div>

@@ -80,6 +80,7 @@ test("voice dial modes respond, animate, and respect reduced motion", async ({ p
 })
 test("filmstrip browser, ice instrument, cassette and transit rail", async ({ page }) => {
   await visitPreviews(page, "LightConsole", "RakedSound")
+  await englishDemo(page, "FolioStack")
   const album = page.locator(".fg-foliostack")
   await album.getByLabel("Pacific collection").click()
   await album.getByLabel("Pacific print 3").click()

@@ -3,6 +3,11 @@ import type { Piece } from "./catalog"
 // Most posters use strong for the main lettering. Keep the effect inside the
 // gallery, away from exported code, the card frame and existing control animations.
 const lettering: Record<string, string> = {
+  FluxGarden: ".hud .row b",
+  PrismShift: ".hud .row b",
+  StudioShell: ".poster > b",
+  PageTurn: ".title9",
+  VelvetParcel: "button > b",
   MercuryType: ".fallback, .fg-surface canvas",
   EchoHero: ".headline",
   SilkField: "button > span",
@@ -23,7 +28,7 @@ export function liftDemo(stage: HTMLElement, piece: Piece) {
       ? ".loader > span"
       : piece.part === "not-found"
         ? "strong + b"
-        : (lettering[piece.id] ?? "strong")
+        : (lettering[piece.id] ?? ".face12 b, strong")
 
   const animations = Array.from(stage.querySelectorAll(selector), (node) => {
     // The two canvas posters bake the word into the image. A small overscan

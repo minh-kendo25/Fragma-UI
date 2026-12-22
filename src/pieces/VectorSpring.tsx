@@ -1,6 +1,15 @@
 import { useEffect, useRef } from "react"
 
-export default function VectorSpring({ paused = false }: { paused?: boolean } = {}) {
+const defaultLabels = {
+  swing: "Swing badge",
+  club: "DESIGN CLUB",
+  title: "All Access",
+}
+
+export default function VectorSpring({
+  labels = defaultLabels,
+  paused = false,
+}: { labels?: typeof defaultLabels; paused?: boolean } = {}) {
   const badge = useRef<HTMLButtonElement>(null)
   const swing = useRef({ angle: -0.24, velocity: 0, held: false })
   const wake = useRef(() => {})
@@ -69,7 +78,7 @@ export default function VectorSpring({ paused = false }: { paused?: boolean } = 
         <button
           ref={badge}
           type="button"
-          aria-label="Swing badge"
+          aria-label={labels.swing}
           onClick={(e) => {
             if (!e.detail) kick()
           }}
@@ -100,8 +109,8 @@ export default function VectorSpring({ paused = false }: { paused?: boolean } = 
           <b>
             F—24 <span>✳</span>
           </b>
-          <small>DESIGN CLUB</small>
-          <strong>All Access</strong>
+          <small>{labels.club}</small>
+          <strong>{labels.title}</strong>
           <div />
         </button>
       </div>
@@ -121,6 +130,8 @@ background:repeating-linear-gradient(0deg,transparent 0 23px,#fff1 23px 24px),re
 & strong{letter-spacing:-.06em;font-size:21cqw;line-height:1.2;white-space:nowrap}
 & button div{margin-top:9%;height:15cqw;width:100%;background:repeating-linear-gradient(90deg,#18151e 0 2%,transparent 2% 4%,#18151e 4% 7%,transparent 7% 8%,#18151e 8% 9%,transparent 9% 11%)}
 
+
+& strong:lang(vi){font-size:19cqw} & strong:is(:lang(ja),:lang(ko),:lang(zh)){letter-spacing:0;font-size:22cqw}
 }
 
 @media(prefers-reduced-motion:reduce){.fg-vectorspring *,.fg-vectorspring *::before,.fg-vectorspring *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

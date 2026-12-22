@@ -99,6 +99,7 @@ test("menu, ticket, dial, paper, dot matrix and pendulum", async ({ page }) => {
   await first.press("ArrowRight")
   await page.keyboard.press("Space")
   await expect(page.getByLabel("Pixel 2", { exact: true })).toHaveAttribute("aria-pressed", "true")
+  await englishDemo(page, "VectorSpring")
   const badge = page.getByLabel("Swing badge")
   await badge.scrollIntoViewIfNeeded()
   await badge.press("Space")

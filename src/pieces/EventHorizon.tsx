@@ -93,7 +93,19 @@ function paint({ c, t, mix: m, x, y, random: r, glow }: SkyFrame) {
   }
   glow(-core - 12, 4, 64, "#ff9c557f")
 }
-export default function EventHorizon({ paused, speed }: { paused?: boolean; speed?: number } = {}) {
+const defaultLabels = {
+  title: "Event horizon",
+  station: "Observatory　/　01",
+  study: "GRAVITY STUDY",
+  release: "Release",
+  shift: "Lens shift",
+}
+
+export default function EventHorizon({
+  labels = defaultLabels,
+  paused,
+  speed,
+}: { labels?: typeof defaultLabels; paused?: boolean; speed?: number } = {}) {
   const [active, toggle] = useState(false)
   return (
     <div className="fg-eventhorizon">
@@ -102,13 +114,13 @@ export default function EventHorizon({ paused, speed }: { paused?: boolean; spee
         <div className="hud">
           <div className="row tiny">
             <Aperture />
-            Observatory　/　01
+            {labels.station}
           </div>
           <div className="spread">
             <div>
-              <small className="tiny">GRAVITY STUDY</small>
+              <small className="tiny">{labels.study}</small>
               <br />
-              <strong>Event horizon</strong>
+              <strong>{labels.title}</strong>
             </div>
             <button
               className="pill"
@@ -117,7 +129,7 @@ export default function EventHorizon({ paused, speed }: { paused?: boolean; spee
               type="button"
             >
               <Scan />
-              {active ? "Release" : "Lens shift"}
+              {active ? labels.release : labels.shift}
             </button>
           </div>
         </div>
@@ -144,6 +156,8 @@ export default function EventHorizon({ paused, speed }: { paused?: boolean; spee
  & .pill{padding:.68em 1.02em;border:1px solid #ffffff4d;background:#ffffff12;border-radius:2em;backdrop-filter:blur(12px);font-size:.88em}
  & .hud strong{font-size:1.6em;font-weight:550;letter-spacing:-.055em}
  & .tiny{color:#ffd4ae}& strong{font-family:var(--fg-serif, Georgia,serif);font-style:italic}
+
+& .hud strong{font-size:1.95em;line-height:1.18}
 }
 @media(prefers-reduced-motion:reduce){.fg-eventhorizon *{animation:none!important;transition:none!important}}
 `}</style>

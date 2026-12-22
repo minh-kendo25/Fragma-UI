@@ -62,19 +62,26 @@ function paint({ c, t, mix: m, x, y, random: r, glow }: SkyFrame) {
   c.arc(241 * Math.cos(a), 151 * Math.sin(a), 6, 0, 7)
   c.fill()
 }
+const defaultLabels = {
+  title: "Aurelia",
+  planets: "EXOPLANETS",
+  tilt: "Tilt rings",
+}
+
 export default function RingWorld({
+  labels = defaultLabels,
   paused,
   speed,
-}: { paused?: boolean; speed?: number } = {}) {
+}: { labels?: typeof defaultLabels; paused?: boolean; speed?: number } = {}) {
   const [active, toggle] = useState(false)
   return (
     <div className="fg-ringworld">
       <div className="scene">
         <Observatory draw={paint} active={active} speed={speed} paused={paused} />
         <div className="hud">
-          <div className="tiny">EXOPLANETS　/　VI</div>
+          <div className="tiny">{labels.planets}　/　VI</div>
           <div className="spread">
-            <strong>Aurelia</strong>
+            <strong>{labels.title}</strong>
             <button
               className="pill"
               aria-pressed={active}
@@ -82,7 +89,7 @@ export default function RingWorld({
               type="button"
             >
               <Axis3d />
-              Tilt rings
+              {labels.tilt}
             </button>
           </div>
         </div>
@@ -109,6 +116,8 @@ export default function RingWorld({
  & .pill{padding:.68em 1.02em;border:1px solid #ffffff4d;background:#ffffff12;border-radius:2em;backdrop-filter:blur(12px);font-size:.88em}
  & .hud strong{font-size:1.6em;font-weight:550;letter-spacing:-.055em}
  & .scene{background:linear-gradient(120deg,#152431,#04060f 80%)}& .hud strong{font:normal 2.35em var(--fg-serif, Georgia)}
+
+& .hud strong{line-height:1.18}
 }
 @media(prefers-reduced-motion:reduce){.fg-ringworld *{animation:none!important;transition:none!important}}
 `}</style>

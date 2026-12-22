@@ -1,10 +1,22 @@
 import { useState, useId, type ReactNode } from "react"
 import { ArrowLeft, Zap } from "lucide-react"
 
+const defaultLabels = {
+  action: "Ignite",
+  title: "First light",
+  detail: "Sol　/　Observatory 01",
+  back: "Back",
+}
+
 export default function IonBurst({
+  labels = defaultLabels,
   children,
   onOpenChange,
-}: { children?: ReactNode; onOpenChange?: (open: boolean) => void } = {}) {
+}: {
+  labels?: typeof defaultLabels
+  children?: ReactNode
+  onOpenChange?: (open: boolean) => void
+} = {}) {
   const [open, setOpen] = useState(false)
   const panel = useId()
   return (
@@ -28,21 +40,21 @@ export default function IonBurst({
             (children ?? (
               <div className="sample12">
                 <div className="eclipse12" />
-                <span className="tiny12">Sol　/　Observatory 01</span>
-                <strong>First light</strong>
+                <span className="tiny12">{labels.detail}</span>
+                <strong>{labels.title}</strong>
               </div>
             ))}
         </div>
         <div className="face12" aria-hidden="true">
           <Zap fill="currentColor" />
-          <b>Ignite</b>
+          <b>{labels.action}</b>
         </div>
         <button
           type="button"
           className="tap12"
           aria-controls={panel}
           aria-expanded={open}
-          aria-label={open ? "Back" : "Ignite"}
+          aria-label={open ? labels.back : labels.action}
           onClick={() => {
             setOpen(!open)
             onOpenChange?.(!open)
@@ -51,7 +63,7 @@ export default function IonBurst({
           {open && (
             <>
               <ArrowLeft />
-              Back
+              {labels.back}
             </>
           )}
         </button>
@@ -94,6 +106,8 @@ background:#050315;color:#fff;
 & [data-open=true] .screen12{animation:fgIonReveal calc(1.32s / var(--r)) both}
 & .eclipse12{width:9em;height:9em;border-radius:50%;background:radial-gradient(circle at 60% 34%,#190d36 45%,#2a0e53 70%,#ff7848);box-shadow:0 -.15em .25em #ffeba5,0 .14em .3em #fff,0 .18em 1.6em #ff8e00;position:relative;margin-bottom:.55em}
 & .eclipse12::after{content:"";position:absolute;inset:97% -50% auto;height:.1em;background:linear-gradient(90deg,transparent,white,transparent)}
+
+& .sample12 strong:not(:lang(en)){line-height:1.2;letter-spacing:-.025em} & .face12 b{white-space:nowrap;line-height:1.25}
 }
 @keyframes IonBurstBack{from{opacity:0;transform:translateY(.75em)}}
 @keyframes fgCoreFire{0%,52%{opacity:1}52%{transform:scale(.8);filter:brightness(1.6)}72%{transform:scale(.1);opacity:1;filter:brightness(2)}100%{opacity:0;transform:scale(1.9)}}

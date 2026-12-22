@@ -58,10 +58,18 @@ function paint({ c, t, mix: m, x, y, random: r, glow }: SkyFrame) {
   c.globalCompositeOperation = "lighter"
   glow(-82, -248, 60 + 90 * m, "#ff9a2f")
 }
+const defaultLabels = {
+  title: "Solar limb",
+  sun: "HELIOS",
+  calm: "Calm",
+  ignite: "Ignite",
+}
+
 export default function HelioFlare({
+  labels = defaultLabels,
   paused,
   speed,
-}: { paused?: boolean; speed?: number } = {}) {
+}: { labels?: typeof defaultLabels; paused?: boolean; speed?: number } = {}) {
   const [active, toggle] = useState(false)
   return (
     <div className="fg-helioflare">
@@ -71,9 +79,9 @@ export default function HelioFlare({
           <div>
             <span className="tiny row">
               <Sun />
-              HELIOS　/　Hα
+              {labels.sun}　/　Hα
             </span>
-            <strong>Solar limb</strong>
+            <strong>{labels.title}</strong>
           </div>
           <div className="spread">
             <button
@@ -83,7 +91,7 @@ export default function HelioFlare({
               type="button"
             >
               <Flame />
-              {active ? "Calm" : "Ignite"}
+              {active ? labels.calm : labels.ignite}
             </button>
             <b className="tiny">656.3 nm</b>
           </div>
@@ -111,6 +119,8 @@ export default function HelioFlare({
  & .pill{padding:.68em 1.02em;border:1px solid #ffffff4d;background:#ffffff12;border-radius:2em;backdrop-filter:blur(12px);font-size:.88em}
  & .hud strong{font-size:1.6em;font-weight:550;letter-spacing:-.055em}
  & .scene{background:#150505}& .spread{color:white;text-shadow:0 1px 6px #421700}& .pill{background:#24050099}
+
+& .hud strong{font-size:2em;line-height:1.2}
 }
 @media(prefers-reduced-motion:reduce){.fg-helioflare *{animation:none!important;transition:none!important}}
 `}</style>
