@@ -1,13 +1,12 @@
-import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react"
+import { useEffect, useRef, useState, type KeyboardEvent, type CSSProperties } from "react"
 import { Languages, Check } from "lucide-react"
 import { demoLanguages } from "./demoLanguages"
 import { translator, type Language } from "./siteText"
-import { tossLetter } from "./letterFlight"
 import "./language.css"
 
 const labels = {
   en: ["EN", "ENG"],
-  vi: ["VI", "VN"],
+  vi: ["VI", "VIE"],
   ja: ["JA", "日本語"],
   ko: ["KO", "한국어"],
   "zh-Hans": ["简", "简体中文"],
@@ -22,7 +21,6 @@ export function LanguageSwitch({
   lang: Language
   change: (language: Language) => void
 }) {
-  const word = useRef<HTMLDivElement>(null)
   const root = useRef<HTMLDivElement>(null)
   const trigger = useRef<HTMLButtonElement>(null)
   const [open, show] = useState(false)
@@ -42,18 +40,12 @@ export function LanguageSwitch({
     return () => document.removeEventListener("pointerdown", outside)
   }, [open, lang])
 
-  useLayoutEffect(() => {
-    if (!target || !word.current) return
-    const letters = Array.from(word.current.querySelectorAll("span"))
-    const flights = letters.map((letter, index) => {
-      const { frames, delay, duration } = tossLetter(index, letters.length)
-      return letter.animate(frames, { duration, delay, fill: "backwards" })
-    })
+  useEffect(() => {
+    if (!target) return
     // Change the underlying page while the backdrop is fully opaque.
-    const swap = window.setTimeout(() => change(target), 875)
-    const end = window.setTimeout(() => fly(null), 1440)
+    const swap = window.setTimeout(() => change(target), 460)
+    const end = window.setTimeout(() => fly(null), 940)
     return () => {
-      flights.forEach((flight) => flight.cancel())
       clearTimeout(swap)
       clearTimeout(end)
     }
@@ -132,13 +124,14 @@ export function LanguageSwitch({
           <div className="localeRays" />
           <div className="localeOrbit" />
           <div
-            ref={word}
             className="localeWord"
             data-latin={target === "en" || target === "vi"}
             data-long={labels[target][1].length > 3}
           >
             {Array.from(labels[target][1], (letter, i) => (
-              <span key={i}>{letter}</span>
+              <span key={i} style={{ "--i": i } as CSSProperties}>
+                {letter}
+              </span>
             ))}
           </div>
         </div>

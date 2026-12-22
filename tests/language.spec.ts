@@ -1,4 +1,3 @@
-import { tossLetter } from "../src/letterFlight"
 import { test, expect } from "@playwright/test"
 import { chooseSiteLanguage } from "./visit"
 import { demoLanguages } from "../src/demoLanguages"
@@ -37,6 +36,12 @@ test("keyboard navigation, flight and saved site language", async ({ page }) => 
   await expect(page.locator(".localeFlight")).toHaveText("日本語")
   await expect(page.locator(".readingPage h1")).toHaveText("使い方")
   await expect(page.locator(".localeFlight")).toHaveCount(0)
+  await trigger.click()
+  await page.locator("[data-site-lang=vi]").click()
+  await expect(page.locator(".localeFlight")).toHaveText("VIE")
+  await expect(page.locator("html")).toHaveAttribute("lang", "vi")
+  await expect(page.locator(".localeFlight")).toHaveCount(0)
+  await chooseSiteLanguage(page, "ja")
   await page.reload()
   await expect(page.locator("html")).toHaveAttribute("lang", "ja")
   await expect(page.locator(".readingPage h1")).toHaveText("使い方")
@@ -57,26 +62,5 @@ test("switching the site keeps the search and demo preference", async ({ page })
     await expect(picker).toHaveValue("ko")
     await expect(page.locator(".siteFoot")).toContainText(translator(lang)("Getting started"))
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360)
-  }
-})
-
-test("letters rise vertically from below and settle before the zoom", () => {
-  for (const count of [2, 3, 4]) {
-    const delays = []
-    for (let i = 0; i < count; i++) {
-      const { frames, delay, duration } = tossLetter(i, count)
-      delays.push(delay)
-      expect(delay + duration).toBeLessThan(875)
-      expect(frames[0].transform).toContain("translateY(calc(50dvh +")
-      expect(frames[1].transform).toContain("translateY(max(-0.18em, -4dvh))")
-      expect(frames.at(-1)?.transform).toBe("translateY(0) rotateX(0deg) rotateZ(0deg)")
-      for (const frame of frames) {
-        const transform = String(frame.transform)
-        expect(transform).not.toMatch(/translate(?:X|Z|3d)\(|rotateY\(/)
-        for (const [, degrees] of transform.matchAll(/rotate[XZ]\((-?[\d.]+)deg\)/g))
-          expect(Math.abs(Number(degrees))).toBeLessThanOrEqual(12)
-      }
-    }
-    expect(Math.max(...delays) - Math.min(...delays)).toBeLessThan(50)
   }
 })
