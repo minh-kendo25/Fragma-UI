@@ -40,7 +40,7 @@ export default function PaperIndex({
           {names.map((name, i) => (
             <button
               type="button"
-              key={name}
+              key={i}
               tabIndex={open ? 0 : -1}
               disabled={!open}
               onClick={() => {

@@ -26,7 +26,7 @@ export default function ContactFooter({
   & svg { flex-shrink: 0; }
   container-type:inline-size;width:100%;display:grid;place-items:center;
   & footer { width:min(92cqw,305px); background:var(--fg-accent,#ee552e); color:#211107; padding:24px; border-radius:9px }
-  & strong { font-size:40px; line-height:1.22;letter-spacing:-.05em }
+  & strong { display:block; font-size:40px; line-height:1.22;letter-spacing:-.05em }
   & a { display:flex; align-items:center; gap:10px; padding:13px 0; border-bottom:1px solid #32190844 }
   & a:hover { text-decoration:underline }
   & small { display:block; margin-top:18px }

@@ -93,7 +93,7 @@ export default function SliceGallery({
             ))}
           </div>
         )}
-        <h3 key={title} aria-live="polite">
+        <h3 key={slide.step} aria-live="polite">
           {title}
         </h3>
       </div>

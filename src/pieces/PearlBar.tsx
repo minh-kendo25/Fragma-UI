@@ -27,7 +27,7 @@ export default function PearlBar({
   return (
     <div className="fg-pearlbar">
       <section>
-        <strong style={{ visibility: open ? "hidden" : "visible" }} key={title}>
+        <strong style={{ visibility: open ? "hidden" : "visible" }} key={item === null ? active : "tool-" + item}>
           {title}
         </strong>
         <nav>

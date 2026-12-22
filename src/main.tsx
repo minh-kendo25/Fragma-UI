@@ -277,7 +277,7 @@ function mixGallery(demos: DemoSelection) {
 
 function GalleryStage(props: Parameters<typeof Stage>[0]) {
   const demo = useDemo(props.piece.id)
-  return <Stage {...props} demoLang={demo?.lang} />
+  return <Stage {...props} demoLang={demo?.lang} autoLanguage={demo?.auto} />
 }
 
 function LanguageBadge({ piece, vi }: { piece: Piece; vi: boolean }) {

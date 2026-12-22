@@ -50,7 +50,7 @@ export default function IndexHeader({
             {pages.map((name, j) => (
               <button
                 type="button"
-                key={name}
+                key={j}
                 style={{ animationDelay: j * 0.045 + "s" }}
                 onClick={() => {
                   go(j)

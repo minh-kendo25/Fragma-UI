@@ -21,7 +21,7 @@ export default function NeonTrace({
           aria-hidden="true"
         >
           {glyphs.map((ch, i) => (
-            <i key={i + ch} style={{ animationDelay: i * 0.08 + "s" }}>
+            <i key={custom === null ? i : i + ch} style={{ animationDelay: i * 0.08 + "s" }}>
               {ch}
             </i>
           ))}

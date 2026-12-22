@@ -43,7 +43,7 @@ export default function LucentHeader({
       >
         {sites.map((name, i) => (
           <section
-            key={name}
+            key={i}
             style={{
               backgroundImage: "linear-gradient(#1a16110c,#180a0147),url(" + photos[i] + ")",
             }}
@@ -77,7 +77,7 @@ export default function LucentHeader({
         <nav aria-label={labels.choose}>
           <Optic power={bend} tint="#231609ab" blur={8} />
           {sites.map((name, i) => (
-            <button type="button" key={name} onClick={() => go(i)}>
+            <button type="button" key={i} onClick={() => go(i)}>
               {name}
             </button>
           ))}

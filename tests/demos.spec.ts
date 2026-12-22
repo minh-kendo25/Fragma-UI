@@ -194,3 +194,29 @@ test("all automatic cards change together every three seconds, except pinned and
   await expect(neon).not.toHaveAttribute("lang", editing!)
   await expect(neon.locator("input")).toHaveValue("Huế")
 })
+
+test("automatic language changes lift the lettering gently and respect reduced motion", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" })
+  await page.goto("/?q=bigtype")
+  const card = page.locator('article[data-piece="EchoHero"]')
+  await card.scrollIntoViewIfNeeded()
+  const title = card.locator(".headline")
+  await expect(title).toBeVisible()
+  const duration = () =>
+    title.evaluate(
+      (element) =>
+        element
+          .getAnimations()
+          .find((a) => a.id === "demo-language-lift")
+          ?.effect?.getTiming().duration,
+    )
+  await expect.poll(duration, { intervals: [80], timeout: 12000 }).toBe(480)
+  await card.locator(".demoBadge select").selectOption("vi")
+  await expect.poll(duration).toBeUndefined()
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await card.locator(".demoBadge select").selectOption("auto")
+  await expect(card.locator(".demo")).not.toHaveAttribute("lang", "vi")
+  expect(await duration()).toBeUndefined()
+})

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Give auto-rotating demo lettering a gentle lift on each language change. Respect reduced motion and keep manual switches still.
 - Rotate all 35 multilingual demos every three seconds without reordering the gallery. Choose a language to pin it or select Auto to resume.
 - Added localized lettering and controls to 20 more demos, bringing the collection to 35 multilingual examples, including 23 in the `bigtype` search.
 - Localized the main lettering in Mercury Type, Archive Lens and Index Header. All opens with a large type example. Search for `bigtype` to compare the three.

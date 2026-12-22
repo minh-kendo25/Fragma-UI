@@ -1,5 +1,14 @@
 import { demoLabels, type DemoLocale } from "./demoLanguages"
-import { Component, type ReactNode, Suspense, useState, useRef, useEffect } from "react"
+import { liftDemo } from "./demoMotion"
+import {
+  Component,
+  type ReactNode,
+  Suspense,
+  useState,
+  useRef,
+  useEffect,
+  useLayoutEffect,
+} from "react"
 import type { Piece } from "./catalog"
 // A failed preview chunk should not unmount the rest of the gallery.
 class PreviewBoundary extends Component<{ children: ReactNode }> {
@@ -29,6 +38,7 @@ export function Stage({
   intensity = 1,
   wordmark,
   demoLang,
+  autoLanguage = false,
 }: {
   piece: Piece
   startSignedIn?: boolean
@@ -40,21 +50,32 @@ export function Stage({
   intensity?: number
   wordmark?: string
   demoLang?: DemoLocale
+  autoLanguage?: boolean
 }) {
   const [ready, mount] = useState(wide || typeof IntersectionObserver === "undefined")
   const [event, report] = useState("")
   const canvas = useRef<HTMLDivElement>(null)
+  const nearby = useRef(ready)
+  const previousLang = useRef(demoLang)
+  useLayoutEffect(() => {
+    const changed = previousLang.current !== demoLang
+    previousLang.current = demoLang
+    if (changed && autoLanguage && nearby.current && !paused && canvas.current) {
+      return liftDemo(canvas.current, piece)
+    }
+  }, [demoLang, autoLanguage, paused, piece])
   useEffect(() => {
-    if (ready) return
+    if (wide || typeof IntersectionObserver === "undefined" || (ready && !autoLanguage)) return
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) mount(true)
+        nearby.current = entry.isIntersecting
+        if (entry.isIntersecting && !ready) mount(true)
       },
       { rootMargin: "320px" },
     )
     observer.observe(canvas.current!)
     return () => observer.disconnect()
-  }, [ready])
+  }, [ready, wide, autoLanguage])
   useEffect(() => {
     const node = canvas.current!
     const observer = new ResizeObserver(([entry]) => {
