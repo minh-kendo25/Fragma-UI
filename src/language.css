@@ -77,7 +77,7 @@
   position: absolute;
   inset: 0;
   background: radial-gradient(ellipse at center, #394c25 0%, #172011 32%, #0c0c0e 68%);
-  animation: localeVeil 920ms both;
+  animation: localeVeil 1420ms both;
 }
 .localeRays {
   position: absolute;
@@ -90,7 +90,7 @@
     transparent 7.5deg 17deg
   );
   mask-image: radial-gradient(ellipse, transparent 24%, black 54%, transparent 71%);
-  animation: localeRush 490ms 330ms ease-in both;
+  animation: localeRush 485ms 875ms ease-in both;
 }
 .localeOrbit {
   width: 72vmin;
@@ -101,16 +101,17 @@
     0 0 40px #bafb6650,
     inset 0 0 40px #bafb6644,
     0 0 0 20px #bafb6614;
-  animation: localeRing 670ms 80ms cubic-bezier(0.16, 0.68, 0.52, 1) both;
+  animation: localeRing 605ms 730ms cubic-bezier(0.16, 0.68, 0.52, 1) both;
 }
 .localeWord {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   white-space: nowrap;
   font: 950 min(23vw, 32vh)/1.2 var(--ui);
   transform-style: preserve-3d;
-  animation: localeZoom 410ms 440ms cubic-bezier(0.55, 0, 0.88, 0.49) both;
+  animation: localeZoom 445ms 935ms cubic-bezier(0.55, 0, 0.88, 0.49) both;
 }
 .localeWord[data-long="true"] {
   font-size: min(18vw, 30vh);
@@ -121,38 +122,37 @@
   padding-right: 0.075em;
   font-style: italic;
 }
+
 .localeWord span {
+  position: relative;
   display: inline-block;
+  transform-style: preserve-3d;
   text-shadow:
-    0 0.025em 0 #709b39,
-    0 0.06em 0.18em #bbff672b;
-  animation: localeJump 370ms calc(30ms + var(--i) * 32ms) cubic-bezier(0.2, 0.7, 0.24, 1) both;
+    0 0.012em 0 #a2d357,
+    0 0.035em 0.09em #bafb6626;
+}
+.localeWord span::before,
+.localeWord span::after {
+  content: attr(data-glyph);
+  position: absolute;
+  inset: 0;
+  color: #83b83e;
+  transform: translateZ(-0.018em);
+  text-shadow: 0 0.013em 0 #5b8d22;
+}
+.localeWord span::after {
+  color: #4c7626;
+  transform: translateZ(-0.036em);
+  text-shadow: 0 0.01em 0 #c9ff88;
 }
 @keyframes localeVeil {
   0%,
   100% {
     opacity: 0;
   }
-  23%,
-  66% {
+  16%,
+  77% {
     opacity: 1;
-  }
-}
-@keyframes localeJump {
-  0% {
-    opacity: 0;
-    transform: translate3d(0, 55vh, -320px) rotateX(-68deg) rotate(-9deg);
-  }
-  48% {
-    opacity: 1;
-    transform: translate3d(0, -0.09em, 30px) rotateX(12deg) rotate(2deg);
-  }
-  75% {
-    transform: translate3d(0, 0.022em, 0) rotateX(-3deg);
-  }
-  100% {
-    opacity: 1;
-    transform: none;
   }
 }
 @keyframes localeRing {
@@ -185,11 +185,14 @@
   0% {
     transform: translateZ(0);
   }
-  60% {
+  24% {
+    transform: translateZ(-64px);
+  }
+  68% {
     opacity: 1;
   }
   100% {
-    transform: translateZ(752px);
+    transform: translateZ(755px);
     opacity: 0;
   }
 }

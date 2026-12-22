@@ -1,4 +1,4 @@
-import {chooseSiteLanguage} from "./visit"
+import { chooseSiteLanguage } from "./visit"
 import { test, expect } from "@playwright/test"
 import { readFileSync, existsSync } from "node:fs"
 import { pathToFileURL } from "node:url"
@@ -22,7 +22,7 @@ test("Footer links work after filtering and on saved items", async ({ page }) =>
   await expect(foot).toBeVisible()
   await foot.getByText("Privacy policy").click()
   await expect(page.locator(".readingPage h1")).toHaveText("Privacy policy")
-  await chooseSiteLanguage(page,"vi")
+  await chooseSiteLanguage(page, "vi")
   await expect(page.locator(".readingPage h1")).toHaveText("Chính sách bảo mật")
   for (const width of [320, 390, 768, 1320]) {
     await page.setViewportSize({ width, height: 750 })
@@ -88,4 +88,26 @@ test("Offline footer pages remain available without the network", async ({ page 
   await expect(page.locator("article")).toHaveCount(
     registry.filter((p) => p.part === "menu").length,
   )
+})
+
+test("the floating shortcut only appears beyond two screens and returns keyboard focus", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await page.setViewportSize({ width: 390, height: 740 })
+  await page.goto("/?part=loading")
+  await expect(page.locator("article").first()).toBeVisible()
+  const button = page.locator(".backFloat")
+  await page.evaluate(() => window.scrollTo(0, 2 * innerHeight))
+  await expect(button).toHaveCount(0)
+  await page.evaluate(() => window.scrollBy(0, 10))
+  await expect(button).toHaveAccessibleName("Back to top")
+  await expect(button).toHaveCSS("animation-name", "none")
+  await page.setViewportSize({ width: 390, height: 800 })
+  await expect(button).toHaveCount(0)
+  await page.evaluate(() => window.scrollTo(0, 3 * innerHeight))
+  await button.click()
+  await expect(button).toHaveCount(0)
+  await expect(page.locator(".bar .brand")).toBeFocused()
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0)
 })

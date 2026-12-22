@@ -1,3 +1,4 @@
+import { returnToTop } from "./BackToTop"
 import { translator, type Language } from "./siteText"
 import { description } from "./descriptions"
 import { useRef, type ReactNode } from "react"
@@ -125,17 +126,7 @@ export function Footer({ lang, filter }: { lang: Language; filter?: (part: Part)
           <span>
             © 2026 Fragma UI <span>·</span> Pham Hoang Bao Minh
           </span>
-          <button
-            type="button"
-            onClick={() =>
-              window.scrollTo({
-                top: 0,
-                behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-                  ? "instant"
-                  : "smooth",
-              })
-            }
-          >
+          <button type="button" onClick={returnToTop}>
             {t("Back to top")} <ArrowUp />
           </button>
         </div>

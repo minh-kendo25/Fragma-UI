@@ -1,3 +1,4 @@
+import {BackToTop} from "./BackToTop"
 import { translator, type Language, siteLanguage } from "./siteText"
 import { LanguageSwitch } from "./LanguageSwitch"
 import { DemoPicker } from "./DemoPicker"
@@ -861,6 +862,7 @@ function App() {
               }
         }
       />
+      <BackToTop label={t("Back to top")} />
       {detail && (
         <Inspector
           key={detail.piece.id}

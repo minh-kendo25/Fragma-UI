@@ -1,3 +1,4 @@
+import { tossLetter } from "../src/letterFlight"
 import { test, expect } from "@playwright/test"
 import { chooseSiteLanguage } from "./visit"
 import { demoLanguages } from "../src/demoLanguages"
@@ -56,5 +57,25 @@ test("switching the site keeps the search and demo preference", async ({ page })
     await expect(picker).toHaveValue("ko")
     await expect(page.locator(".siteFoot")).toContainText(translator(lang)("Getting started"))
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360)
+  }
+})
+
+test("letters spin on different axes, fall and settle before the zoom", () => {
+  for (const count of [2, 3, 4]) {
+    for (let i = 0; i < count; i++) {
+      const { frames, delay, duration } = tossLetter(i, count, 0, 390, 780)
+      expect(delay + duration).toBeLessThan(875)
+      const axis = ["X", "Z", "Y"][i % 3]
+      expect(frames[0].transform).toMatch(new RegExp("rotate" + axis + "\\(-?360deg\\)"))
+      expect(frames.at(-1)?.transform).toBe("none")
+      const y = frames
+        .slice(0, 33)
+        .map((f) => Number(String(f.transform).split(",")[1].replace("px", "")))
+      expect(y[0]).toBeGreaterThan(780)
+      expect(Math.min(...y)).toBeLessThan(-80)
+      expect(y.at(-1)).toBe(0)
+      for (let j = 2; j < y.length; j++)
+        expect(y[j] - y[j - 1]).toBeGreaterThan(y[j - 1] - y[j - 2])
+    }
   }
 })
