@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added six-language previews for 12 featured demos. Card and detail language controls also update the standalone React export.
 - React exports now follow the page language, with optional Fontsource imports for Vietnamese, Japanese, Korean and simplified or traditional Chinese in the gallery and CLI. Quick Atlas and Command Deck respect IME composition.
 - Added seven circular and three linear loaders, five prehistoric error pages and five cosmic ones. Festive Pour now shows progress inside the liquid, with three moving wave layers.
 - Added four Christmas spinners, five seasonal 404 pages and Festive Pour. Its beer and foam fill the viewport before a transition. Pass progress and onComplete to connect it to a real task.

@@ -1,16 +1,21 @@
 import { ArrowLeft } from "lucide-react"
 
-export default function CookieCrumb({ homeHref = "/" }: { homeHref?: string } = {}) {
+const defaultLabels = { message: "Page not found", back: "Back home" }
+
+export default function CookieCrumb({
+  homeHref = "/",
+  labels = defaultLabels,
+}: { homeHref?: string; labels?: typeof defaultLabels } = {}) {
   return (
     <div className="fg-cookiecrumb">
       <div className="art">
         <div className="biscuit">
           <span aria-hidden="true">✳</span>
           <strong>404</strong>
-          <b>Page not found</b>
+          <b>{labels.message}</b>
           <a href={homeHref}>
             <ArrowLeft />
-            Back home
+            {labels.back}
           </a>
         </div>
       </div>

@@ -1,6 +1,11 @@
 import { ArrowLeft } from "lucide-react"
 
-export default function VoidWake({ homeHref = "/" }: { homeHref?: string } = {}) {
+const defaultLabels = { message: "Page not found", back: "Back home" }
+
+export default function VoidWake({
+  homeHref = "/",
+  labels = defaultLabels,
+}: { homeHref?: string; labels?: typeof defaultLabels } = {}) {
   return (
     <div className="fg-voidwake">
       <div className="art">
@@ -10,10 +15,10 @@ export default function VoidWake({ homeHref = "/" }: { homeHref?: string } = {})
         </div>
         <div className="lost">
           <strong>404</strong>
-          <b>Page not found</b>
+          <b>{labels.message}</b>
           <a href={homeHref}>
             <ArrowLeft />
-            Back home
+            {labels.back}
           </a>
         </div>
       </div>

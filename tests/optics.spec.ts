@@ -64,6 +64,7 @@ test("travel header, compact flight, local chat and editor", async ({ page }) =>
   await page.getByLabel("Travel menu").click()
   await page.getByLabel("Choose destination").getByText("Alpine").click()
   await expect(page.locator(".fg-lucentheader header")).toContainText("02 / 03")
+  await page.locator('[data-piece="AeroIsland"] .demoBadge select').selectOption("en")
   await page.getByLabel("Switch flight information").click()
   await expect(page.locator(".fg-aeroisland")).toContainText("Arrival")
   await page.getByLabel("Flight details").click()

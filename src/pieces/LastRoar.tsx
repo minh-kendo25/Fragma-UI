@@ -1,6 +1,11 @@
 import { ArrowLeft } from "lucide-react"
 
-export default function LastRoar({ homeHref = "/" }: { homeHref?: string } = {}) {
+const defaultLabels = { message: "Page not found", back: "Back home", scene: "JURASSIC VALLEY" }
+
+export default function LastRoar({
+  homeHref = "/",
+  labels = defaultLabels,
+}: { homeHref?: string; labels?: typeof defaultLabels } = {}) {
   return (
     <div className="fg-lastroar">
       <div className="art">
@@ -25,12 +30,12 @@ export default function LastRoar({ homeHref = "/" }: { homeHref?: string } = {})
           />
         </svg>
         <div className="triassic">
-          <small>JURASSIC VALLEY</small>
+          <small>{labels.scene}</small>
           <strong>404</strong>
-          <b>Page not found</b>
+          <b>{labels.message}</b>
           <a href={homeHref}>
             <ArrowLeft />
-            Back home
+            {labels.back}
           </a>
         </div>
       </div>

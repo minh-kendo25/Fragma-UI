@@ -1,11 +1,14 @@
 import { useState } from "react"
 import { Play, Pause } from "lucide-react"
 
+const defaultLabels = { text: "Preparing", pause: "Pause", resume: "Resume" }
+
 export default function BrushLoop({
-  label = "Preparing",
+  labels = defaultLabels,
+  label = labels.text,
   paused = false,
   controls = true,
-}: { label?: string; paused?: boolean; controls?: boolean } = {}) {
+}: { labels?: typeof defaultLabels; label?: string; paused?: boolean; controls?: boolean } = {}) {
   const [stopped, setStopped] = useState(false)
   return (
     <div className="fg-brushloop">
@@ -39,7 +42,7 @@ export default function BrushLoop({
         {controls && !paused && (
           <button
             type="button"
-            aria-label={stopped ? "Resume BrushLoop" : "Pause BrushLoop"}
+            aria-label={(stopped ? labels.resume : labels.pause) + " BrushLoop"}
             onClick={() => setStopped((v) => !v)}
           >
             {stopped ? <Play /> : <Pause />}

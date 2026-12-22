@@ -7,4 +7,9 @@ export const fontProfiles: Record<
 export function fontPackages(locale: FontOption, source: string): string[]
 export function fontRules(root: string, source?: string): string
 export function addFontRules(source: string, id: string): string
-export function selectFont(source: string, id: string, locale: FontOption): string
+export function selectFont(
+  source: string,
+  id: string,
+  locale: FontOption,
+  demoLang?: FontLocale | "en",
+): string

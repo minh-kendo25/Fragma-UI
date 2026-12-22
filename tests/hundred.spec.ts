@@ -192,6 +192,7 @@ test("navigation, pinning, stamp, tiles and stars on a narrow screen", async ({ 
   await rail.getByText("Polygon").click()
   await rail.getByLabel("Favorites").click()
   await expect(rail).toContainText("Polygon")
+  await page.locator('[data-piece="PearlBar"] .demoBadge select').selectOption("en")
   const pearl = sample(page, "PearlBar")
   await pearl.getByLabel("New item").click()
   await pearl.getByLabel("Note", { exact: true }).click()

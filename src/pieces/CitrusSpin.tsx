@@ -1,11 +1,14 @@
 import { useState } from "react"
 import { Play, Pause } from "lucide-react"
 
+const defaultLabels = { text: "Squeezing fresh pixels", pause: "Pause", resume: "Resume" }
+
 export default function CitrusSpin({
-  label = "Squeezing fresh pixels",
+  labels = defaultLabels,
+  label = labels.text,
   paused = false,
   controls = true,
-}: { label?: string; paused?: boolean; controls?: boolean } = {}) {
+}: { labels?: typeof defaultLabels; label?: string; paused?: boolean; controls?: boolean } = {}) {
   const [stopped, setStopped] = useState(false)
   return (
     <div className="fg-citrusspin">
@@ -40,7 +43,7 @@ export default function CitrusSpin({
         {controls && !paused && (
           <button
             type="button"
-            aria-label={stopped ? "Resume CitrusSpin" : "Pause CitrusSpin"}
+            aria-label={(stopped ? labels.resume : labels.pause) + " CitrusSpin"}
             onClick={() => setStopped((v) => !v)}
           >
             {stopped ? <Play /> : <Pause />}

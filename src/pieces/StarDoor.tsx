@@ -1,6 +1,11 @@
 import { ArrowLeft } from "lucide-react"
 
-export default function StarDoor({ homeHref = "/" }: { homeHref?: string } = {}) {
+const defaultLabels = { message: "Page not found", back: "Back home", scene: "BEYOND THE VEIL" }
+
+export default function StarDoor({
+  homeHref = "/",
+  labels = defaultLabels,
+}: { homeHref?: string; labels?: typeof defaultLabels } = {}) {
   return (
     <div className="fg-stardoor">
       <div className="art">
@@ -11,12 +16,12 @@ export default function StarDoor({ homeHref = "/" }: { homeHref?: string } = {})
           <u />
         </div>
         <div className="passage">
-          <small>BEYOND THE VEIL</small>
+          <small>{labels.scene}</small>
           <strong>404</strong>
-          <b>Page not found</b>
+          <b>{labels.message}</b>
           <a href={homeHref}>
             <ArrowLeft />
-            Back home
+            {labels.back}
           </a>
         </div>
       </div>
@@ -42,6 +47,7 @@ export default function StarDoor({ homeHref = "/" }: { homeHref?: string } = {})
 & small{letter-spacing:.16em;font-size:.72em}
 & strong{font:600 8.3em/1.08 var(--fg-serif, Georgia,serif);letter-spacing:-.08em}
 & b{font:italic bold 1.45em var(--fg-serif, Georgia,serif);text-shadow:0 .12em .25em #280435}
+& b:lang(vi),& b:lang(ko),& b:lang(ja){max-width:47cqw;font:680 1.12em/1.4 var(--fg-sans,system-ui,sans-serif);text-wrap:balance;word-break:keep-all}
 & a{background:#fff2f7;color:#321843;border-radius:3em;padding:.7em 1.25em;margin-top:1.7em}
 & a:hover{background:#ffc0dc}
 @container (aspect-ratio < 1/1){& .passage{top:8%;bottom:auto}& .door{right:7%;font-size:.88em}}

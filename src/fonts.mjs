@@ -86,11 +86,16 @@ export function addFontRules(source, id) {
   )
 }
 
-export function selectFont(source, id, locale) {
+export function selectFont(source, id, locale, demoLang) {
   const packages = fontPackages(locale, source)
-  if (!packages.length) return source
+  if (!packages.length && !demoLang) return source
   const root = 'className="fg-' + id.toLowerCase() + '"'
   if (!source.includes(root)) throw new Error("Missing component root in " + id)
+  if (!packages.length) {
+    if (demoLang !== "en" && !Object.hasOwn(fontProfiles, demoLang))
+      throw new Error("Invalid demo language")
+    return source.replace(root, root + ' lang="' + demoLang + '"')
+  }
   const imports = packages.map((name) => 'import "' + name + '/index.css"').join("\n")
   const start = source.startsWith("/*") ? source.indexOf("*/") + 2 : 0
   return (

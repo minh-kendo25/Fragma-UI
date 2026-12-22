@@ -80,7 +80,9 @@ npx --no-install fragma-ui add spring-menu
 
 ## Vietnamese, Japanese, Korean and Chinese text
 
-In the **React** tab, choose **Export font** before copying or downloading the component. This controls typography, not translation. Replace the example labels with your own text and check longer labels on small screens.
+Twelve featured demos use a mix of six languages each time the gallery loads. Use the language badge on a card or **Demo language** in its preview to change just that component. Your choice stays with the card while you browse. React copies and downloads include only the selected labels. CLI templates keep English defaults.
+
+In the **React** tab, choose **Export font** to bundle a font. On featured demos this also selects the matching language. Other components keep their original content. Check longer labels on small screens.
 
 - **Use site language** (default) follows the nearest HTML `lang`, e.g. `<section lang="vi">` or `<html lang="ja">`. It uses fonts already available on the site or device. No font installation is required.
 - **Explicit language** adds `lang` to the component root and imports the corresponding Fontsource CSS. Run the displayed `npm i` command in your app. The preview uses local fonts, so it may differ from the installed version.

@@ -1,3 +1,4 @@
+import { demoLabels, type DemoLocale } from "./demoLanguages"
 import { Component, type ReactNode, Suspense, useState, useRef, useEffect } from "react"
 import type { Piece } from "./catalog"
 // A failed preview chunk should not unmount the rest of the gallery.
@@ -27,6 +28,7 @@ export function Stage({
   bounce = 0.82,
   intensity = 1,
   wordmark,
+  demoLang,
 }: {
   piece: Piece
   startSignedIn?: boolean
@@ -37,6 +39,7 @@ export function Stage({
   bounce?: number
   intensity?: number
   wordmark?: string
+  demoLang?: DemoLocale
 }) {
   const [ready, mount] = useState(wide || typeof IntersectionObserver === "undefined")
   const [event, report] = useState("")
@@ -86,7 +89,7 @@ export function Stage({
         }
       }}
     >
-      <div className="demo">
+      <div className="demo" lang={demoLang}>
         <PreviewBoundary>
           <Suspense fallback={<span aria-busy="true" />}>
             {ready && (
@@ -100,6 +103,7 @@ export function Stage({
                 bounce={bounce}
                 intensity={intensity}
                 wordmark={wordmark}
+                labels={demoLabels(piece.id, demoLang)}
               />
             )}
           </Suspense>

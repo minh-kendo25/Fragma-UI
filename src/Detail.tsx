@@ -1,3 +1,5 @@
+import { DemoPicker } from "./DemoPicker"
+import { demoSource, type DemoLocale } from "./demoLanguages"
 import { fontPackages, fontProfiles, selectFont, type FontOption } from "./fonts.mjs"
 import { useState, useEffect, useRef, type CSSProperties } from "react"
 import {
@@ -45,12 +47,14 @@ function Viewport({
   paused = false,
   device,
   settings,
+  demoLang,
 }: {
   piece: Piece
   startSignedIn: boolean
   paused?: boolean
   device: Device
   settings: Settings
+  demoLang?: DemoLocale
 }) {
   const frame = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -76,6 +80,7 @@ function Viewport({
     <div className={"viewport " + device.toLowerCase()} ref={frame} style={vars}>
       <div className="actual" style={{ width: sizes[device] }}>
         <Stage
+          demoLang={demoLang}
           piece={piece}
           startSignedIn={startSignedIn}
           wide
@@ -182,7 +187,9 @@ function Playground({
 }
 
 export default function Detail({
-  piece,
+  piece: original,
+  demoLang,
+  setDemoLang,
   lang,
   close,
   startSignedIn,
@@ -191,6 +198,8 @@ export default function Detail({
   toggle,
 }: {
   piece: Piece
+  demoLang?: DemoLocale
+  setDemoLang: (lang: DemoLocale) => void
   lang: "vi" | "en"
   close: () => void
   startSignedIn: boolean
@@ -198,6 +207,9 @@ export default function Detail({
   saved: boolean
   toggle: () => void
 }) {
+  const piece = demoLang
+    ? { ...original, source: demoSource(original.source, original.id, demoLang) }
+    : original
   const dialog = useRef<HTMLDialogElement>(null)
   const [tab, setTab] = useState(initial)
   const [device, view] = useState<Device>(piece.devices[0] === "Mobile" ? "Mobile" : "Desktop")
@@ -233,7 +245,7 @@ export default function Detail({
   const content = specTab
     ? JSON.stringify(spec, null, 2)
     : tab === 1
-      ? selectFont(tuned(piece, settings), piece.id, font)
+      ? selectFont(tuned(piece, settings), piece.id, font, demoLang)
       : tab === 2
         ? short
           ? JSON.stringify(recipe, null, 2)
@@ -333,6 +345,17 @@ export default function Detail({
               </button>
             )
           })}
+          {demoLang && tab < 2 && (
+            <DemoPicker
+              value={demoLang}
+              vi={vi}
+              change={(next) => {
+                setDemoLang(next)
+                if (font !== "auto") setFont(next === "en" ? "auto" : next)
+                confirm("")
+              }}
+            />
+          )}
         </div>
         {tab === 0 ? (
           <div className="viewer">
@@ -415,6 +438,7 @@ export default function Detail({
             {play && <Playground piece={piece} value={settings} change={adjust} vi={vi} />}
             <div className="mat" data-light={light} lang={font === "auto" ? undefined : font}>
               <Viewport
+                demoLang={demoLang}
                 startSignedIn={startSignedIn}
                 key={reset}
                 piece={piece}
@@ -434,11 +458,21 @@ export default function Detail({
                     value={font}
                     aria-label={vi ? "Font khi xuất" : "Export font"}
                     onChange={(event) => {
-                      setFont(event.currentTarget.value as FontOption)
+                      const next = event.currentTarget.value as FontOption
+                      setFont(next)
+                      if (demoLang && next !== "auto") setDemoLang(next)
                       confirm("")
                     }}
                   >
-                    <option value="auto">{vi ? "Theo trang web" : "Use site language"}</option>
+                    <option value="auto">
+                      {demoLang
+                        ? vi
+                          ? "Font trên máy"
+                          : "Local fonts"
+                        : vi
+                          ? "Theo trang web"
+                          : "Use site language"}
+                    </option>
                     {Object.entries(fontProfiles).map(([key, profile]) => (
                       <option key={key} value={key} lang={key}>
                         {profile.name}
@@ -449,8 +483,8 @@ export default function Detail({
                 {font === "auto" ? (
                   <small>
                     {vi
-                      ? "Dùng font trên máy theo thuộc tính lang. Không cần cài thêm."
-                      : "Uses local fonts based on the page’s lang attribute. No install needed."}
+                      ? "Dùng font có sẵn theo thuộc tính lang. Không cần cài thêm."
+                      : "Uses available fonts based on the HTML lang attribute. No install needed."}
                   </small>
                 ) : (
                   <>
@@ -462,8 +496,8 @@ export default function Detail({
                     </span>
                     <small>
                       {vi
-                        ? "Mẫu chữ trên máy bạn. Mã xuất dùng Fontsource, giữ nguyên nội dung."
-                        : "Local type sample. Export uses Fontsource and keeps the original text."}
+                        ? "Mẫu chữ trên máy bạn. Mã xuất dùng Fontsource."
+                        : "Local type sample. Export uses Fontsource."}
                     </small>
                     <div className="installFont">
                       <code>{install}</code>

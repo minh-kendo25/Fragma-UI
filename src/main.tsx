@@ -1,3 +1,5 @@
+import { DemoPicker } from "./DemoPicker"
+import { shuffleDemos } from "./demoLanguages"
 import { fontRules } from "./fonts.mjs"
 import { useState, useEffect, useRef } from "react"
 import { createRoot } from "react-dom/client"
@@ -270,6 +272,7 @@ function mixGallery() {
 }
 
 function App() {
+  const [demos, setDemos] = useState(shuffleDemos)
   const [discovery] = useState(mixGallery)
   const [lang, localize] = useStored<Language>("fragma.lang", "en")
   const [light, theme] = useStored("fragma.light", false)
@@ -494,7 +497,7 @@ function App() {
         <PiecePage
           piece={direct}
           vi={vi}
-          preview={<Stage piece={direct} wide paused={!!detail} />}
+          preview={<Stage demoLang={demos[direct.id]} piece={direct} wide paused={!!detail} />}
           open={(tab) => open({ piece: direct, tab })}
           saved={saved.includes(direct.id)}
           toggle={() => toggle(direct.id)}
@@ -741,7 +744,12 @@ function App() {
               return (
                 <article key={piece.id} data-piece={piece.id}>
                   <div className="frame">
-                    <Stage startSignedIn={startSignedIn} piece={piece} paused={!!detail} />
+                    <Stage
+                      demoLang={demos[piece.id]}
+                      startSignedIn={startSignedIn}
+                      piece={piece}
+                      paused={!!detail}
+                    />
                     {!shell && bookmark}
                     {piece.edition === undefined && enlarge}
                   </div>
@@ -775,6 +783,14 @@ function App() {
                           ))}
                         </span>
                         {themes[style || piece.themes[0]][lang]}
+                        {demos[piece.id] && (
+                          <DemoPicker
+                            card={piece.name}
+                            vi={vi}
+                            value={demos[piece.id]!}
+                            change={(value) => setDemos((all) => ({ ...all, [piece.id]: value }))}
+                          />
+                        )}
                       </small>
                     </div>
                     {piece.edition !== undefined && enlarge}
@@ -836,6 +852,8 @@ function App() {
           piece={detail.piece}
           startSignedIn={startSignedIn}
           initial={detail.tab}
+          demoLang={demos[detail.piece.id]}
+          setDemoLang={(value) => setDemos((all) => ({ ...all, [detail.piece.id]: value }))}
           lang={lang}
           close={close}
           saved={saved.includes(detail.piece.id)}

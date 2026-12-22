@@ -13,6 +13,8 @@ test("Loading controls work without motion and support switching features", asyn
     await expect(page.locator("article")).toHaveCount(count)
     for (const card of await page.locator("article").all()) {
       await card.scrollIntoViewIfNeeded()
+      const language = card.locator(".demoBadge select")
+      if (await language.count()) await language.selectOption("en")
       const control = card.locator(".demo button")
       await expect(control).toHaveAccessibleName(/^Pause /)
       await control.click()
@@ -88,6 +90,8 @@ test("404 previews keep search and home actions inside the gallery", async ({ pa
     const card = page.locator('[data-piece="' + id + '"] .stage')
     const search = card.getByRole("searchbox")
     await card.scrollIntoViewIfNeeded()
+    const language = page.locator('[data-piece="' + id + '"] .demoBadge select')
+    if (await language.count()) await language.selectOption("en")
     await expect(card.getByText("Page not found", { exact: false })).toBeVisible()
     if (homes.includes(id)) {
       await card.getByRole("link").click()

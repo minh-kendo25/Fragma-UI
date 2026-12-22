@@ -21,6 +21,7 @@ const views = import.meta.glob<
     bounce?: number
     intensity?: number
     wordmark?: string
+    labels?: Record<string, string>
   }>
 >("./pieces/*.tsx", { import: "default" })
 const sources = import.meta.glob<string>("./pieces/*.tsx", {

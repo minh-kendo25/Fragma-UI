@@ -1,17 +1,21 @@
 import { useState } from "react"
 import { CloudSun, MapPin } from "lucide-react"
 
-export default function FrostForecast() {
+const defaultLabels = { city: "Kyoto", sky: "Partly cloudy", units: "Switch temperature unit" }
+
+export default function FrostForecast({
+  labels = defaultLabels,
+}: { labels?: typeof defaultLabels } = {}) {
   const [fahrenheit, toggle] = useState(false)
   return (
     <div className="fg-frostforecast">
-      <button aria-label="Switch temperature unit" onClick={() => toggle(!fahrenheit)}>
+      <button aria-label={labels.units} onClick={() => toggle(!fahrenheit)}>
         <span>
-          <MapPin size={15} /> Kyoto
+          <MapPin size={15} /> {labels.city}
         </span>
         <CloudSun size={45} strokeWidth={1.35} />
         <strong>{fahrenheit ? "75°F" : "24°C"}</strong>
-        <small>Partly cloudy</small>
+        <small>{labels.sky}</small>
       </button>
       <style>{`
 .fg-frostforecast {

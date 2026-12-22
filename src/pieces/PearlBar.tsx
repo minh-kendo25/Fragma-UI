@@ -2,21 +2,33 @@ import { useState } from "react"
 import { House, Heart, Compass, Plus, Camera, NotebookPen, Link2 } from "lucide-react"
 import { Optic } from "../fx/Optic"
 
+const defaultLabels = {
+  home: "Home",
+  discover: "Discover",
+  likes: "Likes",
+  photo: "Photo",
+  note: "Note",
+  link: "Link",
+  add: "New item",
+}
+
 export default function PearlBar({
   bend = 32,
+  labels = defaultLabels,
   onSelect,
-}: { bend?: number; onSelect?: (name: string) => void } = {}) {
+}: { bend?: number; labels?: typeof defaultLabels; onSelect?: (name: string) => void } = {}) {
   const [active, pick] = useState(1),
     [open, toggle] = useState(false),
-    [item, show] = useState("")
-  const tabs = ["Home", "Discover", "Likes"],
-    tools = ["Photo", "Note", "Link"]
+    [item, show] = useState<number | null>(null)
+  const tabs = [labels.home, labels.discover, labels.likes],
+    tools = [labels.photo, labels.note, labels.link]
+  const title = item === null ? tabs[active] : tools[item]
 
   return (
     <div className="fg-pearlbar">
       <section>
-        <strong style={{ visibility: open ? "hidden" : "visible" }} key={item || active}>
-          {item || tabs[active]}
+        <strong style={{ visibility: open ? "hidden" : "visible" }} key={title}>
+          {title}
         </strong>
         <nav>
           <div>
@@ -32,9 +44,9 @@ export default function PearlBar({
                 aria-pressed={active === i}
                 onClick={() => {
                   pick(i)
-                  show("")
+                  show(null)
                   toggle(false)
-                  onSelect?.(tabs[i])
+                  onSelect?.(["Home", "Discover", "Likes"][i])
                 }}
               >
                 <Icon />
@@ -44,7 +56,7 @@ export default function PearlBar({
           <button
             type="button"
             aria-expanded={open}
-            aria-label="New item"
+            aria-label={labels.add}
             onClick={() => toggle(!open)}
           >
             <Optic power={bend} tint="#19274b80" />
@@ -59,9 +71,9 @@ export default function PearlBar({
                   key={i}
                   style={{ animationDelay: i * 0.044 + "s" }}
                   onClick={() => {
-                    show(tools[i])
+                    show(i)
                     toggle(false)
-                    onSelect?.(tools[i])
+                    onSelect?.(["Photo", "Note", "Link"][i])
                   }}
                 >
                   <Icon />
@@ -138,7 +150,7 @@ export default function PearlBar({
   }
   & strong {
     display: block;
-    font: italic 4em var(--fg-serif, Georgia);
+    font: italic 4em/1.23 var(--fg-serif, Georgia);
     letter-spacing: -0.055em;
     text-shadow: 0 0.14em 0.3em #13162477;
     animation: pearlPop calc(0.45s / var(--fg-rate,1));
