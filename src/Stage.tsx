@@ -5,6 +5,7 @@ import {
   Component,
   type ReactNode,
   Suspense,
+  useMemo,
   useState,
   useRef,
   useEffect,
@@ -25,6 +26,36 @@ class PreviewBoundary extends Component<{ children: ReactNode }> {
     ) : (
       this.props.children
     )
+  }
+}
+
+// Share a single prefetch margin and a single visibility observer across the gallery.
+// Keep visited controls mounted so scrolling never discards edits or user choices.
+const previews = new WeakMap<Element, { load: () => void; visible: (value: boolean) => void }>()
+let preload: IntersectionObserver
+let viewport: IntersectionObserver
+
+function watchPreview(node: HTMLElement, load: () => void, visible: (value: boolean) => void) {
+  preload ??= new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue
+        preload.unobserve(entry.target)
+        previews.get(entry.target)?.load()
+        viewport.observe(entry.target)
+      }
+    },
+    { rootMargin: "320px 0px" },
+  )
+  viewport ??= new IntersectionObserver((entries) => {
+    for (const entry of entries) previews.get(entry.target)?.visible(entry.isIntersecting)
+  })
+  previews.set(node, { load, visible })
+  preload.observe(node)
+  return () => {
+    previews.delete(node)
+    preload.unobserve(node)
+    viewport.unobserve(node)
   }
 }
 
@@ -57,6 +88,7 @@ export function Stage({
   const [event, report] = useState("")
   const canvas = useRef<HTMLDivElement>(null)
   const nearby = useRef(ready)
+  const [frozen, freeze] = useState<{ lang?: DemoLocale } | null>(null)
   const previousLang = useRef(demoLang)
   useLayoutEffect(() => {
     const changed = previousLang.current !== demoLang
@@ -66,18 +98,20 @@ export function Stage({
     }
   }, [demoLang, autoLanguage, paused, piece])
   useEffect(() => {
-    if (wide || typeof IntersectionObserver === "undefined" || (ready && !autoLanguage)) return
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        nearby.current = entry.isIntersecting
-        if (entry.isIntersecting && !ready) mount(true)
+    if (wide || typeof IntersectionObserver === "undefined") return
+    const node = canvas.current!
+    return watchPreview(
+      node,
+      () => mount(true),
+      (visible) => {
+        nearby.current = visible
+        node.toggleAttribute("data-resting", !visible)
+        if (previousLang.current) freeze(visible ? null : { lang: previousLang.current })
       },
-      { rootMargin: "320px" },
     )
-    observer.observe(canvas.current!)
-    return () => observer.disconnect()
-  }, [ready, wide, autoLanguage])
+  }, [wide])
   useEffect(() => {
+    if (!ready || piece.background === "immersive") return
     const node = canvas.current!
     const observer = new ResizeObserver(([entry]) => {
       const { width, height } = entry.contentRect
@@ -88,19 +122,39 @@ export function Stage({
     })
     observer.observe(node)
     return () => observer.disconnect()
-  }, [wide])
+  }, [wide, ready, piece.background])
   useEffect(() => {
     if (!event) return
     const timer = setTimeout(() => report(""), 1800)
     return () => clearTimeout(timer)
   }, [event])
-  const props =
-    piece.id === "SearchHeader" || piece.features.includes("site-search")
-      ? {
-          onSearch: (q: string) =>
-            report(translator(siteLanguage(document.documentElement.lang))("Search") + " · " + q),
-        }
-      : {}
+  // The clock still advances every badge. Only redraw visible demos on each tick.
+  const renderedLang = autoLanguage && frozen ? frozen.lang : demoLang
+  const preview = useMemo(() => {
+    if (!ready) return null
+    const props =
+      piece.id === "SearchHeader" || piece.features.includes("site-search")
+        ? {
+            onSearch: (q: string) =>
+              report(translator(siteLanguage(document.documentElement.lang))("Search") + " · " + q),
+          }
+        : {}
+
+    return (
+      <piece.View
+        key={String(startSignedIn)}
+        startSignedIn={startSignedIn}
+        {...props}
+        paused={paused}
+        speed={speed}
+        bend={bend}
+        bounce={bounce}
+        intensity={intensity}
+        wordmark={wordmark}
+        labels={demoLabels(piece.id, renderedLang)}
+      />
+    )
+  }, [ready, piece, startSignedIn, paused, speed, bend, bounce, intensity, wordmark, renderedLang])
   return (
     <div
       ref={canvas}
@@ -116,22 +170,7 @@ export function Stage({
     >
       <div className="demo" lang={demoLang}>
         <PreviewBoundary>
-          <Suspense fallback={<span aria-busy="true" />}>
-            {ready && (
-              <piece.View
-                key={String(startSignedIn)}
-                startSignedIn={startSignedIn}
-                {...props}
-                paused={paused}
-                speed={speed}
-                bend={bend}
-                bounce={bounce}
-                intensity={intensity}
-                wordmark={wordmark}
-                labels={demoLabels(piece.id, demoLang)}
-              />
-            )}
-          </Suspense>
+          <Suspense fallback={<span aria-busy="true" />}>{preview}</Suspense>
         </PreviewBoundary>
       </div>
       {event && <output>{event}</output>}

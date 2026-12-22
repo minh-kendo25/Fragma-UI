@@ -107,6 +107,8 @@ export function Surface({
   }, [active, speed, intensity, paused])
   useEffect(() => {
     const canvas = ref.current!
+    const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory
+    const limited = (memory ?? Infinity) <= 4 || (navigator.hardwareConcurrency || Infinity) <= 4
     const reduced = matchMedia("(prefers-reduced-motion: reduce)")
     let renderer: ReturnType<typeof createRenderer> | undefined
     let request = 0,
@@ -138,8 +140,19 @@ export function Surface({
       const still = reduced.matches
       const { active, speed, intensity } = inputs.current
       if (!still) request = requestAnimationFrame(paint)
-      const interacting = m.px !== 0 || m.py !== 0 || Math.abs(Number(active) - m.blend) > 0.01
-      const interval = interacting ? 15 : canvas.width > 720 ? 29 : 39
+      const interacting =
+        Math.abs(m.px - m.x) > 0.002 ||
+        Math.abs(m.py - m.y) > 0.002 ||
+        Math.abs(Number(active) - m.blend) > 0.01
+      const interval = interacting
+        ? limited
+          ? 30
+          : 15
+        : limited
+          ? 48
+          : canvas.width > 720
+            ? 29
+            : 39
       if (last && now - last < interval && !still) return
       const dt = last ? Math.min(0.08, (now - last) * 0.001) : 0
       last = now
@@ -158,12 +171,15 @@ export function Surface({
     }
     const resize = new ResizeObserver(([{ contentRect: r }]) => {
       const scale = Math.min(
-        r.width < 520 ? 1.25 : 1.5,
-        1180 / Math.max(1, r.width),
-        920 / Math.max(1, r.height),
+        window.devicePixelRatio || 1,
+        limited ? 1 : r.width < 520 ? 1.25 : 1.5,
+        (limited ? 900 : 1180) / Math.max(1, r.width),
+        (limited ? 700 : 920) / Math.max(1, r.height),
       )
-      canvas.width = Math.max(1, Math.round(r.width * scale))
-      canvas.height = Math.max(1, Math.round(r.height * scale))
+      const w = Math.max(1, Math.round(r.width * scale))
+      const h = Math.max(1, Math.round(r.height * scale))
+      if (canvas.width !== w) canvas.width = w
+      if (canvas.height !== h) canvas.height = h
       refresh()
     })
     const observer = new IntersectionObserver(([entry]) => {

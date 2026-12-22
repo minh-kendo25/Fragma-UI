@@ -327,7 +327,12 @@ kbd {
 .immersive {
   container-type: size;
 }
-body:has(dialog[open]) .grid .immersive * {
+body:has(dialog[open]) .grid .stage .demo *,
+body:has(dialog[open]) .grid .stage .demo *::before,
+body:has(dialog[open]) .grid .stage .demo *::after,
+.grid .stage[data-resting] .demo *,
+.grid .stage[data-resting] .demo *::before,
+.grid .stage[data-resting] .demo *::after {
   animation-play-state: paused !important;
 }
 .grid .immersive {
@@ -337,7 +342,7 @@ body:has(dialog[open]) .grid .immersive * {
   dialog[open] {
     animation: fgOpen 0.26s cubic-bezier(0.23, 0.96, 0.33, 1);
   }
-  .frame {
+  .grid > article:nth-child(-n + 9) .frame {
     animation: fgReveal 0.38s ease-out;
   }
   .mark[aria-pressed="true"] svg {

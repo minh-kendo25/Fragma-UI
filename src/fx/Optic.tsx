@@ -44,6 +44,7 @@ export function Optic({
   Optics.useEffect(() => {
     const node = ref.current!,
       host = node.parentElement!
+    let lastSize = ""
     let timer = 0,
       visible = false
     function resize() {
@@ -58,6 +59,9 @@ export function Optic({
           h / 2,
           parseFloat(getComputedStyle(host).borderTopLeftRadius) || 20,
         )
+        const size = [w, h, r].join("/")
+        if (size === lastSize) return
+        lastSize = size
         update(lensMap(w, h, r))
       }, 65)
     }

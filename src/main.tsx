@@ -1,11 +1,11 @@
-import {BackToTop} from "./BackToTop"
+import { BackToTop } from "./BackToTop"
 import { translator, type Language, siteLanguage } from "./siteText"
 import { LanguageSwitch } from "./LanguageSwitch"
 import { DemoPicker } from "./DemoPicker"
 import { headlineDemos, type DemoSelection } from "./demoLanguages"
 import { chooseDemo, initialDemos, useDemo, useDemoRotation } from "./demoRotation"
 import { fontRules } from "./fonts.mjs"
-import { useState, useEffect, useRef } from "react"
+import { lazy, memo, Suspense, useState, useEffect, useRef } from "react"
 import { createRoot } from "react-dom/client"
 import { Analytics } from "@vercel/analytics/react"
 import {
@@ -60,13 +60,14 @@ import {
   type Piece,
 } from "./catalog"
 import { ProjectLinks } from "./ProjectLinks"
-import Detail from "./Detail"
+import type DetailView from "./Detail"
 import { Stage } from "./Stage"
 import "./style.css"
 import "./studio.css"
-import { Footer, InfoPage, PiecePage, infoName, home, piecePath } from "./Site"
+import { Footer, InfoPage, infoName, home, piecePath } from "./Site"
 import "./site.css"
 
+const PiecePage = lazy(() => import("./PiecePage"))
 const offline = location.protocol === "file:"
 const normalizedPath = location.pathname.endsWith("/") ? location.pathname : location.pathname + "/"
 const direct = offline ? undefined : pieces.find((p) => piecePath(p.slug) === normalizedPath)
@@ -197,8 +198,8 @@ function currentSelection(): Selection | null {
 function Inspector({
   piece,
   ...props
-}: Omit<Parameters<typeof Detail>[0], "piece"> & { piece: Piece }) {
-  const [loaded, setLoaded] = useState<LoadedPiece>()
+}: Omit<Parameters<typeof DetailView>[0], "piece"> & { piece: Piece }) {
+  const [result, setLoaded] = useState<{ loaded: LoadedPiece; Detail: typeof DetailView }>()
   const [failed, fail] = useState(false)
   const [attempt, retry] = useState(0)
   const t = translator(props.lang)
@@ -207,12 +208,12 @@ function Inspector({
     let active = true
     const opener = document.activeElement
     const show = window.setTimeout(() => pending.current?.showModal(), 180)
-    loadPiece(piece).then(
-      (value) => {
+    Promise.all([loadPiece(piece), import("./Detail")]).then(
+      ([loaded, { default: Detail }]) => {
         if (active) {
           clearTimeout(show)
           pending.current?.close()
-          setLoaded(value)
+          setLoaded({ loaded, Detail })
         }
       },
       () => {
@@ -225,7 +226,8 @@ function Inspector({
       if (opener instanceof HTMLElement && opener.isConnected) opener.focus({ preventScroll: true })
     }
   }, [piece, attempt])
-  if (loaded) {
+  if (result) {
+    const { loaded, Detail } = result
     // Export the same initial state as the Logout preview, including prompt references.
     const preview = props.startSignedIn
       ? {
@@ -284,10 +286,10 @@ function mixGallery(demos: DemoSelection) {
   return mixed
 }
 
-function GalleryStage(props: Parameters<typeof Stage>[0]) {
+const GalleryStage = memo(function GalleryStage(props: Parameters<typeof Stage>[0]) {
   const demo = useDemo(props.piece.id)
   return <Stage {...props} demoLang={demo?.lang} autoLanguage={demo?.auto} />
-}
+})
 
 function LanguageBadge({ piece, lang }: { piece: Piece; lang: Language }) {
   const demo = useDemo(piece.id)
@@ -542,14 +544,22 @@ function App() {
       {info ? (
         <InfoPage name={info} lang={lang} />
       ) : direct ? (
-        <PiecePage
-          piece={direct}
-          lang={lang}
-          preview={<GalleryStage piece={direct} wide paused={!!detail} />}
-          open={(tab) => open({ piece: direct, tab })}
-          saved={saved.includes(direct.id)}
-          toggle={() => toggle(direct.id)}
-        />
+        <Suspense
+          fallback={
+            <main className="wrap piecePage" aria-busy="true">
+              {t("Loading…")}
+            </main>
+          }
+        >
+          <PiecePage
+            piece={direct}
+            lang={lang}
+            preview={<GalleryStage piece={direct} wide paused={!!detail} />}
+            open={(tab) => open({ piece: direct, tab })}
+            saved={saved.includes(direct.id)}
+            toggle={() => toggle(direct.id)}
+          />
+        </Suspense>
       ) : (
         <main className="wrap">
           <div className="intro">

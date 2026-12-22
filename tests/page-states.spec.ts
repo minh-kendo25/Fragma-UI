@@ -1,4 +1,4 @@
-import {chooseSiteLanguage} from "./visit"
+import { chooseSiteLanguage } from "./visit"
 import { expect, test } from "@playwright/test"
 
 test("Loading controls work without motion and support switching features", async ({ page }) => {
@@ -107,7 +107,7 @@ test("404 previews keep search and home actions inside the gallery", async ({ pa
     }
     await expect(page).toHaveURL(/\?part=not-found$/)
   }
-  await chooseSiteLanguage(page,"vi")
+  await chooseSiteLanguage(page, "vi")
   await page.locator(".featureFilters").getByRole("button", { name: "Tìm trang" }).click()
   await expect(page.locator("article")).toHaveCount(8)
   await page.locator(".partFilters").getByText("Đang tải").click()
@@ -161,4 +161,32 @@ test("Christmas spinner controls freeze the moving parts", async ({ page }) => {
     await card.getByRole("button", { name: /^Resume / }).click()
     await expect.poll(state).toContain("running")
   }
+})
+
+test("gallery pauses offscreen spinners without losing a manual pause", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 760 })
+  await page.emulateMedia({ reducedMotion: "no-preference" })
+  await page.goto("/?part=loading&theme=christmas")
+  await page.locator(".featureFilters").getByRole("button", { name: "Spinner" }).click()
+  const cards = page.locator("article")
+  const first = cards.first()
+  const stage = first.locator(".stage")
+  const state = () =>
+    first
+      .locator(".demo .visual")
+      .evaluate((node) => node.getAnimations({ subtree: true }).map((a) => a.playState))
+  await first.scrollIntoViewIfNeeded()
+  await expect.poll(state).toContain("running")
+  await cards.last().scrollIntoViewIfNeeded()
+  await expect(stage).toHaveAttribute("data-resting", "")
+  await expect.poll(state).not.toContain("running")
+  await first.scrollIntoViewIfNeeded()
+  await expect.poll(state).toContain("running")
+  await first.getByRole("button", { name: /^Pause / }).click()
+  await cards.last().scrollIntoViewIfNeeded()
+  await expect(stage).toHaveAttribute("data-resting", "")
+  await first.scrollIntoViewIfNeeded()
+  await expect(stage).not.toHaveAttribute("data-resting", "")
+  await expect(first.getByRole("button", { name: /^Resume / })).toBeVisible()
+  await expect.poll(state).not.toContain("running")
 })

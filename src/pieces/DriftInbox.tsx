@@ -6,7 +6,9 @@ export default function DriftInbox({
   onRestore,
 }: { onArchive?: (index: number) => void; onRestore?: (index: number) => void } = {}) {
   const [stack, save] = useState<number[]>([]),
-    start = useRef(0)
+    swipe = useRef<{ id: number; x: number; y: number; width: number; axis?: "x" | "y" } | null>(
+      null,
+    )
   const mail = [
     ["Lin", "Brand direction", "08:25"],
     ["June", "Album artwork", "07:42"],
@@ -18,12 +20,18 @@ export default function DriftInbox({
     onArchive?.(i)
   }
 
+  function finish(row: HTMLElement) {
+    swipe.current = null
+    delete row.dataset.dragging
+    row.style.removeProperty("--pull")
+    row.style.removeProperty("--reveal")
+  }
   return (
     <div className="fg-driftinbox">
       <section>
         <div>
           <strong>
-            <Inbox /> Inbox · {3 - stack.length}
+            <Inbox /> Inbox · {mail.length - stack.length}
           </strong>
           {stack.length > 0 && (
             <button
@@ -44,18 +52,47 @@ export default function DriftInbox({
               <div key={i} className="row">
                 <div
                   onPointerDown={(e) => {
-                    start.current = e.clientX
-                    e.currentTarget.setPointerCapture(e.pointerId)
+                    if (!e.isPrimary || e.button !== 0) return
+                    const target = e.currentTarget
+                    swipe.current = {
+                      id: e.pointerId,
+                      x: e.clientX,
+                      y: e.clientY,
+                      width: target.getBoundingClientRect().width,
+                    }
+                    target.setPointerCapture(e.pointerId)
                   }}
                   onPointerMove={(e) => {
-                    if (e.currentTarget.hasPointerCapture(e.pointerId))
-                      e.currentTarget.style.translate =
-                        Math.max(-120, Math.min(0, e.clientX - start.current)) + "px"
+                    const drag = swipe.current
+                    if (!drag || drag.id !== e.pointerId) return
+                    const dx = drag.x - e.clientX,
+                      dy = Math.abs(drag.y - e.clientY)
+                    if (!drag.axis && Math.max(Math.abs(dx), dy) > 6)
+                      drag.axis = dx > dy ? "x" : "y"
+                    if (drag.axis !== "x") return
+                    const row = e.currentTarget.parentElement!
+                    const pull = Math.min(1, Math.max(0, dx) / (drag.width * 0.45))
+                    row.dataset.dragging = ""
+                    row.style.setProperty("--pull", -45 * pull + "%")
+                    row.style.setProperty("--reveal", String(pull * 0.45))
                   }}
-                  onPointerCancel={(e) => (e.currentTarget.style.translate = "0")}
+                  onLostPointerCapture={(e) => {
+                    if (swipe.current?.id === e.pointerId) finish(e.currentTarget.parentElement!)
+                  }}
+                  onPointerCancel={(e) => {
+                    if (swipe.current?.id === e.pointerId) finish(e.currentTarget.parentElement!)
+                  }}
                   onPointerUp={(e) => {
-                    e.currentTarget.style.translate = "0"
-                    if (start.current - e.clientX > 54) archive(i)
+                    const drag = swipe.current
+                    if (!drag || drag.id !== e.pointerId) return
+                    const dx = drag.x - e.clientX
+                    finish(e.currentTarget.parentElement!)
+                    if (
+                      drag.axis !== "y" &&
+                      dx > Math.abs(drag.y - e.clientY) &&
+                      dx > Math.min(54, drag.width * 0.28)
+                    )
+                      archive(i)
                   }}
                 >
                   <b style={{ background: ["#ffc0a6", "#abebff", "#d4ed99"][i] }}>{name[0]}</b>
@@ -65,7 +102,12 @@ export default function DriftInbox({
                   </span>
                   <small>{time}</small>
                 </div>
-                <button type="button" aria-label={"Archive " + name} onClick={() => archive(i)}>
+                <button
+                  type="button"
+                  title={"Archive " + name}
+                  aria-label={"Archive " + name}
+                  onClick={() => archive(i)}
+                >
                   <Archive />
                 </button>
               </div>
@@ -130,11 +172,11 @@ export default function DriftInbox({
   }
   & > section {
     position: relative;
-    font-size: clamp(9px, min(3.35cqw, 5cqh), 22px);
+    font-size: clamp(9px, min(3.6cqw, 5.2cqh), 22px);
   }
   background: linear-gradient(135deg, #535b97, #8d83aa 45%, #ffaf9a);
   & section {
-    width: 23em;
+    width: min(23em,92cqw);
     height: 17em;
   }
   & section > div,
@@ -153,7 +195,9 @@ export default function DriftInbox({
     letter-spacing: -0.04em;
   }
   & .row {
-    background: #1717306e;
+    gap:0;
+    position:relative;
+    background: #17173085;
     border-radius: 1.4em;
     margin-top: 0.4em;
     box-shadow: inset 0 1px 1px #fff9;
@@ -163,7 +207,10 @@ export default function DriftInbox({
   & .row > div {
     padding: 0.75em;
     user-select: none;
-    touch-action: pan-y;
+    min-width:0;
+    touch-action: pan-y pinch-zoom;
+    translate:var(--pull,0%) 0;
+    cursor:grab;
     transition: translate calc(0.18s / var(--fg-rate,1));
     flex: 1;
   }
@@ -171,20 +218,45 @@ export default function DriftInbox({
     display: grid;
     place-items: center;
     border-radius: 50%;
+    flex:none;
     width: 2.6em;
     height: 2.6em;
     color: #211e35;
   }
   & span {
     flex: 1;
+    font-weight:650;
   }
   & small {
     display: block;
     color: #fffefa;
+    font-size:0.9em;
+    font-weight:500;
   }
   & .row button {
-    padding: 1em;
-    background: #fff2;
+    align-self:stretch;
+    flex:0 0 max(3.85em,40px);
+    background:#fff2;
+    border-left:1px solid #ffffff29;
+    outline-offset:-3px;
+  }
+  & .row button:is(:hover,:focus-visible) {
+    background:#fff3;
+  }
+  & .row:before {
+    content:"";
+    position:absolute;
+    inset:0 max(3.85em,40px) 0 0;
+    pointer-events:none;
+    background:linear-gradient(90deg,#ffffff0d,#fff2);
+    transform:scaleX(var(--reveal,0));
+    transform-origin:right;
+    transition: transform calc(0.18s / var(--fg-rate,1));
+  }
+  & .row[data-dragging] > div,
+  & .row[data-dragging]:before {
+    transition:none;
+    cursor:grabbing;
   }
 }
 

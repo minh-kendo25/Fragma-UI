@@ -53,8 +53,9 @@ const server = await createServer({
   optimizeDeps: { noDiscovery: true },
 })
 try {
-  const { pages, pagePath, piecePath, InfoPage, PiecePage, Footer } =
+  const { pages, pagePath, piecePath, InfoPage, Footer } =
     await server.ssrLoadModule("/src/Site.tsx")
+  const { default: PiecePage } = await server.ssrLoadModule("/src/PiecePage.tsx")
   const { pieces, parts, kinds } = await server.ssrLoadModule("/src/catalog.ts")
   const footer = render(h(Footer, { lang: "en" }))
   const groups = Object.keys(parts)

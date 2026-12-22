@@ -1,4 +1,4 @@
-import {chooseSiteLanguage} from "./visit"
+import { chooseSiteLanguage } from "./visit"
 import { headlineDemos } from "../src/demoLanguages"
 import catalog from "../src/registry.json" with { type: "json" }
 import { test, expect } from "@playwright/test"
@@ -33,24 +33,29 @@ test("All mixes themes on reload and restores the same order after filtering", a
   expect(mixed.slice(0, 3).some((id) => christmas.includes(id))).toBe(false)
   await themes.getByText("Christmas", { exact: true }).click()
   await themes.getByText("All", { exact: true }).click()
-  await chooseSiteLanguage(page,"vi")
+  await chooseSiteLanguage(page, "vi")
   expect(await order()).toEqual(mixed)
 })
 
 test("previews defer offscreen modules and fetch source on inspection", async ({ page }) => {
   const files: string[] = []
+  const tools = new Set<string>()
   page.on("request", (r) => {
+    const path = new URL(r.url()).pathname
+    if (path === "/src/Detail.tsx" || path === "/src/pieceSource.ts") tools.add(path)
     if (r.url().includes("/src/pieces/")) files.push(r.url())
   })
   await page.goto("/")
   const cards = page.locator("article[data-piece]")
   await expect(cards.first().locator(".demo > div")).toBeVisible()
   const id = await cards.last().getAttribute("data-piece")
+  expect(tools.size).toBe(0)
   expect(files.length).toBeLessThan(25)
   expect(files.some((f) => f.includes("?raw") || f.includes("/" + id + ".tsx"))).toBe(false)
   await cards.last().locator(".title").click()
   await expect(page.locator("dialog .demo > div")).toBeVisible()
   await expect.poll(() => files.some((f) => f.includes(id + ".tsx?raw"))).toBe(true)
+  expect(tools.size).toBe(2)
 })
 
 test("technology choices combine with platform, search and category filters", async ({ page }) => {

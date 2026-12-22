@@ -230,6 +230,17 @@ test("swipe to archive on a touch device, then recover", async ({ browser }) => 
     const row = mail.locator(".row>div").first()
     await row.evaluate((n) => n.scrollIntoView({ block: "center" }))
     const box = (await row.boundingBox())!
+    const action = (await mail.getByLabel("Archive Lin").boundingBox())!
+    expect(Math.abs(action.y - box.y)).toBeLessThan(1)
+    expect(Math.abs(action.height - box.height)).toBeLessThan(1)
+    expect(action.width).toBeGreaterThanOrEqual(40)
+    // A scroll that starts vertically and drifts left must leave the mail untouched.
+    await p.mouse.move(box.x + box.width * 0.85, box.y + box.height / 2)
+    await p.mouse.down()
+    await p.mouse.move(box.x + box.width * 0.85, box.y + box.height / 2 + 20)
+    await p.mouse.move(box.x + box.width * 0.85 - 90, box.y + box.height / 2 + 24)
+    await p.mouse.up()
+    await expect(mail).toContainText("Brand direction")
     const client = await p.context().newCDPSession(p)
     for (const dx of [0, 10, 30, 55, 77, 90, 94]) {
       await p.waitForTimeout(32)

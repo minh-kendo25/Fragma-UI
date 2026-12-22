@@ -1,9 +1,8 @@
 import { returnToTop } from "./BackToTop"
 import { translator, type Language } from "./siteText"
-import { description } from "./descriptions"
 import { useRef, type ReactNode } from "react"
-import { ArrowUp, ArrowUpRight, ArrowLeft, Bookmark, CodeXml, Expand, Sparkles } from "lucide-react"
-import { parts, pieces, themes, kinds, type Piece, type Part } from "./catalog"
+import { ArrowLeft, ArrowUp, ArrowUpRight } from "lucide-react"
+import { parts, pieces, type Part } from "./catalog"
 import license from "../LICENSE?raw"
 import { version } from "../package.json"
 
@@ -310,76 +309,6 @@ export function InfoPage({ name, lang }: { name: PageName; lang: Language }) {
       </a>
       <h1>{t(pages[name])}</h1>
       {info[name]}
-    </main>
-  )
-}
-
-export function PiecePage({
-  piece,
-  lang,
-  preview,
-  open,
-  saved,
-  toggle,
-}: {
-  piece: Piece
-  lang: Language
-  preview?: ReactNode
-  open?: (tab: number) => void
-  saved?: boolean
-  toggle?: () => void
-}) {
-  const t = translator(lang)
-  const related = pieces.filter((p) => p.kind === piece.kind && p.id !== piece.id).slice(0, 3)
-  return (
-    <main className="wrap piecePage">
-      <a className="backHome" href={home}>
-        <ArrowLeft /> {t("Library")}
-      </a>
-      <div className="pieceLead">
-        <div>
-          <span className="pieceKind">
-            {parts[piece.part][lang]} / {kinds[piece.kind][lang]}
-          </span>
-          <h1>{piece.name}</h1>
-          <p>{description(piece, lang)}</p>
-        </div>
-        {open && (
-          <div className="pieceTools">
-            <button onClick={() => open(0)}>
-              <Expand /> {t("Preview")}
-            </button>
-            <button onClick={() => open(1)}>
-              <CodeXml />
-              React
-            </button>
-            <button onClick={() => open(2)}>
-              <Sparkles />
-              {t("AI prompt")}
-            </button>
-            <button onClick={toggle} aria-label={t("Bookmark")} aria-pressed={saved}>
-              <Bookmark fill={saved ? "currentColor" : "none"} />
-            </button>
-          </div>
-        )}
-      </div>
-      {preview && <div className="pieceStage">{preview}</div>}
-      <div className="pieceFacts">
-        <p>
-          {piece.devices.join(" · ")} &nbsp; / &nbsp; {piece.size}
-        </p>
-        <p>{piece.themes.map((t) => themes[t][lang]).join(" · ")}</p>
-      </div>
-      {related.length > 0 && (
-        <div className="morePieces">
-          <h2>{t("Related components")}</h2>
-          {related.map((p) => (
-            <a key={p.id} href={piecePath(p.slug)}>
-              {p.name} <ArrowUpRight />
-            </a>
-          ))}
-        </div>
-      )}
     </main>
   )
 }
