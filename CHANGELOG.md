@@ -2,8 +2,9 @@
 
 ## Unreleased
 
+- Added seven circular and three linear loaders, five prehistoric error pages and five cosmic ones. Festive Pour now shows progress inside the liquid, with three moving wave layers.
 - Added four Christmas spinners, five seasonal 404 pages and Festive Pour. Its beer and foam fill the viewport before a transition. Pass progress and onComplete to connect it to a real task.
-- Added Loading and 404 filters with fourteen React examples each. Loading includes circular spinners, horizontal bars, progress indicators and placeholders. Each 404 example shows a clear error message and a way to recover.
+- Added Loading and 404 filters with 24 React examples each. Loading includes circular spinners, horizontal bars, progress indicators and placeholders. Each 404 example shows a clear error message and a way to recover.
 - Aligned Groove Header rows and kept each record label color consistent in search and cart views.
 
 ## 1.0.0

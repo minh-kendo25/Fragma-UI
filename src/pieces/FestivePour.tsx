@@ -1,5 +1,5 @@
 import { useEffect, useState, useRef } from "react"
-import { Beer, Maximize, Minimize, Pause, Play, RotateCcw, Snowflake } from "lucide-react"
+import { Beer, Maximize, Minimize, Pause, Play, RotateCcw } from "lucide-react"
 
 // Pass progress from 0 to 100 and navigate from onComplete.
 // Without progress the buttons run a local, replayable preview.
@@ -62,7 +62,13 @@ export default function FestivePour({
     return () => clearTimeout(timer)
   }, [full, paused, ready])
   return (
-    <div className="fg-festivepour" ref={panel} data-screen={fullscreen} data-pouring={moving}>
+    <div
+      className="fg-festivepour"
+      ref={panel}
+      data-screen={fullscreen}
+      data-pouring={moving}
+      data-frozen={paused || (demo && !playing && level !== 24)}
+    >
       <div className="art">
         {ready && full ? (
           <div className="arrival" role="status">
@@ -85,14 +91,25 @@ export default function FestivePour({
           </div>
         ) : (
           <>
-            <div className="spout" aria-hidden="true" />
-            <div
-              className="ale"
-              aria-hidden="true"
-              style={{ transform: "translateY(" + (100 - amount) + "%)" }}
-            >
+            <div className="ale" style={{ transform: "translateY(" + (100 - amount) + "%)" }}>
+              <div className="tide" aria-hidden="true">
+                {["back", "foam", "front"].map((layer) => (
+                  <svg
+                    className={layer}
+                    key={layer}
+                    viewBox="0 0 400 60"
+                    preserveAspectRatio="none"
+                  >
+                    <path
+                      fill="currentColor"
+                      d="M0 25 Q50 0 100 25 T200 25 T300 25 T400 25 V60 H0Z"
+                    />
+                  </svg>
+                ))}
+              </div>
               {Array.from({ length: 18 }, (_, i) => (
                 <i
+                  aria-hidden="true"
                   key={i}
                   style={{
                     left: ((i * 37) % 99) + "%",
@@ -101,13 +118,11 @@ export default function FestivePour({
                   }}
                 />
               ))}
-              <div className="head" />
-            </div>
-            <div className="sign">
-              <span className="tap">
-                <Snowflake /> WINTER ALE <Snowflake />
-              </span>
               <strong
+                style={{
+                  top: "min(" + amount / 2 + "%, calc(" + amount + "% - .62em))",
+                  fontSize: "clamp(1.55em, " + amount * 0.64 + "cqh, 4.5em)",
+                }}
                 role="progressbar"
                 aria-label="Pouring beer"
                 aria-valuemin={0}
@@ -117,15 +132,21 @@ export default function FestivePour({
                 {Math.floor(amount)}
                 <small>%</small>
               </strong>
-              {demo ? (
-                <button type="button" disabled={paused || full} onClick={() => play((v) => !v)}>
-                  {playing ? <Pause /> : <Play />}
-                  {full ? "Cheers!" : playing ? "Pause" : level === 24 ? "Pour beer" : "Continue"}
-                </button>
-              ) : (
-                <span>Pouring…</span>
-              )}
             </div>
+            {demo && (
+              <button
+                className="control"
+                aria-label={
+                  full ? "Cheers!" : playing ? "Pause" : level === 24 ? "Pour beer" : "Continue"
+                }
+                title={playing ? "Pause" : "Play"}
+                type="button"
+                disabled={paused || full}
+                onClick={() => play((v) => !v)}
+              >
+                {playing ? <Pause /> : <Play />}
+              </button>
+            )}
           </>
         )}
       </div>
@@ -142,7 +163,7 @@ export default function FestivePour({
       <style>{`
 .fg-festivepour{
   position:relative;isolation:isolate;width:100%;height:100%;overflow:hidden;container-type:size;
-  background:radial-gradient(ellipse,#803820,#341312 80%);color:#fff4cc;
+  background:radial-gradient(ellipse at 50% 135%,#b74b0d,#42180c 50%,#180b0b);color:#fff4cc;
   & *,& *::before,& *::after{box-sizing:border-box}
   & .art{position:absolute;inset:0;display:grid;place-items:center;font:520 min(3.125cqw,4.6cqh)/1.3 "Inter Variable",system-ui,sans-serif;letter-spacing:-.025em;--rate:var(--fg-rate,1)}
   & :is(a,button,input){color:inherit;font:inherit;letter-spacing:inherit;text-decoration:none;background:none;border:0;padding:0;min-width:0}
@@ -152,29 +173,29 @@ export default function FestivePour({
   & svg.lucide{width:1.2em;height:1.2em;flex:none}
 
 &[data-screen=true]{position:fixed;inset:0;z-index:1000}
-& .ale{position:absolute;inset:0;background:linear-gradient(90deg,#6629002a,transparent 8%,#fff6b147 15%,transparent 28% 86%,#fff3bc40 91%,transparent),linear-gradient(#ffe14a,#f2990a 53%,#bd5100);transition:transform .14s linear}
-& .head{position:absolute;left:-20%;right:-20%;height:1.6em;top:-.82em;background:radial-gradient(ellipse at 50% 100%,#fffdf1 70%,transparent 72%) 0 0/2.4em 1em repeat-x,linear-gradient(transparent 52%,#fffdf1 54%,#ffe2a7);box-shadow:0 .19em .21em #c8640038;animation:fgFoam 2.4s ease-in-out infinite alternate}
-& .head:after{content:"";position:absolute;inset:.6em 0 0;background:radial-gradient(circle,#d7964259 11%,transparent 14%) 0 0/.52em .52em}
-& .ale i{position:absolute;bottom:0;width:.58em;height:.58em;border-radius:50%;border:1px solid #fffad1bb;box-shadow:inset .12em .09em #fff7c5;animation:fgFizz 3.4s linear infinite}
-& .spout{position:absolute;left:13%;top:0;bottom:0;width:1.32em;background:linear-gradient(90deg,#e69719,#fff097 22%,#ffc732 50%,#d98506);opacity:0;transition:opacity .14s}
-&[data-pouring=true] .spout{opacity:1}
-&[data-pouring=false] :is(.ale i,.head){animation-play-state:paused}
-& .spout:after{content:"";position:absolute;top:-.3em;left:-.52em;width:2.36em;height:2.7em;background:linear-gradient(90deg,#5c4544,#ebd7c2 20%,#9d7c5e 61%,#56423e);box-shadow:inset 0 -.3em #3119166b;border-radius:0 0 .46em .46em}
-& .sign,& .arrival{position:relative;display:grid;place-items:center;gap:.65em;text-align:center}
-& .sign{background:#351917;border-radius:50%;width:14em;aspect-ratio:1;align-content:center;border:.19em solid #ffdfa0;box-shadow:0 0 0 .24em #351917,0 .65em 1em #51200c55}
-& .tap{display:flex;align-items:center;gap:.6em;font-size:.73em;letter-spacing:.19em;font-weight:800}
-& strong{font:900 4.4em/1 Georgia,serif;font-variant-numeric:tabular-nums;letter-spacing:-.08em}
-& small{font-size:.48em;margin-left:.15em}
+
+& .ale{position:absolute;inset:0;background:linear-gradient(90deg,#88330344,#ffeda42e 15%,transparent 32% 76%,#fff8bb35 92%,#7f320320),linear-gradient(#ffcb36 0%,#f28a08 34%,#9e3700 100%);transition:transform .14s linear}
+& .tide{position:absolute;inset:-9.5cqh 0 auto;height:11cqh;overflow:hidden}
+& .tide svg{position:absolute;left:0;bottom:0;width:200%;height:100%;animation:fgAleSurge calc(4.4s / var(--rate)) linear infinite}
+& svg.back{color:#ffa329;opacity:.75;animation-duration:calc(6.7s / var(--rate));animation-delay:-2s}
+& svg.foam{color:#fff4cf;height:90%;animation-direction:reverse;animation-delay:-1s}
+& svg.front{color:#ffcb36;height:62%;animation-duration:calc(3.6s / var(--rate))}
+& .ale i{position:absolute;bottom:0;width:.48em;height:.48em;border-radius:50%;border:1px solid #fffacd99;box-shadow:inset .1em .1em #fffad18a;animation:fgFizz calc(4.1s / var(--rate)) linear infinite}
+&[data-frozen=true] .ale :is(i,svg){animation-play-state:paused}
+& strong{display:block;position:absolute;left:50%;transform:translate(-50%,-50%);transition:top .14s linear;color:#562006;letter-spacing:-.075em;font-weight:850;line-height:1;font-variant-numeric:tabular-nums;text-shadow:0 1px #ffdb69,0 0 .24em #ffc629}
+& small{font-size:.53em;letter-spacing:-.04em;margin-left:.11em}
 & button{background:#ffce62;color:#341717;font-weight:800;border-radius:2em;padding:.65em 1.1em}
 & button:hover{background:#ffecaf}
-& .arrival{width:100%;height:100%;align-content:center;background:radial-gradient(ellipse at 50% 20%,#176251,#082f2a);animation:fgTap .45s ease-out}
+& button.control{position:absolute;left:1em;top:1em;width:2.6em;height:2.6em;padding:0;background:#24100985;color:#fff2ce;border:1px solid #fff2ce80;border-radius:.8em}
+& button.control:hover{background:#59260b}
+& .arrival{position:relative;display:grid;place-items:center;gap:.65em;text-align:center;width:100%;height:100%;align-content:center;background:radial-gradient(ellipse at 50% 20%,#176251,#082f2a);animation:fgTap .45s ease-out}
 & .arrival>svg.lucide{width:3.3em;height:3.3em;color:#ffcc5e}
 & b{font:italic 700 4.2em/1 Georgia,serif}
-& button.expand{position:absolute;top:1em;right:1em;width:2.6em;height:2.6em;font-size:min(3.125cqw,4.6cqh);color:#fff2ce;background:#351917;border:1px solid #fff2ce80}
+& button.expand{border-radius:.8em;padding:0;cursor:pointer;position:absolute;top:1em;right:1em;width:2.6em;height:2.6em;font-size:min(3.125cqw,4.6cqh);color:#fff2ce;background:#351917;border:1px solid #fff2ce80}
 & button.expand:hover{background:#6a2b1d}
 & .arrival button{margin-top:1em}
 }
-@keyframes fgTap{from{transform:translateY(100%)}}@keyframes fgFoam{to{transform:translateX(1.22em) scaleY(1.2)}}@keyframes fgFizz{from{transform:translateY(0)}to{transform:translateY(-100cqh)}}
+@keyframes fgTap{from{transform:translateY(100%)}}@keyframes fgAleSurge{to{transform:translateX(-50%)}}@keyframes fgFizz{from{transform:translateY(0)}to{transform:translateY(-100cqh);opacity:.24}}
 @media(prefers-reduced-motion:reduce){.fg-festivepour *,.fg-festivepour *::before,.fg-festivepour *::after{animation:none!important;transition:none!important}}
 `}</style>
     </div>

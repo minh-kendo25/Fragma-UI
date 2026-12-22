@@ -3,11 +3,11 @@ import { expect, test } from "@playwright/test"
 test("Loading controls work without motion and support switching features", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" })
   await page.goto("/?part=loading")
-  await expect(page.locator("article")).toHaveCount(14)
+  await expect(page.locator("article")).toHaveCount(24)
   const feature = page.locator(".featureFilters")
   for (const [kind, count] of [
-    ["Spinner", 7],
-    ["Linear", 2],
+    ["Spinner", 14],
+    ["Linear", 5],
   ] as const) {
     await feature.getByRole("button", { name: kind }).click()
     await expect(page.locator("article")).toHaveCount(count)
@@ -55,7 +55,7 @@ test("Loading controls work without motion and support switching features", asyn
 
 test("404 previews keep search and home actions inside the gallery", async ({ page }) => {
   await page.goto("/?part=not-found")
-  await expect(page.locator("article")).toHaveCount(14)
+  await expect(page.locator("article")).toHaveCount(24)
   const homes = [
     "LostSignal",
     "WrongTurn",
@@ -65,6 +65,13 @@ test("404 previews keep search and home actions inside the gallery", async ({ pa
     "NorthStamp",
     "CookieCrumb",
     "FirTrail",
+    "LastRoar",
+    "CaveEcho",
+    "StoneGate",
+    "IceAge",
+    "VoidWake",
+    "StarDoor",
+    "AstralMap",
     "SnowParcel",
   ]
   for (const id of [
@@ -73,6 +80,9 @@ test("404 previews keep search and home actions inside the gallery", async ({ pa
     "CloudIndex",
     "GateClosed",
     "SunkenLink",
+    "FossilFile",
+    "LunarGrid",
+    "RedPlanet",
     "TangledLights",
   ]) {
     const card = page.locator('[data-piece="' + id + '"] .stage')
@@ -94,13 +104,13 @@ test("404 previews keep search and home actions inside the gallery", async ({ pa
   }
   await page.locator(".locale").click()
   await page.locator(".featureFilters").getByRole("button", { name: "Tìm trang" }).click()
-  await expect(page.locator("article")).toHaveCount(5)
+  await expect(page.locator("article")).toHaveCount(8)
   await page.locator(".partFilters").getByText("Đang tải").click()
-  await expect(page.locator("article")).toHaveCount(14)
+  await expect(page.locator("article")).toHaveCount(24)
   await page.locator(".partFilters").getByText("Tất cả").click()
   for (const q of ["404", "notfound", "khong tim thay trang", "loading", "preloader"]) {
     await page.locator(".search input").fill(q)
-    await expect(page.locator("article"), q).toHaveCount(14)
+    await expect(page.locator("article"), q).toHaveCount(24)
   }
 })
 
@@ -110,7 +120,10 @@ test("Christmas beer fills the preview, pauses, reveals the next screen and repl
   await page.goto("/?part=loading&theme=christmas")
   await expect(page.locator("article")).toHaveCount(5)
   const beer = page.locator(".fg-festivepour")
-  const meter = beer.getByRole("progressbar")
+  const meter = beer.locator(".ale").getByRole("progressbar")
+  await expect(beer.locator(".tide svg")).toHaveCount(3)
+  await expect(beer.locator(".sign, .spout")).toHaveCount(0)
+  await expect(meter).toHaveAttribute("aria-valuenow", "24")
   await beer.getByRole("button", { name: "Pour beer" }).click()
   await expect(meter).not.toHaveAttribute("aria-valuenow", "24")
   await beer.getByRole("button", { name: "Pause", exact: true }).click()

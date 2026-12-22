@@ -1,5 +1,541 @@
 [
   {
+    "id": "BareArc",
+    "name": "Bare Arc",
+    "part": "loading",
+    "kind": "loader",
+    "features": [
+      "spinner"
+    ],
+    "themes": [
+      "minimal"
+    ],
+    "edition": 20,
+    "background": "immersive",
+    "behavior": "A simple quarter arc spins on a light gray track.",
+    "vi": "Vòng tròn xoay tối giản với một cung đen trên nền xám nhạt.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "black": "#17181b",
+      "white": "#fafafb"
+    }
+  },
+  {
+    "id": "DotFade",
+    "name": "Dot Fade",
+    "part": "loading",
+    "kind": "loader",
+    "features": [
+      "spinner"
+    ],
+    "themes": [
+      "minimal"
+    ],
+    "edition": 20,
+    "background": "immersive",
+    "behavior": "Eight lime dots pulse clockwise in a continuous circle.",
+    "vi": "Tám chấm tròn xanh sáng dần theo chiều kim đồng hồ.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "green": "#c4ff6a",
+      "black": "#0e1118"
+    }
+  },
+  {
+    "id": "TickWheel",
+    "name": "Tick Wheel",
+    "part": "loading",
+    "kind": "loader",
+    "features": [
+      "spinner"
+    ],
+    "themes": [
+      "minimal"
+    ],
+    "edition": 20,
+    "background": "immersive",
+    "behavior": "Twelve fading spokes advance in even steps.",
+    "vi": "Vòng xoay cổ điển gồm mười hai vạch đậm nhạt nối tiếp nhau.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "cream": "#f4f1ec",
+      "black": "#2b2925"
+    }
+  },
+  {
+    "id": "JellyBeads",
+    "name": "Jelly Beads",
+    "part": "loading",
+    "kind": "loader",
+    "features": [
+      "spinner"
+    ],
+    "themes": [
+      "playful"
+    ],
+    "edition": 20,
+    "background": "immersive",
+    "behavior": "Three glossy beads rotate, compress and blend their colors.",
+    "vi": "Ba chấm tròn căng bóng xoay rồi ép sát vào nhau để hòa màu.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "pink": "#fa555b",
+      "orange": "#f0a243",
+      "purple": "#b463ff"
+    }
+  },
+  {
+    "id": "RuneDial",
+    "name": "Rune Dial",
+    "part": "loading",
+    "kind": "loader",
+    "features": [
+      "spinner"
+    ],
+    "themes": [
+      "retro"
+    ],
+    "edition": 20,
+    "background": "immersive",
+    "behavior": "A carved stone dial advances one rune at a time around an amber crystal.",
+    "vi": "Vòng đá khắc cổ ngữ nhích từng nấc quanh viên pha lê hổ phách.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "brown": "#49301d",
+      "yellow": "#ffe3a8"
+    }
+  },
+  {
+    "id": "IonTracks",
+    "name": "Ion Tracks",
+    "part": "loading",
+    "kind": "loader",
+    "features": [
+      "spinner"
+    ],
+    "themes": [
+      "cosmos"
+    ],
+    "edition": 20,
+    "background": "immersive",
+    "behavior": "Three electric particles race around a luminous nucleus.",
+    "vi": "Ba hạt điện chạy trên các quỹ đạo nghiêng quanh một lõi sáng.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#203168",
+      "teal": "#50ddff"
+    }
+  },
+  {
+    "id": "BrushLoop",
+    "name": "Brush Loop",
+    "part": "loading",
+    "kind": "loader",
+    "features": [
+      "spinner"
+    ],
+    "themes": [
+      "playful"
+    ],
+    "edition": 20,
+    "background": "immersive",
+    "behavior": "Two animated brush strokes grow and recede around a circular track.",
+    "vi": "Hai nét cọ cam đỏ xoay và thay đổi chiều dài trên đường tròn.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "cream": "#ffe7cc",
+      "orange": "#da390d",
+      "red": "#972414"
+    }
+  },
+  {
+    "id": "LinePass",
+    "name": "Line Pass",
+    "part": "loading",
+    "kind": "loader",
+    "features": [
+      "linear"
+    ],
+    "themes": [
+      "minimal"
+    ],
+    "edition": 20,
+    "background": "immersive",
+    "behavior": "A blue dash stretches and glides along a thin horizontal bar.",
+    "vi": "Một vệt xanh co giãn và lướt qua thanh tải ngang mảnh.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#3665ef",
+      "white": "#f0f4fe"
+    }
+  },
+  {
+    "id": "TapeBlocks",
+    "name": "Tape Blocks",
+    "part": "loading",
+    "kind": "loader",
+    "features": [
+      "linear"
+    ],
+    "themes": [
+      "retro"
+    ],
+    "edition": 20,
+    "background": "immersive",
+    "behavior": "Slanted amber bars light up in sequence like a vintage tape reader.",
+    "vi": "Các vạch vàng nghiêng bật sáng nối tiếp như đầu đọc băng cổ.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "yellow": "#fadb7b",
+      "black": "#171922"
+    }
+  },
+  {
+    "id": "EchoBars",
+    "name": "Echo Bars",
+    "part": "loading",
+    "kind": "loader",
+    "features": [
+      "linear"
+    ],
+    "themes": [
+      "light"
+    ],
+    "edition": 20,
+    "background": "immersive",
+    "behavior": "A wave moves along a row of sound bars as audio buffers.",
+    "vi": "Sóng chạy qua hàng cột âm thanh trong lúc chờ phát nhạc.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "teal": "#0a3438",
+      "green": "#91edce"
+    }
+  },
+  {
+    "id": "LastRoar",
+    "name": "Last Roar",
+    "part": "not-found",
+    "kind": "error-page",
+    "features": [
+      "return-home"
+    ],
+    "themes": [
+      "nature"
+    ],
+    "edition": 20,
+    "background": "immersive",
+    "behavior": "A long-necked dinosaur crosses a prehistoric valley at sundown. Head home from the Jurassic.",
+    "vi": "Khủng long cổ dài ở thung lũng thời tiền sử lúc hoàng hôn. Theo lối về trang chủ.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "orange": "#f87742",
+      "yellow": "#fff4a3",
+      "brown": "#422018"
+    },
+    "cssOnly": true
+  },
+  {
+    "id": "CaveEcho",
+    "name": "Cave Echo",
+    "part": "not-found",
+    "kind": "error-page",
+    "features": [
+      "return-home"
+    ],
+    "themes": [
+      "retro"
+    ],
+    "edition": 20,
+    "background": "immersive",
+    "behavior": "A torch lights a prehistoric hand stencil on a Stone Age cave wall. Follow the mark home.",
+    "vi": "Ánh đuốc soi dấu bàn tay thời đồ đá trên vách hang tiền sử. Trở về trang chủ.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "brown": "#492419",
+      "orange": "#ef9c52",
+      "cream": "#ffdfa5"
+    },
+    "cssOnly": true
+  },
+  {
+    "id": "StoneGate",
+    "name": "Stone Gate",
+    "part": "not-found",
+    "kind": "error-page",
+    "features": [
+      "return-home"
+    ],
+    "themes": [
+      "nature"
+    ],
+    "edition": 20,
+    "background": "immersive",
+    "behavior": "A solar eclipse floats behind a prehistoric Stone Age entrance. Step back home.",
+    "vi": "Nhật thực sau cổng đá khổng lồ thời tiền sử. Bước qua cổng để về trang chủ.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#111a32",
+      "yellow": "#fff4bc",
+      "gray": "#667692"
+    },
+    "cssOnly": true
+  },
+  {
+    "id": "FossilFile",
+    "name": "Fossil File",
+    "part": "not-found",
+    "kind": "error-page",
+    "features": [
+      "site-search"
+    ],
+    "themes": [
+      "editorial"
+    ],
+    "edition": 20,
+    "background": "immersive",
+    "behavior": "Search a prehistoric fossil archive illustrated with an ammonite shell.",
+    "vi": "Tra cứu kho hóa thạch thời tiền sử với hình vỏ ốc cúc xoắn.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "cream": "#e9debe",
+      "green": "#24382e",
+      "brown": "#a14723"
+    }
+  },
+  {
+    "id": "IceAge",
+    "name": "Ice Age",
+    "part": "not-found",
+    "kind": "error-page",
+    "features": [
+      "return-home"
+    ],
+    "themes": [
+      "nature"
+    ],
+    "edition": 20,
+    "background": "immersive",
+    "behavior": "A prehistoric mammoth walks across a snowy tundra beside the way home.",
+    "vi": "Voi ma mút thời tiền sử trên đồng tuyết kỷ băng hà cạnh nút về trang chủ.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#89b2c6",
+      "brown": "#694132",
+      "white": "#effaff"
+    },
+    "cssOnly": true
+  },
+  {
+    "id": "VoidWake",
+    "name": "Void Wake",
+    "part": "not-found",
+    "kind": "error-page",
+    "features": [
+      "return-home"
+    ],
+    "themes": [
+      "cosmos"
+    ],
+    "edition": 20,
+    "background": "immersive",
+    "behavior": "A red accretion disk lights up the edge of a dark void. Return home.",
+    "vi": "Vành sáng đỏ ôm lấy khoảng không bí ẩn bên rìa hố đen. Trở về trang chủ.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "red": "#78200f",
+      "orange": "#ff6116",
+      "black": "#07050a"
+    },
+    "cssOnly": true
+  },
+  {
+    "id": "StarDoor",
+    "name": "Star Door",
+    "part": "not-found",
+    "kind": "error-page",
+    "features": [
+      "return-home"
+    ],
+    "themes": [
+      "cosmos"
+    ],
+    "edition": 20,
+    "background": "immersive",
+    "behavior": "A lone traveler stands before a portal beneath the stars. Head home.",
+    "vi": "Lữ khách đứng trước cánh cổng thần bí giữa không gian đầy sao. Quay về trang chủ.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "purple": "#4c226e",
+      "pink": "#e289ac"
+    },
+    "cssOnly": true
+  },
+  {
+    "id": "LunarGrid",
+    "name": "Lunar Grid",
+    "part": "not-found",
+    "kind": "error-page",
+    "features": [
+      "site-search"
+    ],
+    "themes": [
+      "cosmos"
+    ],
+    "edition": 20,
+    "background": "immersive",
+    "behavior": "A radar sweep searches a missing lunar sector. Try another search.",
+    "vi": "Radar quét vùng không gian thất lạc trên Mặt Trăng. Tìm nội dung khác.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "teal": "#28e6df",
+      "black": "#060f18"
+    }
+  },
+  {
+    "id": "AstralMap",
+    "name": "Astral Map",
+    "part": "not-found",
+    "kind": "error-page",
+    "features": [
+      "return-home"
+    ],
+    "themes": [
+      "cosmos"
+    ],
+    "edition": 20,
+    "background": "immersive",
+    "behavior": "A crescent moon and constellations frame a celestial chart with a way home.",
+    "vi": "Trăng khuyết và các chòm sao trên bản đồ thiên văn dẫn về trang chủ.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#11182c",
+      "yellow": "#ffde98"
+    },
+    "cssOnly": true
+  },
+  {
+    "id": "RedPlanet",
+    "name": "Red Planet",
+    "part": "not-found",
+    "kind": "error-page",
+    "features": [
+      "site-search"
+    ],
+    "themes": [
+      "cosmos"
+    ],
+    "edition": 20,
+    "background": "immersive",
+    "behavior": "Look for the missing page above the rocky dunes of Mars.",
+    "vi": "Tìm lại trang bị mất giữa cao nguyên đá trên sao Hỏa.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "orange": "#ff8357",
+      "purple": "#190f29",
+      "pink": "#ec7154"
+    }
+  },
+  {
     "id": "FestivePour",
     "name": "Festive Pour",
     "part": "loading",
@@ -13,8 +549,8 @@
     ],
     "edition": 19,
     "background": "immersive",
-    "behavior": "Press Pour beer to fill the screen with amber beer and foam, then reveal a winter taproom. Use fullscreen, progress (0–100) and onComplete for real navigation.",
-    "vi": "Bấm Pour beer để rót bia vàng phủ đầy màn hình, rồi mở phòng bia mùa đông. Dùng fullscreen, progress (0–100) và onComplete để chuyển trang thật.",
+    "behavior": "Press play to raise three waves of beer and foam around a live percentage, then reveal a winter taproom. Use fullscreen, progress (0–100) and onComplete for real navigation.",
+    "vi": "Bấm phát để ba lớp sóng bia và bọt dâng lên cùng số phần trăm, rồi mở phòng bia mùa đông. Dùng fullscreen, progress (0–100) và onComplete để chuyển trang thật.",
     "size": "600 × 400",
     "devices": [
       "Web",
