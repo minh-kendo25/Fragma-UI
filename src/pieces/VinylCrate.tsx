@@ -1,13 +1,34 @@
 import { useState } from "react"
 import { ArrowLeft, ArrowRight } from "lucide-react"
 
-export default function VinylCrate() {
+const defaultLabels = {
+  tonic: "Tonic",
+  melon: "Melon",
+  fig: "Fig",
+  guava: "Guava",
+  cove: "Cove",
+  stone: "Stone",
+  tide: "Tide",
+  coral: "Coral",
+  frame: "Frame",
+  focal: "Focal",
+  red: "Red",
+  light: "Light",
+  show: "Show tracklist",
+  prev: "Previous record",
+  next: "Next record",
+  side: "SIDE A",
+}
+
+export default function VinylCrate({
+  labels = defaultLabels,
+}: { labels?: typeof defaultLabels } = {}) {
   const [n, set] = useState(0),
     [open, pull] = useState(false)
   const discs = [
-    ["Tonic", "#ff6738", "Melon", "Fig", "Guava"],
-    ["Cove", "#a9e2ee", "Stone", "Tide", "Coral"],
-    ["Frame", "#dded83", "Focal", "Red", "Light"],
+    [labels.tonic, "#ff6738", labels.melon, labels.fig, labels.guava],
+    [labels.cove, "#a9e2ee", labels.stone, labels.tide, labels.coral],
+    [labels.frame, "#dded83", labels.focal, labels.red, labels.light],
   ]
   const [title, hue, ...tracks] = discs[n]
   function step(k: number) {
@@ -28,7 +49,7 @@ export default function VinylCrate() {
         <button
           type="button"
           key={n}
-          aria-label="Show tracklist"
+          aria-label={labels.show}
           aria-expanded={open}
           onClick={() => pull(!open)}
         >
@@ -47,11 +68,13 @@ export default function VinylCrate() {
           </div>
         </button>
         <nav>
-          <button type="button" aria-label="Previous record" onClick={() => step(-1)}>
+          <button type="button" aria-label={labels.prev} onClick={() => step(-1)}>
             <ArrowLeft />
           </button>
-          <small>SIDE A · 0{n + 1} / 03</small>
-          <button type="button" aria-label="Next record" onClick={() => step(1)}>
+          <small>
+            {labels.side} · 0{n + 1} / 03
+          </small>
+          <button type="button" aria-label={labels.next} onClick={() => step(1)}>
             <ArrowRight />
           </button>
         </nav>
@@ -162,8 +185,8 @@ export default function VinylCrate() {
     padding: 1em;
   }
   & strong {
-    font-size: 3em;
-    letter-spacing: -0.1em;
+    font-size: 2.95em; line-height: 1.15;
+    letter-spacing: -0.065em;
   }
   & span {
     line-height: 2;

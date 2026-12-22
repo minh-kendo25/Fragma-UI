@@ -1,21 +1,34 @@
 import { useState } from "react"
 import { Plus, ArrowUpRight } from "lucide-react"
 
-export default function PaperIndex({ onChange }: { onChange?: (section: string) => void } = {}) {
+const defaultLabels = {
+  index: "Index",
+  journal: "Journal",
+  work: "Work",
+  about: "About",
+  fold: "Fold index",
+  sections: "Publication sections",
+  edition: "ÉDITION",
+}
+
+export default function PaperIndex({
+  labels = defaultLabels,
+  onChange,
+}: { labels?: typeof defaultLabels; onChange?: (section: string) => void } = {}) {
   const [open, toggle] = useState(false),
     [active, select] = useState(0)
-  const names = ["Index", "Journal", "Work", "About"]
+  const names = [labels.index, labels.journal, labels.work, labels.about]
   return (
     <div className="fg-paperindex">
       <footer data-open={open}>
         <button
           type="button"
-          aria-label="Fold index"
+          aria-label={labels.fold}
           aria-expanded={open}
           onClick={() => toggle(!open)}
         >
           <b>
-            ÉDITION &nbsp; 0{active + 1}
+            {labels.edition} &nbsp; 0{active + 1}
             <small>FRAGMA PRESS</small>
           </b>
           <strong>
@@ -23,7 +36,7 @@ export default function PaperIndex({ onChange }: { onChange?: (section: string) 
             <Plus strokeWidth={1.2} />
           </strong>
         </button>
-        <nav aria-label="Publication sections">
+        <nav aria-label={labels.sections}>
           {names.map((name, i) => (
             <button
               type="button"
@@ -33,7 +46,7 @@ export default function PaperIndex({ onChange }: { onChange?: (section: string) 
               onClick={() => {
                 select(i)
                 toggle(false)
-                onChange?.(name)
+                onChange?.(["Index", "Journal", "Work", "About"][i])
               }}
             >
               {name}
@@ -52,7 +65,7 @@ background:repeating-linear-gradient(77deg,#16100608 0 1px,transparent 1px 4px),
 & footer>button{position:relative;z-index:1;order:-1;flex-direction:column;align-items:stretch;background:linear-gradient(165deg,#fff2,transparent),var(--fg-accent,#ff4427);padding:5% 6%;box-shadow:inset 0 -1px 1px #3d190844}
 & b,& strong{display:flex;align-items:center;justify-content:space-between;line-height:1}
 & b{font:700 clamp(8px,2.5cqw,14px) var(--fg-mono, monospace);border-bottom:1px solid;padding-bottom:3%}
-& strong{letter-spacing:-.09em;font-size:min(15cqw,26cqh,88px)}
+& strong{letter-spacing:-.055em;font-size:min(15cqw,24cqh,88px);line-height:1.18}
 & strong svg{width:.9em;height:.9em;transition:rotate .35s}
 & nav{display:flex;justify-content:space-around;transform-origin:top;transform:rotateX(-163deg);background:linear-gradient(#cfcabe,#faf9ec 32%);transition:transform calc(.55s / var(--fg-rate,1)) var(--fg-curve,cubic-bezier(.21,1.23,.41,1));backface-visibility:hidden}
 & nav button{height:44px;font-size:clamp(10px,3cqw,15px);font-weight:600}

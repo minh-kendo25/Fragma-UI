@@ -2,14 +2,24 @@ import { useState, useRef, useEffect } from "react"
 import { Waves, RefreshCw } from "lucide-react"
 import { Optic } from "../fx/Optic"
 
+const defaultLabels = {
+  aqua: "Aqua",
+  still: "Still",
+  drop: "Drop a ripple",
+  swap: "Switch water poster",
+  study: "WATER STUDIES",
+}
+
 export default function RippleType({
+  labels = defaultLabels,
   paused = false,
   speed = 1,
   bend = 32,
-}: { paused?: boolean; speed?: number; bend?: number } = {}) {
+}: { labels?: typeof defaultLabels; paused?: boolean; speed?: number; bend?: number } = {}) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const [scene, change] = useState(0)
   const drop = useRef<(x: number, y: number) => void>(() => {})
+  const word = scene ? labels.still : labels.aqua
   const photo = scene
     ? "/images/1470770841072-f978cf4d019e.webp"
     : "/images/1507525428034-b723cf961d3e.webp"
@@ -104,10 +114,25 @@ export default function RippleType({
       ctx.fillStyle = scene ? "#08191261" : "#033b5061"
       ctx.fillRect(0, 0, w, h)
       ctx.fillStyle = "#fffef8"
-      ctx.textAlign = "center"
-      ctx.textBaseline = "middle"
-      ctx.font = "italic " + Math.min(w * 0.37, h * 0.58) + "px Georgia,serif"
-      ctx.fillText(scene ? "Still" : "Aqua", w * 0.49, h * 0.47)
+      const family = getComputedStyle(el).getPropertyValue("--fg-serif").trim() || "Georgia, serif"
+      const italic = /^[\p{Script=Latin}]+$/u.test(word) ? "italic " : ""
+      ctx.font = italic + Math.min(w * 0.38, h * 0.58) + "px " + family
+      ctx.textAlign = "left"
+      ctx.textBaseline = "alphabetic"
+      const m = ctx.measureText(word)
+      const textScale = Math.min(
+        (w * 0.84) / Math.max(1, m.actualBoundingBoxRight + m.actualBoundingBoxLeft),
+        (h * 0.46) / Math.max(1, m.actualBoundingBoxAscent + m.actualBoundingBoxDescent),
+      )
+      ctx.save()
+      ctx.translate(w * 0.5, h * 0.47)
+      ctx.scale(textScale, textScale)
+      ctx.fillText(
+        word,
+        (m.actualBoundingBoxLeft - m.actualBoundingBoxRight) / 2,
+        (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2,
+      )
+      ctx.restore()
       out = ctx.getImageData(0, 0, w, h)
       input = out.data.slice()
       if (!still.matches) {
@@ -116,6 +141,18 @@ export default function RippleType({
       }
     }
     image.crossOrigin = "anonymous"
+    let active = true
+    const family = getComputedStyle(el).getPropertyValue("--fg-serif").trim()
+    if (family && document.fonts && !document.fonts.check("48px " + family, word)) {
+      document.fonts.load("48px " + family, word).then(
+        () => {
+          if (active && visible && !paused) draw()
+        },
+        () => {
+          /* Continue with the local fallback. */
+        },
+      )
+    }
     image.onload = draw
     image.src = photo
     const resize = new ResizeObserver(draw)
@@ -130,10 +167,11 @@ export default function RippleType({
       cancelAnimationFrame(frame)
       resize.disconnect()
       watch.disconnect()
+      active = false
       image.onload = null
       still.removeEventListener("change", draw)
     }
-  }, [scene, photo, paused, speed])
+  }, [scene, photo, paused, speed, word])
   function hit(e: React.PointerEvent) {
     const r = e.currentTarget.getBoundingClientRect()
     drop.current((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height)
@@ -145,7 +183,7 @@ export default function RippleType({
         <button
           type="button"
           className="pond"
-          aria-label="Drop a ripple"
+          aria-label={labels.drop}
           onPointerDown={hit}
           onPointerMove={(e) => {
             if (e.buttons) hit(e)
@@ -157,17 +195,17 @@ export default function RippleType({
           <canvas ref={canvas} />
         </button>
         <div>
-          <Waves /> WATER STUDIES <b>0{scene + 1} / 02</b>
+          <Waves /> {labels.study} <b>0{scene + 1} / 02</b>
         </div>
         <button
           type="button"
           className="swap"
-          aria-label="Switch water poster"
+          aria-label={labels.swap}
           onClick={() => change(1 - scene)}
         >
           <Optic power={bend} tint="#102c4252" />
           <RefreshCw />
-          {scene ? "Still" : "Aqua"}
+          {word}
         </button>
       </section>
       <style>{`

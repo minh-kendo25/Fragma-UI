@@ -1,5 +1,5 @@
 import catalog from "../src/registry.json" with { type: "json" }
-import { visitPreviews } from "./visit"
+import { englishDemo, visitPreviews } from "./visit"
 import { test, expect } from "@playwright/test"
 
 test.beforeEach(async ({ page }) => {
@@ -16,6 +16,7 @@ test("glass collection, navigation, keyboard and blur exports", async ({ page })
   await expect(dock.getByLabel("Favorites")).toHaveAttribute("aria-pressed", "true")
   await dock.getByLabel("Favorites").press("ArrowRight")
   await expect(dock.getByLabel("Profile")).toBeFocused()
+  await englishDemo(page, "VistaRail")
   const rail = page.locator(".fg-vistarail")
   await rail.getByLabel("Expand rail").click()
   await rail.getByLabel("Coast").click()

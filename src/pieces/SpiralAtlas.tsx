@@ -35,10 +35,13 @@ function paint({ c, t, mix: m, x, y, random: r, glow }: SkyFrame) {
   glow(0, 0, 46, "#ffdeaa")
   glow(0, 0, 27, "#fffded")
 }
+const defaultLabels = { word: "Cygnus", field: "DEEP FIELD", unfold: "Unfold galaxy" }
+
 export default function SpiralAtlas({
+  labels = defaultLabels,
   paused,
   speed,
-}: { paused?: boolean; speed?: number } = {}) {
+}: { labels?: typeof defaultLabels; paused?: boolean; speed?: number } = {}) {
   const [active, toggle] = useState(false)
   return (
     <div className="fg-spiralatlas">
@@ -47,10 +50,10 @@ export default function SpiralAtlas({
         <div className="hud">
           <div>
             <span className="tiny">
-              <Sparkles /> DEEP FIELD
+              <Sparkles /> {labels.field}
             </span>
             <br />
-            <strong>Cygnus</strong>
+            <strong>{labels.word}</strong>
           </div>
           <div className="spread">
             <span className="tiny">RA 20ʰ　DEC +42°</span>
@@ -59,7 +62,7 @@ export default function SpiralAtlas({
               aria-pressed={active}
               onClick={() => toggle(!active)}
               type="button"
-              aria-label="Unfold galaxy"
+              aria-label={labels.unfold}
             >
               {active ? <Minimize /> : <Maximize />}
             </button>
@@ -86,8 +89,8 @@ export default function SpiralAtlas({
  & .hud{position:absolute;inset:1.45em;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between}
  & .hud button{pointer-events:auto}
  & .pill{padding:.68em 1.02em;border:1px solid #ffffff4d;background:#ffffff12;border-radius:2em;backdrop-filter:blur(12px);font-size:.88em}
- & .hud strong{font-size:1.6em;font-weight:550;letter-spacing:-.055em}
- & strong{font:italic 2.35em var(--fg-serif, Georgia)!important}& .tiny{color:#d4ccff}
+ & .hud strong{display:block;margin-top:.14em;letter-spacing:-.04em;font:italic 3.55em/1.14 var(--fg-serif, Georgia)}
+ & .tiny{color:#d4ccff}
 }
 @media(prefers-reduced-motion:reduce){.fg-spiralatlas *{animation:none!important;transition:none!important}}
 `}</style>

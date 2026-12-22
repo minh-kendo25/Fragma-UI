@@ -43,3 +43,8 @@ export async function visitPreviews(page: Page, first?: string, last?: string) {
     page.locator(selected.map((id) => 'article[data-piece="' + id + '"] .demo > div').join(",")),
   ).toHaveCount(selected.length)
 }
+
+// Set a known language before interacting with a control by its English label.
+export async function englishDemo(page: Page, id: string) {
+  await page.locator('[data-piece="' + id + '"] .demoBadge select').selectOption("en")
+}

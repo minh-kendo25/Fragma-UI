@@ -2,12 +2,25 @@ import { useRef, useState } from "react"
 import { Aperture, Menu, X, ArrowDown } from "lucide-react"
 import { Optic } from "../fx/Optic"
 
-export default function LucentHeader({ bend }: { bend?: number } = {}) {
+const defaultLabels = {
+  alpine: "Alpine",
+  dunes: "Dunes",
+  lagoon: "Lagoon",
+  after: "After",
+  voyage: "Voyage",
+  menu: "Travel menu",
+  choose: "Choose destination",
+}
+
+export default function LucentHeader({
+  labels = defaultLabels,
+  bend,
+}: { labels?: typeof defaultLabels; bend?: number } = {}) {
   const [show, toggle] = useState(false),
     [small, shrink] = useState(false),
     [active, set] = useState(0)
   const page = useRef<HTMLDivElement>(null)
-  const sites = ["Dunes", "Alpine", "Lagoon"]
+  const sites = [labels.dunes, labels.alpine, labels.lagoon]
   const photos = [
     "/images/1500534314209-a25ddb2bd429.webp",
     "/images/1464822759023-fed622ff2c3b.webp",
@@ -36,7 +49,11 @@ export default function LucentHeader({ bend }: { bend?: number } = {}) {
             }}
           >
             <strong>{name}</strong>
-            <button type="button" aria-label={"After " + name} onClick={() => go((i + 1) % 3)}>
+            <button
+              type="button"
+              aria-label={labels.after + " " + name}
+              onClick={() => go((i + 1) % 3)}
+            >
               <ArrowDown size={21} />
             </button>
           </section>
@@ -45,19 +62,19 @@ export default function LucentHeader({ bend }: { bend?: number } = {}) {
       <header data-compact={small}>
         <Optic power={bend} tint="#2616037a" blur={5} />
         <Aperture size={23} />
-        <b>Voyage</b>
+        <b>{labels.voyage}</b>
         <small>0{active + 1} / 03</small>
         <button
           type="button"
           aria-expanded={show}
-          aria-label="Travel menu"
+          aria-label={labels.menu}
           onClick={() => toggle(!show)}
         >
           {show ? <X size={20} /> : <Menu size={20} />}
         </button>
       </header>
       {show && (
-        <nav aria-label="Choose destination">
+        <nav aria-label={labels.choose}>
           <Optic power={bend} tint="#231609ab" blur={8} />
           {sites.map((name, i) => (
             <button type="button" key={name} onClick={() => go(i)}>
@@ -74,7 +91,7 @@ position:relative;isolation:isolate;display:grid;place-items:center;overflow:hid
 background:#4a3425;
 & .pages{position:absolute;inset:0;overflow:auto;scroll-behavior:smooth;scroll-snap-type:y mandatory;scrollbar-width:none}
 & section{display:flex;align-items:flex-end;justify-content:space-between;height:100%;background-size:cover;background-position:center;padding:0 8% 8cqh;scroll-snap-align:start}
-& strong{font:italic clamp(44px,15cqw,95px)/1 var(--fg-serif, Georgia);letter-spacing:-.06em}
+& strong{font:italic min(15cqw,25cqh,95px)/1.2 var(--fg-serif, Georgia);letter-spacing:-.06em}
 & button{width:42px;height:42px;border-radius:25px}
 & section button{border:1px solid #fffd;background:#0003}
 & header,& nav{isolation:isolate;position:absolute;display:flex;align-items:center;border-radius:50px}

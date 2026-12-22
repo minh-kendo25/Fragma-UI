@@ -1,5 +1,5 @@
 import { test, expect, type Page } from "@playwright/test"
-import { visitPreviews } from "./visit"
+import { englishDemo, visitPreviews } from "./visit"
 import { readFileSync } from "node:fs"
 const registry: { part: string; edition?: number; id: string }[] = JSON.parse(
   readFileSync("src/registry.json", "utf8"),
@@ -154,6 +154,7 @@ test("navigation controls and page sections expose usable actions", async ({ pag
   const reel = sample(page, "ChapterTrack")
   await reel.getByRole("slider").press("End")
   await expect(reel.locator("strong")).toHaveText("Credits")
+  await englishDemo(page, "EchoHero")
   const hero = sample(page, "EchoHero")
   await hero.getByText("Lineup").click()
   await hero.getByText(/20:00/).click()

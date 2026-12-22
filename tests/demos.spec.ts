@@ -14,7 +14,9 @@ test("each featured demo exports a standalone set of labels and a matching lang"
   const demos = shuffleDemos()
   const locales = Object.keys(demoLanguages) as DemoLocale[]
   const selected = Array.from(headlineDemos, (id) => demos[id])
-  expect(new Set(selected).size).toBe(headlineDemos.size)
+  expect(new Set(selected).size).toBe(locales.length)
+  expect(headlineDemos.size).toBe(23)
+  expect(Object.keys(demos)).toHaveLength(35)
   for (const lang of locales) {
     const count = Object.values(demos).filter((current) => current === lang).length
     const average = Object.keys(demos).length / locales.length
@@ -76,14 +78,14 @@ test("card, preview and React export keep one language until the visitor changes
   await expect(card.getByRole("status")).toHaveText("Mixing colors")
 })
 
-test("bigtype opens the three lettering demos and keeps the translated artwork in sync", async ({
+test("bigtype opens the lettering collection and keeps the translated artwork in sync", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" })
   await page.setViewportSize({ width: 375, height: 812 })
   await page.goto("/?q=bigtype")
   const cards = page.locator("article[data-piece]")
-  await expect(cards).toHaveCount(3)
+  await expect(cards).toHaveCount(headlineDemos.size)
   const card = (id: string) => page.locator('[data-piece="' + id + '"]')
   const pick = async (id: string, locale: string) => {
     await card(id).scrollIntoViewIfNeeded()
@@ -120,4 +122,37 @@ test("bigtype opens the three lettering demos and keeps the translated artwork i
   await page.getByRole("button", { name: "Clear", exact: true }).click()
   await expect(page.locator(".search input")).toHaveValue("")
   expect(new URL(page.url()).searchParams.has("q")).toBe(false)
+})
+
+test("headline interactions keep the chosen locale and custom neon text", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await page.setViewportSize({ width: 360, height: 800 })
+  await page.goto("/?q=bigtype")
+  const pick = async (id: string, lang: DemoLocale) => {
+    const card = page.locator('[data-piece="' + id + '"]')
+    await card.scrollIntoViewIfNeeded()
+    await card.locator(".demoBadge select").selectOption(lang)
+    return card.locator(".demo")
+  }
+  const poster = await pick("EchoHero", "vi")
+  await expect(poster.locator(".headline")).toHaveText("Âm Vang")
+  await poster.getByLabel("Áp phích tiếp").click()
+  await expect(poster.locator(".headline")).toHaveText("Phòng Lam")
+
+  const mosaic = await pick("MosaicField", "zh-Hant")
+  await expect(mosaic.locator("strong")).toHaveText("山巔")
+  await mosaic.getByLabel("下一幅拼圖").click()
+  await expect(mosaic.locator("strong")).toHaveText("沙丘")
+
+  const water = await pick("RippleType", "ja")
+  await expect(water.locator(".swap")).toHaveText("水面")
+  await water.getByLabel("水のポスターを切り替え").click()
+  await expect(water.locator(".swap")).toHaveText("静寂")
+
+  const sign = await pick("NeonTrace", "ko")
+  await expect(sign.locator("input")).toHaveValue("사이공")
+  await sign.locator("input").fill("Huế".normalize("NFD"))
+  await pick("NeonTrace", "zh-Hans")
+  await expect(sign.locator("i")).toHaveCount(3)
+  await expect(sign.locator("[data-lit]")).toHaveText("Huế")
 })

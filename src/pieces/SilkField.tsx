@@ -30,10 +30,13 @@ void main(){
   gl_FragColor=vec4(color,1.);
 }`
 
+const defaultLabels = { word: "Silk", switchColor: "Switch silk palette" }
+
 export default function SilkField({
+  labels = defaultLabels,
   paused = false,
   speed = 1,
-}: { paused?: boolean; speed?: number } = {}) {
+}: { labels?: typeof defaultLabels; paused?: boolean; speed?: number } = {}) {
   const ref = useRef<HTMLCanvasElement>(null)
   const [cool, set] = useState(false)
   const pointer = useRef([0.5, 0.5])
@@ -130,7 +133,7 @@ export default function SilkField({
       <button
         type="button"
         aria-pressed={cool}
-        aria-label="Switch silk palette"
+        aria-label={labels.switchColor}
         onClick={() => set(!cool)}
         onPointerMove={(e) => {
           const r = e.currentTarget.getBoundingClientRect()
@@ -138,7 +141,7 @@ export default function SilkField({
         }}
       >
         <canvas ref={ref} aria-hidden="true" />
-        <span>Silk</span>
+        <span>{labels.word}</span>
       </button>
       <style>{`
 .fg-silkfield{
@@ -146,7 +149,7 @@ export default function SilkField({
  & button {position:absolute;inset:0;width:100%;height:100%;display:grid;place-items:center;overflow:hidden;border:0;color:white;cursor:pointer;background:linear-gradient(145deg,#21115a,#9152f1,#272579 52%,#fb92cd 66%,#352482)}
  & button[aria-pressed=true]{background:linear-gradient(145deg,#082947,#10aaa5,#9deb80,#083140)}
  & canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0}
- & span{position:relative;font:italic min(27cqw,42cqh) var(--fg-serif, Georgia,serif);letter-spacing:-.085em;text-shadow:0 5px 35px #13063888;transition:transform calc(.6s / var(--fg-rate,1)) var(--fg-curve,cubic-bezier(.24,.8,.26,1.5))}
+ & span{position:relative;font:italic min(28cqw,42cqh)/1.2 var(--fg-serif, Georgia,serif);letter-spacing:-.045em;text-shadow:0 5px 35px #13063888;transition:transform calc(.6s / var(--fg-rate,1)) var(--fg-curve,cubic-bezier(.24,.8,.26,1.5))}
  & button:hover span{transform:skewX(-7deg) scale(1.09)}
 }
 @media(prefers-reduced-motion:reduce){.fg-silkfield button:hover span{transform:none}}

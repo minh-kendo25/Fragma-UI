@@ -1,7 +1,11 @@
 import { useState } from "react"
 import { RefreshCw } from "lucide-react"
 
-export default function InkProof() {
+const defaultLabels = { word: "Aa", shade: "Paper shade", ink: "Ink" }
+
+export default function InkProof({
+  labels = defaultLabels,
+}: { labels?: typeof defaultLabels } = {}) {
   const [shade, set] = useState(221)
   const [dark, toggle] = useState(true)
   const paper = [shade, Math.max(0, shade - 22), Math.max(0, shade - 90)]
@@ -29,7 +33,7 @@ export default function InkProof() {
               color: "rgb(" + ink.join(",") + ")",
             }}
           >
-            <b>Aa</b>
+            <b>{labels.word}</b>
             <strong role="status">{ratio.toFixed(2)}∶1</strong>
           </div>
           <div className="spread14">
@@ -37,13 +41,12 @@ export default function InkProof() {
               type="range"
               min="51"
               max="255"
-              aria-label="Paper shade"
+              aria-label={labels.shade}
               value={shade}
               onChange={(e) => set(Number(e.target.value))}
             />
             <button type="button" onClick={() => toggle(!dark)}>
-              <RefreshCw />
-              Ink
+              <RefreshCw /> {labels.ink}
             </button>
           </div>
         </section>
@@ -67,7 +70,7 @@ position:relative;width:100%;height:100%;container-type:size;overflow:hidden;iso
 background:#1b1920;color:white;
 & section{width:24em}
 & .proof14{padding:1.5em;border-radius:1.2em;margin-bottom:1.4em}
-& b{font:7em/1 var(--fg-serif, Georgia);letter-spacing:-.1em}
+& b{font:7em/1.16 var(--fg-serif, Georgia);letter-spacing:-.055em}
 & strong{font-size:1.55em}
 & input{width:15em;accent-color:#ffe5ad}
 & button{background:#fff2;padding:.75em 1.23em;border-radius:2em}

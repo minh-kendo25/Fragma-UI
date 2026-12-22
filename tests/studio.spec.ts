@@ -1,4 +1,4 @@
-import { visitPreviews } from "./visit"
+import { englishDemo, visitPreviews } from "./visit"
 import { test, expect } from "@playwright/test"
 
 test("platform filters and shell behaviors", async ({ page }) => {
@@ -67,6 +67,7 @@ test("platform filters and shell behaviors", async ({ page }) => {
   await page.locator(".partFilters").getByText("Footer", { exact: true }).click()
   await page.getByLabel("Component type").selectOption("site-footer")
   await visitPreviews(page)
+  await englishDemo(page, "FolioFooter")
   await page.locator(".fg-foliofooter").getByRole("button", { name: "Index" }).click()
   await expect(page.locator(".fg-foliofooter a")).toHaveCount(4)
   await page.locator(".partFilters").getByText("Header", { exact: true }).click()
@@ -123,6 +124,7 @@ test("live controls, customized exports, bilingual prompts", async ({ page }) =>
 test("WebGL or CSS fallback, physics and animated star field", async ({ page }) => {
   await page.goto("/")
   await visitPreviews(page, "SilkField", "GravityWell")
+  await englishDemo(page, "SilkField")
   const silk = page.getByLabel("Switch silk palette")
   await silk.click()
   await expect(silk).toHaveAttribute("aria-pressed", "true")

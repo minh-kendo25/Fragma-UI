@@ -2,12 +2,24 @@ import { useState, useRef } from "react"
 import { ArrowLeft, ArrowRight } from "lucide-react"
 
 const scenes = [
-  { title: "Alpine", photo: "/images/1464822759023-fed622ff2c3b.webp" },
-  { title: "Coast", photo: "/images/1507525428034-b723cf961d3e.webp" },
-  { title: "Dunes", photo: "/images/1500534314209-a25ddb2bd429.webp" },
+  { photo: "/images/1464822759023-fed622ff2c3b.webp" },
+  { photo: "/images/1507525428034-b723cf961d3e.webp" },
+  { photo: "/images/1500534314209-a25ddb2bd429.webp" },
 ]
 
-export default function SliceGallery() {
+const defaultLabels = {
+  alpine: "Alpine",
+  coast: "Coast",
+  dunes: "Dunes",
+  land: "Landscapes",
+  slides: "Slides",
+  prev: "Previous scene",
+  next: "Next scene",
+}
+
+export default function SliceGallery({
+  labels = defaultLabels,
+}: { labels?: typeof defaultLabels } = {}) {
   const [slide, show] = useState({ index: 0, last: 0, direction: 1, step: 0 })
   const start = useRef<number | null>(null)
   function change(direction: number) {
@@ -18,12 +30,13 @@ export default function SliceGallery() {
       step: prev.step + 1,
     }))
   }
+  const title = [labels.alpine, labels.coast, labels.dunes][slide.index]
   const scene = scenes[slide.index]
   return (
     <div
       className="fg-slicegallery"
       role="region"
-      aria-label="Landscapes"
+      aria-label={labels.land}
       onKeyDown={(e) => {
         if (e.key === "ArrowLeft") change(-1)
         if (e.key === "ArrowRight") change(1)
@@ -80,20 +93,20 @@ export default function SliceGallery() {
             ))}
           </div>
         )}
-        <h3 key={scene.title} aria-live="polite">
-          {scene.title}
+        <h3 key={title} aria-live="polite">
+          {title}
         </h3>
       </div>
-      <nav aria-label="Slides">
-        <button type="button" aria-label="Previous scene" onClick={() => change(-1)}>
+      <nav aria-label={labels.slides}>
+        <button type="button" aria-label={labels.prev} onClick={() => change(-1)}>
           <ArrowLeft size={16} />
         </button>
         <span>
-          {scenes.map(({ title }, i) => (
-            <i key={title} data-current={i === slide.index} />
+          {scenes.map(({ photo }, i) => (
+            <i key={photo} data-current={i === slide.index} />
           ))}
         </span>
-        <button type="button" aria-label="Next scene" onClick={() => change(1)}>
+        <button type="button" aria-label={labels.next} onClick={() => change(1)}>
           <ArrowRight size={16} />
         </button>
       </nav>
@@ -105,7 +118,7 @@ export default function SliceGallery() {
   & .land:active {cursor:grabbing}
   & .land:after {content:"";background:linear-gradient(#1218200d,#0a13233a 48%,#08132488)}
   & .slices img {animation-duration:calc(.72s / var(--fg-rate,1));animation-fill-mode:both;animation-timing-function:var(--fg-curve,cubic-bezier(.72,0,.18,1))}
-  & h3 {position:relative;z-index:1;margin:0;font:italic min(18cqw,27cqh) var(--fg-serif, Georgia,serif);letter-spacing:-.065em;text-shadow:0 3px 12px #0002;animation:sliceHeading calc(.86s / var(--fg-rate,1)) var(--fg-curve,cubic-bezier(.25,.8,.3,1)) both}
+  & h3 {position:relative;z-index:1;margin:0;font:italic min(18cqw,27cqh)/1.18 var(--fg-serif, Georgia,serif);letter-spacing:-.065em;text-shadow:0 3px 12px #0002;animation:sliceHeading calc(.86s / var(--fg-rate,1)) var(--fg-curve,cubic-bezier(.25,.8,.3,1)) both}
   & nav {position:absolute;bottom:9%;width:100%;display:flex;align-items:center;justify-content:center;gap:15px}
   & button {display:grid;place-items:center;width:34px;height:34px;border-radius:50%;color:white;border:1px solid #ffffff6b;background:#ffffff12;backdrop-filter:blur(10px);cursor:pointer;transition:calc(.25s / var(--fg-rate,1))}
   & button:hover {background:white;color:#192633}

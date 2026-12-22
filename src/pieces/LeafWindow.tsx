@@ -1,7 +1,24 @@
 import { useState } from "react"
 import { BookOpen, Minus, Maximize, ArrowRight } from "lucide-react"
 
-export default function LeafWindow() {
+const defaultLabels = {
+  journal: "Field journal",
+  fold: "Fold reader",
+  large: "Enlarge reader",
+  chapter: "Chapter",
+  orchard: "The orchard",
+  crossing: "The crossing",
+  night: "Nightfall",
+  first: "We left before the apples fell. Behind the gate, a slim path led to the river.",
+  second: "The boat was just a dot of red paint on the far shore. We waved until it grew.",
+  third: "By the time we reached the house, a lamp shone in every window.",
+  again: "Read again",
+  next: "Next page",
+}
+
+export default function LeafWindow({
+  labels = defaultLabels,
+}: { labels?: typeof defaultLabels } = {}) {
   const [mode, set] = useState("normal")
   const [chapter, next] = useState(0)
   return (
@@ -11,12 +28,12 @@ export default function LeafWindow() {
           <div className="spread14">
             <b className="row14">
               <BookOpen />
-              Field journal
+              {labels.journal}
             </b>
             <div className="row14">
               <button
                 type="button"
-                aria-label="Fold reader"
+                aria-label={labels.fold}
                 aria-expanded={mode !== "fold"}
                 onClick={() => set(mode === "fold" ? "normal" : "fold")}
               >
@@ -24,7 +41,7 @@ export default function LeafWindow() {
               </button>
               <button
                 type="button"
-                aria-label="Enlarge reader"
+                aria-label={labels.large}
                 aria-pressed={mode === "full"}
                 onClick={() => set(mode === "full" ? "normal" : "full")}
               >
@@ -34,19 +51,13 @@ export default function LeafWindow() {
           </div>
           {mode !== "fold" && (
             <div key={chapter} className="leaf14">
-              <span className="tag14">Chapter　0{chapter + 1}</span>
-              <strong>{["The orchard", "The crossing", "Nightfall"][chapter]}</strong>
-              <p>
-                {
-                  [
-                    "We left before the apples fell. Behind the gate, a slim path led to the river.",
-                    "The boat was just a dot of red paint on the far shore. We waved until it grew.",
-                    "By the time we reached the house, a lamp shone in every window.",
-                  ][chapter]
-                }
-              </p>
+              <span className="tag14">
+                {labels.chapter}　0{chapter + 1}
+              </span>
+              <strong>{[labels.orchard, labels.crossing, labels.night][chapter]}</strong>
+              <p>{[labels.first, labels.second, labels.third][chapter]}</p>
               <button type="button" onClick={() => next((chapter + 1) % 3)}>
-                {chapter === 2 ? "Read again" : "Next page"} <ArrowRight />
+                {chapter === 2 ? labels.again : labels.next} <ArrowRight />
               </button>
             </div>
           )}
@@ -73,9 +84,9 @@ background:#9682b6;color:#2b213e;
 & [data-mode=full]{width:29.5em}
 & section>.spread14{padding:.84em 1.15em;background:#ece2c9;border-radius:1em}
 & button{padding:.22em}
-& .leaf14{padding:1.42em;animation:fgLeaf14 calc(.45s / var(--rate))}
-& strong{display:block;font:italic 2.48em var(--fg-serif, Georgia);letter-spacing:-.06em;margin-top:.22em}
-& p{font:1.12em/1.4 var(--fg-serif, Georgia);margin:.8em 0}
+& .leaf14{padding:1.24em;animation:fgLeaf14 calc(.45s / var(--rate))}
+& strong{display:block;font:italic 3.12em/1.12 var(--fg-serif, Georgia);letter-spacing:-.06em;margin-top:.22em}
+& p{font:1.08em/1.36 var(--fg-serif, Georgia);margin:.8em 0}
 & .leaf14 button{border-bottom:1px solid}
 
 }

@@ -1,10 +1,15 @@
 import { Mail, ArrowUpRight } from "lucide-react"
 
-export default function ContactFooter({ email = "hello@example.com" }: { email?: string } = {}) {
+const defaultLabels = { word: "Let’s talk." }
+
+export default function ContactFooter({
+  labels = defaultLabels,
+  email = "hello@example.com",
+}: { labels?: typeof defaultLabels; email?: string } = {}) {
   return (
     <div className="fg-contactfooter">
       <footer>
-        <strong>Let’s talk.</strong>
+        <strong>{labels.word}</strong>
         <a href={"mailto:" + email}>
           <Mail size={16} />
           {email}
@@ -19,8 +24,9 @@ export default function ContactFooter({ email = "hello@example.com" }: { email?:
   & button, & a { color: inherit; font: inherit; cursor: pointer; text-decoration: none; }
   & button { border: 0; padding: 0; background: transparent; }
   & svg { flex-shrink: 0; }
-  & footer { width:285px; background:var(--fg-accent,#ee552e); color:#211107; padding:24px; border-radius:9px }
-  & strong { font-size:42px; letter-spacing:-2px }
+  container-type:inline-size;width:100%;display:grid;place-items:center;
+  & footer { width:min(92cqw,305px); background:var(--fg-accent,#ee552e); color:#211107; padding:24px; border-radius:9px }
+  & strong { font-size:40px; line-height:1.22;letter-spacing:-.05em }
   & a { display:flex; align-items:center; gap:10px; padding:13px 0; border-bottom:1px solid #32190844 }
   & a:hover { text-decoration:underline }
   & small { display:block; margin-top:18px }

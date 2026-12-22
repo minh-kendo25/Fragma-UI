@@ -1,4 +1,4 @@
-import { visitPreviews } from "./visit"
+import { englishDemo, visitPreviews } from "./visit"
 import { test, expect } from "@playwright/test"
 
 test.beforeEach(async ({ page }) => {
@@ -133,6 +133,7 @@ test("drag a lamp, touch a prism and change ink shapes", async ({ browser }) => 
     await expect(lamp).toHaveAttribute("aria-pressed", "true")
     await expect(lamp).not.toHaveAttribute("style", /left: 19%/)
     await visitPreviews(mobile, "ReedGlass", "ParticleRelay")
+    await englishDemo(mobile, "ReedGlass")
     const reed = mobile.locator(".fg-reedglass button")
     await reed.tap()
     await expect(reed).toHaveAttribute("aria-label", /Forest/)
@@ -164,6 +165,7 @@ test("cinema lamp controls and a drag across poster lettering", async ({ page })
   expect(power.x + power.width).toBeLessThan(exit.x)
   await page.keyboard.press("Escape")
   await page.keyboard.press("Escape")
+  await englishDemo(page, "ReedGlass")
   await page.getByRole("link", { name: "Reed Glass", exact: true }).click()
   await page.getByLabel("Cinema view").click()
   const poster = d.locator(".fg-reedglass button")

@@ -1,7 +1,17 @@
 import { useState } from "react"
 import { ArrowDownRight, ArrowUpLeft } from "lucide-react"
 
-export default function MosaicField() {
+const defaultLabels = {
+  peak: "Peak",
+  dune: "Dune",
+  dawn: "Dawn",
+  next: "Next mosaic",
+  reverse: "Reverse cascade",
+}
+
+export default function MosaicField({
+  labels = defaultLabels,
+}: { labels?: typeof defaultLabels } = {}) {
   const photos = [
     "/images/1464822759023-fed622ff2c3b.webp",
     "/images/1500534314209-a25ddb2bd429.webp",
@@ -16,7 +26,7 @@ export default function MosaicField() {
         <button
           type="button"
           className="picture"
-          aria-label="Next mosaic"
+          aria-label={labels.next}
           onClick={() => set((i + 1) % 3)}
           style={{ backgroundImage: "url(" + photos[(i + 2) % 3] + ")" }}
         >
@@ -35,11 +45,11 @@ export default function MosaicField() {
               />
             )
           })}
-          <strong>{["Peak", "Dune", "Dawn"][i]}</strong>
+          <strong>{[labels.peak, labels.dune, labels.dawn][i]}</strong>
         </button>
         <button
           type="button"
-          aria-label="Reverse cascade"
+          aria-label={labels.reverse}
           aria-pressed={reverse}
           onClick={() => flip(!reverse)}
         >
@@ -133,7 +143,7 @@ export default function MosaicField() {
     left: 7%;
     bottom: 9%;
     font-size: 4em;
-    letter-spacing: -0.08em;
+    line-height: 1.2; letter-spacing: -0.055em;
     text-shadow: 0 1px 0.25em #26201788;
   }
   & button + button {

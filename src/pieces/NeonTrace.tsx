@@ -1,20 +1,26 @@
 import { useState } from "react"
 import { Power } from "lucide-react"
 
-export default function NeonTrace() {
-  const [word, write] = useState("Saigon"),
+const defaultLabels = { word: "Saigon", power: "Neon power", text: "Sign text", tube: "Tube" }
+
+export default function NeonTrace({
+  labels = defaultLabels,
+}: { labels?: typeof defaultLabels } = {}) {
+  const [custom, write] = useState<string | null>(null),
     [lit, toggle] = useState(true),
     [hue, tint] = useState("#ff467e")
 
+  const word = custom ?? labels.word
+  const glyphs = Array.from(word.normalize("NFC"))
   return (
     <div className="fg-neontrace">
       <section>
         <div
-          style={{ color: hue, fontSize: Math.min(6, 26 / Math.max(word.length, 1)) + "em" }}
+          style={{ color: hue, fontSize: Math.min(6.2, 25 / Math.max(glyphs.length, 1)) + "em" }}
           data-lit={lit}
           aria-hidden="true"
         >
-          {Array.from(word).map((ch, i) => (
+          {glyphs.map((ch, i) => (
             <i key={i + ch} style={{ animationDelay: i * 0.08 + "s" }}>
               {ch}
             </i>
@@ -23,14 +29,14 @@ export default function NeonTrace() {
         <nav>
           <button
             type="button"
-            aria-label="Neon power"
+            aria-label={labels.power}
             aria-pressed={lit}
             onClick={() => toggle(!lit)}
           >
             <Power />
           </button>
           <input
-            aria-label="Sign text"
+            aria-label={labels.text}
             maxLength={10}
             value={word}
             onChange={(e) => write(e.target.value)}
@@ -38,7 +44,7 @@ export default function NeonTrace() {
           {["#ff467e", "#48cbff", "#b990ff"].map((c) => (
             <button
               type="button"
-              aria-label={"Tube " + c}
+              aria-label={labels.tube + " " + c}
               key={c}
               style={{ background: c }}
               aria-pressed={c === hue}
@@ -119,7 +125,7 @@ export default function NeonTrace() {
     align-items: center;
     white-space: pre;
     font:
-      italic 6em/1 var(--fg-serif, Georgia,
+      italic 6em/1.23 var(--fg-serif, Georgia,
       serif);
     letter-spacing: -0.055em;
   }

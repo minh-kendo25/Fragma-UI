@@ -1,5 +1,5 @@
 import catalog from "../src/registry.json" with { type: "json" }
-import { visitPreviews } from "./visit"
+import { englishDemo, visitPreviews } from "./visit"
 import { test, expect } from "@playwright/test"
 
 test("motion controls, scene transitions and split-flap time", async ({ page }) => {
@@ -16,6 +16,7 @@ test("motion controls, scene transitions and split-flap time", async ({ page }) 
     .evaluate(async (node) => {
       await Promise.all(node.getAnimations().map((animation) => animation.finished))
     })
+  await englishDemo(page, "SliceGallery")
   await page.getByRole("heading", { name: "Alpine", exact: true }).scrollIntoViewIfNeeded()
   await expect(page.getByRole("heading", { name: "Alpine", exact: true })).toHaveCSS("opacity", "1")
   await page.screenshot({ path: "test-results/motion.jpg", quality: 90 })
@@ -56,6 +57,7 @@ test("reduced motion keeps actions operable and both canvases still", async ({ p
   await visitPreviews(page, "FluxOrb", "FlipClock")
   const orb = page.getByLabel("Toggle pulse")
   await orb.click()
+  await englishDemo(page, "SliceGallery")
   await page.getByLabel("Next scene").click()
   await expect(page.locator(".fg-slicegallery h3")).toHaveText("Coast")
   await page.locator(".fg-warpdrive button").click()

@@ -5,11 +5,20 @@ const prints = [
   "/images/1470770841072-f978cf4d019e.webp",
   "/images/1507525428034-b723cf961d3e.webp",
 ]
-const titles = ["Solstice", "Forest", "Azure"]
+const defaultLabels = {
+  solstice: "Solstice",
+  forest: "Forest",
+  azure: "Azure",
+  next: "Next prism print",
+  optics: "RADIAL　/　OPTICS",
+}
+
 export default function ReedGlass({
+  labels = defaultLabels,
   paused = false,
   speed = 1,
-}: { paused?: boolean; speed?: number } = {}) {
+}: { labels?: typeof defaultLabels; paused?: boolean; speed?: number } = {}) {
+  const titles = [labels.solstice, labels.forest, labels.azure]
   const [photo, select] = useState(0)
   const pointer = useRef<number | null>(null),
     center = useRef(0.56)
@@ -128,7 +137,7 @@ export default function ReedGlass({
     <div className="fg-reedglass">
       <button
         type="button"
-        aria-label={"Next prism print, " + titles[photo]}
+        aria-label={labels.next + ", " + titles[photo]}
         onPointerDown={(e) => {
           start.current = e.clientX
           moved.current = false
@@ -146,7 +155,7 @@ export default function ReedGlass({
       >
         <canvas ref={ref} aria-hidden="true" />
         <strong key={photo}>{titles[photo]}</strong>
-        <span>RADIAL &nbsp; / &nbsp; OPTICS</span>
+        <span>{labels.optics}</span>
         <b>0{photo + 1} &nbsp; — &nbsp; 03</b>
       </button>
 
@@ -228,7 +237,7 @@ export default function ReedGlass({
   & button:focus-visible {
     outline-offset: -4px;
   }
-  & strong {position:absolute;left:6%;top:41%;font:italic min(15cqw,21cqh)/1 var(--fg-serif, Georgia);letter-spacing:-.055em;text-shadow:0 .06em .2em #16131b85}
+  & strong {position:absolute;left:6%;top:41%;font:italic min(14.2cqw,21cqh)/1.18 var(--fg-serif, Georgia);letter-spacing:-.055em;text-shadow:0 .06em .2em #16131b85}
   & span,
   & b {
     position: absolute;

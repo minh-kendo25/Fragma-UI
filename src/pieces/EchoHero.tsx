@@ -1,10 +1,23 @@
 import { useState } from "react"
 import { ArrowUpRight, ArrowRight, ArrowLeft, Disc3 } from "lucide-react"
 
-export default function EchoHero() {
+const defaultLabels = {
+  echo: "Echo\nForm",
+  blue: "Blue\nRoom",
+  sun: "Sun\nTape",
+  live: "Live",
+  lineup: "Lineup",
+  close: "Close",
+  prev: "Previous poster",
+  next: "Next poster",
+}
+
+export default function EchoHero({
+  labels = defaultLabels,
+}: { labels?: typeof defaultLabels } = {}) {
   const [index, turn] = useState(0),
     [details, open] = useState(false)
-  const artists = ["Echo\nForm", "Blue\nRoom", "Sun\nTape"]
+  const artists = [labels.echo, labels.blue, labels.sun]
   return (
     <div className="fg-echohero">
       <div className="scene">
@@ -14,7 +27,9 @@ export default function EchoHero() {
               <Disc3 />
               FM.STUDIO
             </b>
-            <small className="tiny">Live / 0{index + 1}</small>
+            <small className="tiny">
+              {labels.live} / 0{index + 1}
+            </small>
           </div>
           <div className="disc" style={{ transform: "rotate(" + index * 108 + "deg)" }}>
             <i />
@@ -24,14 +39,14 @@ export default function EchoHero() {
           </div>
           <div className="spread">
             <button className="ticket" aria-expanded={details} onClick={() => open(!details)}>
-              {details ? "Close" : "Lineup"}
+              {details ? labels.close : labels.lineup}
               <ArrowUpRight />
             </button>
             <div className="row">
-              <button aria-label="Previous poster" onClick={() => turn((index + 2) % 3)}>
+              <button aria-label={labels.prev} onClick={() => turn((index + 2) % 3)}>
                 <ArrowLeft />
               </button>
-              <button aria-label="Next poster" onClick={() => turn((index + 1) % 3)}>
+              <button aria-label={labels.next} onClick={() => turn((index + 1) % 3)}>
                 <ArrowRight />
               </button>
             </div>
@@ -73,9 +88,11 @@ export default function EchoHero() {
 & .poster{isolation:isolate;width:100%;height:100%;position:relative;overflow:hidden;padding:1.55em;display:flex;flex-direction:column;justify-content:space-between;transition:background .5s}
 & .disc{width:min(62cqw,87cqh);aspect-ratio:1;position:absolute;top:8%;right:-9%;z-index:-1;border-radius:50%;background:repeating-radial-gradient(circle,#0000 0 2px,#0009 2.5px 4px),conic-gradient(#090909,#676367,#070707 22%,#191719 46%,#888,#111 68%,#121212);box-shadow:-1em 1em 2em #12050040;display:grid;place-items:center;transition:transform calc(1.1s / var(--fg-rate,1)) cubic-bezier(.2,.7,.1,1)}
 & .disc i{width:37%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#130c0a 0 6%,transparent 6%),repeating-linear-gradient(32deg,#fff5cd 0 .6em,#ff7a37 .6em .74em)}
-& .headline{font:900 7em/.76 var(--fg-sans, "Inter Variable",system-ui);letter-spacing:-.105em;white-space:pre-line;animation:fgEcho .55s;color:#fff9df;mix-blend-mode:normal}
+& .headline{font:900 6.7em/.84 var(--fg-sans, "Inter Variable",system-ui);letter-spacing:-.105em;white-space:pre-line;animation:fgEcho .55s;color:#fff9df;mix-blend-mode:normal}
 & .ticket,& .row button{background:#161311;color:white;padding:.72em 1.14em;border-radius:2em}
 & .row button{padding:.7em;background:#fff9df;color:#111}
+& .headline:lang(vi){font-size:5.4em;line-height:1.07;letter-spacing:-.075em}
+& .headline:is(:lang(ko),:lang(ja),:lang(zh)){font-size:5.45em;line-height:1.06;letter-spacing:-.04em}
 & .setlist{position:absolute;bottom:5em;left:1.55em;display:grid;justify-items:start;background:#fff9df;padding:1em;border-radius:.8em;box-shadow:0 .6em 2em #0003}
 & .setlist button{padding:.62em}
 & .tiny{background:#fff9df;padding:.5em}

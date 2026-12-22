@@ -1,5 +1,5 @@
 import catalog from "../src/registry.json" with { type: "json" }
-import { visitPreviews } from "./visit"
+import { englishDemo, visitPreviews } from "./visit"
 import { test, expect } from "@playwright/test"
 import { pathToFileURL } from "node:url"
 import { existsSync } from "node:fs"
@@ -56,6 +56,7 @@ test("tap to flip and swipe to change landscapes", async ({ page }) => {
   const pass = page.getByLabel("Flip Prism pass")
   await pass.tap()
   await expect(pass).toHaveAttribute("aria-pressed", "true")
+  await englishDemo(page, "SliceGallery")
   const land = page.locator(".land")
   await land.evaluate((el) => el.scrollIntoView({ block: "center" }))
   await expect(land).toBeInViewport({ ratio: 0.99 })

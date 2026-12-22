@@ -1,15 +1,26 @@
 import { useState } from "react"
 import { Plus, Minus } from "lucide-react"
 
-export default function SummitHero() {
+const defaultLabels = {
+  word: "Higher ground",
+  tag: "Expedition 08　/　Alps",
+  where: "Where do we meet?",
+  bring: "What should I bring?",
+  meet: "At the north lodge at 6 am.",
+  gear: "A shell jacket, water and trail shoes.",
+}
+
+export default function SummitHero({
+  labels = defaultLabels,
+}: { labels?: typeof defaultLabels } = {}) {
   const [open, toggle] = useState(-1)
   return (
     <div className="fg-summithero">
       <div className="scene14">
         <section>
-          <div className="tag14">Expedition 08　/　Alps</div>
-          <strong>Higher ground</strong>
-          {["Where do we meet?", "What should I bring?"].map((q, i) => (
+          <div className="tag14">{labels.tag}</div>
+          <strong>{labels.word}</strong>
+          {[labels.where, labels.bring].map((q, i) => (
             <div key={q}>
               <button
                 type="button"
@@ -20,11 +31,7 @@ export default function SummitHero() {
                 {q}
                 {open === i ? <Minus /> : <Plus />}
               </button>
-              {open === i && (
-                <p>
-                  {["At the north lodge at 6 am.", "A shell jacket, water and trail shoes."][i]}
-                </p>
-              )}
+              {open === i && <p>{[labels.meet, labels.gear][i]}</p>}
             </div>
           ))}
         </section>
@@ -49,7 +56,7 @@ color:#fffaeb;background:radial-gradient(circle at 77% 24%,#ffd283 0 10%,transpa
 & .scene14:before,& .scene14:after{content:"";position:absolute;inset:30% 0 0;background:#264944;clip-path:polygon(0 25%,19% 3%,39% 39%,66% 12%,84% 22%,100% 0,100% 100%,0 100%)}
 & .scene14:after{inset:43% 0 0;background:#142c2b;scale:-1 1}
 & section{position:relative;z-index:1;width:26em}
-& strong{display:block;font:italic 3.5em var(--fg-serif, Georgia);letter-spacing:-.065em;margin:.22em 0 .72em;text-shadow:0 3px 20px #0004}
+& strong{display:block;font:italic 3.5em/1.2 var(--fg-serif, Georgia);letter-spacing:-.065em;margin:.22em 0 .72em;text-shadow:0 3px 20px #0004}
 & button{width:100%;border-top:1px solid #fff6;padding:.84em .1em}
 & p{margin:0 0 .76em;font-size:.87em;color:#ffe7c4}
 }

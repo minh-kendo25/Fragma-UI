@@ -1,7 +1,17 @@
 import { useState } from "react"
 import { ArrowLeftRight, WandSparkles } from "lucide-react"
 
-export default function ContrastBench() {
+const defaultLabels = {
+  word: "Aa",
+  ink: "Text color",
+  swap: "Swap colors",
+  paper: "Paper color",
+  pick: "Pick black or white",
+}
+
+export default function ContrastBench({
+  labels = defaultLabels,
+}: { labels?: typeof defaultLabels } = {}) {
   const [fg, ink] = useState("#301547"),
     [bg, paper] = useState("#e5bdff")
   function lum(hex: string) {
@@ -21,7 +31,7 @@ export default function ContrastBench() {
     <div className="fg-contrastbench">
       <section>
         <div style={{ color: fg, background: bg }}>
-          <strong>Aa</strong>
+          <strong>{labels.word}</strong>
           <b>
             {ratio.toFixed(2)} : 1
             <small>{ratio >= 7 ? "≥ 7" : ratio >= 4.5 ? "≥ 4.5" : "< 4.5"}</small>
@@ -33,13 +43,13 @@ export default function ContrastBench() {
               type="color"
               value={fg}
               onChange={(e) => ink(e.target.value)}
-              aria-label="Text color"
+              aria-label={labels.ink}
             />
             {fg}
           </label>
           <button
             type="button"
-            aria-label="Swap colors"
+            aria-label={labels.swap}
             onClick={() => {
               ink(bg)
               paper(fg)
@@ -52,13 +62,13 @@ export default function ContrastBench() {
               type="color"
               value={bg}
               onChange={(e) => paper(e.target.value)}
-              aria-label="Paper color"
+              aria-label={labels.paper}
             />
             {bg}
           </label>
           <button
             type="button"
-            aria-label="Pick black or white"
+            aria-label={labels.pick}
             onClick={() => ink(y / 0.05 > 1.05 / y ? "#000000" : "#ffffff")}
           >
             <WandSparkles />
@@ -147,8 +157,8 @@ export default function ContrastBench() {
     transition: background-color calc(0.24s / var(--fg-rate,1));
   }
   & strong {
-    font: 7em var(--fg-serif, Georgia);
-    letter-spacing: -0.09em;
+    font: 7em/1.18 var(--fg-serif, Georgia);
+    letter-spacing: -0.05em;
   }
   & b {
     font-size: 1.38em;

@@ -1,4 +1,4 @@
-import { visitPreviews } from "./visit"
+import { englishDemo, visitPreviews } from "./visit"
 import { test, expect, type Page } from "@playwright/test"
 
 function sample(page: Page, id: string) {
@@ -11,6 +11,7 @@ test.beforeEach(async ({ page }) => {
 })
 
 test("water waves, reduced motion and optical export settings", async ({ page }) => {
+  await englishDemo(page, "RippleType")
   const water = sample(page, "RippleType")
   const pond = water.locator(".pond")
   const snapshot = () =>
@@ -111,9 +112,11 @@ test("liquid levels, score, film trim, neon text and two headers", async ({ page
   await film.getByLabel("Trim end").fill("10")
   await film.getByLabel("Trim start").press("End")
   await expect(film.getByLabel("Trim start")).toHaveValue("9")
+  await englishDemo(page, "NeonTrace")
   const sign = sample(page, "NeonTrace")
   await sign.getByLabel("Sign text").fill("Huế")
   await expect(sign.locator("i")).toHaveCount(3)
+  await englishDemo(page, "StayHeader")
   const stay = sample(page, "StayHeader")
   await stay.getByLabel("Edit stay").click()
   await stay.getByLabel("More guests").click()
@@ -167,6 +170,7 @@ test("drag, footer links, gates, beats, tracking, setup and contrast math", asyn
   await wizard.getByText("Continue").click()
   await wizard.getByText("Continue").click()
   await expect(wizard).toContainText("Sand")
+  await englishDemo(page, "ContrastBench")
   const color = sample(page, "ContrastBench")
   await color.getByLabel("Paper color").fill("#000000")
   await color.getByLabel("Pick black or white").click()
@@ -181,6 +185,7 @@ test("navigation, pinning, stamp, tiles and stars on a narrow screen", async ({ 
   const toggle = sample(page, "MarbleSwitch")
   await toggle.getByText("Night").click()
   await expect(toggle.getByLabel("Cycle sky")).toHaveAttribute("data-mode", "2")
+  await englishDemo(page, "VinylCrate")
   const vinyl = sample(page, "VinylCrate")
   await vinyl.getByLabel("Next record").click()
   await vinyl.getByLabel("Show tracklist").click()
@@ -198,6 +203,7 @@ test("navigation, pinning, stamp, tiles and stars on a narrow screen", async ({ 
   await pearl.getByLabel("New item").click()
   await pearl.getByLabel("Note", { exact: true }).click()
   await expect(pearl.locator("strong")).toHaveText("Note")
+  await englishDemo(page, "MosaicField")
   const mosaic = sample(page, "MosaicField")
   await mosaic.getByLabel("Next mosaic").click()
   await expect(mosaic.locator("strong")).toHaveText("Dune")

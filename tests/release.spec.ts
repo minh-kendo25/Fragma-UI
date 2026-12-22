@@ -1,3 +1,4 @@
+import { headlineDemos } from "../src/demoLanguages"
 import catalog from "../src/registry.json" with { type: "json" }
 import { test, expect } from "@playwright/test"
 import { readFileSync } from "node:fs"
@@ -8,7 +9,7 @@ test("All mixes themes on reload and restores the same order after filtering", a
   await page.goto("/")
   await expect(cards).toHaveCount(catalog.length)
   const initial = await order()
-  expect(["IndexHeader", "MercuryType", "ArchiveLens"]).toContain(initial[0])
+  expect(headlineDemos.has(initial[0] ?? "")).toBe(true)
   await expect(cards.first().locator(".demo")).toHaveAttribute(
     "lang",
     /^(vi|ja|ko|zh-Hans|zh-Hant)$/,

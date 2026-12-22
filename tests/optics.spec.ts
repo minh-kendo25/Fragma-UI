@@ -1,4 +1,4 @@
-import { visitPreviews } from "./visit"
+import { englishDemo, visitPreviews } from "./visit"
 import { test, expect } from "@playwright/test"
 
 test.beforeEach(async ({ page }) => {
@@ -61,6 +61,7 @@ test("live world clock, quick controls and freehand drawing", async ({ page }) =
   await expect(pad.locator("path")).toHaveCount(0)
 })
 test("travel header, compact flight, local chat and editor", async ({ page }) => {
+  await englishDemo(page, "LucentHeader")
   await page.getByLabel("Travel menu").click()
   await page.getByLabel("Choose destination").getByText("Alpine").click()
   await expect(page.locator(".fg-lucentheader header")).toContainText("02 / 03")
@@ -87,6 +88,7 @@ test("menu, ticket, dial, paper, dot matrix and pendulum", async ({ page }) => {
   await expect(page.locator(".fg-ripplepass")).toContainText("A—24")
   await page.getByRole("slider", { name: "Focal length" }).press("End")
   await expect(page.locator(".fg-shutterdial strong")).toHaveText("200")
+  await englishDemo(page, "PaperIndex")
   await page.getByLabel("Fold index").click()
   await page.locator(".fg-paperindex nav").getByText("Journal").click()
   await expect(page.locator(".fg-paperindex strong")).toHaveText("Journal")

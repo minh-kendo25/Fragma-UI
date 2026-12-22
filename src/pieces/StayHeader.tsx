@@ -2,10 +2,27 @@ import { useState } from "react"
 import { CalendarDays, UsersRound, Plus, Minus, ArrowUpRight } from "lucide-react"
 import { Optic } from "../fx/Optic"
 
+const defaultLabels = {
+  first: "Stay a little",
+  second: "longer.",
+  edit: "Edit stay",
+  date: "Date",
+  arrival: "Arrival",
+  guests: "Guests",
+  fewer: "Fewer guests",
+  more: "More guests",
+  apply: "Apply",
+}
+
 export default function StayHeader({
+  labels = defaultLabels,
   bend = 32,
   onApply,
-}: { bend?: number; onApply?: (date: string, guests: number) => void } = {}) {
+}: {
+  labels?: typeof defaultLabels
+  bend?: number
+  onApply?: (date: string, guests: number) => void
+} = {}) {
   const [date, set] = useState("2027-04-16"),
     [guests, change] = useState(2),
     [open, expand] = useState(false)
@@ -18,12 +35,12 @@ export default function StayHeader({
           <button
             type="button"
             aria-expanded={open}
-            aria-label="Edit stay"
+            aria-label={labels.edit}
             onClick={() => expand(!open)}
           >
             <Optic power={bend} tint="#25302d4d" />
             <CalendarDays />
-            {date.slice(5) || "Date"} <UsersRound />
+            {date.slice(5) || labels.date} <UsersRound />
             {guests}
             <ArrowUpRight />
           </button>
@@ -37,20 +54,20 @@ export default function StayHeader({
             }}
           >
             <label>
-              Arrival{" "}
+              {labels.arrival}{" "}
               <input
                 required
-                aria-label="Arrival"
+                aria-label={labels.arrival}
                 type="date"
                 value={date}
                 onChange={(e) => set(e.target.value)}
               />
             </label>
             <div>
-              Guests{" "}
+              {labels.guests}{" "}
               <button
                 type="button"
-                aria-label="Fewer guests"
+                aria-label={labels.fewer}
                 disabled={guests === 1}
                 onClick={() => change(guests - 1)}
               >
@@ -59,20 +76,20 @@ export default function StayHeader({
               {guests}
               <button
                 type="button"
-                aria-label="More guests"
+                aria-label={labels.more}
                 disabled={guests >= 8}
                 onClick={() => change(guests + 1)}
               >
                 <Plus />
               </button>
             </div>
-            <button type="submit">Apply</button>
+            <button type="submit">{labels.apply}</button>
           </form>
         ) : (
           <strong>
-            Stay a little
+            {labels.first}
             <br />
-            longer.
+            {labels.second}
           </strong>
         )}
       </section>
@@ -161,8 +178,8 @@ export default function StayHeader({
   }
   & strong {
     display: block;
-    margin-top: 0.62em;
-    font: 400 4.2em/0.94 var(--fg-serif, Georgia);
+    margin-top: 0.5em;
+    font: 400 4.2em/1.1 var(--fg-serif, Georgia);
     letter-spacing: -0.06em;
   }
   & form {
