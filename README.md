@@ -18,7 +18,7 @@
 
 ![Version 1.0.0, React 19, TypeScript, MIT](docs/badges.svg)
 
-195 interactive interface examples for React and TypeScript. Preview a header, dock, form or animated scene at different screen sizes. Tune the motion, copy the code or generate a prompt for another framework. The gallery speaks English and Vietnamese.
+213 interactive interface examples for React and TypeScript. Preview headers, docks, forms, [loading states](https://fragmaui.io.vn/?part=loading), [404 pages](https://fragmaui.io.vn/?part=not-found) and animated scenes at different screen sizes. Tune the motion, copy the code or generate a prompt for another framework. The gallery speaks English and Vietnamese.
 
 **[Open Fragma UI](https://fragmaui.io.vn/)** · Built by [Pham Hoang Bao Minh](https://github.com/minh-kendo25) at [The Ocean Dev](https://theoceandev.com/).
 

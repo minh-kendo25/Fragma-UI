@@ -1,3 +1,4 @@
+import catalog from "../src/registry.json" with { type: "json" }
 import { test, expect } from "@playwright/test"
 import { spawnSync } from "node:child_process"
 import { readFileSync } from "node:fs"
@@ -6,7 +7,7 @@ test("CLI registry, install and overwrite protection", async ({}, info) => {
   const dir = info.outputPath("app")
   const run = (...args: string[]) =>
     spawnSync(process.execPath, ["cli.mjs", ...args], { encoding: "utf8" })
-  expect(run("list").stdout.trim().split("\n")).toHaveLength(195)
+  expect(run("list").stdout.trim().split("\n")).toHaveLength(catalog.length)
   expect(run("add", "fusion-otp", "--dir", dir).status).toBe(0)
   const otp = readFileSync(join(dir, "FusionOtp.tsx"), "utf8")
   expect(otp).toContain("function useDemoCode(")

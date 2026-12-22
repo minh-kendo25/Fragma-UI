@@ -109,3 +109,40 @@ test("search, cart, tabs and local forms work at phone width", async ({ page }) 
   await chat.getByRole("textbox").press("Enter")
   await expect(chat.getByRole("status")).toHaveText("See you at six")
 })
+
+test("Groove Header centers record rows and keeps label colors when filtering", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await page.goto("/")
+  await page.locator(".search input").fill("GrooveHeader")
+  const shop = page.locator('[data-piece="GrooveHeader"] .fg-grooveheader')
+  const rows = shop.locator(".item14")
+  await expect(rows).toHaveCount(3)
+  for (const width of [375, 1440]) {
+    await page.setViewportSize({ width, height: 900 })
+    const offsets = await rows.evaluateAll((nodes) => {
+      function center(el: Element) {
+        const rect = el.getBoundingClientRect()
+        return rect.top + rect.height / 2
+      }
+      return nodes.flatMap((row) =>
+        Array.from(row.children, (child) => Math.abs(center(child) - center(row))),
+      )
+    })
+    expect(Math.max(...offsets)).toBeLessThan(1)
+  }
+  const labelColor = () =>
+    rows
+      .filter({ hasText: "Studio B" })
+      .locator("i")
+      .evaluate((disc) => getComputedStyle(disc, "::after").backgroundColor)
+  const original = await labelColor()
+  await shop.getByLabel("Shopping bag").click()
+  await expect(rows).toHaveCount(1)
+  expect(await labelColor()).toBe(original)
+  await shop.getByLabel("Remove Studio B").click()
+  await expect(shop.getByRole("status")).toHaveText("Empty bag")
+  await shop.getByLabel("Find records").fill("missing")
+  await expect(shop.getByRole("status")).toHaveText("No matches")
+})

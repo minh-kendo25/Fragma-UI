@@ -18,6 +18,8 @@ import {
   PanelsTopLeft,
   PanelBottom,
   Menu,
+  LoaderCircle,
+  FileQuestionMark,
   SlidersHorizontal,
   Image as Landscape,
   Check,
@@ -94,6 +96,8 @@ const icons = {
   menu: Menu,
   access: SlidersHorizontal,
   background: Landscape,
+  loading: LoaderCircle,
+  "not-found": FileQuestionMark,
 }
 const partIds = Object.keys(parts) as Part[]
 const themeIcons = {
@@ -140,6 +144,8 @@ const keywords = new Map(
             : p.edition === 6
               ? "rc6"
               : "",
+        p.part === "loading" ? "loader preloader loading screen màn hình chờ" : "",
+        p.part === "not-found" ? "404 not found not-found notfound page error lỗi không tìm thấy trang" : "",
         p.part === "menu" ? "navigation điều hướng" : "",
         p.kind === "button"
           ? "button butom nút bấm"

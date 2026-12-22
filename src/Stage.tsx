@@ -70,7 +70,9 @@ export function Stage({
     return () => clearTimeout(timer)
   }, [event])
   const props =
-    piece.id === "SearchHeader" ? { onSearch: (q: string) => report("Search · " + q) } : {}
+    piece.id === "SearchHeader" || piece.features.includes("site-search")
+      ? { onSearch: (q: string) => report("Search · " + q) }
+      : {}
   return (
     <div
       ref={canvas}
@@ -79,7 +81,8 @@ export function Stage({
         const link = (e.target as Element).closest("a")
         if (link) {
           e.preventDefault()
-          report(link.getAttribute("href") || "")
+          const href = link.getAttribute("href") || ""
+          report(piece.part === "not-found" ? link.textContent + " · " + href : href)
         }
       }}
     >

@@ -1,5 +1,513 @@
 [
   {
+    "id": "CometLoop",
+    "name": "Comet Loop",
+    "part": "loading",
+    "kind": "loader",
+    "features": [
+      "spinner"
+    ],
+    "themes": [
+      "glass",
+      "cosmos"
+    ],
+    "edition": 18,
+    "background": "immersive",
+    "behavior": "A luminous spinner circles a glass cloud while files sync. Pause or resume its twin trails.",
+    "vi": "Vòng sáng xoay quanh đám mây kính khi đồng bộ tệp. Có thể tạm dừng cả hai vệt sáng.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#172e6d",
+      "teal": "#26ffff",
+      "purple": "#8971ff"
+    }
+  },
+  {
+    "id": "CitrusSpin",
+    "name": "Citrus Spin",
+    "part": "loading",
+    "kind": "loader",
+    "features": [
+      "spinner"
+    ],
+    "themes": [
+      "playful",
+      "nature"
+    ],
+    "edition": 18,
+    "background": "immersive",
+    "behavior": "An orange slice spins in short bursts and throws off drops of juice as an image loads.",
+    "vi": "Lát cam xoay từng nhịp, bắn giọt nước khi chờ tải ảnh.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "orange": "#ff8708",
+      "yellow": "#ffedb2",
+      "cream": "#fffadc"
+    }
+  },
+  {
+    "id": "IrisDrive",
+    "name": "Iris Drive",
+    "part": "loading",
+    "kind": "loader",
+    "features": [
+      "spinner"
+    ],
+    "themes": [
+      "minimal",
+      "retro"
+    ],
+    "edition": 18,
+    "background": "immersive",
+    "behavior": "Camera blades open and close inside a rotating dial while a preview renders.",
+    "vi": "Vòng khẩu độ xoay, khép và mở khi đang dựng bản xem trước.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "gray": "#464846",
+      "black": "#121211",
+      "orange": "#ff7335"
+    }
+  },
+  {
+    "id": "SilkStream",
+    "name": "Silk Stream",
+    "part": "loading",
+    "kind": "loader",
+    "features": [
+      "linear"
+    ],
+    "themes": [
+      "light",
+      "minimal"
+    ],
+    "edition": 18,
+    "background": "immersive",
+    "behavior": "Two ribbons of color travel along a horizontal loading bar while artwork is generated.",
+    "vi": "Hai dải sáng lướt qua thanh tải ngang khi chờ tạo hình.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "purple": "#674af6",
+      "pink": "#ffd5e7",
+      "blue": "#badbff"
+    }
+  },
+  {
+    "id": "RailCharge",
+    "name": "Rail Charge",
+    "part": "loading",
+    "kind": "loader",
+    "features": [
+      "linear"
+    ],
+    "themes": [
+      "retro",
+      "light"
+    ],
+    "edition": 18,
+    "background": "immersive",
+    "behavior": "A wave of light passes through a row of signal bars while connecting. Pause the pulse at any time.",
+    "vi": "Sóng sáng chạy dọc dãy cột tín hiệu khi chờ kết nối. Có thể tạm dừng bất cứ lúc nào.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "green": "#ceff84",
+      "teal": "#29bbaa",
+      "black": "#0a1918"
+    }
+  },
+  {
+    "id": "DeadAir",
+    "name": "Dead Air",
+    "part": "not-found",
+    "kind": "error-page",
+    "features": [
+      "return-home"
+    ],
+    "themes": [
+      "retro"
+    ],
+    "edition": 18,
+    "background": "immersive",
+    "behavior": "A TV test card shows a large 404 message and a link home. Set homeHref for your site.",
+    "vi": "Bảng màu TV hiện mã lỗi 404 và nút về trang chủ. Đặt địa chỉ qua homeHref.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "black": "#121119",
+      "red": "#ed4830",
+      "blue": "#174ea7",
+      "yellow": "#ffde24",
+      "teal": "#30edd8",
+      "green": "#53ce4b",
+      "pink": "#ee4eac"
+    },
+    "cssOnly": true
+  },
+  {
+    "id": "DeepCut",
+    "name": "Deep Cut",
+    "part": "not-found",
+    "kind": "error-page",
+    "features": [
+      "return-home"
+    ],
+    "themes": [
+      "nature",
+      "minimal"
+    ],
+    "edition": 18,
+    "background": "immersive",
+    "behavior": "A pulsing locator on a contour map marks the end of the trail. Use homeHref to guide visitors home.",
+    "vi": "Điểm định vị trên bản đồ địa hình báo hết đường. Dùng homeHref để đưa khách về trang chủ.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "teal": "#0b211f",
+      "green": "#daff6d"
+    },
+    "cssOnly": true
+  },
+  {
+    "id": "PaperGhost",
+    "name": "Paper Ghost",
+    "part": "not-found",
+    "kind": "error-page",
+    "features": [
+      "return-home"
+    ],
+    "themes": [
+      "playful"
+    ],
+    "edition": 18,
+    "background": "immersive",
+    "behavior": "A ghost peeks over a bold 404 sign. Link the home button to a safe destination with homeHref.",
+    "vi": "Chú ma nhỏ ló đầu sau số 404. Đặt đường dẫn trang chủ bằng homeHref.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "purple": "#9976e6",
+      "cream": "#fff9ec",
+      "yellow": "#ffea8b"
+    },
+    "cssOnly": true
+  },
+  {
+    "id": "GateClosed",
+    "name": "Gate Closed",
+    "part": "not-found",
+    "kind": "error-page",
+    "features": [
+      "site-search"
+    ],
+    "themes": [
+      "retro",
+      "editorial"
+    ],
+    "edition": 18,
+    "background": "immersive",
+    "behavior": "A boarding pass for a missing page offers a site search. Set searchPath or handle onSearch.",
+    "vi": "Thẻ lên máy bay báo lỗi 404, kèm ô tìm kiếm qua searchPath hoặc onSearch.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "orange": "#ff6a32",
+      "cream": "#fff9e7",
+      "blue": "#102344"
+    }
+  },
+  {
+    "id": "SunkenLink",
+    "name": "Sunken Link",
+    "part": "not-found",
+    "kind": "error-page",
+    "features": [
+      "site-search"
+    ],
+    "themes": [
+      "nature",
+      "light"
+    ],
+    "edition": 18,
+    "background": "immersive",
+    "behavior": "Underwater light and bubbles frame an oversized error code. Supply searchPath or onSearch to find another page.",
+    "vi": "Mã lỗi lớn dưới làn nước, có tia sáng và bọt khí. Dùng searchPath hoặc onSearch để tìm trang khác.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#074673",
+      "teal": "#86fff1",
+      "white": "#f1ffff"
+    }
+  },
+  {
+    "id": "TidalFill",
+    "name": "Tidal Fill",
+    "part": "loading",
+    "kind": "loader",
+    "features": [
+      "progress"
+    ],
+    "themes": [
+      "glass",
+      "light"
+    ],
+    "edition": 17,
+    "background": "immersive",
+    "behavior": "Advance an upload in stages or bind the water level to a percentage using the progress prop.",
+    "vi": "Tăng dần mực nước khi tải lên hoặc truyền phần trăm qua prop progress.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#1554a3",
+      "teal": "#49faff"
+    }
+  },
+  {
+    "id": "PixelTransfer",
+    "name": "Pixel Transfer",
+    "part": "loading",
+    "kind": "loader",
+    "features": [
+      "progress"
+    ],
+    "themes": [
+      "retro",
+      "playful"
+    ],
+    "edition": 17,
+    "background": "immersive",
+    "behavior": "Download a file in chunks or pass a percentage to move the pixel ship along the progress bar.",
+    "vi": "Tải từng phần tệp hoặc truyền phần trăm để đưa tàu chạy trên thanh tiến độ.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "purple": "#170f48",
+      "blue": "#4045bb",
+      "yellow": "#ffcd43"
+    }
+  },
+  {
+    "id": "PetalPulse",
+    "name": "Petal Pulse",
+    "part": "loading",
+    "kind": "loader",
+    "features": [
+      "waiting"
+    ],
+    "themes": [
+      "playful",
+      "nature"
+    ],
+    "edition": 17,
+    "background": "immersive",
+    "behavior": "Pause or resume a flower loader when the remaining wait is unknown.",
+    "vi": "Tạm dừng hoặc tiếp tục hoạt ảnh cánh hoa khi chưa biết thời gian chờ.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "cream": "#ffe0c3",
+      "orange": "#ff7635",
+      "red": "#e82916"
+    }
+  },
+  {
+    "id": "StorySkeleton",
+    "name": "Story Skeleton",
+    "part": "loading",
+    "kind": "loader",
+    "features": [
+      "waiting"
+    ],
+    "themes": [
+      "minimal",
+      "nature"
+    ],
+    "edition": 17,
+    "background": "immersive",
+    "behavior": "Reveal articles beneath a shimmering skeleton or pass loading and children to show your own stories.",
+    "vi": "Hiện bài viết từ khung chờ hoặc truyền loading và children để dùng nội dung riêng.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "green": "#bee0c7",
+      "cream": "#fffef7"
+    }
+  },
+  {
+    "id": "LostSignal",
+    "name": "Lost Signal",
+    "part": "not-found",
+    "kind": "error-page",
+    "features": [
+      "return-home"
+    ],
+    "themes": [
+      "cosmos",
+      "playful"
+    ],
+    "edition": 17,
+    "background": "immersive",
+    "behavior": "Follow the astronaut home from a missing page. Set homeHref to your landing page.",
+    "vi": "Về trang chủ cùng phi hành gia khi đường dẫn bị lỗi. Đặt địa chỉ qua homeHref.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "purple": "#392569",
+      "blue": "#111032",
+      "orange": "#ff8b60"
+    },
+    "cssOnly": true
+  },
+  {
+    "id": "WrongTurn",
+    "name": "Wrong Turn",
+    "part": "not-found",
+    "kind": "error-page",
+    "features": [
+      "return-home"
+    ],
+    "themes": [
+      "retro",
+      "nature"
+    ],
+    "edition": 17,
+    "background": "immersive",
+    "behavior": "Return home from a map with a dashed trail. Set the destination with homeHref.",
+    "vi": "Trở về trang chủ từ bản đồ lạc đường. Đổi đích đến qua homeHref.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "cream": "#ebe8d8",
+      "green": "#c0dca1",
+      "red": "#ed4624"
+    },
+    "cssOnly": true
+  },
+  {
+    "id": "MissingPage",
+    "name": "Missing Page",
+    "part": "not-found",
+    "kind": "error-page",
+    "features": [
+      "site-search"
+    ],
+    "themes": [
+      "editorial",
+      "retro"
+    ],
+    "edition": 17,
+    "background": "immersive",
+    "behavior": "Search the archive from a newspaper error page. Connect searchPath or handle the query with onSearch.",
+    "vi": "Tìm trong kho bài viết từ trang lỗi kiểu báo in. Đặt searchPath hoặc dùng onSearch.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "cream": "#f8ebcd",
+      "red": "#c53921",
+      "black": "#24211d"
+    }
+  },
+  {
+    "id": "CloudIndex",
+    "name": "Cloud Index",
+    "part": "not-found",
+    "kind": "error-page",
+    "features": [
+      "site-search"
+    ],
+    "themes": [
+      "glass",
+      "nature"
+    ],
+    "edition": 17,
+    "background": "immersive",
+    "behavior": "Find another page through a frosted search panel. Set searchPath or supply onSearch.",
+    "vi": "Tìm trang khác qua ô tìm kiếm kính mờ. Cấu hình searchPath hoặc onSearch.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "green": "#134c55",
+      "blue": "#173551",
+      "white": "#ffffff"
+    }
+  },
+  {
     "id": "MidnightExpress",
     "name": "Midnight Express",
     "part": "background",

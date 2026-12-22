@@ -1,3 +1,4 @@
+import catalog from "../src/registry.json" with { type: "json" }
 import { expect, test } from "@playwright/test"
 
 test("part, type, theme and language remain independent", async ({ page }) => {
@@ -6,7 +7,7 @@ test("part, type, theme and language remain independent", async ({ page }) => {
   const themes = page.locator(".themeFilters")
   const cards = page.locator("article")
   const type = page.getByLabel("Component type")
-  await expect(part.getByRole("button")).toHaveCount(7)
+  await expect(part.getByRole("button")).toHaveCount(9)
   await expect(themes.getByRole("button")).toHaveCount(10)
   await part.getByText("Menu Bar").click()
   await type.selectOption("sidebar")
@@ -35,7 +36,7 @@ test("part, type, theme and language remain independent", async ({ page }) => {
   await themes.getByText("Vũ trụ").click()
   await expect(cards).toHaveCount(0)
   await page.getByRole("button", { name: "Xóa lọc" }).click()
-  await expect(cards).toHaveCount(195)
+  await expect(cards).toHaveCount(catalog.length)
   await page.locator(".search input").fill("anh sang vu tru")
   await expect(page.locator('[data-piece="EventHorizon"]')).toHaveCount(1)
   await page.locator('[data-piece="EventHorizon"] .title').click()

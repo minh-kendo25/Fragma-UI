@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Added Loading and 404 filters with nine React examples each. Loading includes circular spinners, horizontal bars, progress indicators and placeholders. Each 404 example shows a clear error message and a way to recover.
+- Aligned Groove Header rows and kept each record label color consistent in search and cart views.
+
 ## 1.0.0
 
 The first stable release includes 195 React examples, 9 themes and 6 UI parts. It adds standalone component pages, a bilingual guide, local CLI and offline gallery. Exports include the MIT notice.

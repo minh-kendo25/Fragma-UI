@@ -1,14 +1,12 @@
+import catalog from "../src/registry.json" with { type: "json" }
 import { test, expect } from "@playwright/test"
 import { readFileSync } from "node:fs"
 
 test("All mixes themes on reload and restores the same order after filtering", async ({ page }) => {
-  const registry: { id: string; part: string; themes: string[] }[] = JSON.parse(
-    readFileSync("src/registry.json", "utf8"),
-  )
   const cards = page.locator("article[data-piece]")
   const order = () => cards.evaluateAll((items) => items.map((item) => item.dataset.piece))
   await page.goto("/")
-  await expect(cards).toHaveCount(registry.length)
+  await expect(cards).toHaveCount(catalog.length)
   const initial = await order()
   const themes = page.locator(".themeFilters")
   await themes.getByText("Christmas", { exact: true }).click()
@@ -18,11 +16,11 @@ test("All mixes themes on reload and restores the same order after filtering", a
   await expect(cards).toHaveCount(15)
   expect(await order()).toEqual(christmas)
   await themes.getByText("All", { exact: true }).click()
-  await expect(cards).toHaveCount(registry.length)
+  await expect(cards).toHaveCount(catalog.length)
   const mixed = await order()
   expect(mixed).not.toEqual(initial)
-  expect(new Set(mixed).size).toBe(registry.length)
-  const first = registry.filter((item) => mixed.slice(0, 3).includes(item.id))
+  expect(new Set(mixed).size).toBe(catalog.length)
+  const first = catalog.filter((item) => mixed.slice(0, 3).includes(item.id))
   expect(new Set(first.map((item) => item.part)).size).toBe(3)
   expect(new Set(first.map((item) => item.themes[0])).size).toBe(3)
   expect(mixed.slice(0, 3).some((id) => christmas.includes(id))).toBe(false)
@@ -58,7 +56,7 @@ test("technology choices combine with platform, search and category filters", as
   await expect(cards).toHaveCount(1)
   await page.locator(".search input").clear()
   await tech.selectOption("css")
-  await expect(cards).toHaveCount(2)
+  await expect(cards).toHaveCount(catalog.filter((p) => "cssOnly" in p && p.cssOnly).length)
   await page.getByRole("button", { name: "Glass", exact: true }).click()
   await expect(cards).toHaveCount(0)
   await page.getByText("Browse all").click()
@@ -107,7 +105,7 @@ test("links open directly, support history and avoid leaking query strings", asy
   await page.goForward()
   await expect(page.locator("pre")).toContainText("function LightConsole")
   await page.goto("/?piece=missing")
-  await expect(page.locator("article")).toHaveCount(195)
+  await expect(page.locator("article")).toHaveCount(catalog.length)
   await expect(modal).toHaveCount(0)
 })
 

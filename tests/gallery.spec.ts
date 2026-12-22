@@ -1,10 +1,11 @@
+import catalog from "../src/registry.json" with { type: "json" }
 import { visitPreviews } from "./visit"
 import { test, expect } from "@playwright/test"
 
 test("gallery, filtering, preferences and saved items", async ({ page }) => {
   await page.goto("/")
   const cards = page.locator("article")
-  await expect(cards).toHaveCount(195)
+  await expect(cards).toHaveCount(catalog.length)
   await page.evaluate(() => document.fonts.ready)
   await page.waitForTimeout(900)
   await page.screenshot({ path: "test-results/desktop.jpg" })
@@ -16,6 +17,8 @@ test("gallery, filtering, preferences and saved items", async ({ page }) => {
     "Menu Bar": 30,
     Access: 55,
     Background: 18,
+    Loading: 9,
+    "404": 9,
   })) {
     await parts.getByRole("button", { name, exact: true }).click()
     await expect(cards).toHaveCount(count)
@@ -38,7 +41,7 @@ test("live interactions", async ({ page }) => {
   await page.goto("/")
   test.setTimeout(360000)
   const pieces = page.locator(".demo")
-  await expect(pieces).toHaveCount(195)
+  await expect(pieces).toHaveCount(catalog.length)
   for (const piece of await pieces.all()) {
     await piece.locator("..").scrollIntoViewIfNeeded()
     const first = piece.locator("button,a,select,input[type=radio]").first()
@@ -57,12 +60,30 @@ test("live interactions", async ({ page }) => {
 })
 test("every code sample and prompt copies, mobile and desktop previews open", async ({ page }) => {
   test.setTimeout(540000)
-  // Clipboard coverage does not need to replay 195 modal entrance animations.
+  // Clipboard coverage does not need to replay all modal entrance animations.
   await page.emulateMedia({ reducedMotion: "reduce" })
   await page.goto("/")
-  await expect(page.locator("article")).toHaveCount(195)
+  await expect(page.locator("article")).toHaveCount(catalog.length)
   const dialog = page.locator("dialog")
   const mapping: Record<string, string> = {
+    "Comet Loop": "CometLoop",
+    "Citrus Spin": "CitrusSpin",
+    "Iris Drive": "IrisDrive",
+    "Silk Stream": "SilkStream",
+    "Rail Charge": "RailCharge",
+    "Dead Air": "DeadAir",
+    "Deep Cut": "DeepCut",
+    "Paper Ghost": "PaperGhost",
+    "Gate Closed": "GateClosed",
+    "Sunken Link": "SunkenLink",
+    "Tidal Fill": "TidalFill",
+    "Pixel Transfer": "PixelTransfer",
+    "Petal Pulse": "PetalPulse",
+    "Story Skeleton": "StorySkeleton",
+    "Lost Signal": "LostSignal",
+    "Wrong Turn": "WrongTurn",
+    "Missing Page": "MissingPage",
+    "Cloud Index": "CloudIndex",
     "Midnight Express": "MidnightExpress",
     "Stocking Dock": "StockingDock",
     "Holly Market": "HollyMarket",
@@ -288,7 +309,7 @@ test("phone viewport and narrow widths", async ({ page }) => {
   test.setTimeout(120000)
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto("/")
-  await expect(page.locator("article")).toHaveCount(195)
+  await expect(page.locator("article")).toHaveCount(catalog.length)
   await page.evaluate(() => document.fonts.ready)
   await page.waitForTimeout(900)
   await page.screenshot({ path: "test-results/phone.jpg" })

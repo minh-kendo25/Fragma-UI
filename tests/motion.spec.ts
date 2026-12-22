@@ -1,3 +1,4 @@
+import catalog from "../src/registry.json" with { type: "json" }
 import { visitPreviews } from "./visit"
 import { test, expect } from "@playwright/test"
 
@@ -7,7 +8,7 @@ test("motion controls, scene transitions and split-flap time", async ({ page }) 
   page.on("pageerror", (e) => errors.push(e.message))
   await page.goto("/")
   await visitPreviews(page, "FluxOrb", "FlipClock")
-  await expect(page.locator("article")).toHaveCount(195)
+  await expect(page.locator("article")).toHaveCount(catalog.length)
   await page.evaluate(() => document.fonts.ready)
   await page
     .locator(".filters button")

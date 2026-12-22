@@ -1,0 +1,88 @@
+import { expect, test } from "@playwright/test"
+
+test("Loading controls work without motion and support switching features", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await page.goto("/?part=loading")
+  await expect(page.locator("article")).toHaveCount(9)
+  const feature = page.locator(".featureFilters")
+  for (const [kind, count] of [
+    ["Spinner", 3],
+    ["Linear", 2],
+  ] as const) {
+    await feature.getByRole("button", { name: kind }).click()
+    await expect(page.locator("article")).toHaveCount(count)
+    for (const card of await page.locator("article").all()) {
+      await card.scrollIntoViewIfNeeded()
+      const control = card.locator(".demo button")
+      await expect(control).toHaveAccessibleName(/^Pause /)
+      await control.click()
+      await expect(card.getByRole("status")).toHaveAttribute("data-still", "true")
+      await expect(control).toHaveAccessibleName(/^Resume /)
+      await control.click()
+      await expect(card.getByRole("status")).toHaveAttribute("data-still", "false")
+    }
+  }
+  await feature.getByRole("button", { name: "Progress" }).click()
+  await expect(page.locator("article")).toHaveCount(2)
+  for (const [id, first, restart] of [
+    ["TidalFill", "60", "Restart"],
+    ["PixelTransfer", "68", "Replay"],
+  ]) {
+    const card = page.locator('[data-piece="' + id + '"] .demo')
+    const meter = card.getByRole("progressbar")
+    await expect(meter).toHaveAttribute("aria-valuenow", first)
+    await card.locator("button").click()
+    await card.locator("button").click()
+    await expect(meter).toHaveAttribute("aria-valuenow", "100")
+    await card.getByRole("button", { name: restart }).click()
+    await expect(meter).toHaveAttribute("aria-valuenow", "0")
+  }
+  await feature.getByRole("button", { name: "Waiting" }).click()
+  await expect(page.locator("article")).toHaveCount(2)
+  await page.getByLabel("Pause petals").click()
+  await page.getByLabel("Resume petals").click()
+  const story = page.locator(".fg-storyskeleton")
+  await story.getByRole("button", { name: "Reveal" }).click()
+  await expect(story).toContainText("Dolomites")
+  await story.getByRole("button", { name: "Reload" }).click()
+  await expect(story.locator("[aria-busy]")).toHaveAttribute("aria-busy", "true")
+  expect(
+    await page
+      .locator(".demo")
+      .evaluateAll((els) => els.flatMap((el) => el.getAnimations({ subtree: true })).length),
+  ).toBe(0)
+})
+
+test("404 previews keep search and home actions inside the gallery", async ({ page }) => {
+  await page.goto("/?part=not-found")
+  await expect(page.locator("article")).toHaveCount(9)
+  const homes = ["LostSignal", "WrongTurn", "DeadAir", "DeepCut", "PaperGhost"]
+  for (const id of [...homes, "MissingPage", "CloudIndex", "GateClosed", "SunkenLink"]) {
+    const card = page.locator('[data-piece="' + id + '"] .stage')
+    const search = card.getByRole("searchbox")
+    await card.scrollIntoViewIfNeeded()
+    await expect(card.getByText("Page not found", { exact: false })).toBeVisible()
+    if (homes.includes(id)) {
+      await card.getByRole("link").click()
+      await expect(card.locator("output")).toHaveText(/home · \x2f/i)
+    } else {
+      await search.fill("   ")
+      await search.press("Enter")
+      await expect(card.locator("output")).toHaveCount(0)
+      await search.fill("  Vinyl  ")
+      await search.press("Enter")
+      await expect(card.locator("output")).toHaveText("Search · Vinyl")
+    }
+    await expect(page).toHaveURL(/\?part=not-found$/)
+  }
+  await page.locator(".locale").click()
+  await page.locator(".featureFilters").getByRole("button", { name: "Tìm trang" }).click()
+  await expect(page.locator("article")).toHaveCount(4)
+  await page.locator(".partFilters").getByText("Đang tải").click()
+  await expect(page.locator("article")).toHaveCount(9)
+  await page.locator(".partFilters").getByText("Tất cả").click()
+  for (const q of ["404", "notfound", "khong tim thay trang", "loading", "preloader"]) {
+    await page.locator(".search input").fill(q)
+    await expect(page.locator("article"), q).toHaveCount(9)
+  }
+})

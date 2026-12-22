@@ -23,6 +23,14 @@
     "background": {
       "en": "Background",
       "vi": "Hình nền"
+    },
+    "loading": {
+      "en": "Loading",
+      "vi": "Đang tải"
+    },
+    "not-found": {
+      "en": "404",
+      "vi": "404"
     }
   },
   "themes": {
@@ -173,6 +181,16 @@
       "part": "access",
       "en": "Status & time",
       "vi": "Trạng thái & đồng hồ"
+    },
+    "loader": {
+      "part": "loading",
+      "en": "Loaders",
+      "vi": "Trình tải"
+    },
+    "error-page": {
+      "part": "not-found",
+      "en": "404 pages",
+      "vi": "Trang lỗi 404"
     }
   },
   "features": {
@@ -565,6 +583,36 @@
       "part": "background",
       "en": "Snowfall",
       "vi": "Tuyết rơi"
+    },
+    "progress": {
+      "part": "loading",
+      "en": "Progress",
+      "vi": "Tiến độ"
+    },
+    "waiting": {
+      "part": "loading",
+      "en": "Waiting",
+      "vi": "Chờ tải"
+    },
+    "return-home": {
+      "part": "not-found",
+      "en": "Home link",
+      "vi": "Về trang chủ"
+    },
+    "site-search": {
+      "part": "not-found",
+      "en": "Site search",
+      "vi": "Tìm trang"
+    },
+    "spinner": {
+      "part": "loading",
+      "en": "Spinner",
+      "vi": "Vòng xoay"
+    },
+    "linear": {
+      "part": "loading",
+      "en": "Linear",
+      "vi": "Thanh ngang"
     }
   },
   "colors": {
