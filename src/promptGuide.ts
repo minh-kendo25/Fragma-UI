@@ -71,35 +71,246 @@ export const guidance = {
   },
 } satisfies Record<Language, Record<string, string>>
 
-// Quote bounded excerpts from each piece's own styles, preserving selector/unit pairs.
-export function styleNotes(source: string, motion: boolean) {
-  const notes = new Set<string>()
-  const props = motion
-    ? /^(animation(?:-[\w-]+)?|transition(?:-[\w-]+)?|transform|translate|rotate|scale|opacity|filter)$/
-    : /^(padding[\w-]*|gap|grid-template[\w-]*|display|align-items|justify-content|position|inset|top|left|right|bottom|width|height|font[\w-]*|line-height|letter-spacing|border[\w-]*|background[\w-]*|color|box-shadow|backdrop-filter)$/
-  let remaining = motion ? 850 : 1750
-  for (const block of source.matchAll(/<style>\{\x60([\s\S]*?)\x60\}<\/style>/g)) {
-    const css = block[1].replace(/\s+/g, " ")
-    for (const rule of css.matchAll(/(?:^|(?<=[{};]))\s*([^{};]{1,90})\{([^{}]*)/g)) {
-      const selector = rule[1].trim()
-      if (/^(?:& )?(?:\*|button,|input$|:focus-visible|svg\.lucide$)|^@media/.test(selector))
+const headings = {
+  vi: [
+    "Cấu trúc theo thứ tự hiển thị",
+    "Vị trí, kích thước và khoảng cách",
+    "Kiểu chữ",
+    "Màu sắc và lớp nền",
+    "Trạng thái và thao tác",
+    "Hiệu ứng và thứ tự lớp",
+    "Màn hình nhỏ",
+    "Giữ đúng thứ tự nội dung và tỷ lệ. Kiểm tra chữ dài, vùng chạm và tràn ngang ở 320px. Chỉ dùng hover khi có con trỏ, hỗ trợ chạm và focus bàn phím. Đối chiếu lớp nền, vùng cắt và hiệu ứng khi chuyển trạng thái.",
+    "Đường chuyển động và mốc thời gian",
+  ],
+  en: [
+    "Element order",
+    "Position, sizing and spacing",
+    "Typography",
+    "Color and surface",
+    "States and input",
+    "Effects and stacking",
+    "Small screens",
+    "Preserve hierarchy and proportions. Check long labels, touch targets and overflow at 320px. Pair hover with touch and keyboard focus. Compare clipping, compositing and effects across states.",
+    "Motion paths and timing",
+  ],
+  ja: [
+    "要素の順序",
+    "位置・寸法・余白",
+    "書体",
+    "色と背景",
+    "状態と操作",
+    "効果と重なり",
+    "小画面",
+    "階層と比率を保ち、幅320pxで長いラベル、タップ領域、横方向のはみ出しを確認。ホバー以外にタッチとキーボードにも対応し、各状態のクリッピング、合成、効果を比較。",
+    "動きの軌跡とタイミング",
+  ],
+  ko: [
+    "요소 순서",
+    "위치, 크기와 간격",
+    "글꼴",
+    "색상과 배경",
+    "상태와 조작",
+    "효과와 레이어",
+    "작은 화면",
+    "계층과 비율을 유지하고 320px에서 긴 문구, 터치 영역과 가로 넘침을 확인하세요. 호버 외에 터치와 키보드 포커스를 지원하고 상태별로 잘림, 합성, 효과를 비교하세요.",
+    "동작 경로와 타이밍",
+  ],
+  "zh-Hans": [
+    "元素顺序",
+    "位置、尺寸与间距",
+    "字体与排版",
+    "颜色与背景",
+    "状态与操作",
+    "特效与层叠",
+    "小屏幕",
+    "保持层级与比例。在 320px 下检查长文本、触控范围和横向溢出。悬停操作也应支持触摸与键盘焦点。对比不同状态的裁剪、合成和特效。",
+    "运动轨迹和时间轴",
+  ],
+  "zh-Hant": [
+    "元素順序",
+    "位置、尺寸與間距",
+    "字型與排版",
+    "顏色與背景",
+    "狀態與操作",
+    "特效與圖層",
+    "小螢幕",
+    "維持層級與比例。在 320px 下檢查長文字、觸控範圍和水平溢位。懸停操作也應支援觸控與鍵盤焦點。比對不同狀態的裁切、合成和特效。",
+    "動態軌跡與時間軸",
+  ],
+} satisfies Record<Language, string[]>
+
+const fallback = {
+  en: [
+    "If text is added, inherit the host typography.",
+    "Keep the original surface. Avoid adding decorative effects.",
+    "Follow the source interaction timing. Do not invent a new transition.",
+  ],
+  vi: [
+    "Nếu thêm chữ, kế thừa phông của ứng dụng.",
+    "Giữ bề mặt gốc, tránh tự thêm hiệu ứng trang trí.",
+    "Theo nhịp tương tác gốc, tránh tự thêm chuyển động.",
+  ],
+  ja: [
+    "文字を追加する場合は親の書体を継承。",
+    "元の質感を保ち、装飾効果の追加は控える。",
+    "元の操作のタイミングを保ち、新たな動きを加えない。",
+  ],
+  ko: [
+    "텍스트 추가 시 기존 글꼴을 상속하세요.",
+    "원래 표면을 유지하고 장식 효과를 추가하지 마세요.",
+    "원본 동작의 타이밍을 따르고 새 전환은 추가하지 마세요.",
+  ],
+  "zh-Hans": [
+    "如需添加文字，请继承应用字体。",
+    "保持原有质感，避免添加装饰特效。",
+    "遵循原有交互节奏，避免新增过渡。",
+  ],
+  "zh-Hant": [
+    "如需新增文字，請沿用應用程式字型。",
+    "保持原有質感，避免加入裝飾特效。",
+    "依照原有互動節奏，避免新增轉場。",
+  ],
+}
+// Read only the component's inline styles. Keep nested selectors, media queries
+// and keyframe names together. Never evaluate code from a template.
+export function visualBrief(source: string, lang: Language, layout: boolean, motion: boolean) {
+  if (!layout && !motion) return ""
+  const titles = headings[lang]
+  const groups = titles.map(() => new Set<string>())
+  const locale = source.match(/className="fg-[\w-]+" lang="([^"]+)"/)?.[1]
+  const add = (group: number, line: string) => {
+    if (line) groups[group].add(line)
+  }
+  const markup = source
+    .slice(source.lastIndexOf("export default function"))
+    .split("<style>")[0]
+    .split(/\breturn\s*\(\s*(?=<)/)
+    .slice(1)
+    .join(" ")
+  const nodes = Array.from(
+    markup.matchAll(/<([A-Za-z][\w.]*)\b(?:\s+className="([^"]+)")?/g),
+    (m) => m[1] + (m[2] ? "." + m[2].replaceAll(" ", ".") : ""),
+  )
+  add(0, nodes.slice(0, 36).join(" → "))
+  if (locale) add(2, "lang=" + locale)
+  for (const match of source.matchAll(/<style>\{\x60([\s\S]*?)\x60\}<\/style>/g)) {
+    const css = match[1].replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, " ")
+    const parents: string[] = []
+    const fields = new Map<number, string[]>()
+    function flush() {
+      const selector = parents.join(" / ")
+      for (const [group, values] of fields) add(group, selector + " { " + values.join("; ") + " }")
+      fields.clear()
+    }
+    let text = ""
+    // Ignore quoted delimiters (content strings, data URLs) when splitting rules.
+    for (const [token] of css.matchAll(
+      /"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\$\{[^{}]*\}|[^{};"'$]+|./g,
+    )) {
+      if (token === "{") {
+        flush()
+        parents.push(text.trim())
+        text = ""
         continue
-      const fields = rule[2]
-        .split(";")
-        .map((v) => v.trim())
-        .filter(
-          (v) =>
-            v.includes(":") &&
-            props.test(v.split(":")[0]) &&
-            v.length < 165 &&
-            !v.includes("!important"),
+      }
+      if (token !== ";" && token !== "}") {
+        text += token
+        continue
+      }
+      const declaration = text.trim()
+      text = ""
+      const key = declaration.split(":")[0].trim()
+      const sel = parents.at(-1) ?? ""
+      const path = parents.join(" ")
+      if (
+        declaration.includes(":") &&
+        !path.includes("prefers-reduced-motion") &&
+        (!sel.startsWith(":where(.fg-") || (!!locale && sel.includes(":lang(" + locale + ")")))
+      ) {
+        if (
+          /(?:\d(?:cqw|cqh|cqmin|vw|vh)|clamp\(|min\(|max\(|min-width|max-width|flex-wrap|aspect-ratio)/.test(
+            declaration,
+          ) &&
+          !path.includes("@keyframes") &&
+          !/animation|transition/.test(key)
         )
-      if (!fields.length) continue
-      const line = selector + " { " + fields.join("; ") + " }"
-      if (line.length > remaining || notes.has(line)) continue
-      notes.add(line)
-      remaining -= line.length
+          add(6, path + " { " + declaration + " }")
+        const group =
+          /@keyframes/.test(path) || /^(animation|transition|scroll-timeline|offset-)/.test(key)
+            ? 8
+            : /@media|@container/.test(path)
+              ? 6
+              : /:(hover|active|focus|disabled|checked|pressed|selected|has\()|\[(data-|aria-|disabled)/.test(
+                    sel,
+                  )
+                ? 4
+                : /^(font|line-height|letter-spacing|text-|white-space|--fg-(sans|serif|mono))/.test(
+                      key,
+                    )
+                  ? 2
+                  : /shadow|mask|filter|blend|clip|opacity|perspective|z-index|transform|rotate|scale|translate|isolation|will-change/.test(
+                        key,
+                      )
+                    ? 5
+                    : /color|background|border(?!-radius)|fill|stroke|^--/.test(key)
+                      ? 3
+                      : 1
+        if (!fields.has(group)) fields.set(group, [])
+        fields.get(group)!.push(declaration)
+      }
+      if (token === "}") {
+        flush()
+        parents.pop()
+      }
     }
   }
-  return [...notes].join("\n")
+  for (const m of markup.matchAll(/<([\w.]+)\b[^<>]*?style=\{\{([^{}]+)\}\}/g)) {
+    const value = m[2].replace(/\s+/g, " ").trim()
+    add(
+      /animation|transition/.test(value) ? 8 : /color|background|fill|stroke/i.test(value) ? 3 : 1,
+      m[1] + " { " + value + " }",
+    )
+  }
+  const events = [...new Set(source.match(/\b(?:on[A-Z]\w+|aria-[a-z-]+|tabIndex)(?==)/g))]
+  add(4, events.join(" · "))
+  for (const m of source.matchAll(/(?:e|event)\.key === "([^"]+)"/g)) add(4, "key = " + m[1])
+  for (const m of source.matchAll(
+    /<(?:path|circle|rect|stop|svg|linearGradient|radialGradient|fe\w+)\b[^<>]{1,240}\/?>/g,
+  ))
+    add(5, m[0].replace(/\s+/g, " "))
+  for (const line of source.split("\n")) {
+    const value = line.trim()
+    if (
+      /^(?:ctx|context|gl|gradient)\.\w+|^.*\.getContext\(["'](?:webgl|2d)|^gl_FragColor\s*=/.test(
+        value,
+      )
+    )
+      add(5, value)
+    if (
+      /(?:requestAnimationFrame\(|\.animate\(|(?:const|let) (?:delta|follow|duration|delay|progress|dt|elapsed) = )/.test(
+        value,
+      )
+    )
+      add(8, value)
+  }
+  groups[6] = new Set([titles[7], ...groups[6]])
+  if (!groups[2].size) add(2, fallback[lang][0])
+  if (!groups[5].size) add(5, fallback[lang][1])
+  if (!groups[8].size) add(8, fallback[lang][2])
+  const limits = [550, 1850, 1050, 1450, 1200, 1450, 850, 0, 1500]
+  const blocks: string[] = []
+  for (const [i, rows] of groups.entries()) {
+    if (i === 8 ? !motion : !layout) continue
+    if (i === 7) continue
+    const selected: string[] = []
+    let left = limits[i]
+    for (const row of rows) {
+      if (row.length > left) continue
+      selected.push(row)
+      left -= row.length + 1
+    }
+    if (selected.length) blocks.push(titles[i] + "\n" + selected.join("\n"))
+  }
+  return blocks.join("\n\n")
 }

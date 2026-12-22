@@ -156,3 +156,30 @@ test("React reference matches tuned download and leaves Short spec JSON alone", 
   await d.getByText("Short spec").click()
   expect(JSON.parse(await code.innerText())).toMatchObject({ glassBlur: "40px", speed: 0.25 })
 })
+
+test("Index Header prompt preserves typography, chapter palette, input states and animation timing", async ({
+  page,
+}) => {
+  await page.goto("/?piece=index-header")
+  const dialog = page.locator("dialog")
+  await dialog.getByText("AI prompt", { exact: true }).click()
+  await dialog.getByLabel("Prompt language").selectOption("vi")
+  const code = dialog.locator("pre")
+  for (const detail of [
+    "Auto",
+    "01 → #fc5934",
+    "onNavigate",
+    "padding: 1.4em 2em",
+    "letter-spacing: -0.1em",
+    ":focus-visible",
+    "button:hover",
+    "@keyframes chapterOpen",
+    "0.045",
+    "blur(4px)",
+    "3.35cqw",
+  ])
+    await expect(code).toContainText(detail)
+  await dialog.getByLabel("Motion", { exact: true }).uncheck()
+  await expect(code).not.toContainText("@keyframes chapterOpen")
+  await expect(code).toContainText("letter-spacing: -0.1em")
+})

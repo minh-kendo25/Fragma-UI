@@ -1,4 +1,4 @@
-import { guidance, styleNotes } from "./promptGuide"
+import { guidance, visualBrief } from "./promptGuide"
 import { deviceName, translator, type Language } from "./siteText"
 import { description } from "./descriptions"
 import type { LoadedPiece as Piece } from "./catalog"
@@ -168,7 +168,6 @@ export function prompt(
         g.layout,
         spec.devices.map((d) => deviceName(d, lang)).join(" / "),
         spec.reference,
-        styleNotes(source, false),
         spec.palette.join(" "),
         spec.refraction !== undefined && t("Refraction") + " " + spec.refraction,
         spec.glassBlur && t("Glass blur") + " " + spec.glassBlur,
@@ -182,13 +181,12 @@ export function prompt(
         t("Respect reduced motion."),
         spec.speed && spec.speed + "×",
         spec.pointerGain !== undefined && t("Pointer gain") + " " + spec.pointerGain,
-        styleNotes(source, true) || spec.timing?.join(" / "),
-        piece.id === "IndexHeader" && "animationDelay = index × 45ms",
         spec.easing && JSON.stringify(spec.easing),
         spec.restitution && t("Restitution") + " " + spec.restitution,
       ]
         .filter(Boolean)
         .join("\n"),
+    visualBrief(source, lang, include[0], include[1]),
     include[2] &&
       t(
         "Support touch, keyboard and screen readers. Preserve visible focus, meaningful labels and a logical tab order.",

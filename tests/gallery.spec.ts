@@ -332,8 +332,21 @@ for (const part of new Set(catalog.map((piece) => piece.part))) {
           await dialog.locator(".tools button").nth(tab).click()
           const content = await dialog.locator("pre").innerText()
           if (tab === 1) expect(content).toContain("export default function " + expected)
-          else if (tab === 2) expect(content).toContain("Implement " + name + " in React")
-          else if (tab === 3 && name === "Sliding Tabs")
+          else if (tab === 2) {
+            expect(content).toContain("Implement " + name + " in React")
+            for (const section of [
+              "Element order",
+              "Position, sizing and spacing",
+              "Typography",
+              "Color and surface",
+              "States and input",
+              "Effects and stacking",
+              "Small screens",
+              "Motion paths and timing",
+            ])
+              expect(content).toContain(section + "\n")
+            expect(content).toContain("/src/pieces/" + expected + ".tsx")
+          } else if (tab === 3 && name === "Sliding Tabs")
             expect(content).toContain("pub fn SlidingTabs")
           else expect(JSON.parse(content).name).toEqual(name)
           await dialog.locator(".cta").click()
