@@ -80,7 +80,7 @@ npx --no-install fragma-ui add spring-menu
 
 ## Vietnamese, Japanese, Korean and Chinese text
 
-35 featured demos use a mix of six languages each time the gallery loads. Search for [`bigtype`](https://fragmaui.io.vn/?q=bigtype) to browse the 23 demos with large, localized headlines, including Ripple Type, Neon Trace and Echo Hero. Use the language badge on a card or **Demo language** in its preview to change just that component. Your choice stays with the card while you browse. React copies and downloads include only the selected labels. CLI templates keep English defaults.
+35 featured demos switch between six languages every three seconds. Rotation pauses while the tab is hidden or a preview dialog is open. Typing in a demo holds its language. Search for [`bigtype`](https://fragmaui.io.vn/?q=bigtype) to browse the 23 demos with large, localized headlines, including Ripple Type, Neon Trace and Echo Hero. Use the language badge on a card or **Demo language** in its preview to change just that component. Your choice stays with the card while you browse. Choose **Auto · 3 seconds** on its badge to resume. React copies and downloads include only the selected labels. CLI templates keep English defaults.
 
 In the **React** tab, choose **Export font** to bundle a font. On featured demos this also selects the matching language. Other components keep their original content. Check longer labels on small screens.
 

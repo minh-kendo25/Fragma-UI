@@ -1,5 +1,6 @@
 import { DemoPicker } from "./DemoPicker"
-import { headlineDemos, shuffleDemos, type DemoSelection } from "./demoLanguages"
+import { headlineDemos, type DemoSelection } from "./demoLanguages"
+import { chooseDemo, initialDemos, useDemo, useDemoRotation } from "./demoRotation"
 import { fontRules } from "./fonts.mjs"
 import { useState, useEffect, useRef } from "react"
 import { createRoot } from "react-dom/client"
@@ -274,9 +275,28 @@ function mixGallery(demos: DemoSelection) {
   return mixed
 }
 
+function GalleryStage(props: Parameters<typeof Stage>[0]) {
+  const demo = useDemo(props.piece.id)
+  return <Stage {...props} demoLang={demo?.lang} />
+}
+
+function LanguageBadge({ piece, vi }: { piece: Piece; vi: boolean }) {
+  const demo = useDemo(piece.id)
+  if (!demo) return null
+  return (
+    <DemoPicker
+      card={piece.name}
+      vi={vi}
+      value={demo.lang}
+      automatic={demo.auto}
+      resume={() => chooseDemo(piece.id, "auto")}
+      change={(value) => chooseDemo(piece.id, value)}
+    />
+  )
+}
+
 function App() {
-  const [demos, setDemos] = useState(shuffleDemos)
-  const [discovery] = useState(() => mixGallery(demos))
+  const [discovery] = useState(() => mixGallery(initialDemos))
   const [lang, localize] = useStored<Language>("fragma.lang", "en")
   const [light, theme] = useStored("fragma.light", false)
   const [saved, save] = useStored<string[]>("fragma.saved", [])
@@ -316,6 +336,8 @@ function App() {
   }
   const [technology, setTechnology] = useState("")
   const [detail, select] = useState(currentSelection)
+  const selectedDemo = useDemo(detail?.piece.id)
+  useDemoRotation(!!detail || !!info)
   useEffect(() => {
     const sync = () => select(currentSelection())
     function changePage() {
@@ -511,7 +533,7 @@ function App() {
         <PiecePage
           piece={direct}
           vi={vi}
-          preview={<Stage demoLang={demos[direct.id]} piece={direct} wide paused={!!detail} />}
+          preview={<GalleryStage piece={direct} wide paused={!!detail} />}
           open={(tab) => open({ piece: direct, tab })}
           saved={saved.includes(direct.id)}
           toggle={() => toggle(direct.id)}
@@ -758,8 +780,7 @@ function App() {
               return (
                 <article key={piece.id} data-piece={piece.id}>
                   <div className="frame">
-                    <Stage
-                      demoLang={demos[piece.id]}
+                    <GalleryStage
                       startSignedIn={startSignedIn}
                       piece={piece}
                       paused={!!detail}
@@ -797,14 +818,7 @@ function App() {
                           ))}
                         </span>
                         {themes[style || piece.themes[0]][lang]}
-                        {demos[piece.id] && (
-                          <DemoPicker
-                            card={piece.name}
-                            vi={vi}
-                            value={demos[piece.id]!}
-                            change={(value) => setDemos((all) => ({ ...all, [piece.id]: value }))}
-                          />
-                        )}
+                        {initialDemos[piece.id] && <LanguageBadge piece={piece} vi={vi} />}
                       </small>
                     </div>
                     {piece.edition !== undefined && enlarge}
@@ -866,8 +880,8 @@ function App() {
           piece={detail.piece}
           startSignedIn={startSignedIn}
           initial={detail.tab}
-          demoLang={demos[detail.piece.id]}
-          setDemoLang={(value) => setDemos((all) => ({ ...all, [detail.piece.id]: value }))}
+          demoLang={selectedDemo?.lang}
+          setDemoLang={(value) => chooseDemo(detail.piece.id, value)}
           lang={lang}
           close={close}
           saved={saved.includes(detail.piece.id)}

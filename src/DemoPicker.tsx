@@ -8,17 +8,22 @@ export function DemoPicker({
   change,
   vi,
   card,
+  automatic,
+  resume,
 }: {
   value: DemoLocale
   change: (next: DemoLocale) => void
   vi: boolean
   card?: string
+  automatic?: boolean
+  resume?: () => void
 }) {
   const label = vi ? "Ngôn ngữ mẫu" : "Demo language"
+  const autoLabel = vi ? "Tự đổi · 3 giây" : "Auto · 3 seconds"
   return (
     <label
       className={card ? "demoBadge" : "demoPicker"}
-      title={label + " · " + demoLanguages[value]}
+      title={label + " · " + demoLanguages[value] + (automatic ? " · " + autoLabel : "")}
     >
       <Languages aria-hidden="true" size={card ? 14 : 16} />
       {card && (
@@ -27,10 +32,16 @@ export function DemoPicker({
         </span>
       )}
       <select
-        value={value}
+        value={automatic ? "auto" : value}
+        aria-description={automatic ? demoLanguages[value] : undefined}
         aria-label={card ? label + " · " + card : label}
-        onChange={(event) => change(event.currentTarget.value as DemoLocale)}
+        onChange={(event) => {
+          const next = event.currentTarget.value
+          if (next === "auto") resume?.()
+          else change(next as DemoLocale)
+        }}
       >
+        {resume && <option value="auto">{autoLabel}</option>}
         {Object.entries(demoLanguages).map(([code, name]) => (
           <option key={code} value={code} lang={code}>
             {name}

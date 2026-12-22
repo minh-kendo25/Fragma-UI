@@ -402,7 +402,7 @@ const examples: Record<string, Record<string, ReturnType<typeof line>>> = {
 
 export type DemoSelection = Partial<Record<string, DemoLocale>>
 
-// Shuffle once per page load, distributing languages evenly within each set of six.
+// Shuffle the demos, distributing languages evenly within each set of six.
 export function shuffleDemos(): DemoSelection {
   const result: DemoSelection = {}
   const languages = Object.keys(demoLanguages) as DemoLocale[]
