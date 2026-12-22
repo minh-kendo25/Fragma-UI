@@ -30,7 +30,7 @@ test("Footer links work after filtering and on saved items", async ({ page }) =>
   await foot.getByText("Giấy phép MIT").click()
   await expect(page.locator(".mitText")).toContainText("Copyright (c) 2026 Fragma UI contributors")
   await foot.getByText("Bộ sưu tập Giáng sinh").click()
-  await expect(page.locator("article")).toHaveCount(15)
+  await expect(page.locator("article")).toHaveCount(25)
 })
 test("Direct pages have a preview, tools and related links", async ({ page }) => {
   await page.goto("/")

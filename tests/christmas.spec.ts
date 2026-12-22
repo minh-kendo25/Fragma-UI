@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test"
 import { visitPreviews } from "./visit"
 test("Christmas filter, replay, calendar, lights, cocoa and unsent greeting", async ({ page }) => {
   await page.goto("/?theme=christmas")
-  await expect(page.locator("article")).toHaveCount(15)
+  await expect(page.locator("article")).toHaveCount(25)
   await visitPreviews(page)
   const globe = page.locator(".fg-snowglobe")
   await globe.getByText("Shake snow").click()
@@ -34,7 +34,7 @@ test("Christmas filter, replay, calendar, lights, cocoa and unsent greeting", as
   await expect(page).toHaveURL(/\/$/)
   for (const q of ["noel", "giang sinh", "xmas"]) {
     await page.locator(".search input").fill(q)
-    await expect(page.locator("article")).toHaveCount(15)
+    await expect(page.locator("article")).toHaveCount(25)
   }
 })
 test("Project links and keyboard navigation on a narrow screen", async ({ page }) => {

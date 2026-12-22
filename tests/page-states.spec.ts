@@ -3,10 +3,10 @@ import { expect, test } from "@playwright/test"
 test("Loading controls work without motion and support switching features", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" })
   await page.goto("/?part=loading")
-  await expect(page.locator("article")).toHaveCount(9)
+  await expect(page.locator("article")).toHaveCount(14)
   const feature = page.locator(".featureFilters")
   for (const [kind, count] of [
-    ["Spinner", 3],
+    ["Spinner", 7],
     ["Linear", 2],
   ] as const) {
     await feature.getByRole("button", { name: kind }).click()
@@ -23,7 +23,7 @@ test("Loading controls work without motion and support switching features", asyn
     }
   }
   await feature.getByRole("button", { name: "Progress" }).click()
-  await expect(page.locator("article")).toHaveCount(2)
+  await expect(page.locator("article")).toHaveCount(3)
   for (const [id, first, restart] of [
     ["TidalFill", "60", "Restart"],
     ["PixelTransfer", "68", "Replay"],
@@ -55,9 +55,26 @@ test("Loading controls work without motion and support switching features", asyn
 
 test("404 previews keep search and home actions inside the gallery", async ({ page }) => {
   await page.goto("/?part=not-found")
-  await expect(page.locator("article")).toHaveCount(9)
-  const homes = ["LostSignal", "WrongTurn", "DeadAir", "DeepCut", "PaperGhost"]
-  for (const id of [...homes, "MissingPage", "CloudIndex", "GateClosed", "SunkenLink"]) {
+  await expect(page.locator("article")).toHaveCount(14)
+  const homes = [
+    "LostSignal",
+    "WrongTurn",
+    "DeadAir",
+    "DeepCut",
+    "PaperGhost",
+    "NorthStamp",
+    "CookieCrumb",
+    "FirTrail",
+    "SnowParcel",
+  ]
+  for (const id of [
+    ...homes,
+    "MissingPage",
+    "CloudIndex",
+    "GateClosed",
+    "SunkenLink",
+    "TangledLights",
+  ]) {
     const card = page.locator('[data-piece="' + id + '"] .stage')
     const search = card.getByRole("searchbox")
     await card.scrollIntoViewIfNeeded()
@@ -77,12 +94,53 @@ test("404 previews keep search and home actions inside the gallery", async ({ pa
   }
   await page.locator(".locale").click()
   await page.locator(".featureFilters").getByRole("button", { name: "Tìm trang" }).click()
-  await expect(page.locator("article")).toHaveCount(4)
+  await expect(page.locator("article")).toHaveCount(5)
   await page.locator(".partFilters").getByText("Đang tải").click()
-  await expect(page.locator("article")).toHaveCount(9)
+  await expect(page.locator("article")).toHaveCount(14)
   await page.locator(".partFilters").getByText("Tất cả").click()
   for (const q of ["404", "notfound", "khong tim thay trang", "loading", "preloader"]) {
     await page.locator(".search input").fill(q)
-    await expect(page.locator("article"), q).toHaveCount(9)
+    await expect(page.locator("article"), q).toHaveCount(14)
+  }
+})
+
+test("Christmas beer fills the preview, pauses, reveals the next screen and replays", async ({
+  page,
+}) => {
+  await page.goto("/?part=loading&theme=christmas")
+  await expect(page.locator("article")).toHaveCount(5)
+  const beer = page.locator(".fg-festivepour")
+  const meter = beer.getByRole("progressbar")
+  await beer.getByRole("button", { name: "Pour beer" }).click()
+  await expect(meter).not.toHaveAttribute("aria-valuenow", "24")
+  await beer.getByRole("button", { name: "Pause", exact: true }).click()
+  const level = await meter.getAttribute("aria-valuenow")
+  await page.waitForTimeout(240)
+  expect(await meter.getAttribute("aria-valuenow")).toBe(level)
+  await beer.getByRole("button", { name: "Continue" }).click()
+  await expect(beer.getByRole("status")).toContainText("Cheers!", { timeout: 8000 })
+  await beer.getByRole("button", { name: "Replay", exact: true }).click()
+  await expect(meter).toBeVisible()
+  await expect(beer).toHaveAttribute("data-pouring", "true")
+  await expect(page).toHaveURL(/part=loading/)
+})
+
+test("Christmas spinner controls freeze the moving parts", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" })
+  await page.goto("/?part=loading&theme=christmas")
+  await page.locator(".featureFilters").getByRole("button", { name: "Spinner" }).click()
+  const cards = page.locator("article")
+  await expect(cards).toHaveCount(4)
+  for (const card of await cards.all()) {
+    await card.scrollIntoViewIfNeeded()
+    const visual = card.locator(".demo .visual")
+    const state = () =>
+      visual.evaluate((node) => node.getAnimations({ subtree: true }).map((a) => a.playState))
+    await expect.poll(state).toContain("running")
+    await card.getByRole("button", { name: /^Pause / }).click()
+    await expect.poll(state).toContain("paused")
+    expect(await state()).not.toContain("running")
+    await card.getByRole("button", { name: /^Resume / }).click()
+    await expect.poll(state).toContain("running")
   }
 })

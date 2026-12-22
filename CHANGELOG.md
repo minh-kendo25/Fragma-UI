@@ -2,7 +2,8 @@
 
 ## Unreleased
 
-- Added Loading and 404 filters with nine React examples each. Loading includes circular spinners, horizontal bars, progress indicators and placeholders. Each 404 example shows a clear error message and a way to recover.
+- Added four Christmas spinners, five seasonal 404 pages and Festive Pour. Its beer and foam fill the viewport before a transition. Pass progress and onComplete to connect it to a real task.
+- Added Loading and 404 filters with fourteen React examples each. Loading includes circular spinners, horizontal bars, progress indicators and placeholders. Each 404 example shows a clear error message and a way to recover.
 - Aligned Groove Header rows and kept each record label color consistent in search and cart views.
 
 ## 1.0.0

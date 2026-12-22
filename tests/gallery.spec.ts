@@ -17,8 +17,8 @@ test("gallery, filtering, preferences and saved items", async ({ page }) => {
     "Menu Bar": 30,
     Access: 55,
     Background: 18,
-    Loading: 9,
-    "404": 9,
+    Loading: 14,
+    "404": 14,
   })) {
     await parts.getByRole("button", { name, exact: true }).click()
     await expect(cards).toHaveCount(count)
@@ -66,6 +66,16 @@ test("every code sample and prompt copies, mobile and desktop previews open", as
   await expect(page.locator("article")).toHaveCount(catalog.length)
   const dialog = page.locator("dialog")
   const mapping: Record<string, string> = {
+    "Festive Pour": "FestivePour",
+    "Snow Relay": "SnowRelay",
+    "Candy Circuit": "CandyCircuit",
+    "Holly Chase": "HollyChase",
+    "Noel Halo": "NoelHalo",
+    "Fir Trail": "FirTrail",
+    "North Stamp": "NorthStamp",
+    "Tangled Lights": "TangledLights",
+    "Cookie Crumb": "CookieCrumb",
+    "Snow Parcel": "SnowParcel",
     "Comet Loop": "CometLoop",
     "Citrus Spin": "CitrusSpin",
     "Iris Drive": "IrisDrive",

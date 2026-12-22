@@ -1,5 +1,288 @@
 [
   {
+    "id": "FestivePour",
+    "name": "Festive Pour",
+    "part": "loading",
+    "kind": "loader",
+    "features": [
+      "progress"
+    ],
+    "themes": [
+      "christmas",
+      "retro"
+    ],
+    "edition": 19,
+    "background": "immersive",
+    "behavior": "Press Pour beer to fill the screen with amber beer and foam, then reveal a winter taproom. Use fullscreen, progress (0–100) and onComplete for real navigation.",
+    "vi": "Bấm Pour beer để rót bia vàng phủ đầy màn hình, rồi mở phòng bia mùa đông. Dùng fullscreen, progress (0–100) và onComplete để chuyển trang thật.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "brown": "#351917",
+      "orange": "#f2990a",
+      "yellow": "#ffe14a"
+    }
+  },
+  {
+    "id": "SnowRelay",
+    "name": "Snow Relay",
+    "part": "loading",
+    "kind": "loader",
+    "features": [
+      "spinner"
+    ],
+    "themes": [
+      "christmas",
+      "minimal"
+    ],
+    "edition": 19,
+    "background": "immersive",
+    "behavior": "Twelve blue dots step around a still snowflake. Use label to set the loading message.",
+    "vi": "Mười hai chấm xanh xoay từng nhịp quanh bông tuyết. Đổi lời chờ bằng label.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#216de7",
+      "white": "#eff8ff"
+    }
+  },
+  {
+    "id": "CandyCircuit",
+    "name": "Candy Circuit",
+    "part": "loading",
+    "kind": "loader",
+    "features": [
+      "spinner"
+    ],
+    "themes": [
+      "christmas",
+      "playful"
+    ],
+    "edition": 19,
+    "background": "immersive",
+    "behavior": "A striped candy cane ring circles a pulsing mint star while gifts are wrapped.",
+    "vi": "Vòng kẹo gậy đỏ trắng xoay quanh ngôi sao bạc hà khi gói quà.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "red": "#e13743",
+      "cream": "#fff4df",
+      "green": "#149169"
+    }
+  },
+  {
+    "id": "HollyChase",
+    "name": "Holly Chase",
+    "part": "loading",
+    "kind": "loader",
+    "features": [
+      "spinner"
+    ],
+    "themes": [
+      "christmas",
+      "light"
+    ],
+    "edition": 19,
+    "background": "immersive",
+    "behavior": "Three tiny red, gold and mint lights chase each other in a circle.",
+    "vi": "Ba chấm đèn đỏ, vàng và xanh bạc hà đuổi nhau thành vòng tròn.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "teal": "#032e2c",
+      "green": "#8af6b1",
+      "red": "#fa535b",
+      "yellow": "#ffd679"
+    }
+  },
+  {
+    "id": "NoelHalo",
+    "name": "Noel Halo",
+    "part": "loading",
+    "kind": "loader",
+    "features": [
+      "spinner"
+    ],
+    "themes": [
+      "christmas",
+      "minimal"
+    ],
+    "edition": 19,
+    "background": "immersive",
+    "behavior": "One thin gold spinner draws the outline of a hanging Christmas bauble.",
+    "vi": "Một vòng xoay vàng mảnh vẽ đường viền quả châu treo trên cây thông.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "red": "#792137",
+      "yellow": "#ffe6aa"
+    }
+  },
+  {
+    "id": "FirTrail",
+    "name": "Fir Trail",
+    "part": "not-found",
+    "kind": "error-page",
+    "features": [
+      "return-home"
+    ],
+    "themes": [
+      "christmas",
+      "nature"
+    ],
+    "edition": 19,
+    "background": "immersive",
+    "behavior": "Snow drifts over a moonlit pine forest. Follow the link home from the lost trail.",
+    "vi": "Tuyết rơi xuống rừng thông dưới ánh trăng. Theo lối về trang chủ khi lạc đường.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#05223b",
+      "teal": "#116465",
+      "yellow": "#ffdf89"
+    },
+    "cssOnly": true
+  },
+  {
+    "id": "NorthStamp",
+    "name": "North Stamp",
+    "part": "not-found",
+    "kind": "error-page",
+    "features": [
+      "return-home"
+    ],
+    "themes": [
+      "christmas",
+      "retro"
+    ],
+    "edition": 19,
+    "background": "immersive",
+    "behavior": "A North Pole postcard arrives with a pine stamp and a link home.",
+    "vi": "Bưu thiếp Bắc Cực có tem cây thông và đường dẫn về trang chủ.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "cream": "#fff7df",
+      "red": "#c63432",
+      "teal": "#17544d"
+    },
+    "cssOnly": true
+  },
+  {
+    "id": "TangledLights",
+    "name": "Tangled Lights",
+    "part": "not-found",
+    "kind": "error-page",
+    "features": [
+      "site-search"
+    ],
+    "themes": [
+      "christmas",
+      "light"
+    ],
+    "edition": 19,
+    "background": "immersive",
+    "behavior": "Colorful string lights illuminate a neon 404. Search again using searchPath or onSearch.",
+    "vi": "Dây đèn nhiều màu soi sáng số 404 neon. Tìm lại trang với searchPath hoặc onSearch.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "purple": "#100d28",
+      "pink": "#ff536d",
+      "yellow": "#fadc74"
+    }
+  },
+  {
+    "id": "CookieCrumb",
+    "name": "Cookie Crumb",
+    "part": "not-found",
+    "kind": "error-page",
+    "features": [
+      "return-home"
+    ],
+    "themes": [
+      "christmas",
+      "playful"
+    ],
+    "edition": 19,
+    "background": "immersive",
+    "behavior": "A gingerbread biscuit with a sugar icing error code leads visitors home.",
+    "vi": "Bánh gừng có số 404 bằng đường phủ và nút về trang chủ.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "brown": "#9b4119",
+      "red": "#b62436",
+      "green": "#0a593d"
+    },
+    "cssOnly": true
+  },
+  {
+    "id": "SnowParcel",
+    "name": "Snow Parcel",
+    "part": "not-found",
+    "kind": "error-page",
+    "features": [
+      "return-home"
+    ],
+    "themes": [
+      "christmas",
+      "playful"
+    ],
+    "edition": 19,
+    "background": "immersive",
+    "behavior": "A red bow holds a swinging gift tag with a link back home.",
+    "vi": "Nơ đỏ giữ tấm thẻ quà Giáng sinh khẽ đung đưa có nút về trang chủ.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "red": "#981334",
+      "pink": "#f5b7bd",
+      "cream": "#fff9e7"
+    },
+    "cssOnly": true
+  },
+  {
     "id": "CometLoop",
     "name": "Comet Loop",
     "part": "loading",
