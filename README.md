@@ -80,7 +80,7 @@ npx --no-install fragma-ui add spring-menu
 
 ## Vietnamese, Japanese, Korean and Chinese text
 
-Twelve featured demos use a mix of six languages each time the gallery loads. Use the language badge on a card or **Demo language** in its preview to change just that component. Your choice stays with the card while you browse. React copies and downloads include only the selected labels. CLI templates keep English defaults.
+Fifteen featured demos use a mix of six languages each time the gallery loads. Search for [`bigtype`](https://fragmaui.io.vn/?q=bigtype) to see Mercury Type, Archive Lens and Index Header together. Use the language badge on a card or **Demo language** in its preview to change just that component. Your choice stays with the card while you browse. React copies and downloads include only the selected labels. CLI templates keep English defaults.
 
 In the **React** tab, choose **Export font** to bundle a font. On featured demos this also selects the matching language. Other components keep their original content. Check longer labels on small screens.
 

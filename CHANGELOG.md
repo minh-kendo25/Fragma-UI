@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Localized the main lettering in Mercury Type, Archive Lens and Index Header. All opens with a large type example. Search for `bigtype` to compare the three.
 - Added six-language previews for 12 featured demos. Card and detail language controls also update the standalone React export.
 - React exports now follow the page language, with optional Fontsource imports for Vietnamese, Japanese, Korean and simplified or traditional Chinese in the gallery and CLI. Quick Atlas and Command Deck respect IME composition.
 - Added seven circular and three linear loaders, five prehistoric error pages and five cosmic ones. Festive Pour now shows progress inside the liquid, with three moving wave layers.

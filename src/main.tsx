@@ -1,5 +1,5 @@
 import { DemoPicker } from "./DemoPicker"
-import { shuffleDemos } from "./demoLanguages"
+import { headlineDemos, shuffleDemos, type DemoSelection } from "./demoLanguages"
 import { fontRules } from "./fonts.mjs"
 import { useState, useEffect, useRef } from "react"
 import { createRoot } from "react-dom/client"
@@ -126,6 +126,7 @@ const keywords = new Map(
     normalize(
       [
         p.name,
+        headlineDemos.has(p.id) ? "bigtype chữ lớn big type typography" : "",
         p.id,
         p.behavior,
         p.vi,
@@ -248,14 +249,16 @@ function Inspector({
   )
 }
 // Choose the discovery order once per page load. Keep the registry order for filters and saved items.
-function mixGallery() {
+function mixGallery(demos: DemoSelection) {
   const remaining = pieces.slice()
   for (let i = remaining.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1))
     ;[remaining[i], remaining[j]] = [remaining[j], remaining[i]]
   }
 
-  const mixed: Piece[] = []
+  // Lead with a different large, localized word each visit. Keep the remaining mix varied.
+  const first = remaining.findIndex((p) => headlineDemos.has(p.id) && demos[p.id] !== "en")
+  const mixed = first < 0 ? [] : remaining.splice(first, 1)
   while (remaining.length) {
     const recent = mixed.slice(-2)
     const differentTheme = (piece: Piece) =>
@@ -273,7 +276,7 @@ function mixGallery() {
 
 function App() {
   const [demos, setDemos] = useState(shuffleDemos)
-  const [discovery] = useState(mixGallery)
+  const [discovery] = useState(() => mixGallery(demos))
   const [lang, localize] = useStored<Language>("fragma.lang", "en")
   const [light, theme] = useStored("fragma.light", false)
   const [saved, save] = useStored<string[]>("fragma.saved", [])
@@ -299,7 +302,18 @@ function App() {
     else url.searchParams.delete("theme")
     history.replaceState(history.state, "", url)
   }
-  const [query, search] = useState("")
+  // Only the curated shortcut is shareable. Never put free-form searches in the URL.
+  const [query, setQuery] = useState(() =>
+    new URL(location.href).searchParams.get("q") === "bigtype" ? "bigtype" : "",
+  )
+  function search(next: string) {
+    setQuery(next)
+    if (offline || (next !== "bigtype" && query !== "bigtype")) return
+    const url = new URL(location.href)
+    if (next === "bigtype") url.searchParams.set("q", next)
+    else url.searchParams.delete("q")
+    history.replaceState(history.state, "", url)
+  }
   const [technology, setTechnology] = useState("")
   const [detail, select] = useState(currentSelection)
   useEffect(() => {

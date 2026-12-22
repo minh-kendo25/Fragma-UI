@@ -1,14 +1,35 @@
 import { useState } from "react"
 import { Scan } from "lucide-react"
 
-export default function ArchiveLens() {
+const defaultLabels = {
+  word: "Dream",
+  form: "FORM No.",
+  edition: "PARIS • ISSUE 26",
+  change: "Change type proof",
+}
+
+export default function ArchiveLens({
+  labels = defaultLabels,
+}: { labels?: typeof defaultLabels } = {}) {
   const [point, move] = useState([56, 50]),
     [font, set] = useState(0)
   const print = (
     <div className="sheet">
-      <small>FORM No. 0{font + 1}</small>
-      <strong style={{ fontFamily: ["var(--fg-serif, Georgia)", "var(--fg-sans, system-ui)", "var(--fg-mono, monospace)"][font] }}>Rêve</strong>
-      <span>PARIS • ÉDITION 26</span>
+      <small>
+        {labels.form} 0{font + 1}
+      </small>
+      <strong
+        style={{
+          fontFamily: [
+            "var(--fg-serif, Georgia)",
+            "var(--fg-sans, system-ui)",
+            "var(--fg-mono, monospace)",
+          ][font],
+        }}
+      >
+        {labels.word}
+      </strong>
+      <span>{labels.edition}</span>
     </div>
   )
   function place(x: number, y: number) {
@@ -20,7 +41,7 @@ export default function ArchiveLens() {
       <section>
         <button
           type="button"
-          aria-label="Change type proof"
+          aria-label={labels.change}
           onClick={() => set((font + 1) % 3)}
           onPointerMove={(e) => {
             const r = e.currentTarget.getBoundingClientRect()
@@ -37,7 +58,11 @@ export default function ArchiveLens() {
           }}
         >
           {print}
-          <div className="lens" style={{ left: point[0] + "%", top: point[1] + "%" }}>
+          <div
+            className="lens"
+            aria-hidden="true"
+            style={{ left: point[0] + "%", top: point[1] + "%" }}
+          >
             <div
               style={{
                 position: "absolute",
@@ -110,7 +135,7 @@ export default function ArchiveLens() {
   }
   & > section {
     position: relative;
-    font-size: clamp(9px, min(3.35cqw, 5cqh), 22px);
+    font-size: min(3.35cqw, 5cqh, 30px);
   }
   background: #ebe9e2;
   color: #211e20;
@@ -127,11 +152,14 @@ export default function ArchiveLens() {
     background: repeating-linear-gradient(transparent 0 calc(2em - 1px), #cc614055 2em), #ebe9e2;
   }
   & strong {
-    font-size: 9.4em;
-    line-height: 1;
+    font-size: 8.1em;
+    white-space: nowrap;
+    line-height: 1.18;
     letter-spacing: -0.085em;
     font-weight: 500;
   }
+  & strong:lang(vi) {font-size:8.3em;letter-spacing:-.055em}
+  & strong:is(:lang(ja),:lang(ko),:lang(zh)) {font-size:10.4em;letter-spacing:0;line-height:1.12}
   & small,
   & span {
     font-size: 0.76em;

@@ -4,6 +4,7 @@ import {
   demoLabels,
   demoLanguages,
   demoSource,
+  headlineDemos,
   shuffleDemos,
   type DemoLocale,
 } from "../src/demoLanguages"
@@ -12,9 +13,13 @@ import { addFontRules, selectFont } from "../src/fonts.mjs"
 test("each featured demo exports a standalone set of labels and a matching lang", () => {
   const demos = shuffleDemos()
   const locales = Object.keys(demoLanguages) as DemoLocale[]
+  const selected = Array.from(headlineDemos, (id) => demos[id])
+  expect(new Set(selected).size).toBe(headlineDemos.size)
   for (const lang of locales) {
     const count = Object.values(demos).filter((current) => current === lang).length
-    expect(count).toBe(2)
+    const average = Object.keys(demos).length / locales.length
+    expect(count).toBeGreaterThanOrEqual(Math.floor(average))
+    expect(count).toBeLessThanOrEqual(Math.ceil(average))
   }
   for (const id of Object.keys(demos)) {
     const raw = readFileSync("src/pieces/" + id + ".tsx", "utf8")
@@ -69,4 +74,50 @@ test("card, preview and React export keep one language until the visitor changes
   await expect(card.getByRole("status")).toHaveText("Đang pha màu")
   await picker.selectOption("en")
   await expect(card.getByRole("status")).toHaveText("Mixing colors")
+})
+
+test("bigtype opens the three lettering demos and keeps the translated artwork in sync", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await page.setViewportSize({ width: 375, height: 812 })
+  await page.goto("/?q=bigtype")
+  const cards = page.locator("article[data-piece]")
+  await expect(cards).toHaveCount(3)
+  const card = (id: string) => page.locator('[data-piece="' + id + '"]')
+  const pick = async (id: string, locale: string) => {
+    await card(id).scrollIntoViewIfNeeded()
+    await card(id).locator(".demoBadge select").selectOption(locale)
+  }
+  await pick("MercuryType", "ko")
+  await expect(card("MercuryType").locator(".fallback")).toHaveText("흐름")
+  await expect(card("MercuryType").locator(".fg-surface")).toHaveAccessibleName(
+    "잉크 색 반전 · 흐름",
+  )
+  await pick("ArchiveLens", "vi")
+  const proof = card("ArchiveLens").locator(".sheet strong")
+  await expect(proof).toHaveText(["Mộng", "Mộng"])
+  await card("ArchiveLens").getByLabel("Đổi kiểu chữ").click()
+  await expect(proof).toHaveText(["Mộng", "Mộng"])
+  await pick("IndexHeader", "ja")
+  const header = card("IndexHeader")
+  await expect(header.locator(".demo strong")).toHaveText("物語")
+  await header.getByLabel("目次").click()
+  await header.getByText("空間", { exact: true }).click()
+  await expect(header.locator(".demo strong")).toHaveText("空間")
+  await pick("IndexHeader", "vi")
+  await expect(header.locator(".demo strong")).toHaveText("Không gian")
+  await expect
+    .poll(() =>
+      header
+        .locator(".demo strong")
+        .evaluate(
+          (el) =>
+            el.getBoundingClientRect().right <= el.parentElement!.getBoundingClientRect().right + 1,
+        ),
+    )
+    .toBe(true)
+  await page.getByRole("button", { name: "Clear", exact: true }).click()
+  await expect(page.locator(".search input")).toHaveValue("")
+  expect(new URL(page.url()).searchParams.has("q")).toBe(false)
 })

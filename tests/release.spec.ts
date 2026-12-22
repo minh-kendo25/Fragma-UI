@@ -8,6 +8,11 @@ test("All mixes themes on reload and restores the same order after filtering", a
   await page.goto("/")
   await expect(cards).toHaveCount(catalog.length)
   const initial = await order()
+  expect(["IndexHeader", "MercuryType", "ArchiveLens"]).toContain(initial[0])
+  await expect(cards.first().locator(".demo")).toHaveAttribute(
+    "lang",
+    /^(vi|ja|ko|zh-Hans|zh-Hant)$/,
+  )
   const themes = page.locator(".themeFilters")
   await themes.getByText("Christmas", { exact: true }).click()
   await expect(cards).toHaveCount(25)

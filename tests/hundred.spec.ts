@@ -119,6 +119,7 @@ test("liquid levels, score, film trim, neon text and two headers", async ({ page
   await stay.getByLabel("More guests").click()
   await stay.getByText("Apply").click()
   await expect(stay.getByLabel("Edit stay")).toContainText("3")
+  await page.locator('[data-piece="IndexHeader"] .demoBadge select').selectOption("en")
   const header = sample(page, "IndexHeader")
   await header.getByLabel("Chapter menu").click()
   await header.getByText("Spaces").click()

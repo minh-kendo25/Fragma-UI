@@ -1,21 +1,49 @@
+import * as React from "react"
 import { Surface } from "../fx/Surface"
+
+const defaultLabels = { word: "flow", invert: "Invert ink" }
+
+function inkFont(root: HTMLElement | null, word: string) {
+  const family = root && getComputedStyle(root).getPropertyValue("--fg-sans").trim()
+  const latin = /^[\p{Script=Latin}\s]+$/u.test(word)
+  return {
+    font: (latin ? "italic " : "") + "900 420px " + (family || "Arial, sans-serif"),
+    tracking: latin ? "-23px" : "-7px",
+    lang: root?.closest("[lang]")?.getAttribute("lang") || "en",
+  }
+}
+
+// The undistorted word and the refracted samples share this one texture.
+// Fit the actual ink bounds, including Vietnamese accents and italic overhang.
+function printInk(root: HTMLElement | null, word: string) {
+  const canvas = document.createElement("canvas")
+  const { font, tracking, lang } = inkFont(root, word)
+  canvas.lang = lang
+  canvas.width = 2048
+  canvas.height = 1024
+  const c = canvas.getContext("2d")!
+  c.fillStyle = "#000"
+  c.fillRect(0, 0, canvas.width, canvas.height)
+  c.fillStyle = "#fff"
+  c.font = font
+  c.letterSpacing = tracking
+  c.textAlign = "left"
+  const m = c.measureText(word)
+  const width = m.actualBoundingBoxRight + m.actualBoundingBoxLeft
+  const height = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent
+  const scale = Math.min(1000 / Math.max(width, 1), 358 / Math.max(height, 1))
+  c.translate(canvas.width / 2, canvas.height / 2)
+  c.scale(scale, scale)
+  c.fillText(
+    word,
+    (m.actualBoundingBoxLeft - m.actualBoundingBoxRight) / 2,
+    (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2,
+  )
+  return canvas
+}
 
 const mercury = {
   grid: [1, 1] as [number, number],
-  texture() {
-    const canvas = document.createElement("canvas")
-    canvas.width = 2048
-    canvas.height = 1024
-    const c = canvas.getContext("2d")!
-    c.fillStyle = "#000"
-    c.fillRect(0, 0, 2048, 1024)
-    c.textAlign = "center"
-    c.fillStyle = "#fff"
-    c.font = "italic 900 405px Arial"
-    c.letterSpacing = "-30px"
-    c.fillText("flow", 982, 630)
-    return canvas
-  },
   vertex: `attribute vec2 uv;void main(){gl_Position=vec4(uv*2.-1.,0.,1.);}`,
   fragment: `
 precision highp float;
@@ -71,27 +99,53 @@ void main(){
 }`,
 }
 export default function MercuryType({
+  labels = defaultLabels,
   paused = false,
   speed = 1,
   intensity = 1,
-}: { paused?: boolean; speed?: number; intensity?: number } = {}) {
+}: { labels?: typeof defaultLabels; paused?: boolean; speed?: number; intensity?: number } = {}) {
+  const root = React.useRef<HTMLDivElement>(null)
+  const word = labels.word.normalize("NFC")
+  const [revision, redraw] = React.useReducer((n: number) => n + 1, 0)
+  React.useEffect(() => {
+    if (!document.fonts || !word) return
+    const { font } = inkFont(root.current, word)
+    if (document.fonts.check(font, word)) return
+    let active = true
+    document.fonts.load(font, word).then(
+      () => {
+        if (active) redraw()
+      },
+      () => {
+        /* Keep the system font on network failure. */
+      },
+    )
+    return () => {
+      active = false
+    }
+  }, [word])
+  const scene = React.useMemo(
+    () => ({ ...mercury, texture: () => printInk(root.current, word) }),
+    [word, revision],
+  )
   return (
-    <div className="fg-mercurytype">
+    <div className="fg-mercurytype" ref={root}>
       <Surface
-        scene={mercury}
-        label="Invert ink"
+        scene={scene}
+        label={labels.invert + " · " + word}
         paused={paused}
         speed={speed}
         intensity={intensity}
       >
-        <span className="fallback">flow</span>
+        <span className="fallback">{word}</span>
       </Surface>
       <style>{`
 .fg-mercurytype{
 position:relative;isolation:isolate;display:grid;place-items:center;overflow:hidden;container-type:size;width:100%;height:100%;min-height:180px;font:500 14px/1.35 var(--fg-sans, "Inter Variable",system-ui,sans-serif);color:#fff;
 & *{box-sizing:border-box}& button,& input{font:inherit;color:inherit;border:0;background:none;padding:0}& button{cursor:pointer;display:flex;align-items:center;justify-content:center}& button:focus-visible,& input:focus-visible{outline:2px solid #3885ff;outline-offset:2px}
 
-background:#173de4;& .fallback{font:900 46cqmin/1 var(--fg-sans, Arial);letter-spacing:-.1em;color:#d9ff57}
+background:#173de4;& .fallback{font:italic 900 min(36cqw,46cqh)/1.15 var(--fg-sans, Arial);letter-spacing:-.065em;color:#d9ff57}
+& .fallback:is(:lang(ja),:lang(ko),:lang(zh)){font-style:normal;letter-spacing:-.02em}
 & .fallback:before{content:"";position:absolute;inset:21% 32%;border-radius:100%;box-shadow:inset 3px 5px 7px white,0 12px 20px #0007;backdrop-filter:blur(4px)}
 & [aria-pressed=true] .fallback{filter:hue-rotate(180deg)}
 

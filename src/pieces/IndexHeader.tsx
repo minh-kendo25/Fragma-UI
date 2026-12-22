@@ -1,10 +1,20 @@
 import { useState, useRef } from "react"
 import { Menu, X, ArrowUpRight } from "lucide-react"
 
-export default function IndexHeader({ onNavigate }: { onNavigate?: (page: string) => void } = {}) {
+const defaultLabels = {
+  stories: "Stories",
+  culture: "Culture",
+  spaces: "Spaces",
+  about: "About",
+  menu: "Chapter menu",
+}
+export default function IndexHeader({
+  onNavigate,
+  labels = defaultLabels,
+}: { onNavigate?: (page: string) => void; labels?: typeof defaultLabels } = {}) {
   const [open, toggle] = useState(false),
     [i, go] = useState(0)
-  const pages = ["Stories", "Culture", "Spaces", "About"]
+  const pages = [labels.stories, labels.culture, labels.spaces, labels.about]
   const trigger = useRef<HTMLButtonElement>(null)
   function close() {
     toggle(false)
@@ -29,7 +39,7 @@ export default function IndexHeader({ onNavigate }: { onNavigate?: (page: string
             type="button"
             ref={trigger}
             aria-expanded={open}
-            aria-label="Chapter menu"
+            aria-label={labels.menu}
             onClick={() => toggle(!open)}
           >
             {open ? <X /> : <Menu />}
@@ -45,7 +55,7 @@ export default function IndexHeader({ onNavigate }: { onNavigate?: (page: string
                 onClick={() => {
                   go(j)
                   close()
-                  onNavigate?.(name)
+                  onNavigate?.(["Stories", "Culture", "Spaces", "About"][j])
                 }}
               >
                 <small>0{j + 1}</small>
@@ -118,7 +128,7 @@ export default function IndexHeader({ onNavigate }: { onNavigate?: (page: string
   }
   & > section {
     position: relative;
-    font-size: clamp(9px, min(3.35cqw, 5cqh), 22px);
+    font-size: min(3.35cqw, 5cqh, 30px);
   }
   color: #151312;
   & section {
@@ -167,6 +177,19 @@ export default function IndexHeader({ onNavigate }: { onNavigate?: (page: string
     letter-spacing: -0.1em;
     font-weight: 650;
     position: relative;
+  }
+  & strong:lang(vi) {
+    font-size: 4.45em;
+    letter-spacing: -.055em;
+    line-height: 1.19;
+    white-space: nowrap;
+  }
+  & strong:is(:lang(ja),:lang(ko),:lang(zh)) {
+    font-size: 6.05em;
+    letter-spacing: -.04em;
+    line-height: 1.12;
+    white-space: nowrap;
+    font-weight: 800;
   }
   & nav button,
   & section > div {

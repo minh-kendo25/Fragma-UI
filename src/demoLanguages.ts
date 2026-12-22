@@ -109,7 +109,32 @@ const examples: Record<string, Record<string, ReturnType<typeof line>>> = {
   },
   VoidWake: lost,
   CookieCrumb: lost,
+  MercuryType: {
+    word: line("Trôi", "流れ", "흐름", "流动", "流動"),
+    invert: line("Đảo màu mực", "インクの色を反転", "잉크 색 반전", "反转墨色", "反轉墨色"),
+  },
+  ArchiveLens: {
+    word: line("Mộng", "夢", "꿈", "梦境", "夢境"),
+    form: line("MẪU SỐ", "書体見本", "서체 견본", "字体样本", "字體樣本"),
+    edition: line(
+      "PARIS • SỐ 26",
+      "パリ • 第26号",
+      "파리 • 제26호",
+      "巴黎 • 第26期",
+      "巴黎 • 第26期",
+    ),
+    change: line("Đổi kiểu chữ", "書体を変更", "서체 변경", "切换字体", "切換字體"),
+  },
+  IndexHeader: {
+    stories: line("Chuyện kể", "物語", "이야기", "故事", "故事"),
+    culture: line("Văn hóa", "文化", "문화", "文化", "文化"),
+    spaces: line("Không gian", "空間", "공간", "空间", "空間"),
+    about: line("Giới thiệu", "私たち", "소개", "关于我们", "關於我們"),
+    menu: line("Danh mục", "目次", "목차", "目录", "目錄"),
+  },
 }
+
+export const headlineDemos = new Set(["MercuryType", "ArchiveLens", "IndexHeader"])
 
 export type DemoSelection = Partial<Record<string, DemoLocale>>
 
