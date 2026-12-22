@@ -244,7 +244,15 @@ export default function Detail({
       : tab === 2
         ? short
           ? JSON.stringify(recipe, null, 2)
-          : prompt(piece, settings, language, stack, include, reference)
+          : prompt(
+              piece,
+              settings,
+              language,
+              stack,
+              include,
+              reference,
+              selectFont(tuned(piece, settings), piece.id, font, demoLang),
+            )
         : (piece.rustSource ?? "")
   const suffix =
     specTab || (tab === 2 && short) ? ".json" : tab === 1 ? ".tsx" : tab === 2 ? ".txt" : ".rs"

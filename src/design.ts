@@ -1,3 +1,4 @@
+import { guidance, styleNotes } from "./promptGuide"
 import { deviceName, translator, type Language } from "./siteText"
 import { description } from "./descriptions"
 import type { LoadedPiece as Piece } from "./catalog"
@@ -139,20 +140,35 @@ export function prompt(
   stack: string,
   include: boolean[],
   reference = false,
+  source = tuned(piece, settings),
 ) {
   const t = translator(lang)
   const spec = design(piece, settings, lang)
+  const g = guidance[lang]
   const lines = [
+    g.ask,
+    g.mode,
     t("Implement {name} in {stack} in my current project.")
       .replace("{name}", piece.name)
       .replace("{stack}", stack),
     spec.behavior,
+    source.match(/const defaultLabels = \{[^}]+\}/)?.[0],
+    g.inspect +
+      "\nDemo · https://fragmaui.io.vn/components/" +
+      piece.slug +
+      "/\nGitHub · https://github.com/minh-kendo25/Fragma-UI/blob/main/src/pieces/" +
+      piece.id +
+      ".tsx",
+    include[0] &&
+      piece.id === "IndexHeader" &&
+      [g.chapter, "01 → #fc5934 · 02 → #f0cf53 · 03 → #bc9bed · 04 → #aacabc"].join("\n"),
     spec.wordmark !== undefined && t("Flag text") + " " + JSON.stringify(spec.wordmark),
     include[0] &&
       [
+        g.layout,
         spec.devices.map((d) => deviceName(d, lang)).join(" / "),
         spec.reference,
-        spec.dimensions.join(" · "),
+        styleNotes(source, false),
         spec.palette.join(" "),
         spec.refraction !== undefined && t("Refraction") + " " + spec.refraction,
         spec.glassBlur && t("Glass blur") + " " + spec.glassBlur,
@@ -162,15 +178,17 @@ export function prompt(
         .join("\n"),
     include[1] &&
       [
+        g.motion,
         t("Respect reduced motion."),
         spec.speed && spec.speed + "×",
         spec.pointerGain !== undefined && t("Pointer gain") + " " + spec.pointerGain,
-        spec.timing?.join(" / "),
+        styleNotes(source, true) || spec.timing?.join(" / "),
+        piece.id === "IndexHeader" && "animationDelay = index × 45ms",
         spec.easing && JSON.stringify(spec.easing),
         spec.restitution && t("Restitution") + " " + spec.restitution,
       ]
         .filter(Boolean)
-        .join(" "),
+        .join("\n"),
     include[2] &&
       t(
         "Support touch, keyboard and screen readers. Preserve visible focus, meaningful labels and a logical tab order.",
@@ -179,13 +197,14 @@ export function prompt(
       t(
         "Use existing data and navigation. Return runnable code, setup steps and an integration example. Check widths of 360, 768 and 1280px.",
       ),
+    include[3] && g.check,
   ]
   if (reference)
     lines.push(
       t(
         "Use this React reference for state, props and interactions. Write the result in {stack}.",
       ).replace("{stack}", stack),
-      "```tsx\n" + tuned(piece, settings) + "\n```",
+      "```tsx\n" + source + "\n```",
     )
   return lines.filter(Boolean).join("\n\n")
 }
