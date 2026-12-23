@@ -58,6 +58,17 @@ for (const p of registry) {
   assert(!slugs.has(slug), "Duplicate link " + slug)
   slugs.add(slug)
   const src = read("src/pieces/" + p.id + ".tsx")
+  // A top-level & can style unrelated controls anywhere in the gallery.
+  for (const [, css] of src.matchAll(/<style>\{\x60([\s\S]*?)\x60\}<\/style>/g)) {
+    let depth = 0
+    for (const token of css.replace(/\/\*[\s\S]*?\*\//g, "").match(/[{}&]/g) ?? []) {
+      if (token === "{") depth++
+      if (token === "}") depth--
+      if (token === "&") assert(depth > 0, "Unscoped CSS nesting in " + p.id)
+      assert(depth >= 0, "Unexpected closing CSS brace in " + p.id)
+    }
+    assert.equal(depth, 0, "Unclosed CSS rule in " + p.id)
+  }
   assert.equal(
     !!p.webgl,
     /<Surface\b|getContext\(["']webgl/.test(src),
