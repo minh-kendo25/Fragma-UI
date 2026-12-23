@@ -4,186 +4,98 @@ export default function LibertyHarbor({ paused = false }: { paused?: boolean } =
   return (
     <div className="fg-libertyharbor" data-night={night} data-rest={paused}>
       <div className="night" />
-      <svg aria-hidden="true" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice">
-        {night && (
-          <g>
-            {Array.from({ length: 36 }, (_, i) => (
-              <circle
-                key={i}
-                cx={(i * 317) % 600}
-                cy={5 + ((i * i * 71) % 185)}
-                r={1 + (i % 3) * 0.45}
-                fill="white"
-              />
-            ))}
-          </g>
-        )}
-        <circle
-          className="disc"
-          cx="244"
-          cy="131"
-          r={night ? 31 : 63}
-          fill={night ? "#fff8dc" : "#faddae"}
-        />
-        <rect x="0" y="240" width="18" height="125" fill="#62868d" />
-        <rect x="4" y="250" width="6" height="3" fill="#faddae" />
-        <rect x="17" y="213" width="18" height="125" fill="#62868d" />
-        <rect x="21" y="223" width="6" height="3" fill="#faddae" />
-        <rect x="34" y="186" width="18" height="125" fill="#62868d" />
-        <rect x="38" y="196" width="6" height="3" fill="#faddae" />
-        <rect x="51" y="216" width="18" height="125" fill="#62868d" />
-        <rect x="55" y="226" width="6" height="3" fill="#faddae" />
-        <rect x="68" y="189" width="18" height="125" fill="#62868d" />
-        <rect x="72" y="199" width="6" height="3" fill="#faddae" />
-        <rect x="85" y="219" width="18" height="125" fill="#62868d" />
-        <rect x="89" y="229" width="6" height="3" fill="#faddae" />
-        <rect x="102" y="192" width="18" height="125" fill="#62868d" />
-        <rect x="106" y="202" width="6" height="3" fill="#faddae" />
-        <rect x="119" y="222" width="18" height="125" fill="#62868d" />
-        <rect x="123" y="232" width="6" height="3" fill="#faddae" />
-        <rect x="136" y="195" width="18" height="125" fill="#62868d" />
-        <rect x="140" y="205" width="6" height="3" fill="#faddae" />
-        <rect x="153" y="225" width="18" height="125" fill="#62868d" />
-        <rect x="157" y="235" width="6" height="3" fill="#faddae" />
-        <rect x="170" y="198" width="18" height="125" fill="#62868d" />
-        <rect x="174" y="208" width="6" height="3" fill="#faddae" />
-        <rect x="187" y="228" width="18" height="125" fill="#62868d" />
-        <rect x="191" y="238" width="6" height="3" fill="#faddae" />
-        <rect x="204" y="201" width="18" height="125" fill="#62868d" />
-        <rect x="208" y="211" width="6" height="3" fill="#faddae" />
-        <rect x="221" y="231" width="18" height="125" fill="#62868d" />
-        <rect x="225" y="241" width="6" height="3" fill="#faddae" />
-        <rect x="238" y="204" width="18" height="125" fill="#62868d" />
-        <rect x="242" y="214" width="6" height="3" fill="#faddae" />
-        <rect x="255" y="234" width="18" height="125" fill="#62868d" />
-        <rect x="259" y="244" width="6" height="3" fill="#faddae" />
-        <rect x="272" y="207" width="18" height="125" fill="#62868d" />
-        <rect x="276" y="217" width="6" height="3" fill="#faddae" />
-        <rect x="289" y="237" width="18" height="125" fill="#62868d" />
-        <rect x="293" y="247" width="6" height="3" fill="#faddae" />
-        <rect x="306" y="210" width="18" height="125" fill="#62868d" />
-        <rect x="310" y="220" width="6" height="3" fill="#faddae" />
-        <rect x="323" y="240" width="18" height="125" fill="#62868d" />
-        <rect x="327" y="250" width="6" height="3" fill="#faddae" />
-        <rect x="340" y="213" width="18" height="125" fill="#62868d" />
-        <rect x="344" y="223" width="6" height="3" fill="#faddae" />
-        <rect x="357" y="186" width="18" height="125" fill="#62868d" />
-        <rect x="361" y="196" width="6" height="3" fill="#faddae" />
-        <rect x="374" y="216" width="18" height="125" fill="#62868d" />
-        <rect x="378" y="226" width="6" height="3" fill="#faddae" />
-        <rect x="391" y="189" width="18" height="125" fill="#62868d" />
-        <rect x="395" y="199" width="6" height="3" fill="#faddae" />
-        <rect x="408" y="219" width="18" height="125" fill="#62868d" />
-        <rect x="412" y="229" width="6" height="3" fill="#faddae" />
-        <rect x="425" y="192" width="18" height="125" fill="#62868d" />
-        <rect x="429" y="202" width="6" height="3" fill="#faddae" />
-        <rect x="442" y="222" width="18" height="125" fill="#62868d" />
-        <rect x="446" y="232" width="6" height="3" fill="#faddae" />
-        <rect x="459" y="195" width="18" height="125" fill="#62868d" />
-        <rect x="463" y="205" width="6" height="3" fill="#faddae" />
-        <rect x="476" y="225" width="18" height="125" fill="#62868d" />
-        <rect x="480" y="235" width="6" height="3" fill="#faddae" />
-        <rect x="493" y="198" width="18" height="125" fill="#62868d" />
-        <rect x="497" y="208" width="6" height="3" fill="#faddae" />
-        <rect x="510" y="228" width="18" height="125" fill="#62868d" />
-        <rect x="514" y="238" width="6" height="3" fill="#faddae" />
-        <rect x="527" y="201" width="18" height="125" fill="#62868d" />
-        <rect x="531" y="211" width="6" height="3" fill="#faddae" />
-        <rect x="544" y="231" width="18" height="125" fill="#62868d" />
-        <rect x="548" y="241" width="6" height="3" fill="#faddae" />
-        <rect x="561" y="204" width="18" height="125" fill="#62868d" />
-        <rect x="565" y="214" width="6" height="3" fill="#faddae" />
-        <rect x="578" y="234" width="18" height="125" fill="#62868d" />
-        <rect x="582" y="244" width="6" height="3" fill="#faddae" />
-        <rect x="595" y="207" width="18" height="125" fill="#62868d" />
-        <rect x="599" y="217" width="6" height="3" fill="#faddae" />
-        <rect x="612" y="237" width="18" height="125" fill="#62868d" />
-        <rect x="616" y="247" width="6" height="3" fill="#faddae" />
-        <rect x="0" y="306" width="600" height="94" fill="#62868d" />
-        <rect x="0" y="310" width="10" height="1.6" fill="#faddae" />
-        <rect x="83" y="327" width="17" height="1.6" fill="#123747" />
-        <rect x="166" y="344" width="24" height="1.6" fill="#123747" />
-        <rect x="249" y="361" width="31" height="1.6" fill="#123747" />
-        <rect x="332" y="378" width="38" height="1.6" fill="#faddae" />
-        <rect x="415" y="395" width="45" height="1.6" fill="#123747" />
-        <rect x="498" y="324" width="52" height="1.6" fill="#123747" />
-        <rect x="581" y="341" width="59" height="1.6" fill="#123747" />
-        <rect x="64" y="358" width="11" height="1.6" fill="#faddae" />
-        <rect x="147" y="375" width="18" height="1.6" fill="#123747" />
-        <rect x="230" y="392" width="25" height="1.6" fill="#123747" />
-        <rect x="313" y="321" width="32" height="1.6" fill="#123747" />
-        <rect x="396" y="338" width="39" height="1.6" fill="#faddae" />
-        <rect x="479" y="355" width="46" height="1.6" fill="#123747" />
-        <rect x="562" y="372" width="53" height="1.6" fill="#123747" />
-        <rect x="45" y="389" width="60" height="1.6" fill="#123747" />
-        <rect x="128" y="318" width="12" height="1.6" fill="#faddae" />
-        <rect x="211" y="335" width="19" height="1.6" fill="#123747" />
-        <rect x="294" y="352" width="26" height="1.6" fill="#123747" />
-        <rect x="377" y="369" width="33" height="1.6" fill="#123747" />
-        <rect x="460" y="386" width="40" height="1.6" fill="#faddae" />
-        <rect x="543" y="315" width="47" height="1.6" fill="#123747" />
-        <rect x="26" y="332" width="54" height="1.6" fill="#123747" />
-        <rect x="109" y="349" width="61" height="1.6" fill="#123747" />
-        <rect x="192" y="366" width="13" height="1.6" fill="#faddae" />
-        <rect x="275" y="383" width="20" height="1.6" fill="#123747" />
-        <rect x="358" y="312" width="27" height="1.6" fill="#123747" />
-        <rect x="441" y="329" width="34" height="1.6" fill="#123747" />
-        <rect x="524" y="346" width="41" height="1.6" fill="#faddae" />
-        <rect x="7" y="363" width="48" height="1.6" fill="#123747" />
-        <rect x="90" y="380" width="55" height="1.6" fill="#123747" />
-        <path fill="#123747" d="M158 351H345L320 323V287H185V323Z" />
-        <path
-          fill="#123747"
-          d="M185 288L217 157L172 78L182 67L242 129L279 136L308 188L290 219L313 288Z"
-        />
-        <circle cx="251" cy="118" r="22" fill="#123747" />
-        <path fill="none" stroke="#123747" strokeWidth="5" d="M251 116L203 115" />
-        <path
-          fill="none"
-          stroke="#123747"
-          strokeWidth="5"
-          d="M251 116L209.34467937547282 92.1435136591881"
-        />
-        <path
-          fill="none"
-          stroke="#123747"
-          strokeWidth="5"
-          d="M251 116L226.70142765282662 75.32940554680644"
-        />
-        <path
-          fill="none"
-          stroke="#123747"
-          strokeWidth="5"
-          d="M251 116L250.48178638120316 69.00268086942155"
-        />
-        <path
-          fill="none"
-          stroke="#123747"
-          strokeWidth="5"
-          d="M251 116L274.39914091204923 74.83588294265425"
-        />
-        <path
-          fill="none"
-          stroke="#123747"
-          strokeWidth="5"
-          d="M251 116L292.13066016170944 91.28693689621265"
-        />
-        <path
-          fill="none"
-          stroke="#123747"
-          strokeWidth="5"
-          d="M251 116L298.9888106102206 114.00681511659958"
-        />
-        <path fill="#123747" d="M167 77H187L197 59H157Z" />
-        <g className="drift">
-          <path fill="#ff803d" d="M171 59Q151 40 183 18Q177 28 186 40Q195 55 171 59" />
+      <svg aria-hidden="true" viewBox="-500 0 1600 400" preserveAspectRatio="none">
+        {night &&
+          Array.from({ length: 88 }, (_, i) => (
+            <circle
+              key={i}
+              cx={-500 + ((i * 317) % 1600)}
+              cy={5 + ((i * i * 71) % 185)}
+              r={0.6 + (i % 3) * 0.42}
+              fill="white"
+              opacity=".78"
+            />
+          ))}
+        <g className="disc">
+          <circle cx="299" cy="147" r={night ? 66 : 102} fill={night ? "#fff8dc" : "#fff0bc"} />
+          <circle cx="299" cy="147" r="110" fill="none" stroke="#fff5ce" opacity=".52" />
         </g>
         <path
-          fill="none"
-          stroke="#62868d"
-          strokeWidth="4"
-          d="M226 266L251 162L265 276M280 171L295 225"
+          fill="#fff2ce"
+          opacity={night ? 0.12 : 0.56}
+          d="M-30 126H68Q89 101 119 124L182 127H-30M397 165L449 162Q478 139 494 160L646 166Z"
         />
+        <path
+          fill={night ? "#393963" : "#bc7771"}
+          d="M-500 244H10V223H32V199H42V190H58V233H71V206H101V223H126V212H141V230H157V183H177V232H190V222H203V202H220V239H369V215H403V197H422V229H436V209H460V178H478V218H494V205H522V234H542V194H553V182H566V219H1100V280H-500Z"
+        />
+        <path
+          fill="#355766"
+          d="M-500 249H15V229H47V244H58V219H84V254H102L107 166L112 143L116 166L124 251H136V233H146V214H171V261H188V241H230V254H365V244H396V227H412V251H440V212H451V202H458L461 167L464 202H472V212H484V244H504V228H537V255H553V216H577V248H1100V275H-500Z"
+        />
+        <path
+          d="M111 170V224M456 218V235M466 218V243M153 218V228M513 232V246M563 223V250"
+          stroke="#ffd19c"
+          strokeDasharray="2 4"
+          strokeWidth="4"
+        />
+        <path fill={night ? "#174059" : "#55818a"} d="M-500 266H1100V400H-500Z" />
+        <path
+          fill="none"
+          stroke="#ffdbac"
+          opacity=".72"
+          strokeWidth="2"
+          d="M-90 267H146M175 267H403M430 267H762M67 280H175M403 281H487M196 293H214M50 305H96M462 310H574M498 317H543M80 320H154M412 298H473"
+        />
+        <path fill="#163443" d="M428 294H485L475 300H438Z" />
+        <path fill="#fff3cc" d="M456 290V249L434 290ZM459 291V261L477 291Z" />
+        <g fill="#123747">
+          <path d="M138 335L190 323L220 318V306H245L250 269H242V261H351V269H344L349 306H372V318L452 335Z" />
+          <path fill="#427179" d="M249 270H313L316 306H246ZM228 311H310V318H228Z" />
+          <path d="M255 276H307V281H255ZM257 286H263V302H257ZM269 286H275V302H269ZM281 286H287V302H281ZM293 286H299V302H293Z" />
+          <path fill="#efb47e" d="M242 261H313V265H242Z" />
+          {/* Seven rays, copper diadem and hair */}
+          <path d="M282 110L242 104L281 104L252 82L287 99L272 66L294 95L299 55L303 96L326 66L310 101L346 83L316 106L356 105L314 113Q316 125 323 130L315 143H277L282 122Z" />
+          <path fill="#71b4a4" d="M282 108Q298 94 315 108L314 113Q299 103 282 113Z" />
+          <path
+            stroke="#163e4a"
+            strokeWidth="4"
+            strokeDasharray="3 3"
+            d="M285 109Q299 100 313 109"
+          />
+          <path d="M289 121L286 133L267 128L247 102L229 60L218 62L232 110L245 147L266 170L260 210L253 227L256 233L247 261H343L336 227L327 200L349 192L343 153L332 140L306 133L305 121Z" />
+          <path fill="#8ec6ab" d="M286 114Q295 109 307 113L303 126L296 131L288 126Z" />
+          <path fill="#356666" d="M296 112L294 121L298 121L297 125L303 124L307 113Z" />
+          {/* Torch collar and raised hand */}
+          <path d="M220 82L216 56L208 47H234L227 56L228 82ZM205 43H237V48H205Z" />
+          <path
+            fill="#91c8ad"
+            d="M210 48H224L221 54H216ZM218 63L226 60L227 69L222 73L236 111L229 101Z"
+          />
+          <g className="drift">
+            <path
+              fill="#ff803d"
+              d="M213 43C201 32 218 27 223 10Q232 21 228 30L235 24Q239 35 228 43Z"
+            />
+            <path fill="#fff3a5" d="M217 43Q213 39 224 26Q221 35 227 35L224 43Z" />
+          </g>
+          {/* Drapery, tablet and fingers */}
+          <path
+            fill="#478782"
+            d="M236 112L247 106L266 130L292 140L322 139L284 174L267 206L256 221L268 166L250 135ZM267 206L315 159L308 183L281 206L268 249L254 259ZM310 206L322 200L337 256L321 244Z"
+          />
+          <path
+            fill="#94cdb4"
+            d="M231 108L241 101L260 124L246 116L258 143L243 121ZM262 131L291 142L273 146L271 170ZM274 178L284 153L319 139ZM265 204L309 168L286 193ZM259 255L275 214L269 242ZM278 257L293 211L289 247ZM325 151L330 143L340 156Z"
+          />
+          <path
+            fill="#102e40"
+            stroke="#6ab0a3"
+            strokeWidth="3"
+            d="M313 165L342 150L356 184L325 200Z"
+          />
+          <path fill="#8dc7ae" d="M347 171L355 168L358 181L346 193L330 193L344 185Z" />
+        </g>
       </svg>
       <footer>
         <b>Liberty Harbor</b>
@@ -199,19 +111,20 @@ export default function LibertyHarbor({ paused = false }: { paused?: boolean } =
       </button>
       <style>{`.fg-libertyharbor{position:relative;isolation:isolate;width:100%;height:100%;min-height:180px;overflow:hidden;container-type:size;background:linear-gradient(#ed986e,#faddae 79%);color:white;font:600 14px/1.2 var(--fg-sans,system-ui)}
 .fg-libertyharbor svg,.fg-libertyharbor .night{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.fg-libertyharbor svg{left:50%;width:max(100%,400cqh);transform:translateX(-50%)}
 .fg-libertyharbor .night{background:linear-gradient(#171746,#563d81aa,transparent);opacity:0;transition:opacity .7s}
 .fg-libertyharbor[data-night=true] .night{opacity:1}
 .fg-libertyharbor .disc{transition:translate .75s cubic-bezier(.2,.7,.3,1)}
 .fg-libertyharbor[data-night=true] .disc{translate:0 -15px}
-.fg-libertyharbor .drift{transform-origin:center;transform-box:fill-box;animation:LibertyHarborDrift 5s ease-in-out infinite alternate}
+.fg-libertyharbor .drift{transform-origin:center bottom;transform-box:fill-box;animation:LibertyHarborDrift 1.15s ease-in-out infinite alternate}
 .fg-libertyharbor[data-rest=true] .drift{animation-play-state:paused}
 .fg-libertyharbor button{position:absolute;right:4%;top:6%;background:#10132599;color:white;border:1px solid #fff6;border-radius:100%;width:clamp(32px,9cqw,52px);aspect-ratio:1;cursor:pointer;font-size:clamp(17px,5cqw,26px);padding:0;line-height:1}
 .fg-libertyharbor button:hover{background:#101325dd}
 .fg-libertyharbor button:focus-visible{outline:3px solid white;outline-offset:2px}
-.fg-libertyharbor footer{position:absolute;inset:auto 0 0;background:linear-gradient(transparent,#090a1abf);padding:10% 5% 4%;display:flex;align-items:baseline;gap:1em;font-size:min(3.15cqw,5cqh)}
+.fg-libertyharbor footer{position:absolute;inset:auto 0 0;background:linear-gradient(transparent,#090a1abf);padding:min(10cqw,12cqh) 5% min(4cqw,5cqh);display:flex;flex-wrap:wrap;align-items:baseline;gap:.3em 1em;font-size:min(3.15cqw,5cqh)}
 .fg-libertyharbor b{font:600 1.65em var(--fg-serif,Georgia);letter-spacing:-.035em}
 .fg-libertyharbor span{font-size:.68em;letter-spacing:.14em;text-transform:uppercase}
-@keyframes LibertyHarborDrift{to{transform:translateY(-7px)}}
+@keyframes LibertyHarborDrift{to{transform:scale(.9,1.13) skewX(-7deg)}}
 @media(prefers-reduced-motion:reduce){.fg-libertyharbor *{transition:none!important;animation:none!important}}`}</style>
     </div>
   )
