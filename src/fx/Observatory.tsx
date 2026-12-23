@@ -28,6 +28,8 @@ function Observatory({
     const el = canvas.current!,
       ctx = el.getContext("2d")
     if (!ctx) return
+    const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory
+    const limited = (memory ?? Infinity) <= 4 || (navigator.hardwareConcurrency || Infinity) <= 4
     const c = ctx
     const still = matchMedia("(prefers-reduced-motion: reduce)")
     const parent = el.parentElement!
@@ -49,7 +51,7 @@ function Observatory({
     function render(now: number) {
       cancelAnimationFrame(raf)
       if (!visible || document.hidden) return
-      if (prev && now - prev < 32 && !paused && !still.matches) {
+      if (prev && now - prev < (limited ? 48 : 32) && !paused && !still.matches) {
         raf = requestAnimationFrame(render)
         return
       }
@@ -85,9 +87,9 @@ function Observatory({
     }
     function resize() {
       const ratio = Math.min(
-        2,
+        limited ? 1 : 2,
         devicePixelRatio,
-        1400 / Math.max(el.clientWidth, el.clientHeight, 1),
+        (limited ? 840 : 1400) / Math.max(el.clientWidth, el.clientHeight, 1),
       )
       el.width = Math.round(el.clientWidth * ratio)
       el.height = Math.round(el.clientHeight * ratio)

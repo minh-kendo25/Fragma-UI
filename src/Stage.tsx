@@ -1,3 +1,4 @@
+import { watchPreview, watchCanvas, preservePreview } from "./previewPool"
 import { translator, siteLanguage } from "./siteText"
 import { demoLabels, type DemoLocale } from "./demoLanguages"
 import { liftDemo } from "./demoMotion"
@@ -25,36 +26,6 @@ class PreviewBoundary extends Component<{ children: ReactNode }> {
     ) : (
       this.props.children
     )
-  }
-}
-
-// Share a single prefetch margin and a single visibility observer across the gallery.
-// Keep visited controls mounted so scrolling never discards edits or user choices.
-const previews = new WeakMap<Element, { load: () => void; visible: (value: boolean) => void }>()
-let preload: IntersectionObserver
-let viewport: IntersectionObserver
-
-function watchPreview(node: HTMLElement, load: () => void, visible: (value: boolean) => void) {
-  preload ??= new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue
-        preload.unobserve(entry.target)
-        previews.get(entry.target)?.load()
-        viewport.observe(entry.target)
-      }
-    },
-    { rootMargin: "320px 0px" },
-  )
-  viewport ??= new IntersectionObserver((entries) => {
-    for (const entry of entries) previews.get(entry.target)?.visible(entry.isIntersecting)
-  })
-  previews.set(node, { load, visible })
-  preload.observe(node)
-  return () => {
-    previews.delete(node)
-    preload.unobserve(node)
-    viewport.unobserve(node)
   }
 }
 
@@ -103,29 +74,37 @@ export function Stage({
     }
   }, [demoLang, autoLanguage, paused, piece])
   useEffect(() => {
-    let current = true
+    let generation = 0
     const load = piece.loadView
     // Import before rendering so each tile can appear as soon as its module
     // resolves, independently of pending React Suspense boundaries.
     const mount = () => {
+      const current = ++generation
       load().then(
         (Component) => {
-          if (current) setView({ load, Component })
+          if (current === generation) setView({ load, Component })
         },
         () => {
-          if (current) setView({ load })
+          if (current === generation) setView({ load })
         },
       )
     }
     let stop: (() => void) | undefined
     if (wide || typeof IntersectionObserver === "undefined") mount()
     else
-      stop = watchPreview(canvas.current!, mount, (visible) => {
-        nearby.current = visible
-        freeze(visible ? null : { lang: previousLang.current })
+      stop = watchPreview(canvas.current!, {
+        load: mount,
+        release() {
+          generation++
+          setView(undefined)
+        },
+        visible(visible) {
+          nearby.current = visible
+          freeze((prev) => (visible ? null : (prev ?? { lang: previousLang.current })))
+        },
       })
     return () => {
-      current = false
+      generation++
       stop?.()
     }
   }, [wide, piece.loadView])
@@ -149,7 +128,13 @@ export function Stage({
   }, [event])
   // The clock still advances every badge. Only redraw visible demos on each tick.
   const renderedLang = autoLanguage && frozen ? frozen.lang : demoLang
-  const resting = !!frozen || paused
+  const [blocked, setBlocked] = useState(false)
+  const visible = ready && !wide && !frozen && !paused
+  useEffect(() => {
+    if (!visible || !canvas.current?.querySelector("canvas")) return
+    return watchCanvas(canvas.current, setBlocked)
+  }, [visible, piece.loadView])
+  const resting = !!frozen || paused || (visible && blocked)
   const preview = useMemo(() => {
     if (!ready) return <span aria-busy="true" />
     const View = view.Component
@@ -197,6 +182,9 @@ export function Stage({
   return (
     <div
       ref={canvas}
+      onClickCapture={(e) => preservePreview(e.currentTarget)}
+      onInputCapture={(e) => preservePreview(e.currentTarget)}
+      onFocusCapture={(e) => preservePreview(e.currentTarget)}
       data-resting={resting ? "" : undefined}
       className={"stage " + piece.background}
       onClick={(e) => {

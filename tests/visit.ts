@@ -21,6 +21,14 @@ export async function visitPreviews(page: Page, first?: string, last?: string) {
   // Wait until layout is stable before measuring rows for the lazy previews.
   await page.evaluate(() => document.fonts.ready)
   await cards.evaluateAll(async (nodes, ids) => {
+    // These suites address multiple offscreen controls by locator. Interact with
+    // the empty stage (never the inner buttons) so the preview retains its state.
+    // activity.spec.ts exercises normal scrolling without retaining previews.
+    for (const node of nodes) {
+      if (ids.includes(node.getAttribute("data-piece"))) {
+        node.querySelector(".stage")?.dispatchEvent(new MouseEvent("click", { bubbles: true }))
+      }
+    }
     let bottom = 0
     for (const node of nodes) {
       if (!ids.includes(node.getAttribute("data-piece"))) continue

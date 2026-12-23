@@ -65,3 +65,52 @@ test("production gallery keeps the mobile working set small", async ({ page }) =
     await server.close()
   }
 })
+
+test("long mobile scroll releases untouched previews and preserves night mode", async ({
+  page,
+}) => {
+  await page.addInitScript(() => Object.defineProperty(navigator, "deviceMemory", { value: 4 }))
+  await page.setViewportSize({ width: 390, height: 680 })
+  await page.goto("/?part=background")
+  await page
+    .locator(".featureFilters")
+    .getByRole("button", { name: "Landmarks", exact: true })
+    .click()
+  const cards = page.locator("article[data-piece]")
+  await expect(cards).toHaveCount(17)
+  const first = cards.first()
+  const toggle = first.getByRole("button", { name: /^Night mode/ })
+  await first.scrollIntoViewIfNeeded()
+  await toggle.click()
+  await expect(toggle).toHaveAttribute("aria-pressed", "true")
+  for (const card of await cards.all()) {
+    await card.scrollIntoViewIfNeeded()
+    await expect(card.locator(".demo > div")).toBeVisible()
+  }
+  await expect(cards.nth(1).locator(".demo > div")).toHaveCount(0)
+  await expect(toggle).toHaveAttribute("aria-pressed", "true")
+  await cards.nth(1).scrollIntoViewIfNeeded()
+  await expect(cards.nth(1).locator(".demo > div")).toBeVisible()
+  await expect(cards.nth(1).locator(".stage")).not.toHaveAttribute("data-resting", "")
+  await first.scrollIntoViewIfNeeded()
+  await expect(toggle).toHaveAttribute("aria-pressed", "true")
+})
+
+test("a low-memory device gives priority to the canvas under the pointer", async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(navigator, "deviceMemory", { value: 4 }))
+  await page.setViewportSize({ width: 1200, height: 1000 })
+  await page.goto("/")
+  await page.getByLabel("Technology", { exact: true }).selectOption("webgl")
+  const cards = page.locator(".grid .stage")
+  await cards
+    .first()
+    .evaluate((node) => node.scrollIntoView({ block: "start", behavior: "instant" }))
+  const live = page.locator(".grid .stage:not([data-resting]) canvas")
+  await expect(live).toHaveCount(2)
+  const target = page.locator(".grid .stage[data-resting]:has(canvas)").first()
+  const id = await target.evaluate((el) => el.closest("article")!.dataset.piece)
+  const stage = page.locator(`article[data-piece="${id}"] .stage`)
+  await stage.hover()
+  await expect(stage).not.toHaveAttribute("data-resting", "")
+  await expect(live).toHaveCount(2)
+})

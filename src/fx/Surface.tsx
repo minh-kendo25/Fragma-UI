@@ -118,7 +118,7 @@ export function Surface({
     const m = motion.current
     const paint = (now: number) => {
       request = 0
-      if (inputs.current.paused || !visible || document.hidden || failed) return
+      if (!visible || document.hidden || failed) return
       if (!renderer) {
         const gl = canvas.getContext("webgl", {
           alpha: true,
@@ -137,7 +137,7 @@ export function Surface({
           return
         }
       }
-      const still = reduced.matches
+      const still = reduced.matches || inputs.current.paused
       const { active, speed, intensity } = inputs.current
       if (!still) request = requestAnimationFrame(paint)
       const interacting =
