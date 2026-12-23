@@ -6503,5 +6503,193 @@
       "green": "#7ba48e",
       "black": "#222728"
     }
+  },
+  {
+    "id": "VelvetCinema",
+    "name": "Velvet Cinema",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "planner"
+    ],
+    "themes": [
+      "retro"
+    ],
+    "edition": 21,
+    "background": "immersive",
+    "behavior": "Pick available cinema seats to update the ticket total. Select again to release.",
+    "vi": "Chọn ghế trống để tính tiền vé. Nhấn lại để bỏ chọn.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "red": "#ff5749",
+      "black": "#1c1119",
+      "cream": "#fff2da"
+    }
+  },
+  {
+    "id": "TideAlmanac",
+    "name": "Tide Almanac",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "chart"
+    ],
+    "themes": [
+      "nature"
+    ],
+    "edition": 21,
+    "background": "immersive",
+    "behavior": "Move the time slider to read the tide height along the curve.",
+    "vi": "Kéo thanh giờ để xem độ cao thủy triều trên đường cong.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#092552",
+      "teal": "#79f4dc"
+    }
+  },
+  {
+    "id": "MetroRibbon",
+    "name": "Metro Ribbon",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "map"
+    ],
+    "themes": [
+      "minimal"
+    ],
+    "edition": 21,
+    "background": "immersive",
+    "behavior": "Choose a metro stop to trace the route and see travel time from the terminal.",
+    "vi": "Chọn ga để xem tuyến đường và thời gian từ ga đầu.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "cream": "#fff7df",
+      "blue": "#1635c7",
+      "orange": "#fc5214"
+    }
+  },
+  {
+    "id": "PrismMixer",
+    "name": "Prism Mixer",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "inspect"
+    ],
+    "themes": [
+      "glass"
+    ],
+    "edition": 21,
+    "background": "immersive",
+    "behavior": "Switch the light preset and drag the hue slider to recolor the glass.",
+    "vi": "Chọn ánh sáng rồi kéo thanh màu để đổi sắc kính.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "purple": "#9d77ff",
+      "pink": "#ff90be",
+      "black": "#151322"
+    }
+  },
+  {
+    "id": "StudioHours",
+    "name": "Studio Hours",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "planner"
+    ],
+    "themes": [
+      "light"
+    ],
+    "edition": 21,
+    "background": "immersive",
+    "behavior": "Choose a date and an available session. Changing the date clears the time.",
+    "vi": "Chọn ngày và giờ hẹn còn trống. Đổi ngày để chọn lại giờ.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "cream": "#fffaee",
+      "green": "#155443",
+      "orange": "#ffb25b"
+    }
+  },
+  {
+    "id": "BaggageLoop",
+    "name": "Baggage Loop",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "tracking"
+    ],
+    "themes": [
+      "retro"
+    ],
+    "edition": 21,
+    "background": "immersive",
+    "behavior": "Step through a sample bag journey from check-in to baggage claim.",
+    "vi": "Theo dõi hành lý mẫu từ lúc ký gửi tới băng chuyền.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "yellow": "#ffcf31",
+      "black": "#171914",
+      "white": "#fffdf3"
+    }
+  },
+  {
+    "id": "InkOffset",
+    "name": "Ink Offset",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "lettering"
+    ],
+    "themes": [
+      "editorial"
+    ],
+    "edition": 21,
+    "background": "immersive",
+    "behavior": "Shift the two ink plates on a type poster and reset the registration.",
+    "vi": "Dịch hai lớp mực in trên poster chữ rồi đặt lại độ lệch.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "pink": "#ff99c0",
+      "blue": "#1427bd",
+      "red": "#fc3d24"
+    }
   }
 ]

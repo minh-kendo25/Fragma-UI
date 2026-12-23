@@ -13,7 +13,7 @@ test("gallery, filtering, preferences and saved items", async ({ page }) => {
   const parts = page.getByRole("group", { name: "UI part", exact: true })
   for (const [name, count] of Object.entries({
     Header: 12,
-    Content: 70,
+    Content: 77,
     Footer: 10,
     "Menu Bar": 30,
     Access: 55,
@@ -302,6 +302,13 @@ const mapping: Record<string, string> = {
   "Launch Button": "LaunchButton",
   "Flora Header": "ShopHeader",
   "Locale Footer": "LocaleFooter",
+  "Velvet Cinema": "VelvetCinema",
+  "Tide Almanac": "TideAlmanac",
+  "Metro Ribbon": "MetroRibbon",
+  "Prism Mixer": "PrismMixer",
+  "Studio Hours": "StudioHours",
+  "Baggage Loop": "BaggageLoop",
+  "Ink Offset": "InkOffset",
   "Folder Tree": "FolderTree",
 }
 
