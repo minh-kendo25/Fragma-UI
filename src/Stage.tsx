@@ -128,7 +128,10 @@ export function Stage({
     return () => clearTimeout(timer)
   }, [event])
   // The clock still advances every badge. Only redraw visible demos on each tick.
-  const renderedLang = autoLanguage && frozen ? frozen.lang : demoLang
+  // Focusing a deferred preview wakes it immediately. Keep the text that the
+  // user saw until blur so React doesn't replace the selection mid-edit.
+  const [editingLang, setEditingLang] = useState<DemoLocale>()
+  const renderedLang = autoLanguage ? (editingLang ?? frozen?.lang ?? demoLang) : demoLang
   const [blocked, setBlocked] = useState(false)
   const visible = ready && !wide && !frozen && !paused
   useEffect(() => {
@@ -185,7 +188,13 @@ export function Stage({
       ref={canvas}
       onClickCapture={(e) => preservePreview(e.currentTarget)}
       onInputCapture={(e) => preservePreview(e.currentTarget)}
-      onFocusCapture={(e) => preservePreview(e.currentTarget)}
+      onFocusCapture={(e) => {
+        if (autoLanguage && e.target.matches("input, textarea, [contenteditable]")) {
+          setEditingLang(renderedLang)
+        }
+        preservePreview(e.currentTarget)
+      }}
+      onBlurCapture={() => setEditingLang(undefined)}
       data-resting={resting ? "" : undefined}
       className={"stage " + piece.background}
       onClick={(e) => {

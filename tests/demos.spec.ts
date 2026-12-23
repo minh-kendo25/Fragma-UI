@@ -160,6 +160,7 @@ test("headline interactions keep the chosen locale and custom neon text", async 
 test("all automatic cards change together every three seconds, except pinned and edited cards", async ({
   page,
 }) => {
+  await page.addInitScript(() => Object.defineProperty(navigator, "deviceMemory", { value: 4 }))
   await page.clock.install({ time: new Date("2026-01-01T00:00:00Z") })
   await page.clock.pauseAt(new Date("2026-01-01T00:00:01Z"))
   await page.goto("/?q=bigtype")
@@ -183,7 +184,12 @@ test("all automatic cards change together every three seconds, except pinned and
   const neon = page.locator('[data-piece="NeonTrace"] .demo')
   await neon.evaluate((node) => node.scrollIntoView({ block: "center", behavior: "instant" }))
   await page.clock.runFor(100)
-  await neon.locator("input").fill("Huế")
+  const sign = neon.locator("input")
+  const beforeFocus = await sign.inputValue()
+  await sign.focus()
+  await expect(sign).toHaveValue(beforeFocus)
+  await sign.fill("Huế")
+  await expect(sign).toHaveValue("Huế")
   const editing = await neon.getAttribute("lang")
   await page.clock.fastForward(3000)
   await expect(neon).toHaveAttribute("lang", editing!)
