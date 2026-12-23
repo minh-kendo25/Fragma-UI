@@ -1436,6 +1436,12 @@ dialog.pending {
   background: var(--surface);
   font: 600 11px/1.2 var(--mono);
 }
+/* Keep the metadata row stable when two Latin letters switch to a CJK glyph. */
+.demoBadge > span {
+  width: 2ch;
+  text-align: center;
+  white-space: nowrap;
+}
 .demoBadge:hover, .demoBadge:focus-within { color: var(--accent); }
 .demoBadge:focus-within { outline: 2px solid currentColor; outline-offset: 2px; }
 .demoBadge select {

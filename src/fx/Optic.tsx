@@ -2,11 +2,15 @@ import * as Optics from "react"
 
 // Signed distance to a rounded rectangle. The displacement vector follows the
 // inward normal of its bevel, reaching zero on the flat part of the pane.
+const lensMaps = new Map<string, string>()
 function lensMap(w: number, h: number, r: number) {
+  const key = [w, h, r].join("/")
+  const cached = lensMaps.get(key)
+  if (cached) return cached
   const canvas = document.createElement("canvas")
   canvas.width = w
   canvas.height = h
-  const ctx = canvas.getContext("2d")!
+  const ctx = canvas.getContext("2d", { willReadFrequently: true })!
   const image = ctx.createImageData(w, h)
   const bevel = Math.min(15, r * 0.72, w / 3, h / 3)
   for (let y = 0; y < h; y++)
@@ -15,7 +19,7 @@ function lensMap(w: number, h: number, r: number) {
         v = y + 0.5 - h / 2
       const a = Math.max(0, Math.abs(u) - w / 2 + r),
         b = Math.max(0, Math.abs(v) - h / 2 + r)
-      const d = Math.hypot(a, b)
+      const d = Math.sqrt(a * a + b * b)
       const f = Math.max(0, Math.min(1, (r - d) / bevel))
       const gain = (124 * Math.pow(1 - f, 2)) / Math.max(0.01, d)
       const i = 4 * (y * w + x)
@@ -24,7 +28,11 @@ function lensMap(w: number, h: number, r: number) {
       image.data[i + 3] = 255
     }
   ctx.putImageData(image, 0, 0)
-  return canvas.toDataURL()
+  const url = canvas.toDataURL()
+  // Reuse identical glass controls and recently scrolled previews.
+  if (lensMaps.size >= 12) lensMaps.delete(lensMaps.keys().next().value!)
+  lensMaps.set(key, url)
+  return url
 }
 
 // Place inside a positioned parent with isolation:isolate and a pixel radius.

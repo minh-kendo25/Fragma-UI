@@ -21,10 +21,10 @@ function useFrames(
       last = 0,
       visible = false
     function tick(now: number) {
-      if (!visible || document.hidden || paused) return
-      if (!reduce.matches) frame = requestAnimationFrame(tick)
+      if (!visible || document.hidden) return
+      if (!paused && !reduce.matches) frame = requestAnimationFrame(tick)
       if (last && now - last < 31) return
-      if (last && !reduce.matches) time.current += Math.min(0.07, (now - last) / 1000) * speed
+      if (last && !paused && !reduce.matches) time.current += Math.min(0.07, (now - last) / 1000) * speed
       last = now
       ctx.clearRect(0, 0, canvas.width, canvas.height)
       ctx.save()

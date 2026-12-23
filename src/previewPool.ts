@@ -5,6 +5,7 @@ type Preview = {
   visible: (value: boolean) => void
   touched: boolean
   loaded: boolean
+  webgl: boolean
 }
 const previews = new WeakMap<Element, Preview>()
 const cold = new Set<Element>()
@@ -15,43 +16,55 @@ function limitedDevice() {
   return (memory ?? Infinity) <= 4 || (navigator.hardwareConcurrency || Infinity) <= 4
 }
 
-// During a fling, leave the previews in their static frame. Resume only the
-// tiles still visible once scrolling settles, without rerendering all cards.
-const onscreen = new Set<Preview>()
-let settle = 0
-function scroll() {
-  if (!settle) {
-    for (const preview of onscreen) {
-      if (!preview.touched) preview.visible(false)
-    }
-  }
-  window.clearTimeout(settle)
-  settle = window.setTimeout(() => {
-    settle = 0
-    for (const preview of onscreen) preview.visible(true)
-  }, 140)
+// Only queue *new arrivals* during a fast swipe: WebGL compilation is
+// expensive on any GPU, and low-memory devices also defer the other demos.
+// A wheel notch must never interrupt a demo already playing on screen.
+const pending = new Set<Preview>()
+let lastScroll = -Infinity
+let lastY = 0
+let lastFastScroll = -Infinity
+let timer = 0
+let watched = 0
+function onScroll() {
+  const now = performance.now()
+  const y = window.scrollY
+  // Measure velocity in CSS px/ms, including high-refresh trackpads.
+  const elapsed = Math.max(4, Math.min(80, now - lastScroll))
+  if (Math.abs(y - lastY) / elapsed >= 1.1) lastFastScroll = now
+  lastY = y
+  lastScroll = now
 }
-
-function leave(preview: Preview) {
-  if (onscreen.delete(preview) && !onscreen.size) {
-    window.removeEventListener("scroll", scroll)
-    window.clearTimeout(settle)
-    settle = 0
+export function scrollDelay(since = lastScroll) {
+  return Math.max(0, Math.ceil(since + 160 - performance.now()))
+}
+function resumeNewcomers() {
+  timer = 0
+  const delay = scrollDelay(lastFastScroll)
+  if (delay) {
+    timer = window.setTimeout(resumeNewcomers, delay)
+    return
   }
+  for (const preview of pending) preview.visible(true)
+  pending.clear()
 }
 function visibility(preview: Preview, visible: boolean) {
-  if (visible) {
-    if (!onscreen.size && limitedDevice())
-      window.addEventListener("scroll", scroll, { passive: true })
-    onscreen.add(preview)
-  } else leave(preview)
-  preview.visible(visible && (!settle || preview.touched))
+  const delay =
+    visible && !preview.touched && (preview.webgl || limitedDevice()) ? scrollDelay(lastFastScroll) : 0
+  if (delay) {
+    pending.add(preview)
+    if (!timer) timer = window.setTimeout(resumeNewcomers, delay)
+    return
+  }
+  pending.delete(preview)
+  preview.visible(visible)
 }
 
 export function preservePreview(node: Element) {
   const preview = previews.get(node)
-  if (preview) preview.touched = true
-  if (preview && settle && onscreen.has(preview)) preview.visible(true)
+  if (preview) {
+    preview.touched = true
+    if (pending.delete(preview)) preview.visible(true)
+  }
   cold.delete(node)
 }
 
@@ -85,7 +98,7 @@ export function watchPreview(node: HTMLElement, actions: Omit<Preview, "touched"
         } else if (preview.loaded) cache(entry.target, preview)
       }
     },
-    { rootMargin: "320px 0px" },
+    { rootMargin: "360px 0px" },
   )
   viewport ??= new IntersectionObserver((entries) => {
     for (const entry of entries) {
@@ -98,10 +111,20 @@ export function watchPreview(node: HTMLElement, actions: Omit<Preview, "touched"
     touched: false,
     loaded: false,
   })
+  if (++watched === 1) {
+    lastY = window.scrollY
+    window.addEventListener("scroll", onScroll, { passive: true })
+  }
   preload.observe(node)
   return () => {
-    const preview = previews.get(node)!
-    leave(preview)
+    pending.delete(previews.get(node)!)
+    if (--watched === 0) {
+      window.removeEventListener("scroll", onScroll)
+      window.clearTimeout(timer)
+      timer = 0
+      lastScroll = -Infinity
+      lastFastScroll = -Infinity
+    }
     previews.delete(node)
     cold.delete(node)
     preload.unobserve(node)
@@ -109,35 +132,41 @@ export function watchPreview(node: HTMLElement, actions: Omit<Preview, "touched"
   }
 }
 
-// Reserve animation slots for visible canvas demos, favoring the one being used.
-const effects = new Map<HTMLElement, (blocked: boolean) => void>()
+// Keep slots stable as new rows enter. Scrolling beneath a stationary mouse
+// fires pointerenter, so promote only on actual movement, press or focus.
+type Effect = {
+  setBlocked: (blocked: boolean) => void
+  blocked: boolean | undefined
+}
+const effects: Effect[] = []
 function rebalance() {
-  let slots = limitedDevice() ? 2 : 4
-  const ordered = [...effects].reverse()
-  // A late import must not preempt a demo already under the pointer or in focus.
-  const priority = ordered.find(([el]) => el.matches(":hover, :focus-within"))
-  if (priority) {
-    priority[1](false)
-    slots--
-  }
-  for (const pair of ordered) {
-    if (pair !== priority) pair[1](slots-- <= 0)
-  }
+  const limit = limitedDevice() ? 2 : 4
+  effects.forEach((effect, index) => {
+    const blocked = index >= limit
+    if (effect.blocked === blocked) return
+    effect.blocked = blocked
+    effect.setBlocked(blocked)
+  })
 }
 
 export function watchCanvas(node: HTMLElement, setBlocked: (blocked: boolean) => void) {
+  const effect: Effect = { setBlocked, blocked: undefined }
   const prioritize = () => {
-    effects.delete(node)
-    effects.set(node, setBlocked)
+    const i = effects.indexOf(effect)
+    if (i <= 0) return
+    effects.splice(i, 1)
+    effects.unshift(effect)
     rebalance()
   }
-  prioritize()
-  node.addEventListener("pointerenter", prioritize)
+  if (node.matches(":focus-within")) effects.unshift(effect)
+  else effects.push(effect)
+  rebalance()
+  node.addEventListener("pointermove", prioritize, { passive: true })
   node.addEventListener("focusin", prioritize)
   node.addEventListener("pointerdown", prioritize)
   return () => {
-    effects.delete(node)
-    node.removeEventListener("pointerenter", prioritize)
+    effects.splice(effects.indexOf(effect), 1)
+    node.removeEventListener("pointermove", prioritize)
     node.removeEventListener("focusin", prioritize)
     node.removeEventListener("pointerdown", prioritize)
     rebalance()

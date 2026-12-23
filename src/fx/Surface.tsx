@@ -24,13 +24,11 @@ function createRenderer(gl: WebGLRenderingContext, scene: Scene) {
     gl.compileShader(shader)
     gl.attachShader(program, shader)
     gl.deleteShader(shader)
-    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-      throw Error(gl.getShaderInfoLog(shader) || "Shader compilation failed")
-    }
   }
   try {
     attach(gl.VERTEX_SHADER, scene.vertex)
     attach(gl.FRAGMENT_SHADER, scene.fragment)
+    // Check the linked program once instead of synchronizing after each shader.
     gl.linkProgram(program)
     if (!gl.getProgramParameter(program, gl.LINK_STATUS))
       throw Error(gl.getProgramInfoLog(program) || "Link failed")
@@ -120,6 +118,8 @@ export function Surface({
       request = 0
       if (!visible || document.hidden || failed) return
       if (!renderer) {
+        // Keep the built-in CSS fallback while the gallery defers this new tile.
+        if (inputs.current.paused) return
         const gl = canvas.getContext("webgl", {
           alpha: true,
           antialias: scene.grid[0] > 1,
@@ -178,6 +178,7 @@ export function Surface({
       )
       const w = Math.max(1, Math.round(r.width * scale))
       const h = Math.max(1, Math.round(r.height * scale))
+      if (canvas.width === w && canvas.height === h) return
       if (canvas.width !== w) canvas.width = w
       if (canvas.height !== h) canvas.height = h
       refresh()
@@ -239,7 +240,10 @@ export function Surface({
 .fg-surface{position:absolute;inset:0;width:100%;height:100%;display:grid;place-items:center;cursor:pointer;overflow:hidden;background:none;border:0;padding:0;touch-action:pan-y}
 .fg-surface canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0}
 .fg-surface canvas[data-ready]{opacity:1}
-.fg-surface:has(canvas[data-ready]) .fallback{display:none}
+.fg-surface:has(canvas[data-ready]) .fallback{opacity:0}
+@media(prefers-reduced-motion:no-preference){
+.fg-surface canvas,.fg-surface .fallback{transition:opacity .16s ease-out}
+}
 .fg-surface:focus-visible{outline:3px solid white;outline-offset:-5px}
  `}</style>
     </button>

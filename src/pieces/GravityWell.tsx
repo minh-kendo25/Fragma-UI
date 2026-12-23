@@ -30,7 +30,6 @@ export default function GravityWell({
     })),
   )
   useEffect(() => {
-    if (paused) return
     const canvas = ref.current!
     const ctx = canvas.getContext("2d")!
     const balls = spheres.current
@@ -136,7 +135,7 @@ export default function GravityWell({
     redraw.current = draw
     function run(now: number) {
       if (!visible || document.hidden) return
-      if (!reduced.matches) {
+      if (!paused && !reduced.matches) {
         frame = requestAnimationFrame(run)
         let time = Math.min(0.05, (now - last) / 1000) * speed
         last = now

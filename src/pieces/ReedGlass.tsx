@@ -36,14 +36,15 @@ export default function ReedGlass({
     const img = new Image()
     function paint(now: number) {
       frame = 0
-      if (!visible || !ready || paused || document.hidden) return
-      const still = reduced.matches
+      if (!visible || !ready || document.hidden) return
+      const still = paused || reduced.matches
       if (!still) frame = requestAnimationFrame(paint)
       if (last && now - last < 32) return
       const dt = last ? Math.min(0.068, (now - last) / 1000) : 0
       last = now
       const target =
-        pointer.current ?? (still ? 0.5 : 0.52 + 0.23 * Math.sin(now * 0.00076 * speed))
+        pointer.current ??
+        (paused ? center.current : still ? 0.5 : 0.52 + 0.23 * Math.sin(now * 0.00076 * speed))
       center.current += (target - center.current) * (still ? 1 : 1 - Math.exp(-10 * dt))
       const w = canvas.width,
         h = canvas.height

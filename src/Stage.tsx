@@ -93,6 +93,7 @@ export function Stage({
     if (wide || typeof IntersectionObserver === "undefined") mount()
     else
       stop = watchPreview(canvas.current!, {
+        webgl: !!piece.webgl,
         load: mount,
         release() {
           generation++
@@ -107,8 +108,8 @@ export function Stage({
       generation++
       stop?.()
     }
-  }, [wide, piece.loadView])
-  useEffect(() => {
+  }, [wide, piece.loadView, piece.webgl])
+  useLayoutEffect(() => {
     if (!ready || piece.background === "immersive") return
     const node = canvas.current!
     const observer = new ResizeObserver(([entry]) => {

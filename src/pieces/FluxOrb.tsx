@@ -9,8 +9,8 @@ export default function FluxOrb({
   const [active, setActive] = useState(false)
   const target = useRef({ x: 0, y: 0, energy: 0 })
 
+  const clock = useRef(1.8)
   useEffect(() => {
-    if (paused) return
     const node = canvas.current!
     const ctx = node.getContext("2d")
     if (!ctx) return
@@ -27,7 +27,6 @@ export default function FluxOrb({
     })
     let frame = 0,
       previous = 0,
-      time = 1.8,
       x = 0,
       y = 0,
       power = 0,
@@ -35,7 +34,7 @@ export default function FluxOrb({
     const draw = (now: number) => {
       frame = 0
       if (!visible || document.hidden) return
-      if (!reduced.matches) frame = requestAnimationFrame(draw)
+      if (!paused && !reduced.matches) frame = requestAnimationFrame(draw)
       if (now - previous < 30 && previous && !reduced.matches) return
       const delta = (Math.min(50, now - previous) * speed) / 1000
       previous = now
@@ -43,7 +42,8 @@ export default function FluxOrb({
       power += (target.current.energy - power) * follow
       x += (target.current.x - x) * follow
       y += (target.current.y - y) * follow
-      time += delta * (0.7 + power * 1.4)
+      if (!paused) clock.current += delta * (0.7 + power * 1.4)
+      const time = clock.current
       ctx.setTransform(ratio, 0, 0, ratio, node.width / 2, node.height / 2)
       ctx.clearRect(-150, -150, 300, 300)
       ctx.globalCompositeOperation = "lighter"

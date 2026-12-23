@@ -9,6 +9,7 @@ export default function WarpDrive({
   const canvas = useRef<HTMLCanvasElement>(null)
   const [fired, fire] = useState(false)
   const boost = useRef(0)
+  const field = useRef<{ x: number; y: number; depth: number; speed: number }[]>([])
   const pointer = useRef({ x: 0, y: 0 })
   useEffect(() => {
     if (!fired) return
@@ -20,19 +21,20 @@ export default function WarpDrive({
   }, [fired, speed])
 
   useEffect(() => {
-    if (paused) return
     const node = canvas.current!
     const ctx = node.getContext("2d")!
     const reduced = matchMedia("(prefers-reduced-motion: reduce)")
-    const sparks = Array.from({ length: 240 }, (_, i) => {
-      const angle = i * 2.39996
-      return {
-        x: Math.cos(angle),
-        y: Math.sin(angle),
-        depth: Math.random(),
-        speed: 0.24 + Math.random() * 0.65,
-      }
-    })
+    if (!field.current.length)
+      field.current = Array.from({ length: 240 }, (_, i) => {
+        const angle = i * 2.39996
+        return {
+          x: Math.cos(angle),
+          y: Math.sin(angle),
+          depth: Math.random(),
+          speed: 0.24 + Math.random() * 0.65,
+        }
+      })
+    const sparks = field.current
     let frame = 0,
       last = 0,
       visible = false,
@@ -41,9 +43,9 @@ export default function WarpDrive({
       dy = 0
     function paint(now: number) {
       if (!visible || document.hidden) return
-      if (!reduced.matches) frame = requestAnimationFrame(paint)
+      if (!paused && !reduced.matches) frame = requestAnimationFrame(paint)
       if (last && now - last < 24) return
-      const dt = (Math.min(50, now - last) * speed) / 1000
+      const dt = last && !paused ? (Math.min(50, now - last) * speed) / 1000 : 0
       last = now
       acceleration += (boost.current - acceleration) * (1 - Math.exp(-dt * 6))
       dx += (pointer.current.x - dx) * 0.1

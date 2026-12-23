@@ -1,3 +1,4 @@
+import { scrollDelay } from "./previewPool"
 import { useEffect, useSyncExternalStore } from "react"
 import { demoLanguages, shuffleDemos, type DemoLocale } from "./demoLanguages"
 
@@ -52,7 +53,21 @@ function rotate() {
 export function useDemoRotation(paused: boolean) {
   useEffect(() => {
     if (paused) return
-    const timer = window.setInterval(rotate, 3000)
-    return () => window.clearInterval(timer)
+    // Keep wheel events cheap. Only defer a language tick that would otherwise
+    // change text, rasterize canvases and lift the lettering during a scroll.
+    let pending = 0
+    function tick() {
+      const remaining = scrollDelay()
+      if (remaining > 0) {
+        pending = window.setTimeout(tick, remaining)
+        return
+      }
+      rotate()
+      pending = window.setTimeout(tick, 3000)
+    }
+    pending = window.setTimeout(tick, 3000)
+    return () => {
+      window.clearTimeout(pending)
+    }
   }, [paused])
 }

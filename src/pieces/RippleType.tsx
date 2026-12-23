@@ -78,7 +78,7 @@ export default function RippleType({
       else ctx.putImageData(new ImageData(new Uint8ClampedArray(input), w, h), 0, 0)
     }
     function splash(u: number, v: number) {
-      if (!w || !visible) return
+      if (paused || !w || !visible) return
       const x = Math.round(u * w),
         y = Math.round(v * h)
       for (let b = Math.max(1, y - 13); b < Math.min(h - 1, y + 14); b++)
@@ -101,8 +101,6 @@ export default function RippleType({
       const scale = Math.min(1.5, 610 / el.clientWidth, 460 / el.clientHeight)
       w = el.width = Math.max(2, Math.round(el.clientWidth * scale))
       h = el.height = Math.max(2, Math.round(el.clientHeight * scale))
-      now = new Float32Array(w * h)
-      last = new Float32Array(w * h)
       ctx.fillStyle = scene ? "#28401f" : "#086485"
       ctx.fillRect(0, 0, w, h)
       if (image.naturalWidth) {
@@ -133,6 +131,9 @@ export default function RippleType({
         (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2,
       )
       ctx.restore()
+      if (paused) return
+      now = new Float32Array(w * h)
+      last = new Float32Array(w * h)
       out = ctx.getImageData(0, 0, w, h)
       input = out.data.slice()
       if (!still.matches) {
@@ -146,7 +147,7 @@ export default function RippleType({
     if (family && document.fonts && !document.fonts.check("48px " + family, word)) {
       document.fonts.load("48px " + family, word).then(
         () => {
-          if (active && visible && !paused) draw()
+          if (active && visible) draw()
         },
         () => {
           /* Continue with the local fallback. */
@@ -159,7 +160,7 @@ export default function RippleType({
     resize.observe(el)
     const watch = new IntersectionObserver(([e]) => {
       visible = e.isIntersecting
-      if (visible && !paused) draw()
+      if (visible) draw()
     })
     watch.observe(el)
     still.addEventListener("change", draw)

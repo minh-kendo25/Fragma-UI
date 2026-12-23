@@ -114,3 +114,30 @@ test("a low-memory device gives priority to the canvas under the pointer", async
   await expect(stage).not.toHaveAttribute("data-resting", "")
   await expect(live).toHaveCount(2)
 })
+
+test("wheel steps never pause or restart an onscreen preview on a low-memory device", async ({
+  page,
+}) => {
+  await page.addInitScript(() => Object.defineProperty(navigator, "deviceMemory", { value: 4 }))
+  await page.setViewportSize({ width: 1200, height: 820 })
+  await page.goto("/?part=loading&theme=christmas")
+  await page.locator(".featureFilters").getByRole("button", { name: "Spinner" }).click()
+  const stage = page.locator("article .stage").first()
+  await stage.evaluate((node) => node.scrollIntoView({ block: "center", behavior: "instant" }))
+  await expect(stage.locator(".visual")).toBeVisible()
+  await expect(stage).not.toHaveAttribute("data-resting", "")
+  const initial = await stage.evaluate((node) => {
+    new MutationObserver(() => node.setAttribute("data-interrupted", "")).observe(node, {
+      attributeFilter: ["data-resting"],
+    })
+    return window.scrollY
+  })
+  for (let i = 1; i <= 3; i++) {
+    await page.mouse.wheel(0, 36)
+    await expect
+      .poll(() => page.evaluate(() => window.scrollY))
+      .toBeGreaterThan(initial + 36 * (i - 1))
+  }
+  await expect(stage).toBeInViewport({ ratio: 0.9 })
+  await expect(stage).not.toHaveAttribute("data-interrupted", "")
+})
