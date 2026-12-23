@@ -200,20 +200,19 @@ export default function LondonChimes({ paused = false }: { paused?: boolean } = 
         {night ? "☀" : "☾"}
       </button>
       <style>{`.fg-londonchimes{position:relative;isolation:isolate;width:100%;height:100%;min-height:180px;overflow:hidden;container-type:size;background:linear-gradient(#728caa,#ffc99e 79%);color:white;font:600 14px/1.2 var(--fg-sans,system-ui)}
-& svg,& .night{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-& .night{background:linear-gradient(#171746,#563d81aa,transparent);opacity:0;transition:opacity .7s}
-&[data-night=true] .night{opacity:1}
-& .disc{transition:translate .75s cubic-bezier(.2,.7,.3,1)}
-&[data-night=true] .disc{translate:0 -15px}
-& .drift{transform-origin:center;transform-box:fill-box;animation:LondonChimesDrift 9s ease-in-out infinite alternate}
-&[data-rest=true] .drift{animation-play-state:paused}
-& button{position:absolute;right:4%;top:6%;background:#10132599;color:white;border:1px solid #fff6;border-radius:100%;width:clamp(32px,9cqw,52px);aspect-ratio:1;cursor:pointer;font-size:clamp(17px,5cqw,26px);padding:0;line-height:1}
-& button:hover{background:#101325dd}
-& button:focus-visible{outline:3px solid white;outline-offset:2px}
-& footer{position:absolute;inset:auto 0 0;background:linear-gradient(transparent,#090a1abf);padding:10% 5% 4%;display:flex;align-items:baseline;gap:1em;font-size:min(3.15cqw,5cqh)}
-& b{font:600 1.65em var(--fg-serif,Georgia);letter-spacing:-.035em}
-& span{font-size:.68em;letter-spacing:.14em;text-transform:uppercase}
-}
+.fg-londonchimes svg,.fg-londonchimes .night{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.fg-londonchimes .night{background:linear-gradient(#171746,#563d81aa,transparent);opacity:0;transition:opacity .7s}
+.fg-londonchimes[data-night=true] .night{opacity:1}
+.fg-londonchimes .disc{transition:translate .75s cubic-bezier(.2,.7,.3,1)}
+.fg-londonchimes[data-night=true] .disc{translate:0 -15px}
+.fg-londonchimes .drift{transform-origin:center;transform-box:fill-box;animation:LondonChimesDrift 9s ease-in-out infinite alternate}
+.fg-londonchimes[data-rest=true] .drift{animation-play-state:paused}
+.fg-londonchimes button{position:absolute;right:4%;top:6%;background:#10132599;color:white;border:1px solid #fff6;border-radius:100%;width:clamp(32px,9cqw,52px);aspect-ratio:1;cursor:pointer;font-size:clamp(17px,5cqw,26px);padding:0;line-height:1}
+.fg-londonchimes button:hover{background:#101325dd}
+.fg-londonchimes button:focus-visible{outline:3px solid white;outline-offset:2px}
+.fg-londonchimes footer{position:absolute;inset:auto 0 0;background:linear-gradient(transparent,#090a1abf);padding:10% 5% 4%;display:flex;align-items:baseline;gap:1em;font-size:min(3.15cqw,5cqh)}
+.fg-londonchimes b{font:600 1.65em var(--fg-serif,Georgia);letter-spacing:-.035em}
+.fg-londonchimes span{font-size:.68em;letter-spacing:.14em;text-transform:uppercase}
 @keyframes LondonChimesDrift{to{transform:translateX(96px)}}
 @media(prefers-reduced-motion:reduce){.fg-londonchimes *{transition:none!important;animation:none!important}}`}</style>
     </div>
