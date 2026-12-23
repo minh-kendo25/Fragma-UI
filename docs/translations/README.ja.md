@@ -26,7 +26,7 @@
 
 ![1.0.0 · React 19 · TypeScript · MIT](../badges.svg) [![CI](https://github.com/minh-kendo25/Fragma-UI/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/minh-kendo25/Fragma-UI/actions/workflows/verify.yml)
 
-React と TypeScript で作った 250 点の UI を操作できます。ナビゲーション、フォーム、ローディング、404 ページ、アニメーションをさまざまな画面サイズで試し、動きを調整してコードをコピーしたり、別のフレームワーク向けのプロンプトを作成したりできます。
+React と TypeScript で作った 270 点の UI を操作できます。ナビゲーション、フォーム、ローディング、404 ページ、アニメーションをさまざまな画面サイズで試し、動きを調整してコードをコピーしたり、別のフレームワーク向けのプロンプトを作成したりできます。
 
 **[Fragma UI を開く](https://fragmaui.io.vn/)** · 作者 [Pham Hoang Bao Minh](https://github.com/minh-kendo25) · 所属 [The Ocean Dev](https://theoceandev.com/)
 

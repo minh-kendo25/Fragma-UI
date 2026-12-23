@@ -6691,5 +6691,554 @@
       "blue": "#1427bd",
       "red": "#fc3d24"
     }
+  },
+  {
+    "id": "HaLong",
+    "name": "Ha Long",
+    "part": "background",
+    "kind": "scene",
+    "features": [
+      "landmarks"
+    ],
+    "themes": [
+      "nature"
+    ],
+    "edition": 22,
+    "background": "immersive",
+    "behavior": "Ha Long · Vietnam. Toggle the sky between daylight and a starry night.",
+    "vi": "Vịnh Hạ Long · Vietnam. Chạm biểu tượng để đổi cảnh ngày và đêm.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "teal": "#8ddbd0",
+      "blue": "#103d45",
+      "orange": "#ff744b",
+      "pink": "#ffc28c"
+    }
+  },
+  {
+    "id": "FujiDawn",
+    "name": "Fuji Dawn",
+    "part": "background",
+    "kind": "scene",
+    "features": [
+      "landmarks"
+    ],
+    "themes": [
+      "nature"
+    ],
+    "edition": 22,
+    "background": "immersive",
+    "behavior": "Fuji Dawn · Japan. Toggle the sky between daylight and a starry night.",
+    "vi": "Núi Phú Sĩ · Japan. Chạm biểu tượng để đổi cảnh ngày và đêm.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "pink": "#fad0bf",
+      "purple": "#282447",
+      "red": "#fc544b",
+      "cream": "#fff2db"
+    }
+  },
+  {
+    "id": "ParisBlue",
+    "name": "Paris Blue",
+    "part": "background",
+    "kind": "scene",
+    "features": [
+      "landmarks"
+    ],
+    "themes": [
+      "editorial"
+    ],
+    "edition": 22,
+    "background": "immersive",
+    "behavior": "Paris Blue · France. Toggle the sky between daylight and a starry night.",
+    "vi": "Tháp Eiffel · France. Chạm biểu tượng để đổi cảnh ngày và đêm.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#5064be",
+      "black": "#1b2043",
+      "yellow": "#ffc869",
+      "pink": "#a26789"
+    }
+  },
+  {
+    "id": "GizaMirage",
+    "name": "Giza Mirage",
+    "part": "background",
+    "kind": "scene",
+    "features": [
+      "landmarks"
+    ],
+    "themes": [
+      "nature"
+    ],
+    "edition": 22,
+    "background": "immersive",
+    "behavior": "Giza Mirage · Egypt. Toggle the sky between daylight and a starry night.",
+    "vi": "Kim tự tháp Giza · Egypt. Chạm biểu tượng để đổi cảnh ngày và đêm.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "orange": "#e07942",
+      "pink": "#532d39",
+      "yellow": "#fbd778"
+    }
+  },
+  {
+    "id": "LondonChimes",
+    "name": "London Chimes",
+    "part": "background",
+    "kind": "scene",
+    "features": [
+      "landmarks"
+    ],
+    "themes": [
+      "retro"
+    ],
+    "edition": 22,
+    "background": "immersive",
+    "behavior": "London Chimes · United Kingdom. Toggle the sky between daylight and a starry night.",
+    "vi": "Tháp đồng hồ Big Ben · United Kingdom. Chạm biểu tượng để đổi cảnh ngày và đêm.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#728caa",
+      "black": "#202642",
+      "yellow": "#ffc76a",
+      "purple": "#776378",
+      "pink": "#ffc99e"
+    }
+  },
+  {
+    "id": "SydneySails",
+    "name": "Sydney Sails",
+    "part": "background",
+    "kind": "scene",
+    "features": [
+      "landmarks"
+    ],
+    "themes": [
+      "nature"
+    ],
+    "edition": 22,
+    "background": "immersive",
+    "behavior": "Sydney Sails · Australia. Toggle the sky between daylight and a starry night.",
+    "vi": "Nhà hát Opera Sydney · Australia. Chạm biểu tượng để đổi cảnh ngày và đêm.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#459aca",
+      "orange": "#ff7545",
+      "cream": "#ffdaca"
+    }
+  },
+  {
+    "id": "LibertyHarbor",
+    "name": "Liberty Harbor",
+    "part": "background",
+    "kind": "scene",
+    "features": [
+      "landmarks"
+    ],
+    "themes": [
+      "nature"
+    ],
+    "edition": 22,
+    "background": "immersive",
+    "behavior": "Liberty Harbor · United States. Toggle the sky between daylight and a starry night.",
+    "vi": "Tượng Nữ thần Tự do · United States. Chạm biểu tượng để đổi cảnh ngày và đêm.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "red": "#ed986e",
+      "blue": "#123747",
+      "orange": "#ff803d",
+      "pink": "#faddae"
+    }
+  },
+  {
+    "id": "Cappadocia",
+    "name": "Cappadocia",
+    "part": "background",
+    "kind": "scene",
+    "features": [
+      "landmarks"
+    ],
+    "themes": [
+      "nature"
+    ],
+    "edition": 22,
+    "background": "immersive",
+    "behavior": "Cappadocia · Türkiye. Toggle the sky between daylight and a starry night.",
+    "vi": "Thung lũng Cappadocia · Türkiye. Chạm biểu tượng để đổi cảnh ngày và đêm.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#94b9df",
+      "pink": "#633b4b",
+      "red": "#e34335"
+    }
+  },
+  {
+    "id": "SantoriniSteps",
+    "name": "Santorini Steps",
+    "part": "background",
+    "kind": "scene",
+    "features": [
+      "landmarks"
+    ],
+    "themes": [
+      "light"
+    ],
+    "edition": 22,
+    "background": "immersive",
+    "behavior": "Santorini Steps · Greece. Toggle the sky between daylight and a starry night.",
+    "vi": "Làng Oia · Greece. Chạm biểu tượng để đổi cảnh ngày và đêm.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#52bfdc",
+      "orange": "#f97754",
+      "cream": "#fffce5"
+    }
+  },
+  {
+    "id": "AlpineRail",
+    "name": "Alpine Rail",
+    "part": "background",
+    "kind": "scene",
+    "features": [
+      "landmarks"
+    ],
+    "themes": [
+      "nature"
+    ],
+    "edition": 22,
+    "background": "immersive",
+    "behavior": "Alpine Rail · Switzerland. Toggle the sky between daylight and a starry night.",
+    "vi": "Đỉnh Matterhorn · Switzerland. Chạm biểu tượng để đổi cảnh ngày và đêm.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#c5edfb",
+      "red": "#d74636",
+      "cream": "#fff4da"
+    }
+  },
+  {
+    "id": "TajReflection",
+    "name": "Taj Reflection",
+    "part": "background",
+    "kind": "scene",
+    "features": [
+      "landmarks"
+    ],
+    "themes": [
+      "nature"
+    ],
+    "edition": 22,
+    "background": "immersive",
+    "behavior": "Taj Reflection · India. Toggle the sky between daylight and a starry night.",
+    "vi": "Đền Taj Mahal · India. Chạm biểu tượng để đổi cảnh ngày và đêm.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "pink": "#da94aa",
+      "purple": "#522e52",
+      "orange": "#ff875e",
+      "cream": "#fff0cf"
+    }
+  },
+  {
+    "id": "SaharaGate",
+    "name": "Sahara Gate",
+    "part": "background",
+    "kind": "scene",
+    "features": [
+      "landmarks"
+    ],
+    "themes": [
+      "editorial"
+    ],
+    "edition": 22,
+    "background": "immersive",
+    "behavior": "Sahara Gate · Morocco. Toggle the sky between daylight and a starry night.",
+    "vi": "Cổng Bab Agnaou · Morocco. Chạm biểu tượng để đổi cảnh ngày và đêm.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "orange": "#ff9a59",
+      "black": "#372337",
+      "teal": "#108781",
+      "pink": "#ffe7b0"
+    }
+  },
+  {
+    "id": "RioHeights",
+    "name": "Rio Heights",
+    "part": "background",
+    "kind": "scene",
+    "features": [
+      "landmarks"
+    ],
+    "themes": [
+      "nature"
+    ],
+    "edition": 22,
+    "background": "immersive",
+    "behavior": "Rio Heights · Brazil. Toggle the sky between daylight and a starry night.",
+    "vi": "Tượng Chúa Cứu Thế · Brazil. Chạm biểu tượng để đổi cảnh ngày và đêm.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "teal": "#58cbbe",
+      "blue": "#133949",
+      "orange": "#f28a4b",
+      "yellow": "#fdd886"
+    }
+  },
+  {
+    "id": "DubaiSpire",
+    "name": "Dubai Spire",
+    "part": "background",
+    "kind": "scene",
+    "features": [
+      "landmarks"
+    ],
+    "themes": [
+      "cosmos"
+    ],
+    "edition": 22,
+    "background": "immersive",
+    "behavior": "Dubai Spire · United Arab Emirates. Toggle the sky between daylight and a starry night.",
+    "vi": "Tháp Burj Khalifa · United Arab Emirates. Chạm biểu tượng để đổi cảnh ngày và đêm.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "purple": "#302060",
+      "black": "#181535",
+      "orange": "#ffb96d",
+      "pink": "#f37c84"
+    }
+  },
+  {
+    "id": "AngkorLotus",
+    "name": "Angkor Lotus",
+    "part": "background",
+    "kind": "scene",
+    "features": [
+      "landmarks"
+    ],
+    "themes": [
+      "nature"
+    ],
+    "edition": 22,
+    "background": "immersive",
+    "behavior": "Angkor Lotus · Cambodia. Toggle the sky between daylight and a starry night.",
+    "vi": "Đền Angkor Wat · Cambodia. Chạm biểu tượng để đổi cảnh ngày và đêm.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "red": "#e27762",
+      "black": "#332038",
+      "orange": "#f6a144",
+      "yellow": "#ffe288"
+    }
+  },
+  {
+    "id": "SeoulTower",
+    "name": "Seoul Tower",
+    "part": "background",
+    "kind": "scene",
+    "features": [
+      "landmarks"
+    ],
+    "themes": [
+      "cosmos"
+    ],
+    "edition": 22,
+    "background": "immersive",
+    "behavior": "Seoul Tower · South Korea. Toggle the sky between daylight and a starry night.",
+    "vi": "Tháp N Seoul · South Korea. Chạm biểu tượng để đổi cảnh ngày và đêm.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#464897",
+      "yellow": "#ffe59b",
+      "purple": "#77588c",
+      "pink": "#f99bb9"
+    }
+  },
+  {
+    "id": "TorontoSound",
+    "name": "Toronto Sound",
+    "part": "background",
+    "kind": "scene",
+    "features": [
+      "landmarks"
+    ],
+    "themes": [
+      "nature"
+    ],
+    "edition": 22,
+    "background": "immersive",
+    "behavior": "Toronto Sound · Canada. Toggle the sky between daylight and a starry night.",
+    "vi": "Tháp CN · Canada. Chạm biểu tượng để đổi cảnh ngày và đêm.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#57a6cc",
+      "orange": "#f97246",
+      "pink": "#ffc8a0"
+    }
+  },
+  {
+    "id": "PulseDesk",
+    "name": "Pulse Desk",
+    "part": "header",
+    "kind": "app-bar",
+    "features": [
+      "notifications"
+    ],
+    "themes": [
+      "minimal"
+    ],
+    "edition": 22,
+    "background": "immersive",
+    "behavior": "Workspace notifications. Open the bell, toggle each read state or mark all read. Escape closes the panel and returns focus.",
+    "vi": "Thông báo dự án. Mở chuông, đánh dấu từng mục hoặc tất cả đã đọc. Escape đóng bảng và đưa tiêu điểm về chuông.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#14213b",
+      "teal": "#78edd8"
+    }
+  },
+  {
+    "id": "ParcelAlerts",
+    "name": "Parcel Alerts",
+    "part": "header",
+    "kind": "app-bar",
+    "features": [
+      "notifications"
+    ],
+    "themes": [
+      "retro"
+    ],
+    "edition": 22,
+    "background": "immersive",
+    "behavior": "Orders notifications. Open the bell, toggle each read state or mark all read. Escape closes the panel and returns focus.",
+    "vi": "Thông báo đơn hàng. Mở chuông, đánh dấu từng mục hoặc tất cả đã đọc. Escape đóng bảng và đưa tiêu điểm về chuông.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "cream": "#ffede0",
+      "orange": "#fe602d"
+    }
+  },
+  {
+    "id": "FieldJournal",
+    "name": "Field Journal",
+    "part": "header",
+    "kind": "app-bar",
+    "features": [
+      "notifications"
+    ],
+    "themes": [
+      "nature"
+    ],
+    "edition": 22,
+    "background": "immersive",
+    "behavior": "Journal notifications. Open the bell, toggle each read state or mark all read. Escape closes the panel and returns focus.",
+    "vi": "Thông báo hành trình. Mở chuông, đánh dấu từng mục hoặc tất cả đã đọc. Escape đóng bảng và đưa tiêu điểm về chuông.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "green": "#153f36",
+      "yellow": "#e5f593"
+    }
   }
 ]

@@ -12,12 +12,12 @@ test("gallery, filtering, preferences and saved items", async ({ page }) => {
   await page.screenshot({ path: "test-results/desktop.jpg" })
   const parts = page.getByRole("group", { name: "UI part", exact: true })
   for (const [name, count] of Object.entries({
-    Header: 12,
+    Header: 15,
     Content: 77,
     Footer: 10,
     "Menu Bar": 30,
     Access: 55,
-    Background: 18,
+    Background: 35,
     Loading: 24,
     "404": 24,
   })) {
@@ -309,6 +309,26 @@ const mapping: Record<string, string> = {
   "Studio Hours": "StudioHours",
   "Baggage Loop": "BaggageLoop",
   "Ink Offset": "InkOffset",
+  "Ha Long": "HaLong",
+  "Fuji Dawn": "FujiDawn",
+  "Paris Blue": "ParisBlue",
+  "Giza Mirage": "GizaMirage",
+  "London Chimes": "LondonChimes",
+  "Sydney Sails": "SydneySails",
+  "Liberty Harbor": "LibertyHarbor",
+  "Cappadocia": "Cappadocia",
+  "Santorini Steps": "SantoriniSteps",
+  "Alpine Rail": "AlpineRail",
+  "Taj Reflection": "TajReflection",
+  "Sahara Gate": "SaharaGate",
+  "Rio Heights": "RioHeights",
+  "Dubai Spire": "DubaiSpire",
+  "Angkor Lotus": "AngkorLotus",
+  "Seoul Tower": "SeoulTower",
+  "Toronto Sound": "TorontoSound",
+  "Pulse Desk": "PulseDesk",
+  "Parcel Alerts": "ParcelAlerts",
+  "Field Journal": "FieldJournal",
   "Folder Tree": "FolderTree",
 }
 

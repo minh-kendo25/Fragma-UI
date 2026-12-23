@@ -69,6 +69,9 @@ test("widgets, date pickers, switches and actions do not appear as headers or ba
     "NovaHeader",
     "SearchHeader",
     "ShopHeader",
+    "PulseDesk",
+    "ParcelAlerts",
+    "FieldJournal",
   ])
   await selectPart("Background")
   expect(await ids()).not.toContain("FluxOrb")

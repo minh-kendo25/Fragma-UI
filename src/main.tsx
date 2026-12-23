@@ -163,6 +163,7 @@ const keywords = new Map(
           : terms(kinds[p.kind])),
         ...p.features.flatMap((id) => terms(features[id])),
         ...p.themes.flatMap((t) => terms(themes[t])),
+        p.edition === 22 ? "rc22" : "",
         p.edition === 21 ? "rc21" : "",
         p.edition === 16 ? "snow tuyết snowfall rc16" : "",
         p.themes.includes("christmas") ? "noel xmas holiday mùa đông" : "",

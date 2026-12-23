@@ -1,6 +1,7 @@
 import { defineConfig } from "@playwright/test"
 export default defineConfig({
   testDir: "tests",
+  reporter: process.env.GITHUB_ACTIONS ? [["dot"], ["github"]] : "list",
   // Keep GPU-heavy scenes and clipboard access isolated on hosted runners.
   workers: process.env.CI ? 1 : 2,
   expect: { timeout: process.env.CI ? 15000 : 5000 },

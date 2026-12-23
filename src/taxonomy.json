@@ -358,6 +358,24 @@
     }
   },
   "features": {
+    "notifications": {
+      "part": "header",
+      "en": "Notifications",
+      "vi": "Thông báo",
+      "ja": "通知",
+      "ko": "알림",
+      "zh-Hans": "通知",
+      "zh-Hant": "通知"
+    },
+    "landmarks": {
+      "part": "background",
+      "en": "Landmarks",
+      "vi": "Địa danh",
+      "ja": "名所",
+      "ko": "명소",
+      "zh-Hans": "地标",
+      "zh-Hant": "地標"
+    },
     "search": {
       "part": "header",
       "en": "Search",

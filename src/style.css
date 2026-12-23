@@ -492,7 +492,7 @@ kbd {
 .sage {
   background: linear-gradient(35deg, #77998b, #d9ebc4);
 }
-output {
+.stage > output {
   position: absolute;
   bottom: 8px;
   background: #101013e6;
