@@ -159,7 +159,6 @@ const keywords = new Map(
         p.name,
         japaneseName(p),
         headlineDemos.has(p.id) ? "bigtype chữ lớn big type typography" : "",
-        p.id,
         p.behavior,
         p.vi,
         ...p.devices,
@@ -591,7 +590,9 @@ function App() {
   const words = normalized.split(/\s+/)
   const active = !!(part || style || color || device || technology || query)
   const collection = active || onlySaved ? pieces : discovery
-  const matches = (p: Piece) => words.every((word) => keywords.get(p.id)!.includes(word))
+  // Match ID prefixes without joining unrelated words (e.g. SpOTPickup).
+  const matches = (p: Piece) =>
+    words.every((word) => keywords.get(p.id)!.includes(word) || p.id.toLowerCase().startsWith(word))
   const ranked =
     words.length > 1 && !buttonQuery && !collection.some(matches)
       ? searchPieces(pieces, query, taxonomy)

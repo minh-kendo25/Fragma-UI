@@ -85,11 +85,14 @@ test("widgets, date pickers, switches and actions do not appear as headers or ba
   await kind.selectOption("widget")
   expect((await ids()).sort()).toEqual([
     "AeroIsland",
+    "DataSlip",
     "FlipClock",
     "IslandScore",
     "LoopStatus",
     "LumenClock",
+    "NapBell",
     "SilkTimer",
+    "SplitTab",
   ])
 })
 

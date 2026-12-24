@@ -45,9 +45,15 @@ test("live interactions", async ({ page }) => {
   await expect(pieces).toHaveCount(catalog.length)
   for (const piece of await pieces.all()) {
     await piece.locator("..").scrollIntoViewIfNeeded()
-    const first = piece.locator("button,a,select,input[type=radio]").first()
-    if (await first.evaluate((el) => el.tagName === "SELECT")) await first.selectOption("VI")
-    else await first.click()
+    const first = piece.locator("button:enabled,a,select:enabled,input[type=radio]:enabled").first()
+    const slider = piece.locator("input[type=range]:enabled").first()
+    const control = first.or(slider).first()
+    await control.waitFor({ state: "attached", timeout: 15000 })
+    if (!(await first.count())) {
+      await slider.press("ArrowRight")
+    } else if (await first.evaluate((el) => el.tagName === "SELECT")) {
+      await first.selectOption((await first.locator("option").allTextContents()).includes("VI") ? "VI" : { index: 1 })
+    } else await first.click()
   }
   await expect(page.locator(".fg-photostack img").nth(1)).toHaveAttribute("data-depth", "0")
   await expect(page.locator(".fg-frostforecast")).toContainText("75°F")
