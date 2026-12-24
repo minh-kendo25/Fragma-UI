@@ -54,16 +54,17 @@ export default function GlacierHeader() {
   & svg {flex:none}
   color:white;background:#442c20;
   & section{height:100%;overflow:auto;scrollbar-width:none;scroll-behavior:smooth;overscroll-behavior:contain}
-  & header{position:sticky;top:16px;display:flex;align-items:center;gap:6px;height:52px;width:80%;margin:0 auto -52px;padding:0 10px 0 16px;border-radius:17px;background:#251b1640;backdrop-filter:blur(17px);border:1px solid #ffffff50;transition:width calc(.4s / var(--fg-rate,1)),height calc(.4s / var(--fg-rate,1)),background calc(.4s / var(--fg-rate,1)),border-radius calc(.4s / var(--fg-rate,1)),margin calc(.4s / var(--fg-rate,1));font-weight:650}
-  & [data-small=true]{width:min(64%,300px);height:42px;margin-bottom:-42px;border-radius:30px;background:#151414ab}
-  & button{margin-left:auto;color:var(--fg-accent,#231915);background:white;height:30px;border-radius:18px;font-size:12px;padding:0 12px}
+  & header{position:sticky;top:16px;display:flex;align-items:center;gap:6px;height:52px;width:80%;margin:0 auto -52px;padding:0 7px 0 16px;border-radius:17px;background:#251b1640;backdrop-filter:blur(17px);border:1px solid #ffffff50;transition:padding-right calc(.4s / var(--fg-rate,1)),width calc(.4s / var(--fg-rate,1)),height calc(.4s / var(--fg-rate,1)),background calc(.4s / var(--fg-rate,1)),border-radius calc(.4s / var(--fg-rate,1)),margin calc(.4s / var(--fg-rate,1));font-weight:650}
+  & [data-small=true]{width:min(64%,300px);height:42px;margin-bottom:-42px;padding-right:2px;border-radius:21px;background:#151414ab}
+  & button{margin-left:auto;color:var(--fg-accent,#231915);background:white;height:36px;border-radius:9px;transition:border-radius calc(.4s / var(--fg-rate,1));font-size:12px;padding:0 12px}
+  & header[data-small=true] button{border-radius:18px}
   & section div{height:100%;display:flex;align-items:flex-end;padding:0 8% 10%;background-size:cover;background-position:center;font:italic clamp(32px,12cqw,80px) var(--fg-serif, Georgia);letter-spacing:-.06em}
 }
 @media(prefers-reduced-motion:reduce){.fg-glacierheader *{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
 .fg-glacierheader header{background-color:#171d258f;text-shadow:0 1px 4px #0009}
 .fg-glacierheader section div{text-shadow:0 2px 12px #101418cc}
-.fg-glacierheader header button{text-shadow:none;min-height:36px}
+.fg-glacierheader header button{text-shadow:none}
 `}</style>
     </div>
   )

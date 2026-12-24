@@ -18,9 +18,7 @@ export default function DuskRelay({ bend }: { bend?: number } = {}) {
           <Optic liquid power={bend} blur={5} tint="#10172755" />
           <Sun />
           <Moon />
-          <i>
-            <Optic power={bend} blur={1} tint="#ffffff20" />
-          </i>
+          <i aria-hidden="true" />
         </button>
       </div>
       <style>{`
@@ -33,7 +31,7 @@ export default function DuskRelay({ bend }: { bend?: number } = {}) {
 & :focus-visible{outline:2px solid white;outline-offset:2px;box-shadow:0 0 0 5px #091731}
 & svg.lucide{width:1.48em;height:1.48em;flex:none;stroke-width:1.85}
 & .pane{position:relative;isolation:isolate;text-shadow:0 1px 4px #09173355}
-& .sky{position:absolute;inset:0;background:radial-gradient(circle at 76% 19%,#fff 0 4%,transparent 4.3%),linear-gradient(#0b1755ed,#32175097);transition:opacity calc(670ms / var(--fg-rate,1))}& button.pane{width:11em;height:5.45em;padding:0 1.72em;justify-content:space-between;font-size:1.27em}& i{isolation:isolate;pointer-events:none;position:absolute;left:.3em;z-index:-1;width:4.85em;height:4.85em;border-radius:50%;box-shadow:inset 1px 2px 4px white,inset 0 -.25em .5em #fff7,0 .4em 1em #12073266;background:#ffdc724a;transition:translate calc(480ms / var(--fg-rate,1)) cubic-bezier(.32,1.5,.48,1),background calc(370ms / var(--fg-rate,1)),scale calc(130ms / var(--fg-rate,1))}& button:active i{scale:1.22 .9}& [aria-checked=true] i{translate:5.55em;background:#9698ff56}
+& .sky{position:absolute;inset:0;background:radial-gradient(circle at 76% 19%,#fff 0 4%,transparent 4.3%),linear-gradient(#0b1755ed,#32175097);transition:opacity calc(670ms / var(--fg-rate,1))}& button.pane{width:11em;height:5.45em;padding:0 1.985em;justify-content:space-between;font-size:1.27em}& i{isolation:isolate;pointer-events:none;position:absolute;top:.3em;left:.3em;z-index:-1;width:4.85em;height:4.85em;border-radius:50%;box-shadow:inset 1px 2px 4px white,inset 0 -.25em .5em #fff7,0 .4em 1em #12073266;background:linear-gradient(145deg,#fff5,transparent 50%,#fff2) #ffdc724a;transition:translate calc(480ms / var(--fg-rate,1)) cubic-bezier(.32,1.15,.48,1),background-color calc(370ms / var(--fg-rate,1)),scale calc(130ms / var(--fg-rate,1))}& button:active i{scale:1.1 .94}& [aria-checked=true] i{translate:5.55em;background-color:#9698ff56}
 }
 @media(prefers-reduced-motion:reduce){.fg-duskrelay *,.fg-duskrelay *::before,.fg-duskrelay *::after{animation:none!important;transition:none!important}}
 `}</style>

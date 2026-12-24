@@ -10,7 +10,7 @@ export default function GlideParcel({ bend }: { bend?: number } = {}) {
           <Optic liquid power={bend} blur={5} tint="#10172755" />
           <small>POST　 /　 № 8240</small>
           <h2 aria-live="polite">{["Packed", "In transit", "Delivered"][n]}</h2>
-          <div className="line">
+          <div className="parcel-track">
             <i style={{ left: n * 50 + "%" }}>{n === 2 ? <Check /> : <Package />}</i>
           </div>
           <button type="button" onClick={() => set((n + 1) % 3)}>
@@ -29,7 +29,8 @@ export default function GlideParcel({ bend }: { bend?: number } = {}) {
 & svg.lucide{width:1.48em;height:1.48em;flex:none;stroke-width:1.85}
 & .pane{position:relative;isolation:isolate;text-shadow:0 1px 4px #09173355}
 & small{font-size:.78em;letter-spacing:.09em;font-weight:650}
-& section{width:21em;padding:1.7em;border-radius:1.6em;background:#10236655}& h2{margin:.22em 0;font-size:2.3em;letter-spacing:-.065em}& .line{position:relative;margin:2.2em 1.5em;background:#fff9;height:2px}& i{position:absolute;translate:-50% -50%;width:3em;height:3em;background:#b2ffff;color:#10205a;border-radius:50%;display:grid;place-items:center;transition:left calc(580ms / var(--fg-rate,1)) cubic-bezier(.25,1.35,.43,1)}& button{background:#11245b88;width:100%;height:3.3em}
+& section{width:21em;padding:1.7em;border-radius:1.6em;background:#10236655}& h2{margin:.22em 0;font-size:2.3em;letter-spacing:-.065em}& .parcel-track{position:relative;margin:.85em 1.5em;background:linear-gradient(#fff9,#fff9) center/100% 2px no-repeat;height:3em}
+& i{position:absolute;top:0;translate:-50% 0;width:3em;height:3em;background:#b2ffff;color:#10205a;border-radius:50%;display:grid;place-items:center;transition:left calc(580ms / var(--fg-rate,1)) cubic-bezier(.22,1,.36,1)}& button{background:#11245b88;width:100%;height:3.3em}
 }
 @media(prefers-reduced-motion:reduce){.fg-glideparcel *,.fg-glideparcel *::before,.fg-glideparcel *::after{animation:none!important;transition:none!important}}
 `}</style>
