@@ -7240,5 +7240,788 @@
       "green": "#153f36",
       "yellow": "#e5f593"
     }
+  },
+  {
+    "id": "PearlHeart",
+    "name": "Pearl Heart",
+    "part": "access",
+    "kind": "button",
+    "features": [
+      "buttons",
+      "like"
+    ],
+    "themes": [
+      "glass"
+    ],
+    "edition": 23,
+    "background": "immersive",
+    "behavior": "Tap the heart to like or undo. A pressure wave leaves the lens.",
+    "vi": "Chạm tim để thích hoặc bỏ thích, sóng lan từ viền kính.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "pink": "#fa527a",
+      "red": "#8f123c"
+    }
+  },
+  {
+    "id": "AquaShutter",
+    "name": "Aqua Shutter",
+    "part": "access",
+    "kind": "button",
+    "features": [
+      "buttons"
+    ],
+    "themes": [
+      "glass"
+    ],
+    "edition": 23,
+    "background": "immersive",
+    "behavior": "Capture a mock snapshot and tap again to reset the viewfinder.",
+    "vi": "Nhấn chụp thử, nhấn lại để đặt lại khung ngắm.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#0968ce",
+      "teal": "#39dbfa"
+    }
+  },
+  {
+    "id": "FrostPin",
+    "name": "Frost Pin",
+    "part": "access",
+    "kind": "button",
+    "features": [
+      "buttons"
+    ],
+    "themes": [
+      "glass"
+    ],
+    "edition": 23,
+    "background": "immersive",
+    "behavior": "Save the alpine location. Its pin drops onto the waterline.",
+    "vi": "Lưu địa điểm, ghim rơi xuống mặt hồ. Nhấn lại để bỏ lưu.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "green": "#304637",
+      "blue": "#91cbdf"
+    }
+  },
+  {
+    "id": "SilkSend",
+    "name": "Silk Send",
+    "part": "access",
+    "kind": "button",
+    "features": [
+      "buttons"
+    ],
+    "themes": [
+      "glass"
+    ],
+    "edition": 23,
+    "background": "immersive",
+    "behavior": "Launch a demo paper plane, then recall it. No message is sent.",
+    "vi": "Phóng máy bay giấy rồi gọi về. Không gửi tin thật.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "purple": "#553ff1",
+      "pink": "#f691d5"
+    }
+  },
+  {
+    "id": "DewBloom",
+    "name": "Dew Bloom",
+    "part": "access",
+    "kind": "button",
+    "features": [
+      "buttons"
+    ],
+    "themes": [
+      "glass"
+    ],
+    "edition": 23,
+    "background": "immersive",
+    "behavior": "Grow a flower one petal at a time, or remove a petal.",
+    "vi": "Thêm hoặc bớt từng cánh hoa bằng dấu cộng và trừ.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "green": "#063731",
+      "yellow": "#f7eb95"
+    }
+  },
+  {
+    "id": "TideVolume",
+    "name": "Tide Volume",
+    "part": "access",
+    "kind": "controls",
+    "features": [
+      "sliders",
+      "adjust"
+    ],
+    "themes": [
+      "glass"
+    ],
+    "edition": 23,
+    "background": "immersive",
+    "behavior": "Drag vertically or use arrows to change the liquid volume meter.",
+    "vi": "Kéo dọc hoặc nhấn mũi tên để đổi mức âm lượng mô phỏng.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#1e58fa",
+      "teal": "#32e8db"
+    }
+  },
+  {
+    "id": "DuskRelay",
+    "name": "Dusk Relay",
+    "part": "access",
+    "kind": "switch",
+    "features": [
+      "switches"
+    ],
+    "themes": [
+      "glass"
+    ],
+    "edition": 23,
+    "background": "immersive",
+    "behavior": "Toggle sunset and moonlight with a stretching lens.",
+    "vi": "Bật chế độ đêm, thấu kính kéo giãn và nền trời tối dần.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "orange": "#ff9e62",
+      "purple": "#322379"
+    }
+  },
+  {
+    "id": "SpectrumDrop",
+    "name": "Spectrum Drop",
+    "part": "access",
+    "kind": "controls",
+    "features": [
+      "picker",
+      "color"
+    ],
+    "themes": [
+      "glass"
+    ],
+    "edition": 23,
+    "background": "immersive",
+    "behavior": "Pick an ink swatch to flood the canvas from its center.",
+    "vi": "Chọn mực để màu loang từ giữa khung ra ngoài.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "pink": "#fa517d",
+      "orange": "#ffb54b"
+    }
+  },
+  {
+    "id": "PolarDial",
+    "name": "Polar Dial",
+    "part": "access",
+    "kind": "controls",
+    "features": [
+      "time-zone"
+    ],
+    "themes": [
+      "glass"
+    ],
+    "edition": 23,
+    "background": "immersive",
+    "behavior": "Switch cities to compare local times at 08:00 UTC.",
+    "vi": "Chọn thành phố để so giờ địa phương lúc 08:00 UTC.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#0b2356",
+      "teal": "#51c8f2"
+    }
+  },
+  {
+    "id": "VeilFocus",
+    "name": "Veil Focus",
+    "part": "access",
+    "kind": "switch",
+    "features": [
+      "switches"
+    ],
+    "themes": [
+      "glass"
+    ],
+    "edition": 23,
+    "background": "immersive",
+    "behavior": "Lift a privacy veil to reveal a sample reference number.",
+    "vi": "Nhấn để gỡ màn sương và xem mã mẫu, nhấn lại để che.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "teal": "#235856",
+      "green": "#618764"
+    }
+  },
+  {
+    "id": "LagoonDock",
+    "name": "Lagoon Dock",
+    "part": "menu",
+    "kind": "dock",
+    "features": [
+      "bottom"
+    ],
+    "themes": [
+      "glass"
+    ],
+    "edition": 23,
+    "background": "immersive",
+    "behavior": "Select a destination to stretch the sliding glass bubble across the dock.",
+    "vi": "Chọn mục để bong bóng kính trượt dọc thanh điều hướng.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#155cac",
+      "teal": "#13decf"
+    }
+  },
+  {
+    "id": "PetalFan",
+    "name": "Petal Fan",
+    "part": "menu",
+    "kind": "action-menu",
+    "features": [
+      "actions"
+    ],
+    "themes": [
+      "glass"
+    ],
+    "edition": 23,
+    "background": "immersive",
+    "behavior": "Fan out four creation tools. Pick one or press Escape to collapse.",
+    "vi": "Mở quạt công cụ, chọn một mục hoặc nhấn Escape để đóng.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "purple": "#553897",
+      "pink": "#ff8d93"
+    }
+  },
+  {
+    "id": "FilmStrip",
+    "name": "Film Strip",
+    "part": "menu",
+    "kind": "tabs",
+    "features": [
+      "tabs"
+    ],
+    "themes": [
+      "glass"
+    ],
+    "edition": 23,
+    "background": "immersive",
+    "behavior": "Switch photo tabs to wipe between three landscape scenes.",
+    "vi": "Chuyển thẻ để quét qua ba khung cảnh.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "green": "#405c51",
+      "cream": "#fae9d1"
+    }
+  },
+  {
+    "id": "QuartzRail",
+    "name": "Quartz Rail",
+    "part": "menu",
+    "kind": "sidebar",
+    "features": [
+      "sidebar"
+    ],
+    "themes": [
+      "glass"
+    ],
+    "edition": 23,
+    "background": "immersive",
+    "behavior": "Collapse the file rail, then browse the folders by icon.",
+    "vi": "Thu gọn thanh tệp, chuyển thư mục bằng biểu tượng.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "purple": "#633d99",
+      "pink": "#fb9aae"
+    }
+  },
+  {
+    "id": "ReefTools",
+    "name": "Reef Tools",
+    "part": "menu",
+    "kind": "dock",
+    "features": [
+      "tools"
+    ],
+    "themes": [
+      "glass"
+    ],
+    "edition": 23,
+    "background": "immersive",
+    "behavior": "Pick a shape, sketch a curve or clear the mini canvas.",
+    "vi": "Chọn hình, hiện nét vẽ hoặc xóa bảng nhỏ.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#1937c4",
+      "yellow": "#fff184"
+    }
+  },
+  {
+    "id": "LumenSteps",
+    "name": "Lumen Steps",
+    "part": "menu",
+    "kind": "tabs",
+    "features": [
+      "steps"
+    ],
+    "themes": [
+      "glass"
+    ],
+    "edition": 23,
+    "background": "immersive",
+    "behavior": "Jump between checkout stages. The glass progress line follows.",
+    "vi": "Chọn từng bước đặt hàng để xem tiến trình.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "orange": "#ff6742",
+      "pink": "#ffaca9"
+    }
+  },
+  {
+    "id": "InkCommand",
+    "name": "Ink Command",
+    "part": "menu",
+    "kind": "action-menu",
+    "features": [
+      "command"
+    ],
+    "themes": [
+      "glass"
+    ],
+    "edition": 23,
+    "background": "immersive",
+    "behavior": "Filter commands and press Enter to choose the first match.",
+    "vi": "Lọc lệnh và nhấn Enter để chọn kết quả đầu.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "black": "#131422",
+      "blue": "#6668ed"
+    }
+  },
+  {
+    "id": "SilkPath",
+    "name": "Silk Path",
+    "part": "menu",
+    "kind": "action-menu",
+    "features": [
+      "path"
+    ],
+    "themes": [
+      "glass"
+    ],
+    "edition": 23,
+    "background": "immersive",
+    "behavior": "Travel back through a folder path, then reopen a child folder.",
+    "vi": "Lùi từng cấp thư mục rồi mở lại thư mục con.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "green": "#275f55",
+      "teal": "#6cdbbd"
+    }
+  },
+  {
+    "id": "NimbusDay",
+    "name": "Nimbus Day",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "weather"
+    ],
+    "themes": [
+      "glass"
+    ],
+    "edition": 23,
+    "background": "immersive",
+    "behavior": "Preview three days of sample alpine weather.",
+    "vi": "Chọn ngày để xem dự báo mẫu trên núi.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#427eaf",
+      "white": "#eefaff"
+    }
+  },
+  {
+    "id": "LakePass",
+    "name": "Lake Pass",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "pass"
+    ],
+    "themes": [
+      "glass"
+    ],
+    "edition": 23,
+    "background": "immersive",
+    "behavior": "Adjust ferry tickets from one to six and see the sample fare.",
+    "vi": "Chọn từ 1 đến 6 vé phà và xem tổng tiền mẫu.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "green": "#133e37",
+      "cream": "#ffefd1"
+    }
+  },
+  {
+    "id": "BloomStats",
+    "name": "Bloom Stats",
+    "part": "content",
+    "kind": "section",
+    "features": [
+      "chart"
+    ],
+    "themes": [
+      "glass"
+    ],
+    "edition": 23,
+    "background": "immersive",
+    "behavior": "Select a bar for its sample listening time.",
+    "vi": "Chọn cột để xem số phút nghe từng ngày.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "teal": "#16554e",
+      "green": "#bffe82"
+    }
+  },
+  {
+    "id": "CradleCards",
+    "name": "Cradle Cards",
+    "part": "content",
+    "kind": "gallery",
+    "features": [
+      "carousel"
+    ],
+    "themes": [
+      "glass"
+    ],
+    "edition": 23,
+    "background": "immersive",
+    "behavior": "Browse three postcards behind a fixed optical caption.",
+    "vi": "Lật ba bưu thiếp dưới bảng tên bằng kính.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "orange": "#dc7b55",
+      "black": "#291f30"
+    }
+  },
+  {
+    "id": "QuietReader",
+    "name": "Quiet Reader",
+    "part": "content",
+    "kind": "app-shell",
+    "features": [
+      "reader"
+    ],
+    "themes": [
+      "glass"
+    ],
+    "edition": 23,
+    "background": "immersive",
+    "behavior": "Resize the reading sample in four increments.",
+    "vi": "Chỉnh cỡ chữ của đoạn đọc qua bốn mức.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "brown": "#703b31",
+      "cream": "#ffefdd"
+    }
+  },
+  {
+    "id": "PulseSeat",
+    "name": "Pulse Seat",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "planner"
+    ],
+    "themes": [
+      "glass"
+    ],
+    "edition": 23,
+    "background": "immersive",
+    "behavior": "Pick available theater seats and see the total. No reservation is made.",
+    "vi": "Chọn ghế trống và xem tổng tiền, không đặt vé thật.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "red": "#d9374c",
+      "purple": "#3a193a"
+    }
+  },
+  {
+    "id": "GlideParcel",
+    "name": "Glide Parcel",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "tracking"
+    ],
+    "themes": [
+      "glass"
+    ],
+    "edition": 23,
+    "background": "immersive",
+    "behavior": "Advance a simulated delivery through three stops and replay.",
+    "vi": "Chuyển ba chặng giao hàng mẫu rồi xem lại.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#234ccb",
+      "teal": "#8eefed"
+    }
+  },
+  {
+    "id": "OffsetPoster",
+    "name": "Offset Poster",
+    "part": "content",
+    "kind": "section",
+    "features": [
+      "lettering"
+    ],
+    "themes": [
+      "glass"
+    ],
+    "edition": 23,
+    "background": "immersive",
+    "behavior": "Combine italic and bold on a live type specimen.",
+    "vi": "Bật chữ nghiêng và đậm độc lập trên mẫu chữ lớn.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "pink": "#ff94b4",
+      "red": "#bd2050"
+    }
+  },
+  {
+    "id": "CovePlan",
+    "name": "Cove Plan",
+    "part": "content",
+    "kind": "section",
+    "features": [
+      "pricing"
+    ],
+    "themes": [
+      "glass"
+    ],
+    "edition": 23,
+    "background": "immersive",
+    "behavior": "Compare monthly pricing and the annual total for a studio subscription.",
+    "vi": "So sánh phí tháng và tổng phí năm của gói Studio.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "teal": "#006e80",
+      "blue": "#113272"
+    }
+  },
+  {
+    "id": "PrismFaq",
+    "name": "Prism Faq",
+    "part": "content",
+    "kind": "section",
+    "features": [
+      "faq"
+    ],
+    "themes": [
+      "glass"
+    ],
+    "edition": 23,
+    "background": "immersive",
+    "behavior": "Expand a question to reveal an answer and fold the previous one.",
+    "vi": "Mở một câu hỏi, câu trước tự thu lại.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "purple": "#512cd5",
+      "blue": "#3f84fa"
+    }
+  },
+  {
+    "id": "AuroraFooter",
+    "name": "Aurora Footer",
+    "part": "footer",
+    "kind": "site-footer",
+    "features": [
+      "locale"
+    ],
+    "themes": [
+      "glass"
+    ],
+    "edition": 23,
+    "background": "immersive",
+    "behavior": "Cycle through English, Vietnamese, Japanese and Korean footer labels.",
+    "vi": "Chuyển nhãn chân trang giữa Anh, Việt, Nhật, Hàn.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "purple": "#302363",
+      "green": "#34dfa6"
+    }
+  },
+  {
+    "id": "BeachReply",
+    "name": "Beach Reply",
+    "part": "footer",
+    "kind": "chat-footer",
+    "features": [
+      "chat"
+    ],
+    "themes": [
+      "glass"
+    ],
+    "edition": 23,
+    "background": "immersive",
+    "behavior": "Type a local reply and send it with Enter. Nothing leaves the demo.",
+    "vi": "Gõ tin nhắn mẫu và nhấn Enter. Nội dung chỉ hiện tại đây.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "orange": "#ee925b",
+      "pink": "#994961"
+    }
   }
 ]

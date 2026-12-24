@@ -13,10 +13,10 @@ test("gallery, filtering, preferences and saved items", async ({ page }) => {
   const parts = page.getByRole("group", { name: "UI part", exact: true })
   for (const [name, count] of Object.entries({
     Header: 15,
-    Content: 77,
-    Footer: 10,
-    "Menu Bar": 30,
-    Access: 55,
+    Content: 87,
+    Footer: 12,
+    "Menu Bar": 38,
+    Access: 65,
     Background: 35,
     Loading: 24,
     "404": 24,
@@ -60,6 +60,36 @@ test("live interactions", async ({ page }) => {
   await expect(page.locator(".stage output").filter({ hasText: "Test" })).toBeVisible()
 })
 const mapping: Record<string, string> = {
+  "Pearl Heart": "PearlHeart",
+  "Aqua Shutter": "AquaShutter",
+  "Frost Pin": "FrostPin",
+  "Silk Send": "SilkSend",
+  "Dew Bloom": "DewBloom",
+  "Tide Volume": "TideVolume",
+  "Dusk Relay": "DuskRelay",
+  "Spectrum Drop": "SpectrumDrop",
+  "Polar Dial": "PolarDial",
+  "Veil Focus": "VeilFocus",
+  "Lagoon Dock": "LagoonDock",
+  "Petal Fan": "PetalFan",
+  "Film Strip": "FilmStrip",
+  "Quartz Rail": "QuartzRail",
+  "Reef Tools": "ReefTools",
+  "Lumen Steps": "LumenSteps",
+  "Ink Command": "InkCommand",
+  "Silk Path": "SilkPath",
+  "Nimbus Day": "NimbusDay",
+  "Lake Pass": "LakePass",
+  "Bloom Stats": "BloomStats",
+  "Cradle Cards": "CradleCards",
+  "Quiet Reader": "QuietReader",
+  "Pulse Seat": "PulseSeat",
+  "Glide Parcel": "GlideParcel",
+  "Offset Poster": "OffsetPoster",
+  "Cove Plan": "CovePlan",
+  "Prism Faq": "PrismFaq",
+  "Aurora Footer": "AuroraFooter",
+  "Beach Reply": "BeachReply",
   "Bare Arc": "BareArc",
   "Dot Fade": "DotFade",
   "Tick Wheel": "TickWheel",
@@ -316,7 +346,7 @@ const mapping: Record<string, string> = {
   "London Chimes": "LondonChimes",
   "Sydney Sails": "SydneySails",
   "Liberty Harbor": "LibertyHarbor",
-  "Cappadocia": "Cappadocia",
+  Cappadocia: "Cappadocia",
   "Santorini Steps": "SantoriniSteps",
   "Alpine Rail": "AlpineRail",
   "Taj Reflection": "TajReflection",
@@ -332,63 +362,68 @@ const mapping: Record<string, string> = {
   "Folder Tree": "FolderTree",
 }
 
-// Bound each clipboard run to one category so later cases don't retain every
-// canvas in the catalog. Every registered piece still exercises every tab.
+// A fresh page per batch releases preview state, canvases and clipboard data.
+// Partition by registry ID so a different gallery order cannot skip a sample.
 for (const part of new Set(catalog.map((piece) => piece.part))) {
-  test(
-    "copy every code sample and prompt, mobile and desktop previews · " + part,
-    async ({ page }) => {
-      test.setTimeout(210000)
-      await page.emulateMedia({ reducedMotion: "reduce" })
-      await page.goto("/?part=" + part)
-      const expectedNames = catalog
-        .filter((piece) => piece.part === part)
-        .map((piece) => piece.name)
-        .sort()
-      const titles = page.locator("article .title")
-      await expect(titles).toHaveCount(expectedNames.length)
-      expect((await titles.allTextContents()).sort()).toEqual(expectedNames)
-      const dialog = page.locator("dialog")
-      for (const card of await page.locator("article").all()) {
-        await card.scrollIntoViewIfNeeded()
-        const name = await card.locator(".title").innerText()
-        const expected = mapping[name]
-        await expect(card.locator(".demo > div")).toHaveClass("fg-" + expected.toLowerCase())
-        await card.locator(".source").click()
-        for (const tab of name === "Sliding Tabs" ? [1, 2, 3, 4] : [1, 2, 3]) {
-          await dialog.locator(".tools button").nth(tab).click()
-          const content = await dialog.locator("pre").innerText()
-          if (tab === 1) expect(content).toContain("export default function " + expected)
-          else if (tab === 2) {
-            expect(content).toContain("Implement " + name + " in React")
-            for (const section of [
-              "Element order",
-              "Position, sizing and spacing",
-              "Typography",
-              "Color and surface",
-              "States and input",
-              "Effects and stacking",
-              "Small screens",
-              "Motion paths and timing",
-            ])
-              expect(content).toContain(section + "\n")
-            expect(content).toContain("/src/pieces/" + expected + ".tsx")
-          } else if (tab === 3 && name === "Sliding Tabs")
-            expect(content).toContain("pub fn SlidingTabs")
-          else expect(JSON.parse(content).name).toEqual(name)
-          await dialog.locator(".cta").click()
-          const clipboard = await page.evaluate(() => navigator.clipboard.readText())
-          expect(clipboard.replaceAll("\r\n", "\n")).toEqual(content.replaceAll("\r\n", "\n"))
+  const group = catalog.filter((piece) => piece.part === part)
+  const batchSize = 40
+  for (let start = 0; start < group.length; start += batchSize) {
+    const batch = group.slice(start, start + batchSize)
+    const suffix =
+      group.length > batchSize ? " · " + (start + 1) + "–" + (start + batch.length) : ""
+    test(
+      "copy every code sample and prompt, mobile and desktop previews · " + part + suffix,
+      async ({ page }) => {
+        test.setTimeout(210000)
+        await page.emulateMedia({ reducedMotion: "reduce" })
+        await page.goto("/?part=" + part)
+        const expectedNames = group.map((piece) => piece.name).sort()
+        const titles = page.locator("article .title")
+        await expect(titles).toHaveCount(expectedNames.length)
+        expect((await titles.allTextContents()).sort()).toEqual(expectedNames)
+        const dialog = page.locator("dialog")
+        for (const piece of batch) {
+          const card = page.locator('article[data-piece="' + piece.id + '"]')
+          await card.scrollIntoViewIfNeeded()
+          const name = await card.locator(".title").innerText()
+          const expected = mapping[name]
+          await expect(card.locator(".demo > div")).toHaveClass("fg-" + expected.toLowerCase())
+          await card.locator(".source").click()
+          for (const tab of name === "Sliding Tabs" ? [1, 2, 3, 4] : [1, 2, 3]) {
+            await dialog.locator(".tools button").nth(tab).click()
+            const content = await dialog.locator("pre").innerText()
+            if (tab === 1) expect(content).toContain("export default function " + expected)
+            else if (tab === 2) {
+              expect(content).toContain("Implement " + name + " in React")
+              for (const section of [
+                "Element order",
+                "Position, sizing and spacing",
+                "Typography",
+                "Color and surface",
+                "States and input",
+                "Effects and stacking",
+                "Small screens",
+                "Motion paths and timing",
+              ])
+                expect(content).toContain(section + "\n")
+              expect(content).toContain("/src/pieces/" + expected + ".tsx")
+            } else if (tab === 3 && name === "Sliding Tabs")
+              expect(content).toContain("pub fn SlidingTabs")
+            else expect(JSON.parse(content).name).toEqual(name)
+            await dialog.locator(".cta").click()
+            const clipboard = await page.evaluate(() => navigator.clipboard.readText())
+            expect(clipboard.replaceAll("\r\n", "\n")).toEqual(content.replaceAll("\r\n", "\n"))
+          }
+          await dialog.locator(".tools button").first().click()
+          await dialog.getByLabel("Mobile", { exact: true }).click()
+          await expect(dialog.locator(".mobile .demo")).toBeVisible()
+          await dialog.getByLabel("Desktop", { exact: true }).click()
+          await expect(dialog.locator(".desktop .demo")).toBeVisible()
+          await page.keyboard.press("Escape")
         }
-        await dialog.locator(".tools button").first().click()
-        await dialog.getByLabel("Mobile", { exact: true }).click()
-        await expect(dialog.locator(".mobile .demo")).toBeVisible()
-        await dialog.getByLabel("Desktop", { exact: true }).click()
-        await expect(dialog.locator(".desktop .demo")).toBeVisible()
-        await page.keyboard.press("Escape")
-      }
-    },
-  )
+      },
+    )
+  }
 }
 test("phone viewport and narrow widths", async ({ page }) => {
   test.setTimeout(120000)

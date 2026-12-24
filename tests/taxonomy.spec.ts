@@ -12,15 +12,16 @@ test("part, type, theme and language remain independent", async ({ page }) => {
   await expect(themes.getByRole("button")).toHaveCount(10)
   await part.getByText("Menu Bar").click()
   await type.selectOption("sidebar")
-  await expect(cards).toHaveCount(9)
+  await expect(cards).toHaveCount(10)
   await expect(cards.locator(".title")).toContainText(["Trail Tree"])
   await themes.getByText("Glass").click()
-  await expect(cards).toHaveCount(4)
+  await expect(cards).toHaveCount(5)
   await expect(cards.locator(".title")).toHaveText([
     "Morph Rail",
     "Beacon Rail",
     "Iris Rail",
     "Vista Rail",
+    "Quartz Rail",
   ])
   await part.getByText("Header").click()
   await expect(type).toHaveValue("")
@@ -33,7 +34,7 @@ test("part, type, theme and language remain independent", async ({ page }) => {
   await chooseSiteLanguage(page,"vi")
   await expect(themes.getByText("Kính")).toHaveAttribute("aria-pressed", "true")
   await part.getByText("Chân trang").click()
-  await expect(cards).toHaveCount(1)
+  await expect(cards).toHaveCount(3)
   await themes.getByText("Vũ trụ").click()
   await expect(cards).toHaveCount(0)
   await page.getByRole("button", { name: "Xóa lọc" }).click()

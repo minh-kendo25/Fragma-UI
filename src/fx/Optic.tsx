@@ -38,15 +38,18 @@ function lensMap(w: number, h: number, r: number) {
 // Place inside a positioned parent with isolation:isolate and a pixel radius.
 export function Optic({
   tint = "#ffffff29",
+  liquid = false,
   blur = 3,
   power = 32,
 }: {
   tint?: string
+  liquid?: boolean
   blur?: number
   power?: number
 }) {
   const id = "optic" + Optics.useId().replace(/[^a-z0-9]/gi, "")
   const ref = Optics.useRef<HTMLSpanElement>(null)
+  const ripple = Optics.useRef<HTMLSpanElement>(null)
   const [map, update] = Optics.useState("")
 
   Optics.useEffect(() => {
@@ -86,14 +89,39 @@ export function Optic({
       const bounds = host.getBoundingClientRect()
       node.style.setProperty("--glint", (100 * (e.clientX - bounds.left)) / bounds.width + "%")
     }
+    // One short caustic per activation, clipped to the optical surface.
+    let wave: Animation | undefined
+    function refract(e: MouseEvent) {
+      const light = ripple.current
+      if (!light || reduce.matches || !light.animate) return
+      if (!(e.target instanceof Element) || !e.target.closest("button,input")) return
+      const rect = host.getBoundingClientRect()
+      const target = e.target.getBoundingClientRect()
+      const x = e.detail ? e.clientX : target.left + target.width / 2
+      const y = e.detail ? e.clientY : target.top + target.height / 2
+      wave?.cancel()
+      light.style.left = ((x - rect.left) / rect.width) * 100 + "%"
+      light.style.top = ((y - rect.top) / rect.height) * 100 + "%"
+      const rate = Number(getComputedStyle(host).getPropertyValue("--fg-rate")) || 1
+      wave = light.animate(
+        [
+          { transform: "translate(-50%,-50%) scale(.08)", opacity: 0.84 },
+          { transform: "translate(-50%,-50%) scale(1.25)", opacity: 0 },
+        ],
+        { duration: 530 / rate, easing: "cubic-bezier(.16,.67,.32,1)" },
+      )
+    }
+    if (liquid) host.addEventListener("click", refract)
     host.addEventListener("pointermove", shine)
     return () => {
+      wave?.cancel()
+      host.removeEventListener("click", refract)
       host.removeEventListener("pointermove", shine)
       window.clearTimeout(timer)
       measure.disconnect()
       view.disconnect()
     }
-  }, [])
+  }, [liquid])
   const base = "blur(" + blur + "px) saturate(155%)"
   const bend = map && power && typeof window !== "undefined" && "chrome" in window
   return (
@@ -115,6 +143,23 @@ export function Optic({
         backdropFilter: bend ? base + " url(#" + id + ")" : base,
       }}
     >
+      {liquid && (
+        <span
+          style={{ position: "absolute", inset: 0, overflow: "hidden", borderRadius: "inherit" }}
+        >
+          <span
+            ref={ripple}
+            style={{
+              position: "absolute",
+              opacity: 0,
+              width: "145%",
+              aspectRatio: "1",
+              background:
+                "radial-gradient(closest-side, #ffffff20 20%,transparent 54%,#e2ffff77 66%,#ffffff12 69%,transparent 79%)",
+            }}
+          />
+        </span>
+      )}
       {map && (
         <svg style={{ position: "absolute", width: 0, height: 0 }}>
           <defs>
