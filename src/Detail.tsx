@@ -221,7 +221,26 @@ export default function Detail({
   const [play, configure] = useState(false)
   const [cinema, expand] = useState(false)
   const [stack, target] = useState(platforms[0])
+  const [format, setFormat] = useState("react")
+  const overrides = Object.fromEntries(
+    Object.entries(settings).filter(([key, value]) => value !== defaults[key as keyof Settings]),
+  )
+  const command = ["npx", "https://fragmaui.io.vn/fragma-ui-1.0.0.tgz", "add", piece.slug]
+  if (format !== "react") command.push("--target", format)
+  if (demoLang) command.push("--lang", demoLang)
+  if (Object.keys(overrides).length) {
+    const bytes = new TextEncoder().encode(JSON.stringify(overrides))
+    command.push(
+      "--settings",
+      btoa(String.fromCharCode(...bytes))
+        .replaceAll("+", "-")
+        .replaceAll("/", "_")
+        .replace(/=+$/, ""),
+    )
+  }
   const [font, setFont] = useState<FontOption>("auto")
+  if (format === "react" && font !== "auto") command.push("--font", font)
+  const cli = command.join(" ")
   const install = "npm i " + fontPackages(font, piece.source).join(" ")
   const [language, translate] = useState(lang)
   const [include, choose] = useState(options.map(() => true))
@@ -441,6 +460,37 @@ export default function Detail({
         ) : (
           <>
             {tab === 1 && (
+              <div className="exportFont formatChoice">
+                <label>
+                  <span>npx</span>
+                  <select
+                    aria-label={t("Framework")}
+                    value={format}
+                    onChange={(e) => setFormat(e.currentTarget.value)}
+                  >
+                    <option value="react">React · TSX</option>
+                    <option value="vue">Vue 3 · iframe</option>
+                    <option value="svelte">Svelte · iframe</option>
+                    <option value="html">HTML · JS</option>
+                    <option value="react-native">React Native · WebView</option>
+                    <option value="flutter">Flutter · WebView</option>
+                  </select>
+                </label>
+                <div className="installFont">
+                  <code>{cli}</code>
+                  <button
+                    className="icon"
+                    type="button"
+                    title={t("Copy") + " npx"}
+                    aria-label={t("Copy") + " npx"}
+                    onClick={() => copy(cli)}
+                  >
+                    {copied === cli ? <Check /> : <Copy />}
+                  </button>
+                </div>
+              </div>
+            )}
+            {tab === 1 && format === "react" && (
               <div className="exportFont">
                 <label>
                   <span>{t("Export font")}</span>
@@ -551,26 +601,39 @@ export default function Detail({
                 <span>{spec.devices.map((d) => deviceName(d, lang)).join(" · ")}</span>
               </div>
             )}
-            <div className="line hint">
-              <span>{hint}</span>
-              <button
-                className="icon"
-                aria-label={t("Download")}
-                title={t("Download")}
-                onClick={() =>
-                  download(tab === 3 && piece.rust ? piece.rust : piece.id + suffix, content)
-                }
-              >
-                <Download />
-              </button>
-              <button className="cta" onClick={() => copy()}>
-                {copied === content ? <Check /> : <Copy />}
-                {copied === content ? t("Copied") : t("Copy")}
-              </button>
-            </div>
-            <pre tabIndex={0} ref={code}>
-              {content}
-            </pre>
+            {tab === 1 && format !== "react" ? (
+              <div className="usage">
+                {format === "flutter"
+                  ? "flutter pub add webview_flutter"
+                  : format === "react-native"
+                    ? "npm i react-native-webview"
+                    : piece.name}{" "}
+                · {spec.behavior}
+              </div>
+            ) : (
+              <>
+                <div className="line hint">
+                  <span>{hint}</span>
+                  <button
+                    className="icon"
+                    aria-label={t("Download")}
+                    title={t("Download")}
+                    onClick={() =>
+                      download(tab === 3 && piece.rust ? piece.rust : piece.id + suffix, content)
+                    }
+                  >
+                    <Download />
+                  </button>
+                  <button className="cta" onClick={() => copy()}>
+                    {copied === content ? <Check /> : <Copy />}
+                    {copied === content ? t("Copied") : t("Copy")}
+                  </button>
+                </div>
+                <pre tabIndex={0} ref={code}>
+                  {content}
+                </pre>
+              </>
+            )}
           </>
         )}
       </section>

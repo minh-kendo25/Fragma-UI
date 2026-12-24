@@ -15,9 +15,9 @@ assert.equal(
   "Update the README count",
 )
 assert.deepEqual(
-  readme.match(/fragma-ui-[\w.-]+\.tgz/g),
+  [...new Set([readme, read("src/Detail.tsx"), read("mcp.mjs")].flatMap(s => s.match(/fragma-ui-[\w.-]+\.tgz/g) ?? []))],
   [name + "-" + version + ".tgz"],
-  "Update the README CLI archive",
+  "Update the CLI archive version",
 )
 assert(read("CHANGELOG.md").includes("## " + version + "\n"), "Missing release notes")
 assert.deepEqual(

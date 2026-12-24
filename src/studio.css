@@ -1452,3 +1452,5 @@ dialog.pending {
   opacity: 0;
   cursor: pointer;
 }
+
+.formatChoice .installFont code { min-width:0; white-space:nowrap; overflow:auto; }

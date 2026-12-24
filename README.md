@@ -68,6 +68,67 @@ npm ci
 npm run dev
 ```
 
+## Install from the gallery
+
+Use Node.js 22.12+ and run this in your project. The CLI writes one file and refuses to overwrite existing files.
+
+```sh
+npx https://fragmaui.io.vn/fragma-ui-1.0.0.tgz add liquid-dock
+```
+
+Open a preview, adjust **Playground**, then open **React → npx** and copy the command. It includes your selected demo language and a compact `--settings` value for custom controls. Use `--dir` to choose a destination. The command prints any required packages.
+
+| Target | Generated file | Integration |
+| --- | --- | --- |
+| `react` (default) | `.tsx` | Editable component for React with TypeScript |
+| `html` | `.html` | Open directly or serve as a page |
+| `vue`, `svelte` | `.vue`, `.svelte` | Import the component and give its container a height. Uses a local iframe with a 240px minimum height. |
+| `react-native` | `*Native.tsx` | Install `react-native-webview` and pass a numeric `height` |
+| `flutter` | `.dart` in `lib/` | Run `flutter pub add webview_flutter`, import the widget and pass `height` |
+
+Portable targets embed the original interactive React demo and its browser runtime in each file. These are isolated web views with local demo data. They require JavaScript, and photos may load from Unsplash. Use the React source or an AI prompt to adapt callbacks and data to your application. On mobile, test on your target WebView, especially for WebGL scenes.
+
+```sh
+npx https://fragmaui.io.vn/fragma-ui-1.0.0.tgz search "glass dock with draggable lens"
+npx https://fragmaui.io.vn/fragma-ui-1.0.0.tgz add liquid-dock --target vue
+npx https://fragmaui.io.vn/fragma-ui-1.0.0.tgz add neon-trace --target html --lang vi --dir public
+```
+
+## Connect your coding assistant
+
+The local MCP server uses stdio. It exposes two read-only tools. `search_components` ranks descriptions and metadata locally. `get_component` returns React source, dependencies, a preview link and the install command for the requested target. Your assistant can run that command in your project. Paste the gallery command into chat to share the exact Playground settings.
+
+**Claude Code**
+
+```sh
+claude mcp add --transport stdio fragma-ui -- npx -y https://fragmaui.io.vn/fragma-ui-1.0.0.tgz mcp
+```
+
+**Codex** in `~/.codex/config.toml`
+
+```toml
+[mcp_servers.fragma-ui]
+command = "npx"
+args = ["-y", "https://fragmaui.io.vn/fragma-ui-1.0.0.tgz", "mcp"]
+```
+
+**Cursor** in `.cursor/mcp.json`
+
+```json
+{
+  "mcpServers": {
+    "fragma-ui": {
+      "command": "npx",
+      "args": ["-y", "https://fragmaui.io.vn/fragma-ui-1.0.0.tgz", "mcp"]
+    }
+  }
+}
+```
+
+If your Windows client cannot launch npx directly, use `cmd.exe` as the command and prepend `"/c", "npx"` to the argument list. For an existing checkout with dependencies installed, use `node` and arguments `["/absolute/path/to/cli.mjs", "mcp"]`.
+
+Try asking “Find a frosted bottom navigation bar with a draggable lens in Fragma UI. Show the previews, then add my choice to the existing app and wire it to my routes.”
+
 ## Use the CLI
 
 Run these commands from the repository root. The CLI refuses to overwrite existing files.
@@ -81,7 +142,7 @@ node cli.mjs add sliding-tabs --rust --dir rust-examples
 
 Use **Copy** in the gallery or the CLI to get a standalone file. Some files under `src/pieces` import shared helpers from `src/fx`. Both exporters inline those helpers. Install `lucide-react` if the exported file imports it. Give immersive scenes a parent with an explicit height, such as 320px. Replace sample photos with your own assets for offline use.
 
-The CLI exports base templates. Playground exports customized React code. **Sliding Tabs** also includes a Rust implementation for Dioxus 0.7.
+The CLI uses base templates by default. Copied commands include Playground settings. **Sliding Tabs** also includes a Rust implementation for Dioxus 0.7.
 
 To install the CLI in a different project, run `npm run pack:cli` here, then copy the archive from `dist` to the other project and run the following commands.
 
@@ -94,7 +155,7 @@ npx --no-install fragma-ui add spring-menu
 
 Choose **Site language** in the header to change the gallery, filters, guides and component instructions. Your browser remembers the choice. The transition skips motion when reduced motion is enabled. AI prompts start in your site language and have their own language selector. Component names and code identifiers stay unchanged.
 
-60 featured demos switch between six languages every three seconds. Rotation pauses while the tab is hidden or a preview dialog is open. Typing in a demo holds its language. Search for [`bigtype`](https://fragmaui.io.vn/?q=bigtype) to browse the 38 demos with large, localized headlines, including Ripple Type, Neon Trace and Echo Hero. Use the language badge on a card or **Demo language** in its preview to change just that component. Your choice stays with the card while you browse. Choose **Auto · 3 seconds** on its badge to resume. React copies and downloads include only the selected labels. CLI templates keep English defaults.
+60 featured demos switch between six languages every three seconds. Rotation pauses while the tab is hidden or a preview dialog is open. Typing in a demo holds its language. Search for [`bigtype`](https://fragmaui.io.vn/?q=bigtype) to browse the 38 demos with large, localized headlines, including Ripple Type, Neon Trace and Echo Hero. Use the language badge on a card or **Demo language** in its preview to change just that component. Your choice stays with the card while you browse. Choose **Auto · 3 seconds** on its badge to resume. React copies and downloads include only the selected labels. Use `--lang vi` on a localized CLI template for Vietnamese labels.
 
 In the **React** tab, choose **Export font** to bundle a font. On featured demos this also selects the matching language. Other components keep their original content. Check longer labels on small screens.
 

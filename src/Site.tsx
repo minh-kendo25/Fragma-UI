@@ -201,6 +201,8 @@ export function InfoPage({ name, lang }: { name: PageName; lang: Language }) {
             "Copy or download the React tab as a .tsx file. Install lucide-react if the file imports it. Use the default export in your app and replace demo content and actions. The AI prompt tab lets you choose another stack.",
           ),
         )}
+        <p><a href="https://github.com/minh-kendo25/Fragma-UI#install-from-the-gallery">npx · Vue · Svelte · HTML · React Native · Flutter</a></p>
+        <p><a href="https://github.com/minh-kendo25/Fragma-UI#connect-your-coding-assistant">MCP · Claude Code · Codex · Cursor</a></p>
         <p>
           {mit} · {contact}
         </p>

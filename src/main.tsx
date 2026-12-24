@@ -1,3 +1,5 @@
+import taxonomy from "./taxonomy.json"
+import { searchPieces } from "./search.mjs"
 import { BackToTop } from "./BackToTop"
 import { translator, type Language, siteLanguage } from "./siteText"
 import { LanguageSwitch } from "./LanguageSwitch"
@@ -582,7 +584,12 @@ function App() {
   const words = normalized.split(/\s+/)
   const active = !!(part || style || color || device || technology || query)
   const collection = active || onlySaved ? pieces : discovery
-  const candidates = collection.filter(
+  const matches = (p: Piece) => words.every((word) => keywords.get(p.id)!.includes(word))
+  const ranked =
+    words.length > 1 && !buttonQuery && !collection.some(matches)
+      ? searchPieces(pieces, query, taxonomy)
+      : null
+  const candidates = (ranked ?? collection).filter(
     (p) =>
       (!technology ||
         (technology === "rust" ? p.rust : technology === "webgl" ? p.webgl : p.cssOnly)) &&
@@ -594,7 +601,7 @@ function App() {
       (!style || p.themes.includes(style)) &&
       (buttonQuery
         ? p.kind === "button"
-        : words.every((word) => keywords.get(p.id)!.includes(word))),
+        : ranked !== null || matches(p)),
   )
   // Exclude the current function from the counts so users can switch directly.
   const counts = new Map<Feature, number>()
