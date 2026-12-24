@@ -25,6 +25,7 @@ export default function MistPlayer({ paused = false }: { paused?: boolean } = {}
   const [playing, play] = useState(false)
   const audio = useRef<AudioContext | null>(null)
   const track = tracks[index]
+  const meter = useRef<HTMLDivElement>(null)
   const favorite = liked.includes(index)
   useEffect(
     () => () => {
@@ -40,25 +41,38 @@ export default function MistPlayer({ paused = false }: { paused?: boolean } = {}
     let step = 0,
       next = ctx.currentTime + 0.035
     // Schedule on the audio clock so animation and rendering can't detune the loop.
+    const wave = meter.current!
+    // Follow actual scheduled starts, including after a throttled tab resumes.
+    const starts: { time: number; index: number }[] = []
+    const beat = 0.43
+    let active: Element | undefined
     function pump() {
       next = Math.max(next, ctx.currentTime)
       while (next < ctx.currentTime + 0.35) {
         const tone = ctx.createOscillator(),
           amp = ctx.createGain()
-        tone.frequency.value = 220 * 2 ** (track.notes[step++ % track.notes.length] / 12)
+        const index = step++ % track.notes.length
+        starts.push({ time: next, index })
+        tone.frequency.value = 220 * 2 ** (track.notes[index] / 12)
         amp.gain.setValueAtTime(0, next)
         amp.gain.linearRampToValueAtTime(0.053, next + 0.06)
         amp.gain.exponentialRampToValueAtTime(0.0001, next + 2.5)
         tone.connect(amp).connect(bus)
         tone.start(next)
         tone.stop(next + 2.55)
-        next += 0.43
+        next += beat
+      }
+      while (starts.length && starts[0].time <= ctx.currentTime) {
+        active?.removeAttribute("data-sounding")
+        active = wave.children[starts.shift()!.index]
+        active?.setAttribute("data-sounding", "")
       }
     }
     pump()
-    const timer = window.setInterval(pump, 150)
+    const timer = window.setInterval(pump, 70)
     return () => {
       clearInterval(timer)
+      active?.removeAttribute("data-sounding")
       bus.gain.setTargetAtTime(0, ctx.currentTime, 0.018)
       window.setTimeout(() => bus.disconnect(), 140)
     }
@@ -75,7 +89,7 @@ export default function MistPlayer({ paused = false }: { paused?: boolean } = {}
       <section aria-label="Ambient player">
         <div className="art">
           <i />
-          <img src={track.image} alt="" />
+          <img key={track.image} src={track.image} alt="" />
         </div>
         <div aria-live="polite">
           <strong>{track.name}</strong>
@@ -89,15 +103,13 @@ export default function MistPlayer({ paused = false }: { paused?: boolean } = {}
         >
           <Heart size={21} fill={favorite ? "currentColor" : "none"} />
         </button>
-        <div className="wave" aria-hidden="true">
-          {Array.from({ length: 58 }, (_, i) => (
-            <i
-              key={i}
-              style={{
-                height: 19 + Math.abs(Math.sin((i + index) * 13) * Math.sin(0.28 * i)) * 81 + "%",
-                animationDelay: -i * 0.27 + "s",
-              }}
-            />
+        <div ref={meter} className="wave" aria-hidden="true">
+          {track.notes.map((note, i) => (
+            <span key={i} style={{ height: 38 + (note + 2) * 2.7 + "%" }}>
+              {[36, 62, 88, 100, 78, 51, 29].map((height) => (
+                <i key={height} style={{ height: height + "%" }} />
+              ))}
+            </span>
           ))}
         </div>
         <div className="transport">
@@ -136,16 +148,22 @@ export default function MistPlayer({ paused = false }: { paused?: boolean } = {}
   & button:focus-visible{outline:2px solid currentColor}
   & button[aria-pressed=true]{color:var(--fg-accent,#b80c46)}
   & .wave,& .transport{grid-column:1/-1;display:flex;justify-content:center;align-items:center;gap:18px}
-  & .wave{height:24px;gap:2px;margin:0 5px}
-  & .wave i{width:3px;background:currentColor;opacity:.64;border-radius:5px}
+  & .wave{height:26px;gap:3px;margin:0 5px}
+  & .wave span{display:flex;align-items:center;gap:2px;flex:1;opacity:.59;transition:transform .27s ease-out,opacity .25s}
+  & .wave span[data-sounding]{opacity:1;transform:scaleY(1.24);transition-duration:.06s}
+  & .wave i{flex:1;background:currentColor;border-radius:5px}
+  & img{animation:mistCover calc(.34s / var(--fg-rate,1)) ease-out}
+  & .art i{transition:translate .4s ease-out}
+  &[data-playing=true] .art i{translate:7px}
+  & button[aria-pressed=true] svg{animation:mistSave .36s ease-out}
   & .transport button:nth-child(2){width:46px;height:46px;border-radius:50%;background:#381429;color:#fff4f7;box-shadow:0 5px 11px #50001d40}
-  &[data-playing=true] .wave i{animation:mistBeat calc(.72s / var(--fg-rate,1)) infinite alternate ease-in-out}
   &[data-playing=true] .art i{animation:mistSpin calc(4s / var(--fg-rate,1)) linear infinite}
   @container(max-width:335px) or (max-height:220px){& section{width:min(87cqw,285px);padding:12px;gap:6px;grid-template-columns:68px 1fr 36px} & .art{scale:.88;transform-origin:left}}
 }
-@keyframes mistBeat{from{scale:1 .35}to{scale:1 1.35}}
+@keyframes mistCover{from{transform:translateY(7px) rotate(-6deg);opacity:.25}}
+@keyframes mistSave{45%{transform:scale(1.26)}}
 @keyframes mistSpin{to{rotate:360deg}}
-@media(prefers-reduced-motion:reduce){.fg-mistplayer *,.fg-mistplayer:before{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){.fg-mistplayer .wave span[data-sounding]{transform:none}.fg-mistplayer *,.fg-mistplayer:before{animation:none!important;transition:none!important}}
 `}</style>
     </div>
   )

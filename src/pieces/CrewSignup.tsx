@@ -12,11 +12,15 @@ export default function CrewSignup() {
             <Users /> Tandem　/　Demo
           </b>
           <strong className="headline14">
-            {["Join the crew", "Hi, " + name, "Invite ready"][step]}
+            {["Join the crew", "Hi, " + name.trim(), "Invite ready"][step]}
           </strong>
           {step === 0 ? (
             <input
               aria-label="Demo name"
+              aria-invalid={!name.trim()}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && !e.nativeEvent.isComposing && name.trim()) go(1)
+              }}
               maxLength={14}
               value={name}
               onChange={(e) => edit(e.target.value)}
@@ -29,7 +33,11 @@ export default function CrewSignup() {
             </p>
           )}
           <button type="button" disabled={!name.trim()} onClick={() => go((step + 1) % 3)}>
-            {["Create profile", "Preview invite", "Start again"][step]}
+            {
+              [name.trim() ? "Create profile" : "Enter your name", "Preview invite", "Start again"][
+                step
+              ]
+            }
             <ArrowRight />
           </button>
         </section>
@@ -62,6 +70,10 @@ background:repeating-linear-gradient(120deg,#6642dc 0 3em,#794feb 3em 6em);color
 }
 
 @media(prefers-reduced-motion:reduce){.fg-crewsignup *,.fg-crewsignup *::before,.fg-crewsignup *::after{animation:none!important;transition:none!important}}
+
+.fg-crewsignup .headline14{overflow-wrap:anywhere;text-wrap:balance}
+.fg-crewsignup input[aria-invalid=true]{box-shadow:inset 0 0 0 2px #ab2656}
+.fg-crewsignup section button:disabled{background:#eedde8;color:#771443;opacity:1}
 `}</style>
     </div>
   )

@@ -220,6 +220,7 @@ export default function LightConsole({
           <input
             type="range"
             aria-label="Fixture brightness"
+            aria-valuetext={(enabled ? Math.round(scene.levels[channel]) : 0) + "%"}
             value={enabled ? scene.levels[channel] : 0}
             onChange={(e) =>
               apply({
@@ -236,6 +237,7 @@ export default function LightConsole({
               max="7000"
               step="50"
               aria-label="Light temperature"
+              aria-valuetext={scene.k + " Kelvin"}
               value={scene.k}
               onChange={(e) => apply({ ...scene, k: +e.target.value })}
             />
@@ -444,6 +446,9 @@ export default function LightConsole({
     transition: none !important;
   }
 }
+
+.fg-lightconsole .edit strong,.fg-lightconsole .edit label span{font-variant-numeric:tabular-nums}
+.fg-lightconsole .edit label:focus-within span{color:#cbfe75;text-decoration:underline;text-underline-offset:3px}
 `}</style>
     </div>
   )

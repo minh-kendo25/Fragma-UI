@@ -18,9 +18,20 @@ export default function MintCharge({ speed = 1 }: { speed?: number } = {}) {
           data-mode={mode}
           style={{ "--duration": 1300 / speed + "ms" } as React.CSSProperties}
           onPointerDown={(e) => {
-            if (e.button !== 0 || done) return
+            if (!e.isPrimary || e.button !== 0 || done) return
             e.currentTarget.setPointerCapture(e.pointerId)
             set("hold")
+          }}
+          onPointerMove={(e) => {
+            if (mode !== "hold" || !e.currentTarget.hasPointerCapture(e.pointerId)) return
+            const r = e.currentTarget.getBoundingClientRect()
+            if (
+              e.clientX < r.left ||
+              e.clientX > r.right ||
+              e.clientY < r.top ||
+              e.clientY > r.bottom
+            )
+              release()
           }}
           onPointerUp={release}
           onLostPointerCapture={release}
@@ -28,6 +39,12 @@ export default function MintCharge({ speed = 1 }: { speed?: number } = {}) {
           onBlur={release}
           onContextMenu={(e) => e.preventDefault()}
           onKeyDown={(e) => {
+            if (e.key === "Escape" && mode === "hold") {
+              e.preventDefault()
+              e.stopPropagation()
+              release()
+              return
+            }
             if (!done && (e.key === " " || e.key === "Enter")) {
               e.preventDefault()
               if (!e.repeat) set("hold")
@@ -45,6 +62,13 @@ export default function MintCharge({ speed = 1 }: { speed?: number } = {}) {
             </span>
           </b>
         </button>
+        {!done && (
+          <small>
+            {mode === "hold"
+              ? "Release to cancel"
+              : "Hold for " + Number((1.3 / speed).toFixed(2)) + " s"}
+          </small>
+        )}
         {done && (
           <button className="undo14" type="button" onClick={() => set("ready")}>
             <RotateCcw />
@@ -79,6 +103,10 @@ background:radial-gradient(#abc9ff18 .06em,transparent .07em) center/1em 1em,#09
 }
 @keyframes fgCharge14{to{transform:scaleX(1)}}
 @media(prefers-reduced-motion:reduce){.fg-mintcharge *,.fg-mintcharge *::before,.fg-mintcharge *::after{animation:none!important;transition:none!important}}
+
+
+.fg-mintcharge .scene14 small{position:absolute;bottom:1.5em;color:#a8ffdc;font:600 1.1em var(--fg-mono,monospace)}
+.fg-mintcharge [data-mode=hold]{outline:2px dashed currentColor;outline-offset:.45em}
 `}</style>
     </div>
   )

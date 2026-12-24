@@ -24,7 +24,7 @@ export default function ColumnDesk() {
               </button>
             </div>
           </div>
-          <div className="board">
+          <div className="board" aria-label="Project timeline" role="group">
             {["Next", "Active", "Done"].map((name, j) => (
               <div className="lane" key={name}>
                 <div className="spread">
@@ -36,9 +36,19 @@ export default function ColumnDesk() {
                     lanes[i] === j &&
                     (!mine || i % 2 === 0) && (
                       <button
+                        type="button"
                         key={v}
+                        data-task={i}
                         aria-label={"Move " + v}
-                        onClick={() => move(lanes.map((l, k) => (k === i ? (l + 1) % 3 : l)))}
+                        onClick={(e) => {
+                          const board = e.currentTarget.closest(".board")
+                          move(lanes.map((l, k) => (k === i ? (l + 1) % 3 : l)))
+                          requestAnimationFrame(() =>
+                            board
+                              ?.querySelector<HTMLButtonElement>('[data-task="' + i + '"]')
+                              ?.focus(),
+                          )
+                        }}
                       >
                         <b>{v}</b>
                         <span className="spread">
@@ -93,7 +103,17 @@ export default function ColumnDesk() {
 
 }
 @media(prefers-reduced-motion:reduce){.fg-columndesk *{animation:none!important;transition:none!important}}
-@keyframes deskup{from{opacity:0;transform:translateY(.65em)}}`}</style>
+@keyframes deskup{from{opacity:0;transform:translateY(.65em)}}
+
+.fg-columndesk .scene .window{border-radius:.35em;background:#fff9ee}
+.fg-columndesk .window .board{display:grid;grid-template-columns:1fr;grid-template-rows:repeat(3,1fr);gap:0}
+.fg-columndesk .board .lane{display:flex;align-items:center;gap:.55em;background:transparent;border-top:1px solid #34231442;border-radius:0;padding:.35em 0;min-width:0;scroll-padding-inline-start:5em}
+.fg-columndesk .lane>div{min-width:4.3em;display:grid;position:sticky;left:0;background:#fff9ee;z-index:1}
+.fg-columndesk .board .lane button{flex:0 0 8.1em;gap:.25em;margin:0;padding:.48em;border-left:.35em solid #d34f1f;border-radius:.27em}
+.fg-columndesk .board .lane:nth-child(2) button{border-color:#6247a7}
+.fg-columndesk .board .lane:last-child button{border-color:#347935}
+.fg-columndesk .lane button span{font-size:.85em}
+`}</style>
     </div>
   )
 }

@@ -3,7 +3,13 @@ import { ArrowUp, RotateCcw } from "lucide-react"
 
 export default function TidalFill({ progress }: { progress?: number } = {}) {
   const [sample, setSample] = useState(60)
-  const value = Math.min(100, Math.max(0, Math.round(progress ?? sample)))
+  const value = Math.min(
+    100,
+    Math.max(
+      0,
+      Math.round(progress === undefined ? sample : Number.isFinite(progress) ? progress : 0),
+    ),
+  )
   return (
     <div className="fg-tidalfill">
       <div className="art">
@@ -71,6 +77,9 @@ export default function TidalFill({ progress }: { progress?: number } = {}) {
 @keyframes tidalCurrent{to{transform:translateX(-50%)}}
 @keyframes tidalAir{from{opacity:0}40%{opacity:.8}to{bottom:95%;opacity:0}}
 @media(prefers-reduced-motion:reduce){.fg-tidalfill *,.fg-tidalfill *::before,.fg-tidalfill *::after{animation:none!important;transition:none!important}}
+
+.fg-tidalfill .art strong{color:white;font-variant-numeric:tabular-nums;text-shadow:0 1px 2px #001439,0 0 .28em #001439cc}
+.fg-tidalfill .art button{background:#0b224d;color:white;border-color:#95defe}
 `}</style>
     </div>
   )

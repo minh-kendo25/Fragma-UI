@@ -39,7 +39,7 @@ export function useDemoCode(samples: readonly [string, string], auto: boolean, s
     setValue("")
     setState("idle")
     range(0)
-    if (resend) input.current?.focus()
+    queueMicrotask(() => input.current?.focus())
   }
   function play() {
     setValue("")
@@ -62,8 +62,11 @@ export function useDemoCode(samples: readonly [string, string], auto: boolean, s
     }
   }, [state, value, auto, expected, speed])
   function write(raw: string, caret = raw.length) {
-    const clean = raw.replace(/\D/g, "").slice(0, 6)
-    const index = Math.min(clean.length, raw.slice(0, caret).replace(/\D/g, "").length)
+    const clean = raw.normalize("NFKC").replace(/\D/g, "").slice(0, 6)
+    const index = Math.min(
+      clean.length,
+      raw.slice(0, caret).normalize("NFKC").replace(/\D/g, "").length,
+    )
     setState("idle")
     setValue(clean)
     select([index, index])
@@ -104,7 +107,7 @@ export function useDemoCode(samples: readonly [string, string], auto: boolean, s
         onPaste={(e) => {
           if (playing || done) return
           e.preventDefault()
-          const digits = e.clipboardData.getData("text").replace(/\D/g, "")
+          const digits = e.clipboardData.getData("text").normalize("NFKC").replace(/\D/g, "")
           if (!digits) return
           if (digits.length >= 6) write(digits)
           else {

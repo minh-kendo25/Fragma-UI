@@ -50,6 +50,12 @@ export default function LinePass({
 }
 @keyframes fgPass{from{transform:translateX(-110%) scaleX(.45)}50%{transform:translateX(60%) scaleX(1.36)}to{transform:translateX(225%) scaleX(.38)}}
 @media(prefers-reduced-motion:reduce){.fg-linepass *,.fg-linepass *::before,.fg-linepass *::after{animation:none!important;transition:none!important}}
+
+.fg-linepass .art{
+ & .loader>span{color:#162c6c;font-size:1.19em;line-height:1.32;text-align:center;max-width:26em;text-wrap:balance}
+ & button{min-width:28px;min-height:28px;opacity:1}
+ & .visual{height:.68em;background:#c7d5f6} @media(prefers-reduced-motion:reduce){& .visual i{left:27%;transform:none}}
+}
 `}</style>
     </div>
   )

@@ -83,6 +83,12 @@ export default function CandyCircuit({
 }
 @keyframes fgCandy{to{transform:rotate(1turn)}}@keyframes fgMint{50%{transform:scale(.62)}}
 @media(prefers-reduced-motion:reduce){.fg-candycircuit *,.fg-candycircuit *::before,.fg-candycircuit *::after{animation:none!important;transition:none!important}}
+
+.fg-candycircuit .art{
+ & .loader>span{color:#9b1733;font-size:1.19em;line-height:1.32;text-align:center;max-width:26em;text-wrap:balance}
+ & button{min-width:28px;min-height:28px;opacity:1}
+ & .visual i{background:#06734c;width:3.4em;height:3.4em}
+}
 `}</style>
     </div>
   )

@@ -4,7 +4,7 @@ export default function AngkorLotus({ paused = false }: { paused?: boolean } = {
   return (
     <div className="fg-angkorlotus" data-night={night} data-rest={paused}>
       <div className="night" />
-      <svg aria-hidden="true" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice">
+      <svg aria-hidden="true" viewBox="-500 0 1600 400" preserveAspectRatio="xMidYMid meet">
         {night && (
           <g>
             {Array.from({ length: 36 }, (_, i) => (
@@ -24,6 +24,10 @@ export default function AngkorLotus({ paused = false }: { paused?: boolean } = {
           cy="172"
           r={night ? 31 : 63}
           fill={night ? "#fff8dc" : "#ffe288"}
+        />
+        <path
+          fill="#703449"
+          d="M-500 190Q32 166 148 224L299 240L468 208Q560 133 1100 213V289H-500Z"
         />
         <g transform="translate(125 260) scale(0.65)">
           <rect x="-47" y="0" width="94" height="17" fill="#332038" />
@@ -182,7 +186,28 @@ export default function AngkorLotus({ paused = false }: { paused?: boolean } = {
         <rect x="484" y="252" width="9" height="28" fill="#f6a144" />
         <rect x="508" y="252" width="9" height="28" fill="#f6a144" />
         <rect x="532" y="252" width="9" height="28" fill="#f6a144" />
-        <rect x="0" y="291" width="600" height="109" fill="#a54842" />
+        <path fill={night ? "#19233e" : "#b55753"} d="M-500 291H1100V400H-500Z" />
+        <path fill="#332038" d="M-500 295H1100V284H-500Z" />
+        {[125, 212, 299, 386, 473].map((x, i) => (
+          <path
+            key={x}
+            fill="#342846"
+            opacity=".6"
+            d={
+              "M" +
+              (x - 42) +
+              " 295h84l-22 26 -17 " +
+              (18 + (2 - Math.abs(2 - i)) * 16) +
+              " -9 -13Z"
+            }
+          />
+        ))}
+        <path
+          stroke="#ffbd73"
+          fill="none"
+          strokeWidth="3"
+          d="M195 303h164m-90 11h70m-98 9h57m-34 15h56m-31 12h55"
+        />
         <rect x="0" y="295" width="10" height="1.6" fill="#ffe288" />
         <rect x="83" y="312" width="17" height="1.6" fill="#332038" />
         <rect x="166" y="329" width="24" height="1.6" fill="#332038" />
@@ -218,13 +243,11 @@ export default function AngkorLotus({ paused = false }: { paused?: boolean } = {
           <g transform="translate(86 320) scale(0.85)">
             <path fill="#ffe288" d="M0 0Q-24 0 -28 -15L-10 -11L0 -27L10 -11L28 -15Q25 0 0 0" />
           </g>
-          <g transform="translate(172 353) scale(0.85)">
-            <path fill="#ffe288" d="M0 0Q-24 0 -28 -15L-10 -11L0 -27L10 -11L28 -15Q25 0 0 0" />
-          </g>
+
           <g transform="translate(258 320) scale(0.85)">
             <path fill="#ffe288" d="M0 0Q-24 0 -28 -15L-10 -11L0 -27L10 -11L28 -15Q25 0 0 0" />
           </g>
-          <g transform="translate(344 353) scale(0.85)">
+          <g transform="translate(344 344) scale(0.85)">
             <path fill="#ffe288" d="M0 0Q-24 0 -28 -15L-10 -11L0 -27L10 -11L28 -15Q25 0 0 0" />
           </g>
           <g transform="translate(430 320) scale(0.85)">
@@ -253,7 +276,7 @@ export default function AngkorLotus({ paused = false }: { paused?: boolean } = {
 .fg-angkorlotus[data-night=true] .night{opacity:1}
 .fg-angkorlotus .disc{transition:translate .75s cubic-bezier(.2,.7,.3,1)}
 .fg-angkorlotus[data-night=true] .disc{translate:0 -15px}
-.fg-angkorlotus .drift{transform-origin:center;transform-box:fill-box;animation:AngkorLotusDrift 7s ease-in-out infinite alternate}
+.fg-angkorlotus .drift{transform-origin:center;transform-box:fill-box;animation:AngkorLotusDrift calc(7s / var(--fg-rate,1)) ease-in-out infinite alternate}
 .fg-angkorlotus[data-rest=true] .drift{animation-play-state:paused}
 .fg-angkorlotus button{position:absolute;right:4%;top:6%;background:#10132599;color:white;border:1px solid #fff6;border-radius:100%;width:clamp(32px,9cqw,52px);aspect-ratio:1;cursor:pointer;font-size:clamp(17px,5cqw,26px);padding:0;line-height:1}
 .fg-angkorlotus button:hover{background:#101325dd}
@@ -262,7 +285,14 @@ export default function AngkorLotus({ paused = false }: { paused?: boolean } = {
 .fg-angkorlotus b{font:600 1.65em var(--fg-serif,Georgia);letter-spacing:-.035em}
 .fg-angkorlotus span{font-size:.68em;letter-spacing:.14em;text-transform:uppercase}
 @keyframes AngkorLotusDrift{to{transform:translateY(5px)}}
-@media(prefers-reduced-motion:reduce){.fg-angkorlotus *{transition:none!important;animation:none!important}}`}</style>
+@media(prefers-reduced-motion:reduce){.fg-angkorlotus *{transition:none!important;animation:none!important}}
+.fg-angkorlotus svg{left:50%;width:400cqh;transform:translateX(-50%)}
+
+.fg-angkorlotus footer{background:linear-gradient(transparent,#090a1add);padding:min(10cqw,12cqh) 5% min(4cqw,5cqh);flex-wrap:wrap;gap:.2em .8em}
+.fg-angkorlotus footer span{font-size:.75em}
+.fg-angkorlotus button{background:#101325c9}
+@container (max-aspect-ratio: 4/5){.fg-angkorlotus footer{display:grid;font-size:4.6cqw}}
+`}</style>
     </div>
   )
 }

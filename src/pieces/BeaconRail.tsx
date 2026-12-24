@@ -26,7 +26,30 @@ export default function BeaconRail({ bend = 32 }: { bend?: number } = {}) {
           }
         }}
       >
-        <nav>
+        <nav
+          onKeyDown={(e) => {
+            if (e.altKey || e.ctrlKey || e.metaKey) return
+            const items = Array.from(
+              e.currentTarget.querySelectorAll<HTMLButtonElement>("button:not(:disabled)"),
+            )
+            const i = items.indexOf(e.target as HTMLButtonElement)
+            if (i < 0) return
+            const next =
+              e.key === "Home"
+                ? 0
+                : e.key === "End"
+                  ? items.length - 1
+                  : e.key === "ArrowDown"
+                    ? (i + 1) % items.length
+                    : e.key === "ArrowUp"
+                      ? (i + items.length - 1) % items.length
+                      : -1
+            if (next < 0) return
+            e.preventDefault()
+            items[next].focus()
+          }}
+          aria-label="Drawing tools"
+        >
           <Optic power={bend} tint="#1e142963" />
           {[Shapes, PenTool, Layers3, Star].map((Icon, i) => (
             <button
@@ -190,6 +213,9 @@ export default function BeaconRail({ bend = 32 }: { bend?: number } = {}) {
     scroll-behavior: auto !important;
   }
 }
+
+.fg-beaconrail nav button[aria-expanded=true]{box-shadow:inset 0 0 0 2px #fff8}
+.fg-beaconrail nav button:focus-visible{outline:2px solid currentColor;outline-offset:-4px}
 `}</style>
     </div>
   )

@@ -143,7 +143,10 @@ export default function RunwayOtp({ speed = 1 }: { speed?: number } = {}) {
 @keyframes fgTicket{0%{transform:rotateX(-96deg);opacity:0}65%{transform:rotateX(16deg);opacity:1}100%{transform:rotateX(0);opacity:1}}
 @keyframes fgDepart{from{transform:rotateX(0);opacity:1}to{transform:rotateX(94deg);opacity:0}}
 @keyframes fgFlyBy{0%{left:0;opacity:0}15%,85%{opacity:1}68%{transform:translateY(0) rotate(45deg)}100%{left:100%;opacity:0;transform:translateY(-5em) rotate(13deg)}}
-@container (max-aspect-ratio: 1/1){.fg-runwayotp .scene{font-size:min(3.54cqw,4.4cqh,26px)}}`}</style>
+@container (max-aspect-ratio: 1/1){.fg-runwayotp .scene{font-size:min(3.54cqw,4.4cqh,26px)}}
+.fg-runwayotp .codeRow:focus-within .cell[data-cursor=true]{outline:2px solid #ffd072;outline-offset:1px;box-shadow:inset 0 -3px #ffd072}
+.fg-runwayotp .codeRow[data-state=error] .cell[data-cursor=true]{outline-color:#ff929a}
+`}</style>
     </div>
   )
 }

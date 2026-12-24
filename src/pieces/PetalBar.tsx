@@ -9,7 +9,30 @@ export default function PetalBar({ onSelect }: { onSelect?: (index: number) => v
       <div className="scene14">
         <div className="tracker14">
           <strong key={index}>{items[index]}</strong>
-          <nav aria-label="Bottom navigation">
+          <nav
+            onKeyDown={(e) => {
+              if (e.altKey || e.ctrlKey || e.metaKey) return
+              const items = Array.from(
+                e.currentTarget.querySelectorAll<HTMLButtonElement>("button:not(:disabled)"),
+              )
+              const i = items.indexOf(e.target as HTMLButtonElement)
+              if (i < 0) return
+              const next =
+                e.key === "Home"
+                  ? 0
+                  : e.key === "End"
+                    ? items.length - 1
+                    : e.key === "ArrowRight"
+                      ? (i + 1) % items.length
+                      : e.key === "ArrowLeft"
+                        ? (i + items.length - 1) % items.length
+                        : -1
+              if (next < 0) return
+              e.preventDefault()
+              items[next].focus()
+            }}
+            aria-label="Bottom navigation"
+          >
             <i style={{ transform: "translateX(" + index * 100 + "%)" }} />
             {[Home, Compass, Heart, User].map((Icon, i) => (
               <button
@@ -59,6 +82,9 @@ color:#562342;background:linear-gradient(125deg,#ffddd0,#ff9dbc);
 }
 @keyframes fgPetalBar14{from{opacity:0;transform:translateY(.4em)}}
 @media(prefers-reduced-motion:reduce){.fg-petalbar *,.fg-petalbar *::before,.fg-petalbar *::after{animation:none!important;transition:none!important}}
+
+.fg-petalbar button[aria-pressed=true] svg{fill:#ffffff42;stroke-width:2.5}
+.fg-petalbar nav button:focus-visible{outline:2px solid currentColor;outline-offset:-4px}
 `}</style>
     </div>
   )

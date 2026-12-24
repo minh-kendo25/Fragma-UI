@@ -61,6 +61,12 @@ export default function HollyChase({
 }
 @keyframes fgChase{from{transform:rotate(0)}to{transform:rotate(1turn)}}
 @media(prefers-reduced-motion:reduce){.fg-hollychase *,.fg-hollychase *::before,.fg-hollychase *::after{animation:none!important;transition:none!important}}
+
+.fg-hollychase .art{
+ & .loader>span{color:#f0ffda;font-size:1.19em;line-height:1.32;text-align:center;max-width:26em;text-wrap:balance}
+ & button{min-width:28px;min-height:28px;opacity:1}
+ & .visual{border:.17em dotted #bdf4ce88} & .visual b{box-shadow:0 0 1em #f7d469}
+}
 `}</style>
     </div>
   )

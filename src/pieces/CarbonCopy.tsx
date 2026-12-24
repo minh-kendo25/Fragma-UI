@@ -1,19 +1,25 @@
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
 import { Copy, Check, Link } from "lucide-react"
 
 export default function CarbonCopy({ url }: { url?: string } = {}) {
   const [status, set] = useState("Copy link")
+  const [attempt, retry] = useState(0)
+  const latest = useRef(0)
   useEffect(() => {
-    if (status === "Copy link") return
+    if (status !== "Copied") return
     const id = setTimeout(() => set("Copy link"), 2300)
     return () => clearTimeout(id)
-  }, [status])
+  }, [status, attempt])
   async function copy() {
+    const request = ++latest.current
     try {
       await navigator.clipboard.writeText(url ?? window.location.href)
-      set("Copied")
+      if (request === latest.current) {
+        set("Copied")
+        retry((n) => n + 1)
+      }
     } catch {
-      set("Copy failed")
+      if (request === latest.current) set("Copy failed")
     }
   }
   return (
@@ -23,6 +29,15 @@ export default function CarbonCopy({ url }: { url?: string } = {}) {
           <span>{status === "Copied" ? <Check /> : <Copy />}</span>
           <b>{status}</b>
         </button>
+        {status === "Copy failed" && (
+          <input
+            readOnly
+            aria-label="Select link to copy manually"
+            value={url ?? window.location.href}
+            onFocus={(e) => e.currentTarget.select()}
+            onClick={(e) => e.currentTarget.select()}
+          />
+        )}
       </div>
       <style>{`
 .fg-carboncopy{
@@ -52,6 +67,11 @@ background:repeating-linear-gradient(125deg,#fff1 0 .09em,transparent .09em 3em)
 }
 
 @media(prefers-reduced-motion:reduce){.fg-carboncopy *,.fg-carboncopy *::before,.fg-carboncopy *::after{animation:none!important;transition:none!important}}
+
+
+.fg-carboncopy .scene14 input{position:absolute;top:70%;width:80%;padding:.85em;background:#fff;color:#18212a;border-radius:.4em;box-shadow:0 .4em 1em #13213a40}
+.fg-carboncopy button:focus-visible{outline:3px solid white;outline-offset:.5em}
+.fg-carboncopy [data-copied=true] b{text-decoration:underline;text-underline-offset:.3em}
 `}</style>
     </div>
   )

@@ -39,6 +39,9 @@ export default function PhotoStack() {
             src={id}
           />
         ))}
+        <span aria-live="polite">
+          {top + 1} / {photos.length}　→
+        </span>
       </button>
       <style>{`
 .fg-photostack {
@@ -56,7 +59,10 @@ export default function PhotoStack() {
   & button:hover [data-depth="2"] { transform:rotate(-23deg) translate(-35px,-8px) }
 }
 @media(prefers-reduced-motion:reduce){ .fg-photostack * { transition:none!important; animation:none!important } }
-      `}</style>
+
+.fg-photostack button span{position:absolute;z-index:4;bottom:6px;right:12px;background:#152025dd;color:white;font:600 12px/1.4 system-ui;padding:6px 10px;border-radius:20px;pointer-events:none}
+.fg-photostack button:focus-visible{outline:3px solid #134538;outline-offset:14px}
+`}</style>
     </div>
   )
 }

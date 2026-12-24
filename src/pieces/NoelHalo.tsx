@@ -55,6 +55,12 @@ export default function NoelHalo({
 }
 @keyframes fgGilt{to{transform:rotate(1turn)}}
 @media(prefers-reduced-motion:reduce){.fg-noelhalo *,.fg-noelhalo *::before,.fg-noelhalo *::after{animation:none!important;transition:none!important}}
+
+.fg-noelhalo .art{
+ & .loader>span{color:#ffebc4;font-size:1.55em;line-height:1.32;text-align:center;max-width:26em;text-wrap:balance}
+ & button{min-width:28px;min-height:28px;opacity:1}
+ & .visual{box-shadow:inset 0 0 0 .28em #d39165} & .visual svg{width:3.65em;height:3.65em}
+}
 `}</style>
     </div>
   )

@@ -48,7 +48,7 @@ export default function GrooveHeader() {
                 visible[i] && (
                   <div className="item14" key={item}>
                     <i style={{ color: ["#ffcd65", "#fa6049", "#9be6df"][i] }} />
-                    <b>{item}</b>
+                    <b title={item}>{item}</b>
                     <div className="row14">
                       <button type="button" aria-label={"Add " + item} onClick={() => adjust(i, 1)}>
                         <Plus />
@@ -107,6 +107,12 @@ background:repeating-linear-gradient(0deg,#0001 0 1px,transparent 1px 5px),#ff70
 }
 @keyframes fgGroove14{from{transform:translateY(.6em);opacity:.22}}
 @media(prefers-reduced-motion:reduce){.fg-grooveheader *,.fg-grooveheader *::before,.fg-grooveheader *::after{animation:none!important;transition:none!important}}
+
+.fg-grooveheader .item14 b{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fg-grooveheader .item14>.row14{flex:none;font-variant-numeric:tabular-nums}
+.fg-grooveheader .item14 button{font-size:.9em;min-width:2.25em;min-height:2.25em}
+.fg-grooveheader .item14 b{line-height:1.15}
+
 `}</style>
     </div>
   )

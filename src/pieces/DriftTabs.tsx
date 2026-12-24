@@ -25,7 +25,30 @@ export default function DriftTabs({
     <div className="fg-drifttabs">
       <img key={index} src={photos[index]} alt="" />
       <strong aria-live="polite">{names[index]}</strong>
-      <nav aria-label={labels.travel}>
+      <nav
+        onKeyDown={(e) => {
+          if (e.altKey || e.ctrlKey || e.metaKey) return
+          const items = Array.from(
+            e.currentTarget.querySelectorAll<HTMLButtonElement>("button:not(:disabled)"),
+          )
+          const i = items.indexOf(e.target as HTMLButtonElement)
+          if (i < 0) return
+          const next =
+            e.key === "Home"
+              ? 0
+              : e.key === "End"
+                ? items.length - 1
+                : e.key === "ArrowRight"
+                  ? (i + 1) % items.length
+                  : e.key === "ArrowLeft"
+                    ? (i + items.length - 1) % items.length
+                    : -1
+          if (next < 0) return
+          e.preventDefault()
+          items[next].focus()
+        }}
+        aria-label={labels.travel}
+      >
         <i style={{ transform: "translateX(" + index * 100 + "%)" }} />
         {[House, Compass, Heart, UserRound].map((Icon, i) => (
           <button
@@ -61,6 +84,9 @@ export default function DriftTabs({
   @keyframes driftIn{from{opacity:.45;transform:scale(1.14)}}
 }
 @media(prefers-reduced-motion:reduce){.fg-drifttabs *{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+.fg-drifttabs button[aria-pressed=true] svg{fill:#15464633;stroke-width:2.6}
+.fg-drifttabs nav button:focus-visible{outline:2px solid currentColor;outline-offset:-4px}
 `}</style>
     </div>
   )

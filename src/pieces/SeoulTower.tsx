@@ -20,134 +20,60 @@ export default function SeoulTower({ paused = false }: { paused?: boolean } = {}
         )}
         <circle
           className="disc"
-          cx="157"
-          cy="117"
-          r={night ? 31 : 63}
-          fill={night ? "#fff8dc" : "#f99bb9"}
+          cx="175"
+          cy="128"
+          r={night ? 32 : 77}
+          fill={night ? "#fff8dc" : "#ffbe99"}
         />
-        <rect x="0" y="240" width="18" height="125" fill="#77588c" />
-        <rect x="4" y="250" width="6" height="3" fill="#f99bb9" />
-        <rect x="17" y="213" width="18" height="125" fill="#77588c" />
-        <rect x="21" y="223" width="6" height="3" fill="#f99bb9" />
-        <rect x="34" y="186" width="18" height="125" fill="#77588c" />
-        <rect x="38" y="196" width="6" height="3" fill="#f99bb9" />
-        <rect x="51" y="216" width="18" height="125" fill="#77588c" />
-        <rect x="55" y="226" width="6" height="3" fill="#f99bb9" />
-        <rect x="68" y="189" width="18" height="125" fill="#77588c" />
-        <rect x="72" y="199" width="6" height="3" fill="#f99bb9" />
-        <rect x="85" y="219" width="18" height="125" fill="#77588c" />
-        <rect x="89" y="229" width="6" height="3" fill="#f99bb9" />
-        <rect x="102" y="192" width="18" height="125" fill="#77588c" />
-        <rect x="106" y="202" width="6" height="3" fill="#f99bb9" />
-        <rect x="119" y="222" width="18" height="125" fill="#77588c" />
-        <rect x="123" y="232" width="6" height="3" fill="#f99bb9" />
-        <rect x="136" y="195" width="18" height="125" fill="#77588c" />
-        <rect x="140" y="205" width="6" height="3" fill="#f99bb9" />
-        <rect x="153" y="225" width="18" height="125" fill="#77588c" />
-        <rect x="157" y="235" width="6" height="3" fill="#f99bb9" />
-        <rect x="170" y="198" width="18" height="125" fill="#77588c" />
-        <rect x="174" y="208" width="6" height="3" fill="#f99bb9" />
-        <rect x="187" y="228" width="18" height="125" fill="#77588c" />
-        <rect x="191" y="238" width="6" height="3" fill="#f99bb9" />
-        <rect x="204" y="201" width="18" height="125" fill="#77588c" />
-        <rect x="208" y="211" width="6" height="3" fill="#f99bb9" />
-        <rect x="221" y="231" width="18" height="125" fill="#77588c" />
-        <rect x="225" y="241" width="6" height="3" fill="#f99bb9" />
-        <rect x="238" y="204" width="18" height="125" fill="#77588c" />
-        <rect x="242" y="214" width="6" height="3" fill="#f99bb9" />
-        <rect x="255" y="234" width="18" height="125" fill="#77588c" />
-        <rect x="259" y="244" width="6" height="3" fill="#f99bb9" />
-        <rect x="272" y="207" width="18" height="125" fill="#77588c" />
-        <rect x="276" y="217" width="6" height="3" fill="#f99bb9" />
-        <rect x="289" y="237" width="18" height="125" fill="#77588c" />
-        <rect x="293" y="247" width="6" height="3" fill="#f99bb9" />
-        <rect x="306" y="210" width="18" height="125" fill="#77588c" />
-        <rect x="310" y="220" width="6" height="3" fill="#f99bb9" />
-        <rect x="323" y="240" width="18" height="125" fill="#77588c" />
-        <rect x="327" y="250" width="6" height="3" fill="#f99bb9" />
-        <rect x="340" y="213" width="18" height="125" fill="#77588c" />
-        <rect x="344" y="223" width="6" height="3" fill="#f99bb9" />
-        <rect x="357" y="186" width="18" height="125" fill="#77588c" />
-        <rect x="361" y="196" width="6" height="3" fill="#f99bb9" />
-        <rect x="374" y="216" width="18" height="125" fill="#77588c" />
-        <rect x="378" y="226" width="6" height="3" fill="#f99bb9" />
-        <rect x="391" y="189" width="18" height="125" fill="#77588c" />
-        <rect x="395" y="199" width="6" height="3" fill="#f99bb9" />
-        <rect x="408" y="219" width="18" height="125" fill="#77588c" />
-        <rect x="412" y="229" width="6" height="3" fill="#f99bb9" />
-        <rect x="425" y="192" width="18" height="125" fill="#77588c" />
-        <rect x="429" y="202" width="6" height="3" fill="#f99bb9" />
-        <rect x="442" y="222" width="18" height="125" fill="#77588c" />
-        <rect x="446" y="232" width="6" height="3" fill="#f99bb9" />
-        <rect x="459" y="195" width="18" height="125" fill="#77588c" />
-        <rect x="463" y="205" width="6" height="3" fill="#f99bb9" />
-        <rect x="476" y="225" width="18" height="125" fill="#77588c" />
-        <rect x="480" y="235" width="6" height="3" fill="#f99bb9" />
-        <rect x="493" y="198" width="18" height="125" fill="#77588c" />
-        <rect x="497" y="208" width="6" height="3" fill="#f99bb9" />
-        <rect x="510" y="228" width="18" height="125" fill="#77588c" />
-        <rect x="514" y="238" width="6" height="3" fill="#f99bb9" />
-        <rect x="527" y="201" width="18" height="125" fill="#77588c" />
-        <rect x="531" y="211" width="6" height="3" fill="#f99bb9" />
-        <rect x="544" y="231" width="18" height="125" fill="#77588c" />
-        <rect x="548" y="241" width="6" height="3" fill="#f99bb9" />
-        <rect x="561" y="204" width="18" height="125" fill="#77588c" />
-        <rect x="565" y="214" width="6" height="3" fill="#f99bb9" />
-        <rect x="578" y="234" width="18" height="125" fill="#77588c" />
-        <rect x="582" y="244" width="6" height="3" fill="#f99bb9" />
-        <rect x="595" y="207" width="18" height="125" fill="#77588c" />
-        <rect x="599" y="217" width="6" height="3" fill="#f99bb9" />
-        <rect x="612" y="237" width="18" height="125" fill="#77588c" />
-        <rect x="616" y="247" width="6" height="3" fill="#f99bb9" />
-        <path fill="#1f2045" d="M0 332Q170 276 347 185L600 282V400H0" />
-        <rect x="339" y="110" width="14" height="112" fill="#1f2045" />
-        <rect x="319" y="91" width="54" height="25" fill="#1f2045" />
-        <rect x="313" y="106" width="66" height="5" fill="#ffe59b" />
-        <rect x="344" y="24" width="4" height="80" fill="#1f2045" />
-        <rect x="338" y="67" width="16" height="6" fill="#1f2045" />
-        <g className="drift">
-          <circle cx="346" cy="24" r="7" fill="#ffe59b" />
-          <circle cx="55" cy="61" r="2" fill="#f99bb9" />
-          <circle cx="92" cy="98" r="2" fill="#f99bb9" />
-          <circle cx="129" cy="135" r="2" fill="#f99bb9" />
-          <circle cx="166" cy="61" r="2" fill="#f99bb9" />
-          <circle cx="203" cy="98" r="2" fill="#f99bb9" />
-          <circle cx="240" cy="135" r="2" fill="#f99bb9" />
-          <circle cx="277" cy="61" r="2" fill="#f99bb9" />
-          <circle cx="314" cy="98" r="2" fill="#f99bb9" />
-          <circle cx="351" cy="135" r="2" fill="#f99bb9" />
-          <circle cx="388" cy="61" r="2" fill="#f99bb9" />
-          <circle cx="425" cy="98" r="2" fill="#f99bb9" />
-          <circle cx="462" cy="135" r="2" fill="#f99bb9" />
-          <circle cx="499" cy="61" r="2" fill="#f99bb9" />
-          <circle cx="536" cy="98" r="2" fill="#f99bb9" />
+
+        <g fill="none" stroke="#ffd7be" strokeWidth="2" opacity=".58">
+          <path d="M0 86h129m-45 10h145M40 145h177m-60 8h133M415 130h185" />
         </g>
-        <path fill="#1f2045" d="M0 400l16 -35 18 100Z" />
-        <path fill="#1f2045" d="M25 400l16 -56 18 100Z" />
-        <path fill="#1f2045" d="M50 400l16 -77 18 100Z" />
-        <path fill="#1f2045" d="M75 400l16 -98 18 100Z" />
-        <path fill="#1f2045" d="M100 400l16 -54 18 100Z" />
-        <path fill="#1f2045" d="M125 400l16 -75 18 100Z" />
-        <path fill="#1f2045" d="M150 400l16 -96 18 100Z" />
-        <path fill="#1f2045" d="M175 400l16 -52 18 100Z" />
-        <path fill="#1f2045" d="M200 400l16 -73 18 100Z" />
-        <path fill="#1f2045" d="M225 400l16 -94 18 100Z" />
-        <path fill="#1f2045" d="M250 400l16 -50 18 100Z" />
-        <path fill="#1f2045" d="M275 400l16 -71 18 100Z" />
-        <path fill="#1f2045" d="M300 400l16 -92 18 100Z" />
-        <path fill="#1f2045" d="M325 400l16 -48 18 100Z" />
-        <path fill="#1f2045" d="M350 400l16 -69 18 100Z" />
-        <path fill="#1f2045" d="M375 400l16 -90 18 100Z" />
-        <path fill="#1f2045" d="M400 400l16 -46 18 100Z" />
-        <path fill="#1f2045" d="M425 400l16 -67 18 100Z" />
-        <path fill="#1f2045" d="M450 400l16 -88 18 100Z" />
-        <path fill="#1f2045" d="M475 400l16 -44 18 100Z" />
-        <path fill="#1f2045" d="M500 400l16 -65 18 100Z" />
-        <path fill="#1f2045" d="M525 400l16 -86 18 100Z" />
-        <path fill="#1f2045" d="M550 400l16 -42 18 100Z" />
-        <path fill="#1f2045" d="M575 400l16 -63 18 100Z" />
-        <path fill="#1f2045" d="M600 400l16 -84 18 100Z" />
-        <path fill="#1f2045" d="M625 400l16 -40 18 100Z" />
+        <path
+          fill={night ? "#423965" : "#b56d93"}
+          d="M0 190l54-25 51 9 42 28 35-14 18 6 35-17 89 47 65-19 81 19 81-54 49 4v226H0Z"
+        />
+        <path fill="#77588c" d="M0 196l78 9 83 34 74-30 88 28 62 1 92-41 38 13 85-39v229H0Z" />
+        <g fill="#291e48">
+          <path d="M355 43h4v77h-4zm-3 61h10v24h-10zm0 36h10l6 93h-22z" />
+          <path d="M335 117h44l-6 27h-32zM339 110h36v5h-36z" />
+          <path
+            fill={night ? "#90e8ff" : "#ffd79d"}
+            d="M338 122h38l-1 5h-36zm3 11h32v3h-32zM356 149h2v61h-2z"
+          />
+          <path stroke="#f99bb9" strokeWidth="5" strokeDasharray="7 6" d="M357 49v43" />
+          <circle cx="357" cy="41" r="4" fill="#ff6857" />
+        </g>
+        <path
+          fill="#382855"
+          d="M0 301Q138 316 277 234L316 214L336 216L353 205L387 210L425 226Q495 268 600 253V400H0Z"
+        />
+        <path fill="#211a3e" d="M0 308Q115 334 274 273T478 257L600 275V400H0Z" />
+        <path
+          fill="none"
+          stroke="#191735"
+          strokeWidth="2"
+          d="M-10 273Q191 267 332 183L356 182M-10 278Q191 272 332 188L356 187"
+        />
+        <g className="drift">
+          <path fill="#17162e" d="M145 253h6v15h-6z" />
+          <rect x="123" y="265" width="49" height="31" rx="7" fill="#fa604a" />
+          <path
+            fill={night ? "#ffe59b" : "#342249"}
+            d="M127 270h11v15h-11zm14 0h12v15h-12zm15 0h12v15h-12z"
+          />
+        </g>
+        <path fill="#131329" d="M0 320Q130 370 350 309Q502 267 600 288V400H0Z" />
+        {Array.from({ length: 36 }, (_, i) => (
+          <circle
+            key={i}
+            cx={(i * 79) % 600}
+            cy={312 + ((i * 13) % 40)}
+            r={(i % 3) + 1}
+            fill="#ffe59b"
+            opacity={night ? 0.95 : 0.28}
+          />
+        ))}
       </svg>
       <footer>
         <b>Seoul Tower</b>
@@ -167,7 +93,7 @@ export default function SeoulTower({ paused = false }: { paused?: boolean } = {}
 .fg-seoultower[data-night=true] .night{opacity:1}
 .fg-seoultower .disc{transition:translate .75s cubic-bezier(.2,.7,.3,1)}
 .fg-seoultower[data-night=true] .disc{translate:0 -15px}
-.fg-seoultower .drift{transform-origin:center;transform-box:fill-box;animation:SeoulTowerDrift 8s ease-in-out infinite alternate}
+.fg-seoultower .drift{transform-origin:center;transform-box:fill-box;animation:SeoulTowerDrift calc(8s / var(--fg-rate,1)) ease-in-out infinite alternate}
 .fg-seoultower[data-rest=true] .drift{animation-play-state:paused}
 .fg-seoultower button{position:absolute;right:4%;top:6%;background:#10132599;color:white;border:1px solid #fff6;border-radius:100%;width:clamp(32px,9cqw,52px);aspect-ratio:1;cursor:pointer;font-size:clamp(17px,5cqw,26px);padding:0;line-height:1}
 .fg-seoultower button:hover{background:#101325dd}
@@ -175,7 +101,7 @@ export default function SeoulTower({ paused = false }: { paused?: boolean } = {}
 .fg-seoultower footer{position:absolute;inset:auto 0 0;background:linear-gradient(transparent,#090a1abf);padding:10% 5% 4%;display:flex;align-items:baseline;gap:1em;font-size:min(3.15cqw,5cqh)}
 .fg-seoultower b{font:600 1.65em var(--fg-serif,Georgia);letter-spacing:-.035em}
 .fg-seoultower span{font-size:.68em;letter-spacing:.14em;text-transform:uppercase}
-@keyframes SeoulTowerDrift{to{transform:scale(.94)}}
+@keyframes SeoulTowerDrift{50%{transform:translate(56px,-15px)}to{transform:translate(108px,-34px)}}
 @media(prefers-reduced-motion:reduce){.fg-seoultower *{transition:none!important;animation:none!important}}`}</style>
     </div>
   )

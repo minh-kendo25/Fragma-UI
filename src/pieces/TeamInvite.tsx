@@ -44,6 +44,8 @@ export default function TeamInvite() {
                   type="email"
                   required
                   aria-label="Invite email"
+                  autoComplete="email"
+                  maxLength={254}
                   value={email}
                   onChange={(e) => edit(e.target.value)}
                 />
@@ -112,6 +114,11 @@ export default function TeamInvite() {
 }
 @container (max-aspect-ratio:1/1){.fg-teaminvite .scene{font-size:min(4.04cqw,4.45cqh,24px)}}
 @media(prefers-reduced-motion:reduce){.fg-teaminvite *{animation:none!important;transition:none!important}}
+
+.fg-teaminvite .stack{min-width:0}
+.fg-teaminvite [role=status]{overflow-wrap:anywhere;max-height:5em;overflow:auto}
+.fg-teaminvite .field:has(input:user-invalid){box-shadow:0 0 0 2px #ac1e44}
+.fg-teaminvite .primary{background:#471354;color:white}
 `}</style>
     </div>
   )

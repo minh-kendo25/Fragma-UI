@@ -11,6 +11,16 @@ export default function ParcelAlerts() {
         if (e.target === e.currentTarget) toggle(false)
       }}
     >
+      <div className="context" aria-hidden="true">
+        <small>TRACKING　 /　 #PL–4821</small>
+        <strong>Delivered</strong>
+        <div>
+          <span>Packed</span>
+          <span>In transit</span>
+          <span>Delivered</span>
+        </div>
+        <em>Front door　·　14:32</em>
+      </div>
       <section
         onBlur={(e) => {
           if (!e.currentTarget.contains(e.relatedTarget)) toggle(false)
@@ -96,7 +106,21 @@ export default function ParcelAlerts() {
 .fg-parcelalerts time{margin-left:auto;font-size:.88em}
 .fg-parcelalerts aside>button{border-top:1px dashed #301d1866;border-radius:0}
 @keyframes ParcelAlertsShow{from{opacity:0;clip-path:inset(0 0 100%)}}
-@media(prefers-reduced-motion:reduce){.fg-parcelalerts aside{animation:none!important}}`}</style>
+@media(prefers-reduced-motion:reduce){.fg-parcelalerts aside{animation:none!important}}
+
+.fg-parcelalerts .context{position:absolute;inset:calc(min(4cqw,4cqh) + 5.6em) 4% 6%;font-size:min(3cqw,4.1cqh,26px);isolation:isolate;pointer-events:none}
+.fg-parcelalerts .context small{font:650 .95em var(--fg-mono,monospace);letter-spacing:.08em}
+.fg-parcelalerts section{margin-top:min(4cqw,4cqh);font-size:min(3.2cqw,4.1cqh,26px)}
+.fg-parcelalerts aside{max-height:calc(94cqh - 5.6em);overflow:auto;max-width:100%}
+.fg-parcelalerts header button{min-width:28px;min-height:28px}
+
+.fg-parcelalerts .context{padding:1.55em 2em;background:#fff6ea;color:#351808;box-shadow:0 .55em 0 #ae55272b;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 60%,2% 55%,0 50%)}
+.fg-parcelalerts .context strong{display:block;font-size:2.6em;letter-spacing:-.055em}
+.fg-parcelalerts .context:after{content:"";position:absolute;right:2em;top:1.8em;width:6em;height:3em;background:repeating-linear-gradient(90deg,#301d18 0 2px,transparent 2px 4px,#301d18 4px 5px,transparent 5px 8px)}
+.fg-parcelalerts .context div{display:flex;justify-content:space-between;margin:1em 0;border-top:.25em solid #fe602d}
+.fg-parcelalerts .context span:before{content:"";display:block;margin:-.65em auto .4em;background:#fe602d;width:1em;height:1em;border-radius:50%}
+.fg-parcelalerts .context em{display:block;border-top:1px dashed #301d1866;padding-top:.75em;font-style:normal}
+`}</style>
     </div>
   )
 }

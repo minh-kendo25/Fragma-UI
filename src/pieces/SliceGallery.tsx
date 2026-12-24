@@ -119,7 +119,7 @@ export default function SliceGallery({
   & .slices img {animation-duration:calc(.72s / var(--fg-rate,1));animation-fill-mode:both;animation-timing-function:var(--fg-curve,cubic-bezier(.72,0,.18,1))}
   & h3 {position:relative;z-index:1;margin:0;font:italic min(18cqw,27cqh)/1.18 var(--fg-serif, Georgia,serif);letter-spacing:-.065em;text-shadow:0 3px 12px #0002;animation:sliceHeading calc(.86s / var(--fg-rate,1)) var(--fg-curve,cubic-bezier(.25,.8,.3,1)) both}
   & nav {position:absolute;bottom:9%;width:100%;display:flex;align-items:center;justify-content:center;gap:15px}
-  & button {display:grid;place-items:center;width:34px;height:34px;border-radius:50%;color:white;border:1px solid #ffffff6b;background:#ffffff12;backdrop-filter:blur(10px);cursor:pointer;transition:calc(.25s / var(--fg-rate,1))}
+  & button {display:grid;place-items:center;width:42px;height:42px;border-radius:50%;color:white;border:1px solid #ffffff6b;background:#0a172c88;backdrop-filter:blur(10px);cursor:pointer;transition:calc(.25s / var(--fg-rate,1))}
   & button:hover {background:white;color:#192633}
   & span {display:flex;gap:5px}
   & i {width:5px;height:5px;background:#ffffff70;border-radius:6px;transition:calc(.45s / var(--fg-rate,1))}
@@ -129,7 +129,10 @@ export default function SliceGallery({
 @keyframes sliceBottom{from{transform:translateY(100%)}to{transform:none}}
 @keyframes sliceHeading{from{transform:translateY(30%);opacity:0;filter:blur(12px)}to{transform:none;opacity:1;filter:none}}
 @media(prefers-reduced-motion:reduce){.fg-slicegallery *{animation:none!important;transition:none!important}}
-    `}</style>
+
+.fg-slicegallery nav button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.fg-slicegallery h3{text-shadow:0 2px 14px #0a152faa}
+`}</style>
     </div>
   )
 }

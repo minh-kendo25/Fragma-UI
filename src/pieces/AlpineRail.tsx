@@ -4,7 +4,7 @@ export default function AlpineRail({ paused = false }: { paused?: boolean } = {}
   return (
     <div className="fg-alpinerail" data-night={night} data-rest={paused}>
       <div className="night" />
-      <svg aria-hidden="true" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice">
+      <svg aria-hidden="true" viewBox="-500 0 1600 400" preserveAspectRatio="xMidYMid meet">
         {night && (
           <g>
             {Array.from({ length: 36 }, (_, i) => (
@@ -30,42 +30,27 @@ export default function AlpineRail({ paused = false }: { paused?: boolean } = {}
           fill="#fff4da"
           d="M44 267L200 178L273 41L308 72L318 121L279 92L251 183L219 156L218 208Z"
         />
-        <path fill="#193e4d" d="M0 229L200 279L600 209V400H0" />
-        <path fill="none" stroke="#193e4d" strokeWidth="3" d="M0 105L600 207" />
+        <path fill="#193e4d" d="M-500 212L0 229L200 279L600 209L1100 240V400H-500" />
+        <path fill="none" stroke="#193e4d" strokeWidth="3" d="M-500 20L1100 292" />
         <g className="drift">
-          <g transform="translate(338 162) scale(1)">
+          <g transform="translate(338 162.46) scale(1)">
             <path fill="none" stroke="#193e4d" strokeWidth="6" d="M0 0V32" />
             <rect x="-39" y="30" width="78" height="53" fill="#d74636" />
             <rect x="-32" y="38" width="64" height="23" fill="#193e4d" />
             <rect x="-2" y="37" width="4" height="26" fill="#d74636" />
           </g>
         </g>
-        <path fill="#193e4d" d="M0 400l16 -35 18 100Z" />
-        <path fill="#193e4d" d="M25 400l16 -56 18 100Z" />
-        <path fill="#193e4d" d="M50 400l16 -77 18 100Z" />
-        <path fill="#193e4d" d="M75 400l16 -98 18 100Z" />
-        <path fill="#193e4d" d="M100 400l16 -54 18 100Z" />
-        <path fill="#193e4d" d="M125 400l16 -75 18 100Z" />
-        <path fill="#193e4d" d="M150 400l16 -96 18 100Z" />
-        <path fill="#193e4d" d="M175 400l16 -52 18 100Z" />
-        <path fill="#193e4d" d="M200 400l16 -73 18 100Z" />
-        <path fill="#193e4d" d="M225 400l16 -94 18 100Z" />
-        <path fill="#193e4d" d="M250 400l16 -50 18 100Z" />
-        <path fill="#193e4d" d="M275 400l16 -71 18 100Z" />
-        <path fill="#193e4d" d="M300 400l16 -92 18 100Z" />
-        <path fill="#193e4d" d="M325 400l16 -48 18 100Z" />
-        <path fill="#193e4d" d="M350 400l16 -69 18 100Z" />
-        <path fill="#193e4d" d="M375 400l16 -90 18 100Z" />
-        <path fill="#193e4d" d="M400 400l16 -46 18 100Z" />
-        <path fill="#193e4d" d="M425 400l16 -67 18 100Z" />
-        <path fill="#193e4d" d="M450 400l16 -88 18 100Z" />
-        <path fill="#193e4d" d="M475 400l16 -44 18 100Z" />
-        <path fill="#193e4d" d="M500 400l16 -65 18 100Z" />
-        <path fill="#193e4d" d="M525 400l16 -86 18 100Z" />
-        <path fill="#193e4d" d="M550 400l16 -42 18 100Z" />
-        <path fill="#193e4d" d="M575 400l16 -63 18 100Z" />
-        <path fill="#193e4d" d="M600 400l16 -84 18 100Z" />
-        <path fill="#193e4d" d="M625 400l16 -40 18 100Z" />
+        <path fill="#113342" d="M-500 320Q195 287 314 326L1100 221V400H-500Z" />
+        {[16, 65, 92, 145, 424, 463, 486, 530, 555, 588].map((x, i) => (
+          <path
+            key={x}
+            transform={
+              "translate(" + x + " " + (326 - i * 3) + ") scale(" + ((i % 3) + 2) / 3 + ")"
+            }
+            fill="#113342"
+            d="M0 -75L-15 -40H-8L-21 -20H-13L-26 6H26L13 -20H21L8 -40H15Z"
+          />
+        ))}
       </svg>
       <footer>
         <b>Alpine Rail</b>
@@ -85,7 +70,7 @@ export default function AlpineRail({ paused = false }: { paused?: boolean } = {}
 .fg-alpinerail[data-night=true] .night{opacity:1}
 .fg-alpinerail .disc{transition:translate .75s cubic-bezier(.2,.7,.3,1)}
 .fg-alpinerail[data-night=true] .disc{translate:0 -15px}
-.fg-alpinerail .drift{transform-origin:center;transform-box:fill-box;animation:AlpineRailDrift 8s ease-in-out infinite alternate}
+.fg-alpinerail .drift{transform-origin:center;transform-box:fill-box;animation:AlpineRailDrift calc(8s / var(--fg-rate,1)) ease-in-out infinite alternate}
 .fg-alpinerail[data-rest=true] .drift{animation-play-state:paused}
 .fg-alpinerail button{position:absolute;right:4%;top:6%;background:#10132599;color:white;border:1px solid #fff6;border-radius:100%;width:clamp(32px,9cqw,52px);aspect-ratio:1;cursor:pointer;font-size:clamp(17px,5cqw,26px);padding:0;line-height:1}
 .fg-alpinerail button:hover{background:#101325dd}
@@ -93,8 +78,15 @@ export default function AlpineRail({ paused = false }: { paused?: boolean } = {}
 .fg-alpinerail footer{position:absolute;inset:auto 0 0;background:linear-gradient(transparent,#090a1abf);padding:10% 5% 4%;display:flex;align-items:baseline;gap:1em;font-size:min(3.15cqw,5cqh)}
 .fg-alpinerail b{font:600 1.65em var(--fg-serif,Georgia);letter-spacing:-.035em}
 .fg-alpinerail span{font-size:.68em;letter-spacing:.14em;text-transform:uppercase}
-@keyframes AlpineRailDrift{to{transform:translate(96px,16.32px)}}
-@media(prefers-reduced-motion:reduce){.fg-alpinerail *{transition:none!important;animation:none!important}}`}</style>
+@keyframes AlpineRailDrift{from{transform:translate(-116px,-19.72px)}to{transform:translate(91px,15.47px)}}
+@media(prefers-reduced-motion:reduce){.fg-alpinerail *{transition:none!important;animation:none!important}}
+.fg-alpinerail svg{left:50%;width:400cqh;transform:translateX(-50%)}
+
+.fg-alpinerail footer{background:linear-gradient(transparent,#090a1add);padding:min(10cqw,12cqh) 5% min(4cqw,5cqh);flex-wrap:wrap;gap:.2em .8em}
+.fg-alpinerail footer span{font-size:.75em}
+.fg-alpinerail button{background:#101325c9}
+@container (max-aspect-ratio: 4/5){.fg-alpinerail footer{display:grid;font-size:4.6cqw}}
+`}</style>
     </div>
   )
 }

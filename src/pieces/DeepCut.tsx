@@ -57,6 +57,11 @@ export default function DeepCut({ homeHref = "/" }: { homeHref?: string } = {}) 
 }
 @keyframes trailPing{from{transform:scale(.45);opacity:1}to{transform:scale(1.85);opacity:0}}
 @media(prefers-reduced-motion:reduce){.fg-deepcut *,.fg-deepcut *::before,.fg-deepcut *::after{animation:none!important;transition:none!important}}
+
+.fg-deepcut .art a{padding:.82em 1.4em;font-weight:750;background:#daff6d;color:#101323;min-height:30px;transition:transform .2s}
+.fg-deepcut .art a:hover{transform:translateY(-.16em)}
+.fg-deepcut .art a:focus-visible{outline:2px solid white;outline-offset:3px}
+.fg-deepcut .art strong{font-size:9.6em}
 `}</style>
     </div>
   )

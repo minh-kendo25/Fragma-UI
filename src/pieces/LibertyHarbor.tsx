@@ -72,6 +72,8 @@ export default function LibertyHarbor({ paused = false }: { paused?: boolean } =
             fill="#91c8ad"
             d="M210 48H224L221 54H216ZM218 63L226 60L227 69L222 73L236 111L229 101Z"
           />
+          <circle cx="223" cy="37" r="26" fill="#ffc865" opacity={night ? 0.26 : 0.1} />
+          <circle cx="223" cy="37" r="15" fill="#fff4b4" opacity={night ? 0.27 : 0.11} />
           <g className="drift">
             <path
               fill="#ff803d"
@@ -116,7 +118,7 @@ export default function LibertyHarbor({ paused = false }: { paused?: boolean } =
 .fg-libertyharbor[data-night=true] .night{opacity:1}
 .fg-libertyharbor .disc{transition:translate .75s cubic-bezier(.2,.7,.3,1)}
 .fg-libertyharbor[data-night=true] .disc{translate:0 -15px}
-.fg-libertyharbor .drift{transform-origin:center bottom;transform-box:fill-box;animation:LibertyHarborDrift 1.15s ease-in-out infinite alternate}
+.fg-libertyharbor .drift{transform-origin:center bottom;transform-box:fill-box;animation:LibertyHarborDrift calc(1.15s / var(--fg-rate,1)) ease-in-out infinite alternate}
 .fg-libertyharbor[data-rest=true] .drift{animation-play-state:paused}
 .fg-libertyharbor button{position:absolute;right:4%;top:6%;background:#10132599;color:white;border:1px solid #fff6;border-radius:100%;width:clamp(32px,9cqw,52px);aspect-ratio:1;cursor:pointer;font-size:clamp(17px,5cqw,26px);padding:0;line-height:1}
 .fg-libertyharbor button:hover{background:#101325dd}
@@ -125,7 +127,12 @@ export default function LibertyHarbor({ paused = false }: { paused?: boolean } =
 .fg-libertyharbor b{font:600 1.65em var(--fg-serif,Georgia);letter-spacing:-.035em}
 .fg-libertyharbor span{font-size:.68em;letter-spacing:.14em;text-transform:uppercase}
 @keyframes LibertyHarborDrift{to{transform:scale(.9,1.13) skewX(-7deg)}}
-@media(prefers-reduced-motion:reduce){.fg-libertyharbor *{transition:none!important;animation:none!important}}`}</style>
+@media(prefers-reduced-motion:reduce){.fg-libertyharbor *{transition:none!important;animation:none!important}}
+.fg-libertyharbor footer{background:linear-gradient(transparent,#090a1add);padding:min(10cqw,12cqh) 5% min(4cqw,5cqh);flex-wrap:wrap;gap:.2em .8em}
+.fg-libertyharbor footer span{font-size:.75em}
+.fg-libertyharbor button{background:#101325c9}
+@container (max-aspect-ratio: 4/5){.fg-libertyharbor footer{display:grid;font-size:4.6cqw}}
+`}</style>
     </div>
   )
 }

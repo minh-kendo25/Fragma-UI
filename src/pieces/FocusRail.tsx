@@ -14,7 +14,30 @@ export default function FocusRail() {
   return (
     <div className="fg-focusrail">
       <section>
-        <nav>
+        <nav
+          onKeyDown={(e) => {
+            if (e.altKey || e.ctrlKey || e.metaKey) return
+            const items = Array.from(
+              e.currentTarget.querySelectorAll<HTMLButtonElement>("button:not(:disabled)"),
+            )
+            const i = items.indexOf(e.target as HTMLButtonElement)
+            if (i < 0) return
+            const next =
+              e.key === "Home"
+                ? 0
+                : e.key === "End"
+                  ? items.length - 1
+                  : e.key === "ArrowDown"
+                    ? (i + 1) % items.length
+                    : e.key === "ArrowUp"
+                      ? (i + items.length - 1) % items.length
+                      : -1
+            if (next < 0) return
+            e.preventDefault()
+            items[next].focus()
+          }}
+          aria-label="Setup steps"
+        >
           {stages.map((s, i) => (
             <button
               type="button"
@@ -193,6 +216,9 @@ export default function FocusRail() {
     scroll-behavior: auto !important;
   }
 }
+
+.fg-focusrail nav button[aria-current]{text-decoration:underline;text-underline-offset:.28em}
+.fg-focusrail nav button:focus-visible{outline:2px solid currentColor;outline-offset:-4px}
 `}</style>
     </div>
   )

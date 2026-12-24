@@ -10,6 +10,7 @@ export default function PrismMixer() {
           <output>{hue}°</output>
           <input
             aria-label="Glass hue"
+            aria-valuetext={hue + " degrees"}
             type="range"
             max="359"
             value={hue}
@@ -47,6 +48,9 @@ export default function PrismMixer() {
 }
 
 @media(prefers-reduced-motion:reduce){.fg-prismmixer *{transition:none!important;animation:none!important}}
+
+.fg-prismmixer output{font-variant-numeric:tabular-nums;letter-spacing:-.055em;font-size:4.15em}
+.fg-prismmixer input:focus-visible{outline:2px solid white;outline-offset:3px}
 `}</style>
     </div>
   )

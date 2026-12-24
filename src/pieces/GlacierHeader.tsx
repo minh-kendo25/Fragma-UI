@@ -60,6 +60,10 @@ export default function GlacierHeader() {
   & section div{height:100%;display:flex;align-items:flex-end;padding:0 8% 10%;background-size:cover;background-position:center;font:italic clamp(32px,12cqw,80px) var(--fg-serif, Georgia);letter-spacing:-.06em}
 }
 @media(prefers-reduced-motion:reduce){.fg-glacierheader *{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+.fg-glacierheader header{background-color:#171d258f;text-shadow:0 1px 4px #0009}
+.fg-glacierheader section div{text-shadow:0 2px 12px #101418cc}
+.fg-glacierheader header button{text-shadow:none;min-height:36px}
 `}</style>
     </div>
   )

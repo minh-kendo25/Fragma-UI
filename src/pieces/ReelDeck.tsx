@@ -84,11 +84,15 @@ export default function ReelDeck() {
  & [data-drag=true] img{transition:none}
  & img[aria-hidden=true]{filter:brightness(.66)}
  & nav{position:absolute;bottom:3%;display:flex;align-items:center;justify-content:center;gap:13px;width:100%;font:11px var(--fg-mono, monospace);letter-spacing:2px}
- & button{background:none;color:white;cursor:pointer;border:none;width:36px;height:36px;display:grid;place-items:center;border-radius:50%}
+ & button{background:none;color:white;cursor:pointer;border:none;width:42px;height:42px;display:grid;place-items:center;border-radius:50%}
  & button:hover{background:#fff2}
 }
 @media(prefers-reduced-motion:reduce){.fg-reeldeck img{transition:none}}
- `}</style>
+
+.fg-reeldeck nav button{border:1px solid #fff6;border-radius:50%;background:#1119}
+.fg-reeldeck nav button:hover,.fg-reeldeck nav button:focus-visible{background:white;color:#191919}
+.fg-reeldeck nav span{font-variant-numeric:tabular-nums}
+`}</style>
     </div>
   )
 }

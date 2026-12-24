@@ -13,7 +13,7 @@ export default function PourMeasure({ onChange }: { onChange?: (ml: number[]) =>
   return (
     <div className="fg-pourmeasure">
       <section>
-        <div className="cup">
+        <div className="cup" aria-hidden="true">
           {mix.map((v, i) => (
             <i
               key={i}
@@ -33,6 +33,7 @@ export default function PourMeasure({ onChange }: { onChange?: (ml: number[]) =>
               <b>{v} ml</b>
               <input
                 type="range"
+                aria-valuetext={v + " ml"}
                 style={{ accentColor: colors[i] }}
                 value={v}
                 onChange={(e) => pour(mix.map((n, k) => (i === k ? +e.target.value : n)))}
@@ -180,6 +181,10 @@ export default function PourMeasure({ onChange }: { onChange?: (ml: number[]) =>
     scroll-behavior: auto !important;
   }
 }
+
+.fg-pourmeasure label b{font-variant-numeric:tabular-nums;font-size:1.06em}
+.fg-pourmeasure .cup:before{content:"";position:absolute;z-index:2;inset:0 0 0 auto;width:17%;background:repeating-linear-gradient(transparent 0 calc(16.6667% - 1px),#141515b0 calc(16.6667% - 1px) 16.6667%);pointer-events:none}
+.fg-pourmeasure label:focus-within b{text-decoration:underline;text-underline-offset:.24em}
 `}</style>
     </div>
   )

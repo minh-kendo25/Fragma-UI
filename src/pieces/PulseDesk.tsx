@@ -11,6 +11,21 @@ export default function PulseDesk() {
         if (e.target === e.currentTarget) toggle(false)
       }}
     >
+      <div className="context" aria-hidden="true">
+        <small>PRODUCTION　/　24 H</small>
+        <strong>
+          99.98% <em>uptime</em>
+        </strong>
+        <div>
+          {[
+            32, 48, 39, 70, 50, 68, 77, 85, 68, 50, 46, 65, 70, 74, 91, 86, 71, 60, 47, 51, 57, 64,
+            83, 94,
+          ].map((v, i) => (
+            <i key={i} style={{ height: v + "%" }} />
+          ))}
+        </div>
+        <span>Build #128　·　Deployed</span>
+      </div>
       <section
         onBlur={(e) => {
           if (!e.currentTarget.contains(e.relatedTarget)) toggle(false)
@@ -94,7 +109,20 @@ export default function PulseDesk() {
 .fg-pulsedesk time{margin-left:auto;font-size:.88em}
 
 @keyframes PulseDeskShow{from{opacity:0;transform:translateY(-.7em) scale(.95);transform-origin:top right}}
-@media(prefers-reduced-motion:reduce){.fg-pulsedesk aside{animation:none!important}}`}</style>
+@media(prefers-reduced-motion:reduce){.fg-pulsedesk aside{animation:none!important}}
+
+.fg-pulsedesk .context{position:absolute;inset:calc(min(4cqw,4cqh) + 5.6em) 4% 6%;font-size:min(3cqw,4.1cqh,26px);isolation:isolate;pointer-events:none}
+.fg-pulsedesk .context small{font:650 .95em var(--fg-mono,monospace);letter-spacing:.08em}
+.fg-pulsedesk section{margin-top:min(4cqw,4cqh);font-size:min(3.2cqw,4.1cqh,26px)}
+.fg-pulsedesk aside{max-height:calc(94cqh - 5.6em);overflow:auto;max-width:100%}
+.fg-pulsedesk header button{min-width:28px;min-height:28px}
+
+.fg-pulsedesk .context{color:#78edd8;padding:1em 1.5em;background:linear-gradient(90deg,#101e35,#10234055);border-left:1px solid}
+.fg-pulsedesk .context strong{display:block;font-size:2.7em;letter-spacing:-.05em;color:white}
+.fg-pulsedesk .context em{font:500 .45em var(--fg-sans,Arial);letter-spacing:0}
+.fg-pulsedesk .context div{height:5.2em;display:flex;gap:.45em;align-items:end;margin:.7em 0;border-bottom:1px solid #78edd866;background:repeating-linear-gradient(transparent 0 31%,#fff2 32% 33%)}
+.fg-pulsedesk .context i{flex:1;background:linear-gradient(#78edd8,#388ba4);border-radius:2px 2px 0 0}
+`}</style>
     </div>
   )
 }

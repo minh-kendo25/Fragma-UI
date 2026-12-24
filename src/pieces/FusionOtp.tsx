@@ -138,7 +138,10 @@ export default function FusionOtp({ speed = 1 }: { speed?: number } = {}) {
 @keyframes fgPopSeal{from{transform:scale(.04) rotate(-35deg);opacity:0}}
 @keyframes fgRing{from{transform:scale(.62);opacity:1}to{transform:scale(2.6);opacity:0}}
 @keyframes fgSpark{from{transform:translateY(-2em);opacity:1}to{transform:translateY(-5.7em) scale(.1);opacity:0}}
-@container (max-aspect-ratio: 1/1){.fg-fusionotp .scene{font-size:min(3.54cqw,4.4cqh,26px)}}`}</style>
+@container (max-aspect-ratio: 1/1){.fg-fusionotp .scene{font-size:min(3.54cqw,4.4cqh,26px)}}
+.fg-fusionotp .codeRow:focus-within .cell[data-cursor=true]{outline:2px solid #77ffe4;outline-offset:1px;box-shadow:inset 0 -3px #77ffe4}
+.fg-fusionotp .codeRow[data-state=error] .cell[data-cursor=true]{outline-color:#ff929a}
+`}</style>
     </div>
   )
 }

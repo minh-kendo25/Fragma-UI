@@ -200,6 +200,11 @@ export default function AtlasFooter({
     scroll-behavior: auto !important;
   }
 }
+
+.fg-atlasfooter .link{flex-wrap:wrap;gap:.4em .8em}
+.fg-atlasfooter .link b{white-space:nowrap;font-size:1.35em}
+.fg-atlasfooter .link a{overflow-wrap:anywhere;min-width:0;font-weight:600}
+.fg-atlasfooter .map button:focus-visible{outline:3px solid #172d27;outline-offset:3px}
 `}</style>
     </div>
   )

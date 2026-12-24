@@ -124,7 +124,10 @@ export default function CipherOtp({ speed = 1 }: { speed?: number } = {}) {
 @keyframes fgCipherDigit{from{opacity:.2;transform:translateY(.36em)}62%{transform:translateY(-.14em)}}
 @keyframes fgCodeSweep{0%{opacity:1}45%{background:#9bb3ff;transform:translateY(-.5em);opacity:1}100%{transform:scale(.5);opacity:0}}
 @keyframes fgCompleteCode{0%,48%{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
-@container (max-aspect-ratio: 1/1){.fg-cipherotp .scene{font-size:min(3.54cqw,4.4cqh,26px)}}`}</style>
+@container (max-aspect-ratio: 1/1){.fg-cipherotp .scene{font-size:min(3.54cqw,4.4cqh,26px)}}
+.fg-cipherotp .codeRow:focus-within .cell[data-cursor=true]{outline:2px solid #174bd7;outline-offset:1px;box-shadow:inset 0 -3px #174bd7}
+.fg-cipherotp .codeRow[data-state=error] .cell[data-cursor=true]{outline-color:#ac233b}
+`}</style>
     </div>
   )
 }

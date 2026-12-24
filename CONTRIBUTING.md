@@ -15,3 +15,7 @@ Report rendering issues with the component, platform, browser version and steps 
 Keep the README count, package version, lockfile and CLI archive name in sync. Each name yields a unique lowercase, hyphenated CLI slug and share link. Mark WebGL previews with `webgl: true`. Use `cssOnly: true` only for CSS interactions with no JavaScript event handlers. For Rust, set `rust` to a simple snake_case filename in `rust/src`, re-export the component in `lib.rs` and check the crate. The CLI and gallery read that same file.
 
 The source transformer in `src/design.ts` matches literal defaults. Use `var(--fg-frost,16px)` for blur and the exact CSS tokens in step 3. Reserve `power = 32` or `bend = 32` for Optic refraction, `speed = 1` for motion, `intensity = 1` for Surface pointer gain, `bounce = 0.82` for Gravity Well and `wordmark = "Fragma"` for Signal Flag. Avoid matching assignments in unrelated code or comments. When adding a setting, update controls, the preview, tuned export, design spec and prompt together. Test the changed value in downloaded source and restore defaults.
+
+## Design review
+
+Before changing a gallery piece, read the [design guide](docs/design.md) and [review notes](docs/design-review.md). Compare related samples, keep exported behavior aligned with the preview, and test keyboard, pointer and reduced motion. Keep the current catalog size unless a task explicitly calls for additions.

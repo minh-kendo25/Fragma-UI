@@ -59,6 +59,12 @@ export default function CloudIndex({
 }
 @keyframes cloudDrift{from{transform:translateX(-20%)}to{transform:translateX(19%)}}
 @media(prefers-reduced-motion:reduce){.fg-cloudindex *,.fg-cloudindex *::before,.fg-cloudindex *::after{animation:none!important;transition:none!important}}
+
+.fg-cloudindex .art form{box-shadow:0 .5em 1.6em #050b1f4d;border:1px solid #fffaa;background:#fff;font-size:1.06em}
+.fg-cloudindex .art form:focus-within{outline:2px solid #fff;outline-offset:.3em}
+.fg-cloudindex .art form input::placeholder{opacity:1;color:#3d4d61}
+.fg-cloudindex .art form button{min-width:28px;min-height:28px;}
+.fg-cloudindex .window{text-shadow:0 .1em .6em #102235,0 1px 2px #0d1935} .fg-cloudindex .cloudVeil{opacity:.48}
 `}</style>
     </div>
   )

@@ -60,6 +60,12 @@ export default function DotFade({
 }
 @keyframes fgLime{0%,100%{transform:scale(1.12);opacity:1}75%,86%{transform:scale(.59);opacity:.16}}
 @media(prefers-reduced-motion:reduce){.fg-dotfade *,.fg-dotfade *::before,.fg-dotfade *::after{animation:none!important;transition:none!important}}
+
+.fg-dotfade .art{
+ & .loader>span{color:#d2ff96;font-size:1.19em;line-height:1.32;text-align:center;max-width:26em;text-wrap:balance}
+ & button{min-width:28px;min-height:28px;opacity:1}
+ @media(prefers-reduced-motion:reduce){& i:nth-child(3n) b{opacity:.4}}
+}
 `}</style>
     </div>
   )

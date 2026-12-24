@@ -69,6 +69,11 @@ export default function AstralMap({ homeHref = "/" }: { homeHref?: string } = {}
 }
 @keyframes fgEphemeris{to{transform:rotate(1turn)}}
 @media(prefers-reduced-motion:reduce){.fg-astralmap *,.fg-astralmap *::before,.fg-astralmap *::after{animation:none!important;transition:none!important}}
+
+.fg-astralmap .art a{padding:.82em 1.4em;font-weight:750;background:#ffe4b3;color:#101323;min-height:30px;transition:transform .2s}
+.fg-astralmap .art a:hover{transform:translateY(-.16em)}
+.fg-astralmap .art a:focus-visible{outline:2px solid white;outline-offset:3px}
+.fg-astralmap .art strong{font-size:9em}
 `}</style>
     </div>
   )

@@ -6,7 +6,30 @@ export default function BubbleNav({ onChange }: { onChange?: (value: string) => 
   const labels = ["Discover", "Radio", "Songs", "Library"]
   return (
     <div className="fg-bubblenav">
-      <nav aria-label="Music">
+      <nav
+        onKeyDown={(e) => {
+          if (e.altKey || e.ctrlKey || e.metaKey) return
+          const items = Array.from(
+            e.currentTarget.querySelectorAll<HTMLButtonElement>("button:not(:disabled)"),
+          )
+          const i = items.indexOf(e.target as HTMLButtonElement)
+          if (i < 0) return
+          const next =
+            e.key === "Home"
+              ? 0
+              : e.key === "End"
+                ? items.length - 1
+                : e.key === "ArrowRight"
+                  ? (i + 1) % items.length
+                  : e.key === "ArrowLeft"
+                    ? (i + items.length - 1) % items.length
+                    : -1
+          if (next < 0) return
+          e.preventDefault()
+          items[next].focus()
+        }}
+        aria-label="Music"
+      >
         {[Compass, Radio, Music2, Library].map((Icon, i) => (
           <button
             key={i}
@@ -36,7 +59,10 @@ export default function BubbleNav({ onChange }: { onChange?: (value: string) => 
   & [aria-pressed=true] span { opacity:1; transform:translateY(44px) }
 }
 @media(prefers-reduced-motion:reduce){ .fg-bubblenav * { transition:none!important; animation:none!important } }
-      `}</style>
+
+.fg-bubblenav button[aria-pressed=true] span{font-weight:700;color:#362451}
+.fg-bubblenav nav button:focus-visible{outline:2px solid currentColor;outline-offset:-4px}
+`}</style>
     </div>
   )
 }

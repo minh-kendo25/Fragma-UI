@@ -4,7 +4,7 @@ export default function HaLong({ paused = false }: { paused?: boolean } = {}) {
   return (
     <div className="fg-halong" data-night={night} data-rest={paused}>
       <div className="night" />
-      <svg aria-hidden="true" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice">
+      <svg aria-hidden="true" viewBox="-500 0 1600 400" preserveAspectRatio="xMidYMid meet">
         {night && (
           <g>
             {Array.from({ length: 36 }, (_, i) => (
@@ -33,7 +33,8 @@ export default function HaLong({ paused = false }: { paused?: boolean } = {}) {
           fill="#103d45"
           d="M0 295V157L40 107L81 121L97 188L134 207L160 290M368 293L388 213L422 186L445 92L489 68L527 123L542 219L600 180V295"
         />
-        <rect x="0" y="269" width="600" height="131" fill="#579494" />
+        <path fill={night ? "#19233e" : "#579494"} d="M-500 269H1100V400H-500Z" />
+        <path opacity=".45" fill="#103d45" d="M0 269H136L48 340L0 309ZM370 269H600V370L451 306Z" />
         <rect x="0" y="273" width="10" height="1.6" fill="#ffc28c" />
         <rect x="83" y="290" width="17" height="1.6" fill="#103d45" />
         <rect x="166" y="307" width="24" height="1.6" fill="#103d45" />
@@ -66,6 +67,7 @@ export default function HaLong({ paused = false }: { paused?: boolean } = {}) {
         <rect x="7" y="391" width="48" height="1.6" fill="#103d45" />
         <rect x="90" y="283" width="55" height="1.6" fill="#103d45" />
         <g className="drift">
+          <path stroke="#ffd3a0" strokeWidth="2" d="M157 319H315M188 324H261M135 328H184" />
           <path fill="#103d45" d="M205 307h120l-19 11h-80Z" />
           <path fill="#ff744b" d="M265 304V209Q302 240 306 296Z M260 302L224 296L260 240Z" />
           <path fill="none" stroke="#103d45" strokeWidth="3" d="M263 305V197" />
@@ -89,7 +91,7 @@ export default function HaLong({ paused = false }: { paused?: boolean } = {}) {
 .fg-halong[data-night=true] .night{opacity:1}
 .fg-halong .disc{transition:translate .75s cubic-bezier(.2,.7,.3,1)}
 .fg-halong[data-night=true] .disc{translate:0 -15px}
-.fg-halong .drift{transform-origin:center;transform-box:fill-box;animation:HaLongDrift 5s ease-in-out infinite alternate}
+.fg-halong .drift{transform-origin:center;transform-box:fill-box;animation:HaLongDrift calc(5s / var(--fg-rate,1)) ease-in-out infinite alternate}
 .fg-halong[data-rest=true] .drift{animation-play-state:paused}
 .fg-halong button{position:absolute;right:4%;top:6%;background:#10132599;color:white;border:1px solid #fff6;border-radius:100%;width:clamp(32px,9cqw,52px);aspect-ratio:1;cursor:pointer;font-size:clamp(17px,5cqw,26px);padding:0;line-height:1}
 .fg-halong button:hover{background:#101325dd}
@@ -98,7 +100,14 @@ export default function HaLong({ paused = false }: { paused?: boolean } = {}) {
 .fg-halong b{font:600 1.65em var(--fg-serif,Georgia);letter-spacing:-.035em}
 .fg-halong span{font-size:.68em;letter-spacing:.14em;text-transform:uppercase}
 @keyframes HaLongDrift{to{transform:translateX(46px)}}
-@media(prefers-reduced-motion:reduce){.fg-halong *{transition:none!important;animation:none!important}}`}</style>
+@media(prefers-reduced-motion:reduce){.fg-halong *{transition:none!important;animation:none!important}}
+.fg-halong svg{left:50%;width:400cqh;transform:translateX(-50%)}
+
+.fg-halong footer{background:linear-gradient(transparent,#090a1add);padding:min(10cqw,12cqh) 5% min(4cqw,5cqh);flex-wrap:wrap;gap:.2em .8em}
+.fg-halong footer span{font-size:.75em}
+.fg-halong button{background:#101325c9}
+@container (max-aspect-ratio: 4/5){.fg-halong footer{display:grid;font-size:4.6cqw}}
+`}</style>
     </div>
   )
 }

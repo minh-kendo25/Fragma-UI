@@ -62,6 +62,11 @@ color:#fffaeb;background:radial-gradient(circle at 77% 24%,#ffd283 0 10%,transpa
 }
 
 @media(prefers-reduced-motion:reduce){.fg-summithero *,.fg-summithero *::before,.fg-summithero *::after{animation:none!important;transition:none!important}}
+
+.fg-summithero .scene14 section{text-shadow:0 1px 4px #09271d,0 0 1.1em #041a14aa;max-height:94%;overflow:auto;scrollbar-width:thin}
+.fg-summithero .scene14 strong{text-wrap:balance;overflow-wrap:anywhere;line-height:1.28}
+.fg-summithero .scene14 button{text-align:left;line-height:1.4;text-shadow:inherit}
+.fg-summithero .scene14 button[aria-expanded=true]{color:#ffe8aa}
 `}</style>
     </div>
   )

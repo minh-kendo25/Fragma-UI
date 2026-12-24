@@ -3,6 +3,7 @@ import { ChevronRight, Folder, File } from "lucide-react"
 
 export default function FolderTree() {
   const [active, set] = useState("Design")
+  const [selected, choose] = useState("")
   return (
     <div className="fg-foldertree">
       <aside>
@@ -18,7 +19,12 @@ export default function FolderTree() {
             </button>
             {active === name &&
               ["Brief", "Notes"].map((file) => (
-                <a key={file} href={"#" + name + "-" + file}>
+                <a
+                  key={file}
+                  aria-current={selected === name + file ? "page" : undefined}
+                  onClick={() => choose(name + file)}
+                  href={"#" + name + "-" + file}
+                >
                   <File size={14} />
                   {file}
                 </a>
@@ -41,7 +47,11 @@ export default function FolderTree() {
   & [aria-expanded=true] { color:var(--fg-accent,#b1f5cc) }
 }
 @media(prefers-reduced-motion:reduce){ .fg-foldertree * { transition:none!important; animation:none!important } }
-      `}</style>
+
+.fg-foldertree a[aria-current]{background:#395245;color:#fff}
+.fg-foldertree :focus-visible{outline:2px solid #b1f5cc;outline-offset:-2px}
+.fg-foldertree a{background-image:linear-gradient(#62756c,#62756c);background-size:1px 100%;background-position:18px center;background-repeat:no-repeat}
+`}</style>
     </div>
   )
 }

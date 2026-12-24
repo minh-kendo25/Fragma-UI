@@ -44,8 +44,8 @@ export default function VaultReset() {
                 }
               }}
             >
-              <strong className="heading">Reset password</strong>
-              <small>Demo only · Use 8+ fictional characters</small>
+              <strong className="heading">Create password</strong>
+              <small>Fictional samples only</small>
               <label className="field">
                 <input
                   placeholder="Sample password"
@@ -56,6 +56,14 @@ export default function VaultReset() {
                   onChange={(e) => set(e.target.value)}
                 />
               </label>
+              <div className="checks">
+                <span data-valid={text.length >= 8}>
+                  {text.length >= 8 ? "✓" : "○"} 8+ characters
+                </span>
+                <span data-valid={!!text && text === again}>
+                  {text && text === again ? "✓" : "○"} Identical
+                </span>
+              </div>
               <div className="bars">
                 {Array.from({ length: 8 }, (_, i) => (
                   <i key={i} data-lit={i < text.length} />
@@ -126,6 +134,13 @@ export default function VaultReset() {
 }
 @container (max-aspect-ratio:1/1){.fg-vaultreset .scene{font-size:min(4.2cqw,4.45cqh,24px)}}
 @media(prefers-reduced-motion:reduce){.fg-vaultreset *{animation:none!important;transition:none!important}}
+
+
+.fg-vaultreset .checks{display:flex;justify-content:space-between;font-size:.94em;color:#d7decf}
+.fg-vaultreset .checks [data-valid=true]{color:var(--ink);font-weight:700}
+.fg-vaultreset .scene .box{gap:.62em;padding:1.15em;width:min(94%,24em)}
+.fg-vaultreset .bars i{height:.46em;border-radius:1em}
+.fg-vaultreset .field:focus-within{outline:2px solid var(--ink)}
 `}</style>
     </div>
   )

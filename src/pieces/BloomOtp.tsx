@@ -131,7 +131,10 @@ export default function BloomOtp({ speed = 1 }: { speed?: number } = {}) {
 @keyframes fgSproutDigit{0%{transform:translateY(.45em) scale(.5);opacity:0}60%{transform:translateY(-.18em) rotate(-9deg) scale(1.15)}}
 @keyframes fgSeedDrop{0%,20%{opacity:1}100%{opacity:0;transform:translateX(calc(var(--offset) * (100% + .5em))) scale(.05) rotate(65deg)}}
 @keyframes fgBloomOpen{0%,42%{opacity:0;transform:scale(0) rotate(-140deg)}83%{transform:scale(1.12) rotate(9deg);opacity:1}}
-@container (max-aspect-ratio: 1/1){.fg-bloomotp .scene{font-size:min(3.54cqw,4.4cqh,26px)}}`}</style>
+@container (max-aspect-ratio: 1/1){.fg-bloomotp .scene{font-size:min(3.54cqw,4.4cqh,26px)}}
+.fg-bloomotp .codeRow:focus-within .cell[data-cursor=true]{outline:2px solid #29573b;outline-offset:1px;box-shadow:inset 0 -3px #29573b}
+.fg-bloomotp .codeRow[data-state=error] .cell[data-cursor=true]{outline-color:#ac233b}
+`}</style>
     </div>
   )
 }

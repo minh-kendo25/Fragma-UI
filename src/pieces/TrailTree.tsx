@@ -98,6 +98,9 @@ background:#b7cef9;color:#202936;
 }
 
 @media(prefers-reduced-motion:reduce){.fg-trailtree *,.fg-trailtree *::before,.fg-trailtree *::after{animation:none!important;transition:none!important}}
+
+.fg-trailtree .tree14 [aria-pressed=true]{font-weight:700;box-shadow:inset .25em 0 #84dfff}
+.fg-trailtree .tree14 button:focus-visible{outline:2px solid #10255d;outline-offset:1px}
 `}</style>
     </div>
   )

@@ -80,6 +80,13 @@ export default function DubaiSpire({ paused = false }: { paused?: boolean } = {}
           opacity=".6"
           d="M92 298H195L171 304H186L153 352L133 316H118L147 308ZM232 298H374L335 310L347 319L320 325L311 379L282 343L288 313ZM403 298H489L446 344L423 319L437 313Z"
         />
+        <path
+          fill="none"
+          stroke="#ffc798"
+          strokeWidth="3"
+          opacity=".65"
+          d="M267 311h69m-53 9h47m-61 9h58m-38 10h21m-30 7h35"
+        />
         <g className="drift" fill="none" stroke="#ffbf8e" strokeWidth="2" strokeLinecap="round">
           <path d="M121 302H234M176 307H212M149 314H193M274 303H327M292 309H313M283 314H302M298 322H316M292 330H309M300 339H305M424 302H461M429 308H445M438 317H449M65 323H95M502 311H551" />
         </g>
@@ -109,7 +116,7 @@ export default function DubaiSpire({ paused = false }: { paused?: boolean } = {}
 .fg-dubaispire[data-night=true] .night{opacity:1}
 .fg-dubaispire .disc{transition:translate .75s cubic-bezier(.2,.7,.3,1)}
 .fg-dubaispire[data-night=true] .disc{translate:0 -15px}
-.fg-dubaispire .drift{transform-origin:center;transform-box:fill-box;animation:DubaiSpireDrift 2.6s ease-in-out infinite alternate}
+.fg-dubaispire .drift{transform-origin:center;transform-box:fill-box;animation:DubaiSpireDrift calc(2.6s / var(--fg-rate,1)) ease-in-out infinite alternate}
 .fg-dubaispire[data-rest=true] .drift{animation-play-state:paused}
 .fg-dubaispire button{position:absolute;right:4%;top:6%;background:#10132599;color:white;border:1px solid #fff6;border-radius:100%;width:clamp(32px,9cqw,52px);aspect-ratio:1;cursor:pointer;font-size:clamp(17px,5cqw,26px);padding:0;line-height:1}
 .fg-dubaispire button:hover{background:#101325dd}
@@ -118,7 +125,12 @@ export default function DubaiSpire({ paused = false }: { paused?: boolean } = {}
 .fg-dubaispire b{font:600 1.65em var(--fg-serif,Georgia);letter-spacing:-.035em}
 .fg-dubaispire span{font-size:.68em;letter-spacing:.14em;text-transform:uppercase}
 @keyframes DubaiSpireDrift{to{transform:scaleX(1.045) translateX(2px)}}
-@media(prefers-reduced-motion:reduce){.fg-dubaispire *{transition:none!important;animation:none!important}}`}</style>
+@media(prefers-reduced-motion:reduce){.fg-dubaispire *{transition:none!important;animation:none!important}}
+.fg-dubaispire footer{background:linear-gradient(transparent,#090a1add);padding:min(10cqw,12cqh) 5% min(4cqw,5cqh);flex-wrap:wrap;gap:.2em .8em}
+.fg-dubaispire footer span{font-size:.75em}
+.fg-dubaispire button{background:#101325c9}
+@container (max-aspect-ratio: 4/5){.fg-dubaispire footer{display:grid;font-size:4.6cqw}}
+`}</style>
     </div>
   )
 }

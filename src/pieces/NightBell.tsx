@@ -6,26 +6,31 @@ export default function NightBell({ onChange }: { onChange?: (on: boolean) => vo
   return (
     <div className="fg-nightbell">
       <div className="scene14">
-        <button
-          type="button"
-          aria-label="Notifications"
-          aria-pressed={on}
-          onClick={() => {
-            toggle(!on)
-            onChange?.(!on)
-          }}
-        >
-          {on ? (
-            <>
-              <i />
-              <i />
-              <Bell fill="currentColor" />
-            </>
-          ) : (
-            <BellOff />
-          )}
-          <b>{on ? "Subscribed" : "Notify me"}</b>
-        </button>
+        <section>
+          <small>AFTER HOURS　 /　 22:00</small>
+          <strong>Night shift</strong>
+          <p role="status">{on ? "Alerts on · Tap to mute" : "Alerts muted"}</p>
+          <button
+            type="button"
+            aria-label="Notifications"
+            aria-pressed={on}
+            onClick={() => {
+              toggle(!on)
+              onChange?.(!on)
+            }}
+          >
+            {on ? (
+              <>
+                <i />
+                <i />
+                <Bell fill="currentColor" />
+              </>
+            ) : (
+              <BellOff />
+            )}
+            <b>{on ? "Subscribed" : "Notify me"}</b>
+          </button>
+        </section>
       </div>
       <style>{`
 .fg-nightbell{
@@ -54,6 +59,17 @@ background:radial-gradient(ellipse at 50% 30%,#2a376c,#0b1029 68%);color:#d7ebff
 }
 @keyframes fgChime14{from{opacity:1}to{transform:scale(1.45,2.4);opacity:0}} @keyframes fgRing14{15%,55%{rotate:32deg}35%,75%{rotate:-30deg}}
 @media(prefers-reduced-motion:reduce){.fg-nightbell *,.fg-nightbell *::before,.fg-nightbell *::after{animation:none!important;transition:none!important}}
+
+
+.fg-nightbell .scene14{background:radial-gradient(circle at 74% 31%,#ffe4a7 0 9%,transparent 9.4%),radial-gradient(ellipse at bottom,#7762ac,transparent 70%),linear-gradient(#090f25,#182659)}
+.fg-nightbell .scene14:before{content:"";position:absolute;inset:0;background:#0c142c;clip-path:polygon(0 74%,15% 60%,29% 75%,53% 70%,67% 55%,78% 65%,95% 44%,100% 47%,100% 100%,0 100%)}
+.fg-nightbell section{position:relative;width:27em;color:white}
+.fg-nightbell small{letter-spacing:.16em;color:#ffe397}
+.fg-nightbell strong{display:block;font:italic 3.4em var(--fg-serif,Georgia);letter-spacing:-.055em}
+.fg-nightbell p{margin:.5em 0 1.6em}
+.fg-nightbell section button{width:14em;height:4em;background:#f1edff;color:#101631;border:0;border-radius:1em}
+.fg-nightbell section button[aria-pressed=true]{background:#ffe397}
+.fg-nightbell section i{border-radius:1em}
 `}</style>
     </div>
   )

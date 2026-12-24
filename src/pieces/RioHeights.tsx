@@ -53,6 +53,12 @@ export default function RioHeights({ paused = false }: { paused?: boolean } = {}
           fill="#275c62"
           d="M253 244L200 274L166 306L204 288L233 279L219 298L274 244ZM283 246L261 294L282 275L301 301L292 246Z"
         />
+        <path
+          fill="none"
+          stroke="#ffe3a3"
+          strokeWidth="2"
+          d="M93 279H132M482 273H543M510 279H551"
+        />
         <g className="drift" fill="none" stroke="#133949" strokeWidth="2.3" strokeLinecap="round">
           <path d="M96 88Q104 86 107 94Q110 87 119 89M130 67Q136 66 138 71Q141 65 147 67M66 75Q71 73 74 78Q78 73 82 74" />
         </g>
@@ -95,7 +101,7 @@ export default function RioHeights({ paused = false }: { paused?: boolean } = {}
 .fg-rioheights[data-night=true] .night{opacity:1}
 .fg-rioheights .disc{transition:translate .75s cubic-bezier(.2,.7,.3,1)}
 .fg-rioheights[data-night=true] .disc{translate:0 -15px}
-.fg-rioheights .drift{transform-origin:center;transform-box:fill-box;animation:RioHeightsDrift 8s ease-in-out infinite alternate}
+.fg-rioheights .drift{transform-origin:center;transform-box:fill-box;animation:RioHeightsDrift calc(8s / var(--fg-rate,1)) ease-in-out infinite alternate}
 .fg-rioheights[data-rest=true] .drift{animation-play-state:paused}
 .fg-rioheights button{position:absolute;right:4%;top:6%;background:#10132599;color:white;border:1px solid #fff6;border-radius:100%;width:clamp(32px,9cqw,52px);aspect-ratio:1;cursor:pointer;font-size:clamp(17px,5cqw,26px);padding:0;line-height:1}
 .fg-rioheights button:hover{background:#101325dd}
@@ -105,7 +111,12 @@ export default function RioHeights({ paused = false }: { paused?: boolean } = {}
 .fg-rioheights span{font-size:.68em;letter-spacing:.14em;text-transform:uppercase}
 @container (max-aspect-ratio: 4/5){.fg-rioheights .monument{transform-box:fill-box;transform-origin:center bottom;transform:translateX(7.75%) scale(.66)}}
 @keyframes RioHeightsDrift{to{transform:translate(44px,-12px)}}
-@media(prefers-reduced-motion:reduce){.fg-rioheights *{transition:none!important;animation:none!important}}`}</style>
+@media(prefers-reduced-motion:reduce){.fg-rioheights *{transition:none!important;animation:none!important}}
+.fg-rioheights footer{background:linear-gradient(transparent,#090a1add);padding:min(10cqw,12cqh) 5% min(4cqw,5cqh);flex-wrap:wrap;gap:.2em .8em}
+.fg-rioheights footer span{font-size:.75em}
+.fg-rioheights button{background:#101325c9}
+@container (max-aspect-ratio: 4/5){.fg-rioheights footer{display:grid;font-size:4.6cqw}}
+`}</style>
     </div>
   )
 }

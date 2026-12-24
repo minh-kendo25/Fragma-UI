@@ -77,6 +77,12 @@ export default function RedPlanet({
 }
 @keyframes fgMars{to{transform:translateX(7%) translateY(5%)}}
 @media(prefers-reduced-motion:reduce){.fg-redplanet *,.fg-redplanet *::before,.fg-redplanet *::after{animation:none!important;transition:none!important}}
+
+.fg-redplanet .art form{box-shadow:0 .5em 1.6em #050b1f4d;border:1px solid #ffc897aa;background:#09152ee8;font-size:1.06em}
+.fg-redplanet .art form:focus-within{outline:2px solid #ffc897;outline-offset:.3em}
+.fg-redplanet .art form input::placeholder{opacity:1;color:#e7f1ff}
+.fg-redplanet .art form button{min-width:28px;min-height:28px;background:#ffc897;color:#071c27}
+
 `}</style>
     </div>
   )

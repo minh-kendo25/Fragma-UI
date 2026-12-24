@@ -75,6 +75,12 @@ export default function SunkenLink({
 @keyframes sunkLight{to{transform:translateX(4%) skewX(-6deg)}}
 @keyframes sunkBubbles{0%{opacity:0;transform:translateY(5em)}25%,68%{opacity:.9}100%{opacity:0;transform:translate(1em,-9em)}}
 @media(prefers-reduced-motion:reduce){.fg-sunkenlink *,.fg-sunkenlink *::before,.fg-sunkenlink *::after{animation:none!important;transition:none!important}}
+
+.fg-sunkenlink .art form{box-shadow:0 .5em 1.6em #050b1f4d;border:1px solid #93ffe1aa;background:#09152ee8;font-size:1.06em}
+.fg-sunkenlink .art form:focus-within{outline:2px solid #93ffe1;outline-offset:.3em}
+.fg-sunkenlink .art form input::placeholder{opacity:1;color:#e7f1ff}
+.fg-sunkenlink .art form button{min-width:28px;min-height:28px;background:#93ffe1;color:#071c27}
+
 `}</style>
     </div>
   )

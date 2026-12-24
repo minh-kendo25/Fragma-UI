@@ -48,7 +48,7 @@ export default function MarketHeader() {
                 visible[i] && (
                   <div className="item14" key={item}>
                     <i style={{ backgroundColor: ["#f96848", "#c9e760", "#bb8ad3"][i] }} />
-                    <b>{item}</b>
+                    <b title={item}>{item}</b>
                     <div className="row14">
                       <button type="button" aria-label={"Add " + item} onClick={() => adjust(i, 1)}>
                         <Plus />
@@ -108,6 +108,12 @@ background:#cad9ae;color:#193f2b;
 }
 @keyframes fgRipe14{from{transform:translateY(.6em);opacity:.22}}
 @media(prefers-reduced-motion:reduce){.fg-marketheader *,.fg-marketheader *::before,.fg-marketheader *::after{animation:none!important;transition:none!important}}
+
+.fg-marketheader .item14 b{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fg-marketheader .item14>.row14{flex:none;font-variant-numeric:tabular-nums}
+.fg-marketheader .item14 button{font-size:.9em;min-width:2.25em;min-height:2.25em}
+.fg-marketheader .item14{grid-template-columns:minmax(0,1fr);gap:.43em}
+
 `}</style>
     </div>
   )

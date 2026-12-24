@@ -65,6 +65,12 @@ export default function LunarGrid({
 }
 @keyframes fgSector{to{transform:rotate(1turn)}}
 @media(prefers-reduced-motion:reduce){.fg-lunargrid *,.fg-lunargrid *::before,.fg-lunargrid *::after{animation:none!important;transition:none!important}}
+
+.fg-lunargrid .art form{box-shadow:0 .5em 1.6em #050b1f4d;border:1px solid #9cfff1aa;background:#09152ee8;font-size:1.06em}
+.fg-lunargrid .art form:focus-within{outline:2px solid #9cfff1;outline-offset:.3em}
+.fg-lunargrid .art form input::placeholder{opacity:1;color:#e7f1ff}
+.fg-lunargrid .art form button{min-width:28px;min-height:28px;background:#9cfff1;color:#071c27}
+
 `}</style>
     </div>
   )

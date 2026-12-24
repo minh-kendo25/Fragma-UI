@@ -107,6 +107,10 @@ background:#4a3425;
 }
 @keyframes lucentOpen{from{translate:0 -18px;scale:.6;opacity:0}}
 @media(prefers-reduced-motion:reduce){.fg-lucentheader *,.fg-lucentheader *::before,.fg-lucentheader *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.fg-lucentheader header,.fg-lucentheader nav{background-color:#13201c80;text-shadow:0 1px 3px #0009}
+.fg-lucentheader section button{background:#10221c85}
+.fg-lucentheader strong{text-shadow:0 2px 12px #10221ccc}
 `}</style>
     </div>
   )

@@ -61,6 +61,12 @@ export default function TickWheel({
 }
 @keyframes fgTicks{to{transform:rotate(1turn)}}
 @media(prefers-reduced-motion:reduce){.fg-tickwheel *,.fg-tickwheel *::before,.fg-tickwheel *::after{animation:none!important;transition:none!important}}
+
+.fg-tickwheel .art{
+ & .loader>span{color:#212329;font-size:1.19em;line-height:1.32;text-align:center;max-width:26em;text-wrap:balance}
+ & button{min-width:28px;min-height:28px;opacity:1}
+ & .wheel i{width:.78em}
+}
 `}</style>
     </div>
   )

@@ -43,6 +43,11 @@ background:#380716;
 }
 @keyframes fgVelour14{to{transform:skewX(7deg) scaleX(1.33)}}
 @media(prefers-reduced-motion:reduce){.fg-velour *,.fg-velour *::before,.fg-velour *::after{animation:none!important;transition:none!important}}
+
+.fg-velour .scene14 button{background:#360819de;padding:1em 1.6em;box-shadow:0 .6em 1em #29081566,inset 0 0 0 1px #ffcbad99}
+.fg-velour .scene14 button[aria-pressed=true]{color:#450920;background:#ffe2cc;letter-spacing:.03em}
+.fg-velour button svg{transition:rotate .36s}
+.fg-velour [aria-pressed=true] svg{rotate:90deg}
 `}</style>
     </div>
   )

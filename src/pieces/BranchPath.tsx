@@ -15,7 +15,14 @@ export default function BranchPath() {
         <div
           className="crumbs"
           onKeyDown={(e) => {
-            if (e.key === "Escape") open(null)
+            if (e.key === "Escape" && menu !== null) {
+              e.preventDefault()
+              e.stopPropagation()
+              e.currentTarget
+                .querySelector<HTMLButtonElement>("button[aria-expanded=true]")
+                ?.focus()
+              open(null)
+            }
           }}
         >
           <div className="tiny row">
@@ -37,7 +44,11 @@ export default function BranchPath() {
                       <button
                         key={v}
                         aria-pressed={path[i] === j}
-                        onClick={() => {
+                        onClick={(e) => {
+                          e.currentTarget
+                            .closest(".drop")
+                            ?.parentElement?.querySelector("button")
+                            ?.focus()
                           go(path.map((n, k) => (k === i ? j : k > i ? 0 : n)))
                           open(null)
                         }}
@@ -87,7 +98,10 @@ export default function BranchPath() {
 & .file svg{width:3em;height:3em}
 }
 @media(prefers-reduced-motion:reduce){.fg-branchpath *{animation:none!important;transition:none!important}}
-@keyframes fgDrop{from{opacity:.2;transform:translateY(-.6em)}}`}</style>
+@keyframes fgDrop{from{opacity:.2;transform:translateY(-.6em)}}
+.fg-branchpath nav .row:last-child>button{font-weight:700;text-decoration:underline;text-underline-offset:.24em}
+.fg-branchpath .drop button:focus-visible{outline:2px solid #233d98;outline-offset:-2px}
+`}</style>
     </div>
   )
 }

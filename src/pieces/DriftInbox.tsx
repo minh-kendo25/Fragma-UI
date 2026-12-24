@@ -41,7 +41,7 @@ export default function DriftInbox({
                 save(stack.slice(0, -1))
               }}
             >
-              <Undo2 />
+              <Undo2 aria-hidden="true" />
               Undo
             </button>
           )}
@@ -108,12 +108,12 @@ export default function DriftInbox({
                   aria-label={"Archive " + name}
                   onClick={() => archive(i)}
                 >
-                  <Archive />
+                  <Archive aria-hidden="true" />
                 </button>
               </div>
             ),
         )}
-        {stack.length === 3 && <strong>All caught up</strong>}
+        {stack.length === 3 && <strong role="status">All caught up</strong>}
       </section>
       <style>{`
 .fg-driftinbox {
@@ -269,6 +269,10 @@ export default function DriftInbox({
     scroll-behavior: auto !important;
   }
 }
+
+.fg-driftinbox .row button{background:#16142c55;min-width:2.8em}
+.fg-driftinbox button:focus-visible{outline:2px solid white;outline-offset:-3px}
+.fg-driftinbox .row span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 `}</style>
     </div>
   )

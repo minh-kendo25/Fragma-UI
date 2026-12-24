@@ -193,7 +193,10 @@ export default function AsterOtp({ speed = 1 }: { speed?: number } = {}) {
 @keyframes fgStarPath{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
 @keyframes fgFormStar{0%,38%{opacity:0;transform:scale(.16) rotate(-48deg)}82%{opacity:1;transform:scale(1.1)}}
 @keyframes fgGatherStars{from{opacity:1}to{opacity:0;transform:translateX(calc(var(--offset) * (100% + .5em))) rotate(100deg) scale(.12)}}
-@container (max-aspect-ratio: 1/1){.fg-asterotp .scene{font-size:min(3.54cqw,4.4cqh,26px)}}`}</style>
+@container (max-aspect-ratio: 1/1){.fg-asterotp .scene{font-size:min(3.54cqw,4.4cqh,26px)}}
+.fg-asterotp .codeRow:focus-within .cell[data-cursor=true]{outline:2px solid #ffe8ac;outline-offset:1px;box-shadow:inset 0 -3px #ffe8ac}
+.fg-asterotp .codeRow[data-state=error] .cell[data-cursor=true]{outline-color:#ff929a}
+`}</style>
     </div>
   )
 }

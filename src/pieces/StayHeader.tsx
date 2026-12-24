@@ -226,6 +226,9 @@ export default function StayHeader({
     scroll-behavior: auto !important;
   }
 }
+
+.fg-stayheader .stay-bar b,.fg-stayheader strong{text-shadow:0 1px 4px #071b14,0 2px 18px #071b1499}
+.fg-stayheader .stay-bar button{background-color:#102b25a6;color:white}
 `}</style>
     </div>
   )

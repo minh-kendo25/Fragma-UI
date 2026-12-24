@@ -9,12 +9,23 @@ export default function KeyReset() {
   return (
     <div className="fg-keyreset">
       <div className="scene14">
-        <section>
+        <section
+          onKeyDown={(e) => {
+            if (
+              e.key === "Enter" &&
+              !e.nativeEvent.isComposing &&
+              e.target instanceof HTMLInputElement
+            ) {
+              e.preventDefault()
+              e.currentTarget.querySelector("button")?.click()
+            }
+          }}
+        >
           <div className="row14 tag14">
             <KeyRound />
-            Keyring　/　Local demo
+            Recovery　/　{done ? "02" : "01"} of 02
           </div>
-          <strong className="headline14">Reset password</strong>
+          <strong className="headline14">{done ? "Key verified" : "Verify recovery key"}</strong>
           {done ? (
             <ShieldCheck />
           ) : (
@@ -30,6 +41,7 @@ export default function KeyReset() {
               />
               <input
                 aria-label="Repeat demo text"
+                aria-invalid={!!status && !done}
                 autoComplete="off"
                 value={b}
                 placeholder="Repeat the sample"
@@ -82,6 +94,15 @@ background:radial-gradient(ellipse at bottom,#486cf2,#14204a 70%);color:#fff;
 }
 
 @media(prefers-reduced-motion:reduce){.fg-keyreset *,.fg-keyreset *::before,.fg-keyreset *::after{animation:none!important;transition:none!important}}
+
+
+.fg-keyreset .scene14{background:repeating-linear-gradient(90deg,#b6cef5 0 1px,transparent 1px 2.5em),#cddfff;color:#0b193d}
+.fg-keyreset .scene14 section{background:#fbfcff;border-radius:.25em;border-left:.55em solid #2348b0;box-shadow:.6em .7em 0 #14204a22;gap:.65em;padding:1.3em;width:25em}
+.fg-keyreset .headline14{font:600 1.86em var(--fg-serif,Georgia)}
+.fg-keyreset .scene14 input:first-of-type{font:700 1.2em var(--fg-mono,monospace);letter-spacing:.12em;background:#e2ecff;border:1px dashed #4362a7;border-radius:.2em;padding:.55em}
+.fg-keyreset .scene14 p,.fg-keyreset section>svg.lucide{color:#26458e}
+.fg-keyreset .scene14 button{background:#183e9c;color:white;border-radius:.4em}
+.fg-keyreset input[aria-invalid=true]{box-shadow:inset 0 0 0 2px #a73323}
 `}</style>
     </div>
   )

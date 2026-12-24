@@ -9,7 +9,30 @@ export default function LunarBar({ onSelect }: { onSelect?: (index: number) => v
       <div className="scene14">
         <div className="tracker14">
           <strong key={index}>{items[index]}</strong>
-          <nav aria-label="Bottom navigation">
+          <nav
+            onKeyDown={(e) => {
+              if (e.altKey || e.ctrlKey || e.metaKey) return
+              const items = Array.from(
+                e.currentTarget.querySelectorAll<HTMLButtonElement>("button:not(:disabled)"),
+              )
+              const i = items.indexOf(e.target as HTMLButtonElement)
+              if (i < 0) return
+              const next =
+                e.key === "Home"
+                  ? 0
+                  : e.key === "End"
+                    ? items.length - 1
+                    : e.key === "ArrowRight"
+                      ? (i + 1) % items.length
+                      : e.key === "ArrowLeft"
+                        ? (i + items.length - 1) % items.length
+                        : -1
+              if (next < 0) return
+              e.preventDefault()
+              items[next].focus()
+            }}
+            aria-label="Bottom navigation"
+          >
             <i style={{ transform: "translateX(" + index * 100 + "%)" }} />
             {[Home, Compass, Heart, User].map((Icon, i) => (
               <button
@@ -58,6 +81,9 @@ color:#e5eaff;background:radial-gradient(#b7bcff80 .055em,transparent .07em) cen
 }
 @keyframes fgMoon14{from{opacity:0;transform:translateY(.4em)}}
 @media(prefers-reduced-motion:reduce){.fg-lunarbar *,.fg-lunarbar *::before,.fg-lunarbar *::after{animation:none!important;transition:none!important}}
+
+.fg-lunarbar button[aria-pressed=true]::after{content:"";position:absolute;bottom:.26em;width:1em;height:2px;background:white;border-radius:2px}
+.fg-lunarbar nav button:focus-visible{outline:2px solid currentColor;outline-offset:-4px}
 `}</style>
     </div>
   )

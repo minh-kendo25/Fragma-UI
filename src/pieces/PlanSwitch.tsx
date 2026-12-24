@@ -70,6 +70,11 @@ export default function PlanSwitch() {
 
 }
 @media(prefers-reduced-motion:reduce){.fg-planswitch *{animation:none!important;transition:none!important}}
+
+.fg-planswitch .plan:first-child button:not([aria-pressed=true]){background:#332069;color:white}
+.fg-planswitch .plan:has(button[aria-pressed=true]){outline:2px solid #35225e;outline-offset:2px}
+.fg-planswitch .plan button{font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.fg-planswitch .plan strong{font-variant-numeric:tabular-nums}
 `}</style>
     </div>
   )

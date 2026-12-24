@@ -25,7 +25,30 @@ export default function IrisRail({ bend }: { bend?: number } = {}) {
         }}
         src="/images/1470770841072-f978cf4d019e.webp"
       />
-      <nav aria-label="Photo tools">
+      <nav
+        onKeyDown={(e) => {
+          if (e.altKey || e.ctrlKey || e.metaKey) return
+          const items = Array.from(
+            e.currentTarget.querySelectorAll<HTMLButtonElement>("button:not(:disabled)"),
+          )
+          const i = items.indexOf(e.target as HTMLButtonElement)
+          if (i < 0) return
+          const next =
+            e.key === "Home"
+              ? 0
+              : e.key === "End"
+                ? items.length - 1
+                : e.key === "ArrowDown"
+                  ? (i + 1) % items.length
+                  : e.key === "ArrowUp"
+                    ? (i + items.length - 1) % items.length
+                    : -1
+          if (next < 0) return
+          e.preventDefault()
+          items[next].focus()
+        }}
+        aria-label="Photo tools"
+      >
         <Optic power={bend} tint="#0e151b77" blur={4} />
         {[Sun, Droplets, Contrast].map((Icon, i) => (
           <button
@@ -97,6 +120,9 @@ background:#22343a;
 }
 
 @media(prefers-reduced-motion:reduce){.fg-irisrail *,.fg-irisrail *::before,.fg-irisrail *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.fg-irisrail nav button[aria-pressed=true]{box-shadow:0 0 0 2px #172b21}
+.fg-irisrail nav button:focus-visible{outline:2px solid currentColor;outline-offset:-4px}
 `}</style>
     </div>
   )

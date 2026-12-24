@@ -4,7 +4,7 @@ export default function Cappadocia({ paused = false }: { paused?: boolean } = {}
   return (
     <div className="fg-cappadocia" data-night={night} data-rest={paused}>
       <div className="night" />
-      <svg aria-hidden="true" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice">
+      <svg aria-hidden="true" viewBox="-500 0 1600 400" preserveAspectRatio="xMidYMid meet">
         {night && (
           <g>
             {Array.from({ length: 36 }, (_, i) => (
@@ -26,24 +26,22 @@ export default function Cappadocia({ paused = false }: { paused?: boolean } = {}
           fill={night ? "#fff8dc" : "#f5b18c"}
         />
         <path fill="#bc7166" d="M0 219L76 188L185 245L267 190L355 217L483 177L600 242V400H0" />
-        <path fill="#633b4b" d="M-40 400l40 -100 42 232Z" />
-        <path fill="#633b4b" d="M3 400l40 -131 42 232Z" />
-        <path fill="#633b4b" d="M46 400l40 -162 42 232Z" />
-        <path fill="#633b4b" d="M89 400l40 -193 42 232Z" />
-        <path fill="#633b4b" d="M132 400l40 -104 42 232Z" />
-        <path fill="#633b4b" d="M175 400l40 -135 42 232Z" />
-        <path fill="#633b4b" d="M218 400l40 -166 42 232Z" />
-        <path fill="#633b4b" d="M261 400l40 -197 42 232Z" />
-        <path fill="#633b4b" d="M304 400l40 -108 42 232Z" />
-        <path fill="#633b4b" d="M347 400l40 -139 42 232Z" />
-        <path fill="#633b4b" d="M390 400l40 -170 42 232Z" />
-        <path fill="#633b4b" d="M433 400l40 -201 42 232Z" />
-        <path fill="#633b4b" d="M476 400l40 -112 42 232Z" />
-        <path fill="#633b4b" d="M519 400l40 -143 42 232Z" />
-        <path fill="#633b4b" d="M562 400l40 -174 42 232Z" />
-        <path fill="#633b4b" d="M605 400l40 -205 42 232Z" />
+
+        <path
+          fill="#8f5155"
+          d="M-500 260L50 211L182 311L356 236L448 271L539 194L1100 254V400H-500Z"
+        />
+        <path
+          fill="#633b4b"
+          d="M-500 224L30 292Q63 300 86 230L99 211L113 217L137 277L185 319L217 275L228 233L241 227L264 300L345 344L395 265L410 201L422 193L435 211L461 289L506 264L518 241L541 239L575 293L1100 254V400H-500Z"
+        />
+        <path
+          fill="#e59468"
+          d="M86 230L99 211L88 281L56 302ZM217 275L228 233L225 305L183 327ZM395 265L410 201L405 296L355 338Z"
+        />
+        <path fill="#442837" d="M-500 301Q110 334 273 364Q460 341 602 275L1100 319V400H-500Z" />
         <g className="drift">
-          <g transform="translate(135 109) scale(1.88)">
+          <g transform="translate(152 113) scale(1.88)">
             <circle cx="0" cy="0" r="25" fill="#e34335" />
             <path fill="#e34335" d="M-24 7L-5 35H5L24 7Z" />
             <path fill="#f5b18c" d="M0 -25Q-20 -20 -2 35H2Q20 -20 0 -25" />
@@ -55,7 +53,7 @@ export default function Cappadocia({ paused = false }: { paused?: boolean } = {}
             <path fill="#f5b18c" d="M0 -25Q-20 -20 -2 35H2Q20 -20 0 -25" />
             <rect x="-5" y="38" width="10" height="7" fill="#633b4b" />
           </g>
-          <g transform="translate(388 79) scale(1.2)">
+          <g transform="translate(388 92) scale(1.2)">
             <circle cx="0" cy="0" r="25" fill="#e34335" />
             <path fill="#e34335" d="M-24 7L-5 35H5L24 7Z" />
             <path fill="#f5b18c" d="M0 -25Q-20 -20 -2 35H2Q20 -20 0 -25" />
@@ -87,7 +85,7 @@ export default function Cappadocia({ paused = false }: { paused?: boolean } = {}
 .fg-cappadocia[data-night=true] .night{opacity:1}
 .fg-cappadocia .disc{transition:translate .75s cubic-bezier(.2,.7,.3,1)}
 .fg-cappadocia[data-night=true] .disc{translate:0 -15px}
-.fg-cappadocia .drift{transform-origin:center;transform-box:fill-box;animation:CappadociaDrift 6s ease-in-out infinite alternate}
+.fg-cappadocia .drift{transform-origin:center;transform-box:fill-box;animation:CappadociaDrift calc(6s / var(--fg-rate,1)) ease-in-out infinite alternate}
 .fg-cappadocia[data-rest=true] .drift{animation-play-state:paused}
 .fg-cappadocia button{position:absolute;right:4%;top:6%;background:#10132599;color:white;border:1px solid #fff6;border-radius:100%;width:clamp(32px,9cqw,52px);aspect-ratio:1;cursor:pointer;font-size:clamp(17px,5cqw,26px);padding:0;line-height:1}
 .fg-cappadocia button:hover{background:#101325dd}
@@ -95,8 +93,15 @@ export default function Cappadocia({ paused = false }: { paused?: boolean } = {}
 .fg-cappadocia footer{position:absolute;inset:auto 0 0;background:linear-gradient(transparent,#090a1abf);padding:10% 5% 4%;display:flex;align-items:baseline;gap:1em;font-size:min(3.15cqw,5cqh)}
 .fg-cappadocia b{font:600 1.65em var(--fg-serif,Georgia);letter-spacing:-.035em}
 .fg-cappadocia span{font-size:.68em;letter-spacing:.14em;text-transform:uppercase}
-@keyframes CappadociaDrift{to{transform:translateY(-21px)}}
-@media(prefers-reduced-motion:reduce){.fg-cappadocia *{transition:none!important;animation:none!important}}`}</style>
+@keyframes CappadociaDrift{to{transform:translate(26px,-21px)}}
+@media(prefers-reduced-motion:reduce){.fg-cappadocia *{transition:none!important;animation:none!important}}
+.fg-cappadocia svg{left:50%;width:400cqh;transform:translateX(-50%)}
+
+.fg-cappadocia footer{background:linear-gradient(transparent,#090a1add);padding:min(10cqw,12cqh) 5% min(4cqw,5cqh);flex-wrap:wrap;gap:.2em .8em}
+.fg-cappadocia footer span{font-size:.75em}
+.fg-cappadocia button{background:#101325c9}
+@container (max-aspect-ratio: 4/5){.fg-cappadocia footer{display:grid;font-size:4.6cqw}}
+`}</style>
     </div>
   )
 }

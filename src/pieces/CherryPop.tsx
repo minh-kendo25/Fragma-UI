@@ -16,7 +16,7 @@ export default function CherryPop({ onChange }: { onChange?: (liked: boolean) =>
           }}
         >
           <Heart fill={on ? "currentColor" : "none"} />
-          <b>{384 + Number(on)}</b>
+          <b aria-live="polite">{384 + Number(on)}</b>
           {on &&
             Array.from({ length: 18 }, (_, i) => (
               <i
@@ -58,6 +58,13 @@ background:radial-gradient(#ed436441 .08em, transparent .09em) center/1.34em 1.3
 @keyframes fgCherryUp{42%{transform:scale(1.6) rotate(-22deg)}78%{transform:scale(.82)}}
 @keyframes fgCherryBurst{0%{transform:translateY(-2em);opacity:1}100%{transform:translateY(-9em) scale(.12);opacity:0}}
 @media(prefers-reduced-motion:reduce){.fg-cherrypop *,.fg-cherrypop *::before,.fg-cherrypop *::after{animation:none!important;transition:none!important}}
+
+
+.fg-cherrypop button b{font-size:1.23em;font-weight:740;font-variant-numeric:tabular-nums}
+.fg-cherrypop button[aria-pressed=true]{background:#ab153a;color:white}
+.fg-cherrypop button:focus-visible{outline:2px solid #851030;outline-offset:4px}
+.fg-cherrypop button[aria-pressed=true] b{animation:CherryPopCount calc(.34s / var(--fg-rate,1)) ease-out}
+@keyframes CherryPopCount{from{opacity:.55;transform:translateY(.32em)}60%{transform:translateY(-.09em)}}
 `}</style>
     </div>
   )

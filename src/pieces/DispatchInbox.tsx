@@ -46,7 +46,7 @@ export default function DispatchInbox() {
               ))}
             </div>
             {current !== undefined ? (
-              <div className="mail">
+              <div className="mail" aria-live="polite">
                 <small>From　{letters[current][0]}</small>
                 <strong className="heading">{letters[current][1]}</strong>
                 <span>{letters[current][2]}</span>
@@ -110,6 +110,10 @@ export default function DispatchInbox() {
 
 }
 @media(prefers-reduced-motion:reduce){.fg-dispatchinbox *{animation:none!important;transition:none!important}}
+
+.fg-dispatchinbox .item[aria-pressed=true]{box-shadow:inset .23em 0 #902e0d}
+.fg-dispatchinbox .item small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fg-dispatchinbox .item:focus-visible{outline:2px solid #612508;outline-offset:-3px}
 `}</style>
     </div>
   )

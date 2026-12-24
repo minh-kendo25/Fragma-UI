@@ -19,6 +19,9 @@ export default function StackBoard({ onChange }: { onChange?: (columns: number[]
       <section>
         <div>
           <b>Studio sprint</b>
+          <small role="status">
+            {board.filter((x) => x === 2).length} / {tasks.length} done
+          </small>
           {old ? (
             <button
               type="button"
@@ -57,7 +60,14 @@ export default function StackBoard({ onChange }: { onChange?: (columns: number[]
                       onDragStart={(e) =>
                         e.dataTransfer.setData("application/x-fragma-task", String(i))
                       }
-                      onClick={() => move(i, (j + 1) % 3)}
+                      data-task={i}
+                      onClick={(e) => {
+                        const nav = e.currentTarget.closest("nav")
+                        move(i, (j + 1) % 3)
+                        requestAnimationFrame(() =>
+                          nav?.querySelector<HTMLButtonElement>('[data-task="' + i + '"]')?.focus(),
+                        )
+                      }}
                       style={{ background: ["#fdd679", "#d9c3ff", "#fdb6cc", "#c1efb9"][i] }}
                     >
                       <GripVertical />
@@ -194,6 +204,15 @@ export default function StackBoard({ onChange }: { onChange?: (columns: number[]
     scroll-behavior: auto !important;
   }
 }
+
+
+.fg-stackboard section>div small{margin:0 auto 0 .6em;font-weight:600}
+.fg-stackboard nav div{border-top:.3em solid #d48822;border-radius:.24em}
+.fg-stackboard nav div:nth-child(2){border-color:#8558bf}
+.fg-stackboard nav div:last-child{border-color:#398462}
+.fg-stackboard nav div button{border-radius:.35em;box-shadow:0 .18em .16em #1618111a}
+.fg-stackboard nav div button:active{cursor:grabbing}
+.fg-stackboard nav div button:focus-visible{outline-offset:-2px}
 `}</style>
     </div>
   )

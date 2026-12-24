@@ -2259,8 +2259,8 @@
     ],
     "edition": 14,
     "background": "immersive",
-    "behavior": "Match two local sample strings to preview a password reset. Use fictional text only.",
-    "vi": "So khớp hai chuỗi giả lập để xem hiệu ứng đổi mật khẩu. Không nhập mật khẩu thật.",
+    "behavior": "Repeat the sample recovery key and press Enter to check it locally. Use fictional text only.",
+    "vi": "Nhập lại khóa khôi phục mẫu và nhấn Enter để kiểm tra ngay trên máy. Không nhập mật khẩu thật.",
     "size": "600 × 400",
     "devices": [
       "Web",
@@ -3699,8 +3699,8 @@
     ],
     "edition": 9,
     "background": "immersive",
-    "behavior": "Move cards between three board lanes, filter your own tasks or reset the board.",
-    "vi": "Chuyển thẻ giữa ba cột, lọc việc cá nhân và khôi phục bảng.",
+    "behavior": "Move cards between three horizontal lanes, filter your own tasks or reset the board.",
+    "vi": "Chuyển thẻ giữa ba hàng, lọc việc cá nhân và khôi phục bảng.",
     "size": "600 × 400",
     "devices": [
       "Desktop",
@@ -4369,8 +4369,8 @@
       "retro"
     ],
     "background": "immersive",
-    "behavior": "Browse three original record sleeves with arrow keys or buttons. Slide out a record to reveal the track list.",
-    "vi": "Duyệt ba bìa đĩa bằng phím mũi tên hoặc các nút. Rút đĩa ra để xem danh sách bài.",
+    "behavior": "Browse three original record sleeves with arrow keys or buttons. Drag the record right to reveal the track list, left to close, or press the sleeve.",
+    "vi": "Duyệt ba bìa đĩa bằng phím mũi tên hoặc các nút. Kéo đĩa sang phải để xem danh sách bài, sang trái để đóng hoặc nhấn bìa đĩa.",
     "size": "440 × 300",
     "devices": [
       "Mobile",
@@ -5453,8 +5453,8 @@
       "nature"
     ],
     "background": "immersive",
-    "behavior": "Play a synthesized ambient loop from a frosted music panel. Switch tracks, pause and save a favorite. Begin audio only on explicit play.",
-    "vi": "Phát giai điệu tổng hợp trên bảng nhạc kính mờ. Đổi bài, tạm dừng hoặc đánh dấu yêu thích. Chỉ phát âm thanh khi nhấn phát.",
+    "behavior": "Play a synthesized ambient loop from a frosted music panel. Highlight each of eight notes on the audio clock. Switch tracks, pause and save a favorite. Begin audio only on explicit play.",
+    "vi": "Phát giai điệu tổng hợp trên bảng nhạc kính mờ. Tám cột sáng theo từng nốt nhạc. Đổi bài, tạm dừng hoặc đánh dấu yêu thích. Chỉ phát âm thanh khi nhấn phát.",
     "size": "310 × 158 · Soft glass",
     "devices": [
       "Mobile",
@@ -7121,8 +7121,8 @@
     ],
     "edition": 22,
     "background": "immersive",
-    "behavior": "Seoul Tower · South Korea. Toggle the sky between daylight and a starry night.",
-    "vi": "Tháp N Seoul · South Korea. Chạm biểu tượng để đổi cảnh ngày và đêm.",
+    "behavior": "Seoul Tower · South Korea. Follow a cable car up the ridge. Toggle the sky between daylight and a starry night.",
+    "vi": "Tháp N Seoul · Hàn Quốc. Theo cabin cáp treo lên núi. Chạm biểu tượng để đổi cảnh ngày và đêm.",
     "size": "600 × 400",
     "devices": [
       "Web",
@@ -7149,8 +7149,8 @@
     ],
     "edition": 22,
     "background": "immersive",
-    "behavior": "Toronto Sound · Canada. Toggle the sky between daylight and a starry night.",
-    "vi": "Tháp CN · Canada. Chạm biểu tượng để đổi cảnh ngày và đêm.",
+    "behavior": "Toronto Sound · Canada. Watch the sailboat pass the waterfront. Toggle the sky between daylight and a starry night.",
+    "vi": "Tháp CN · Canada. Ngắm thuyền buồm lướt qua bến cảng. Chạm biểu tượng để đổi cảnh ngày và đêm.",
     "size": "600 × 400",
     "devices": [
       "Web",

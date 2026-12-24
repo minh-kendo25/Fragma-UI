@@ -6,6 +6,7 @@ export default function PulseLike({ onChange }: { onChange?: (liked: boolean) =>
   return (
     <div className="fg-pulselike">
       <button
+        type="button"
         aria-label="Like"
         aria-pressed={liked}
         onClick={() => {
@@ -14,7 +15,7 @@ export default function PulseLike({ onChange }: { onChange?: (liked: boolean) =>
         }}
       >
         <Heart fill={liked ? "currentColor" : "none"} />
-        {liked ? 129 : 128}
+        <b aria-live="polite">{liked ? 129 : 128}</b>
       </button>
       <style>{`
 .fg-pulselike {
@@ -28,7 +29,14 @@ export default function PulseLike({ onChange }: { onChange?: (liked: boolean) =>
   @keyframes fgBeat { 40% { transform:scale(1.55) rotate(-15deg) } }
 }
 @media(prefers-reduced-motion:reduce){ .fg-pulselike * { transition:none!important; animation:none!important } }
-      `}</style>
+
+
+.fg-pulselike button b{font-size:1.23em;font-weight:740;font-variant-numeric:tabular-nums}
+.fg-pulselike button[aria-pressed=true]{background:#ab153a;color:white}
+.fg-pulselike button:focus-visible{outline:2px solid #851030;outline-offset:4px}
+.fg-pulselike button[aria-pressed=true] b{animation:PulseLikeCount calc(.34s / var(--fg-rate,1)) ease-out}
+@keyframes PulseLikeCount{from{opacity:.55;transform:translateY(.32em)}60%{transform:translateY(-.09em)}}
+`}</style>
     </div>
   )
 }

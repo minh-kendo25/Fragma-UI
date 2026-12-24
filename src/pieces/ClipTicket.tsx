@@ -1,19 +1,25 @@
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
 import { Copy, Check, Link } from "lucide-react"
 
 export default function ClipTicket({ url }: { url?: string } = {}) {
   const [status, set] = useState("Copy link")
+  const [attempt, retry] = useState(0)
+  const latest = useRef(0)
   useEffect(() => {
-    if (status === "Copy link") return
+    if (status !== "Copied") return
     const id = setTimeout(() => set("Copy link"), 2300)
     return () => clearTimeout(id)
-  }, [status])
+  }, [status, attempt])
   async function copy() {
+    const request = ++latest.current
     try {
       await navigator.clipboard.writeText(url ?? window.location.href)
-      set("Copied")
+      if (request === latest.current) {
+        set("Copied")
+        retry((n) => n + 1)
+      }
     } catch {
-      set("Copy failed")
+      if (request === latest.current) set("Copy failed")
     }
   }
   return (
@@ -24,6 +30,15 @@ export default function ClipTicket({ url }: { url?: string } = {}) {
           <b>{status}</b>
           <small className="tag14">Nº 84</small>
         </button>
+        {status === "Copy failed" && (
+          <input
+            readOnly
+            aria-label="Select link to copy manually"
+            value={url ?? window.location.href}
+            onFocus={(e) => e.currentTarget.select()}
+            onClick={(e) => e.currentTarget.select()}
+          />
+        )}
       </div>
       <style>{`
 .fg-clipticket{
@@ -51,6 +66,11 @@ background:repeating-linear-gradient(104deg,#0000000b 0 1px,transparent 1px 3px)
 }
 @keyframes fgTear14{50%{transform:translate(2em,1em) rotate(19deg)}100%{transform:translateX(.6em) rotate(7deg)}}
 @media(prefers-reduced-motion:reduce){.fg-clipticket *,.fg-clipticket *::before,.fg-clipticket *::after{animation:none!important;transition:none!important}}
+
+
+.fg-clipticket .scene14 input{position:absolute;top:70%;width:80%;padding:.85em;background:#fff;color:#18212a;border-radius:.4em;box-shadow:0 .4em 1em #13213a40}
+.fg-clipticket button:focus-visible{outline:3px solid #291809;outline-offset:.5em}
+.fg-clipticket [data-copied=true] b{text-decoration:underline;text-underline-offset:.3em}
 `}</style>
     </div>
   )

@@ -27,6 +27,9 @@ export default function HaloMixer({ bend }: { bend?: number } = {}) {
         </div>
         {[Sun, levels[1] ? Volume2 : VolumeX].map((Icon, i) => (
           <label key={i}>
+            <span className="level" aria-hidden="true">
+              {Math.round(levels[i])}%
+            </span>
             <Optic power={bend} tint="#23172865" blur={8} />
             <i style={{ height: levels[i] + "%" }} />
             <Icon size={23} color={levels[i] > 20 ? "#342b42" : "white"} />
@@ -36,6 +39,7 @@ export default function HaloMixer({ bend }: { bend?: number } = {}) {
               min={0}
               max={100}
               value={levels[i]}
+              aria-valuetext={Math.round(levels[i]) + "%"}
               onChange={(e) => adjust(levels.map((v, k) => (k === i ? Number(e.target.value) : v)))}
             />
           </label>
@@ -65,6 +69,9 @@ background:#603978;
 }
 
 @media(prefers-reduced-motion:reduce){.fg-halomixer *,.fg-halomixer *::before,.fg-halomixer *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.fg-halomixer label .level{position:absolute;top:18%;left:50%;transform:translateX(-50%);pointer-events:none;z-index:1;background:#180f32b8;color:white;padding:.3em .42em;border-radius:1em;font:650 clamp(10px,3.4cqw,14px)/1.2 system-ui;font-variant-numeric:tabular-nums;opacity:0}
+.fg-halomixer label:is(:hover,:focus-within,:active) .level{opacity:1}
 `}</style>
     </div>
   )

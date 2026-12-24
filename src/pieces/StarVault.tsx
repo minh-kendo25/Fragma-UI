@@ -16,7 +16,7 @@ export default function StarVault({ onChange }: { onChange?: (liked: boolean) =>
           }}
         >
           <Star fill={on ? "currentColor" : "none"} />
-          <b>{92 + Number(on)}</b>
+          <b aria-live="polite">{92 + Number(on)}</b>
           {on &&
             Array.from({ length: 18 }, (_, i) => (
               <i
@@ -58,6 +58,13 @@ background:radial-gradient(#fff7 .043em,transparent .08em) center/ 2em 2em,radia
 @keyframes fgVaultUp{42%{transform:scale(1.6) rotate(146deg)}78%{transform:scale(.82)}}
 @keyframes fgVaultBurst{0%{transform:translateY(-2em);opacity:1}100%{transform:translateY(-9em) scale(.12);opacity:0}}
 @media(prefers-reduced-motion:reduce){.fg-starvault *,.fg-starvault *::before,.fg-starvault *::after{animation:none!important;transition:none!important}}
+
+
+.fg-starvault button b{font-size:1.23em;font-weight:740;font-variant-numeric:tabular-nums}
+.fg-starvault button[aria-pressed=true]{background:#ffe2a1;color:#362024}
+.fg-starvault button:focus-visible{outline:2px solid #ffe2a1;outline-offset:4px}
+.fg-starvault button[aria-pressed=true] b{animation:StarVaultCount calc(.34s / var(--fg-rate,1)) ease-out}
+@keyframes StarVaultCount{from{opacity:.55;transform:translateY(.32em)}60%{transform:translateY(-.09em)}}
 `}</style>
     </div>
   )

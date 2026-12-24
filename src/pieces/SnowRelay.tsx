@@ -62,6 +62,12 @@ export default function SnowRelay({
 }
 @keyframes fgRelay{to{transform:rotate(1turn)}}
 @media(prefers-reduced-motion:reduce){.fg-snowrelay *,.fg-snowrelay *::before,.fg-snowrelay *::after{animation:none!important;transition:none!important}}
+
+.fg-snowrelay .art{
+ & .loader>span{color:#154298;font-size:1.19em;line-height:1.32;text-align:center;max-width:26em;text-wrap:balance}
+ & button{min-width:28px;min-height:28px;opacity:1}
+ & .beads i{width:1.22em;background:#144bb5} & .visual svg{color:#155695}
+}
 `}</style>
     </div>
   )

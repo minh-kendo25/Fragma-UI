@@ -120,6 +120,8 @@ export default function FestivePour({
               ))}
               <strong
                 style={{
+                  color: amount < 12 ? "#fff4cf" : undefined,
+                  textShadow: amount < 12 ? "0 1px 2px #361409,0 0 4px #361409" : undefined,
                   top: "min(" + amount / 2 + "%, calc(" + amount + "% - .62em))",
                   fontSize: "clamp(1.55em, " + amount * 0.64 + "cqh, 4.5em)",
                 }}
@@ -197,6 +199,9 @@ export default function FestivePour({
 }
 @keyframes fgTap{from{transform:translateY(100%)}}@keyframes fgAleSurge{to{transform:translateX(-50%)}}@keyframes fgFizz{from{transform:translateY(0)}to{transform:translateY(-100cqh);opacity:.24}}
 @media(prefers-reduced-motion:reduce){.fg-festivepour *,.fg-festivepour *::before,.fg-festivepour *::after{animation:none!important;transition:none!important}}
+
+.fg-festivepour .ale strong{white-space:nowrap;z-index:2;pointer-events:none}
+.fg-festivepour button.control{min-width:28px;min-height:28px}
 `}</style>
     </div>
   )

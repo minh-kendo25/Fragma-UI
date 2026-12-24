@@ -28,13 +28,15 @@ export default function SegmentTabs({ onChange }: { onChange?: (value: string) =
   font: 500 14px/1.4 var(--fg-sans, Inter, system-ui, sans-serif);
   & * { box-sizing: border-box; }
   & [role=radiogroup] { display:flex; padding:5px; position:relative; color:#514837; background:var(--fg-accent,#e1d9c9); border-radius:14px }
-  & label { width:84px; height:36px; position:relative; display:grid; place-items:center }
+  & label { width:84px; height:44px; position:relative; display:grid; place-items:center }
   & input { position:absolute; inset:0; width:100%; height:100%; opacity:0; margin:0; cursor:pointer }
   & label:has(:focus-visible) { outline:2px solid currentColor; border-radius:10px }
-  & i { position:absolute; width:84px; height:36px; background:white; border-radius:10px; transition:calc(.26s / var(--fg-rate,1)); box-shadow:0 2px 5px #47311722 }
+  & i { position:absolute; width:84px; height:44px; background:white; border-radius:10px; transition:calc(.26s / var(--fg-rate,1)); box-shadow:0 2px 5px #47311722 }
 }
 @media(prefers-reduced-motion:reduce){ .fg-segmenttabs * { transition:none!important; animation:none!important } }
-      `}</style>
+
+.fg-segmenttabs label:has(:checked){color:#271e11;font-weight:700}
+`}</style>
     </div>
   )
 }

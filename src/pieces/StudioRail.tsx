@@ -7,7 +7,32 @@ export default function StudioRail({ onChange }: { onChange?: (tab: string) => v
   const names = ["Overview", "Projects", "Inbox", "Settings"]
   return (
     <div className="fg-studiorail">
-      <aside data-open={open}>
+      <aside
+        onKeyDown={(e) => {
+          if (e.altKey || e.ctrlKey || e.metaKey) return
+          const items = Array.from(
+            e.currentTarget.querySelectorAll<HTMLButtonElement>(
+              "button:not(:disabled)[aria-pressed]",
+            ),
+          )
+          const i = items.indexOf(e.target as HTMLButtonElement)
+          if (i < 0) return
+          const next =
+            e.key === "Home"
+              ? 0
+              : e.key === "End"
+                ? items.length - 1
+                : e.key === "ArrowDown"
+                  ? (i + 1) % items.length
+                  : e.key === "ArrowUp"
+                    ? (i + items.length - 1) % items.length
+                    : -1
+          if (next < 0) return
+          e.preventDefault()
+          items[next].focus()
+        }}
+        data-open={open}
+      >
         <button aria-label="Toggle sidebar" aria-expanded={open} onClick={() => toggle(!open)}>
           <Layers size={20} />
           <span>Studio</span>
@@ -45,7 +70,10 @@ export default function StudioRail({ onChange }: { onChange?: (tab: string) => v
   & [aria-pressed=true] { color:var(--fg-accent,#5842df); background:#efedff }
 }
 @media(prefers-reduced-motion:reduce){ .fg-studiorail * { transition:none!important; animation:none!important } }
-      `}</style>
+
+.fg-studiorail button[aria-pressed=true]{box-shadow:inset 3px 0 #6247d8;font-weight:650}
+.fg-studiorail aside button:focus-visible{outline:2px solid currentColor;outline-offset:-4px}
+`}</style>
     </div>
   )
 }

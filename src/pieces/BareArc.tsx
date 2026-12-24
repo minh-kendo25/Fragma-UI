@@ -50,6 +50,12 @@ export default function BareArc({
 }
 @keyframes fgBare{to{transform:rotate(1turn)}}
 @media(prefers-reduced-motion:reduce){.fg-barearc *,.fg-barearc *::before,.fg-barearc *::after{animation:none!important;transition:none!important}}
+
+.fg-barearc .art{
+ & .loader>span{color:#393e46;font-size:1.19em;line-height:1.32;text-align:center;max-width:26em;text-wrap:balance}
+ & button{min-width:28px;min-height:28px;opacity:1}
+ & .visual{width:6.8em}
+}
 `}</style>
     </div>
   )
