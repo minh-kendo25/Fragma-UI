@@ -165,6 +165,8 @@ const keywords = new Map(
           : terms(kinds[p.kind])),
         ...p.features.flatMap((id) => terms(features[id])),
         ...p.themes.flatMap((t) => terms(themes[t])),
+        p.edition === 25 ? "rc25 language switch transition đổi ngôn ngữ" : "",
+        p.edition === 24 ? "rc24 everyday utilities tiện ích thực tế" : "",
         p.edition === 23 ? "rc23 liquid glass kính lỏng" : "",
         p.edition === 22 ? "rc22" : "",
         p.edition === 21 ? "rc21" : "",

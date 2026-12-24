@@ -8023,5 +8023,607 @@
       "orange": "#ee925b",
       "pink": "#994961"
     }
+  },
+  {
+    "id": "BinUndo",
+    "name": "Bin Undo",
+    "part": "access",
+    "kind": "overlay",
+    "features": [
+      "status"
+    ],
+    "themes": [
+      "minimal"
+    ],
+    "edition": 24,
+    "background": "immersive",
+    "behavior": "Delete a draft and restore it with Undo. Local demo only.",
+    "vi": "Xóa bản nháp rồi hoàn tác trong bản mẫu.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "red": "#f86049",
+      "cream": "#e8e8ee"
+    }
+  },
+  {
+    "id": "LinkScope",
+    "name": "Link Scope",
+    "part": "access",
+    "kind": "controls",
+    "features": [
+      "picker"
+    ],
+    "themes": [
+      "glass"
+    ],
+    "edition": 24,
+    "background": "immersive",
+    "behavior": "Choose who can open a shared file and set their role locally.",
+    "vi": "Chọn người có thể mở tệp và quyền truy cập mẫu.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "teal": "#82fcd9",
+      "black": "#102d34"
+    }
+  },
+  {
+    "id": "NapBell",
+    "name": "Nap Bell",
+    "part": "access",
+    "kind": "widget",
+    "features": [
+      "timer"
+    ],
+    "themes": [
+      "playful"
+    ],
+    "edition": 24,
+    "background": "immersive",
+    "behavior": "Pick a reminder delay and preview the scheduled time. No notifications are sent.",
+    "vi": "Hẹn nhắc và xem giờ dự kiến, không gửi thông báo.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "yellow": "#ffea85",
+      "black": "#392761"
+    }
+  },
+  {
+    "id": "BagCounter",
+    "name": "Bag Counter",
+    "part": "access",
+    "kind": "controls",
+    "features": [
+      "adjust"
+    ],
+    "themes": [
+      "retro"
+    ],
+    "edition": 24,
+    "background": "immersive",
+    "behavior": "Change coffee bag quantity between one and eight and see the subtotal.",
+    "vi": "Chỉnh số túi cà phê và xem tạm tính.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "orange": "#fe7539",
+      "cream": "#f7e7cc"
+    }
+  },
+  {
+    "id": "CookieDial",
+    "name": "Cookie Dial",
+    "part": "access",
+    "kind": "overlay",
+    "features": [
+      "switches"
+    ],
+    "themes": [
+      "minimal"
+    ],
+    "edition": 24,
+    "background": "immersive",
+    "behavior": "Set optional analytics and marketing consent and review your local choices.",
+    "vi": "Tùy chỉnh cookie thống kê và quảng cáo, xem lại lựa chọn cục bộ.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "green": "#157350",
+      "cream": "#f0f4ec"
+    }
+  },
+  {
+    "id": "PhotoBudget",
+    "name": "Photo Budget",
+    "part": "access",
+    "kind": "controls",
+    "features": [
+      "sliders"
+    ],
+    "themes": [
+      "nature"
+    ],
+    "edition": 24,
+    "background": "immersive",
+    "behavior": "Adjust image quality and compare estimated export size against a 1 MB budget.",
+    "vi": "Kéo chất lượng ảnh để so dung lượng dự kiến với giới hạn 1 MB.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "orange": "#ffc869",
+      "black": "#17212a"
+    }
+  },
+  {
+    "id": "MoodMeter",
+    "name": "Mood Meter",
+    "part": "access",
+    "kind": "controls",
+    "features": [
+      "picker"
+    ],
+    "themes": [
+      "playful"
+    ],
+    "edition": 24,
+    "background": "immersive",
+    "behavior": "Rate a support interaction and change your rating from one to five.",
+    "vi": "Chấm điểm hỗ trợ từ một đến năm và đổi lựa chọn.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "pink": "#d63368",
+      "cream": "#ffe0eb"
+    }
+  },
+  {
+    "id": "TypeScale",
+    "name": "Type Scale",
+    "part": "access",
+    "kind": "controls",
+    "features": [
+      "adjust"
+    ],
+    "themes": [
+      "editorial"
+    ],
+    "edition": 24,
+    "background": "immersive",
+    "behavior": "Adjust reading size and reset it to the original scale.",
+    "vi": "Tăng giảm cỡ chữ đọc và đặt lại mặc định.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "brown": "#8c4728",
+      "cream": "#f8f3e8"
+    }
+  },
+  {
+    "id": "SplitTab",
+    "name": "Split Tab",
+    "part": "access",
+    "kind": "widget",
+    "features": [
+      "adjust"
+    ],
+    "themes": [
+      "retro"
+    ],
+    "edition": 24,
+    "background": "immersive",
+    "behavior": "Split a $96 bill by party size and include a selectable tip.",
+    "vi": "Chia hóa đơn 96 USD theo số người và tiền tip.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "green": "#b7fa86",
+      "black": "#17251e"
+    }
+  },
+  {
+    "id": "DataSlip",
+    "name": "Data Slip",
+    "part": "access",
+    "kind": "widget",
+    "features": [
+      "picker"
+    ],
+    "themes": [
+      "minimal"
+    ],
+    "edition": 24,
+    "background": "immersive",
+    "behavior": "Download two sample records as CSV or JSON from your browser.",
+    "vi": "Tải hai dòng dữ liệu mẫu dạng CSV hoặc JSON.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#2254e5",
+      "cream": "#e4eeff"
+    }
+  },
+  {
+    "id": "VaultSlip",
+    "name": "Vault Slip",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "tracking"
+    ],
+    "themes": [
+      "retro"
+    ],
+    "edition": 24,
+    "background": "immersive",
+    "behavior": "Review a simulated backup receipt, inspect the file list and retry the missed photo.",
+    "vi": "Mở biên nhận sao lưu mẫu, xem từng tệp và thử lại ảnh lỗi.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "red": "#bc3f29",
+      "black": "#261b17"
+    }
+  },
+  {
+    "id": "VisitBook",
+    "name": "Visit Book",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "planner"
+    ],
+    "themes": [
+      "minimal"
+    ],
+    "edition": 24,
+    "background": "immersive",
+    "behavior": "Pick a day and an available appointment slot. Review or edit a local booking preview.",
+    "vi": "Chọn ngày và giờ còn trống, xem lại lịch hẹn mẫu.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#2851cc",
+      "cream": "#e9effa"
+    }
+  },
+  {
+    "id": "SessionGuard",
+    "name": "Session Guard",
+    "part": "content",
+    "kind": "account",
+    "features": [
+      "workspace"
+    ],
+    "themes": [
+      "glass"
+    ],
+    "edition": 24,
+    "background": "immersive",
+    "behavior": "Review devices, confirm a remote sign-out or cancel it. Demo sessions only.",
+    "vi": "Xem thiết bị, xác nhận hoặc hủy đăng xuất phiên mẫu từ xa.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "teal": "#7ef4dd",
+      "black": "#0f2532"
+    }
+  },
+  {
+    "id": "UsageLedger",
+    "name": "Usage Ledger",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "chart"
+    ],
+    "themes": [
+      "minimal"
+    ],
+    "edition": 24,
+    "background": "immersive",
+    "behavior": "Switch between weekly and monthly traffic and inspect each bar for its visit count.",
+    "vi": "Đổi tuần hoặc tháng, chọn cột để xem lượng truy cập.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "green": "#a3ef73",
+      "black": "#122521"
+    }
+  },
+  {
+    "id": "ProofQueue",
+    "name": "Proof Queue",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "kanban"
+    ],
+    "themes": [
+      "editorial"
+    ],
+    "edition": 24,
+    "background": "immersive",
+    "behavior": "Check off publication tasks, track completion and filter to unfinished items.",
+    "vi": "Đánh dấu việc xuất bản, theo dõi tiến độ và lọc việc còn lại.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "purple": "#6246bf",
+      "cream": "#f3effa"
+    }
+  },
+  {
+    "id": "CoastReader",
+    "name": "Coast Reader",
+    "part": "content",
+    "kind": "media",
+    "features": [
+      "reader"
+    ],
+    "themes": [
+      "nature"
+    ],
+    "edition": 24,
+    "background": "immersive",
+    "behavior": "Read a three-part field note and bookmark individual pages locally.",
+    "vi": "Đọc ba trang nhật ký và đánh dấu từng trang trong phiên.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "yellow": "#ffdd7a",
+      "black": "#162831"
+    }
+  },
+  {
+    "id": "PlanInvoice",
+    "name": "Plan Invoice",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "pricing"
+    ],
+    "themes": [
+      "minimal"
+    ],
+    "edition": 24,
+    "background": "immersive",
+    "behavior": "Adjust seats and apply a 20% discount to preview an itemized monthly invoice.",
+    "vi": "Đổi số ghế và áp dụng giảm giá để xem hóa đơn tháng.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "purple": "#6144c1",
+      "cream": "#eeeaf9"
+    }
+  },
+  {
+    "id": "SpotPickup",
+    "name": "Spot Pickup",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "map"
+    ],
+    "themes": [
+      "light"
+    ],
+    "edition": 24,
+    "background": "immersive",
+    "behavior": "Choose a pickup locker on the map and compare walking time and closing hours.",
+    "vi": "Chọn tủ nhận hàng trên sơ đồ để so giờ đóng cửa và thời gian đi bộ.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#234dcc",
+      "cream": "#dbe6ed"
+    }
+  },
+  {
+    "id": "ChangeFeed",
+    "name": "Change Feed",
+    "part": "content",
+    "kind": "section",
+    "features": [
+      "workspace"
+    ],
+    "themes": [
+      "minimal"
+    ],
+    "edition": 24,
+    "background": "immersive",
+    "behavior": "Filter release notes and mark the current update list as read.",
+    "vi": "Lọc nhật ký cập nhật và đánh dấu đã đọc.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "orange": "#ffa867",
+      "black": "#202123"
+    }
+  },
+  {
+    "id": "ReviewLens",
+    "name": "Review Lens",
+    "part": "content",
+    "kind": "section",
+    "features": [
+      "carousel"
+    ],
+    "themes": [
+      "editorial"
+    ],
+    "edition": 24,
+    "background": "immersive",
+    "behavior": "Browse customer reviews and switch to verified buyers only.",
+    "vi": "Xem từng đánh giá hoặc lọc người đã mua hàng.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "red": "#a53023",
+      "cream": "#f8ecca"
+    }
+  },
+  {
+    "id": "LocaleRush",
+    "name": "Locale Rush",
+    "part": "access",
+    "kind": "controls",
+    "features": [
+      "transitions",
+      "picker"
+    ],
+    "themes": [
+      "minimal"
+    ],
+    "edition": 25,
+    "background": "immersive",
+    "behavior": "Choose a language to launch staggered letters through a luminous ring, then zoom into the new greeting.",
+    "vi": "Đổi ngôn ngữ để từng chữ bật lên giữa vòng sáng rồi phóng qua màn hình.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "green": "#caff78",
+      "black": "#0c0c0e"
+    }
+  },
+  {
+    "id": "GateFlip",
+    "name": "Gate Flip",
+    "part": "access",
+    "kind": "controls",
+    "features": [
+      "transitions",
+      "picker"
+    ],
+    "themes": [
+      "retro"
+    ],
+    "edition": 25,
+    "background": "immersive",
+    "behavior": "Select a destination language and watch the mechanical airport tiles flip into place in sequence.",
+    "vi": "Chọn ngôn ngữ để bảng sân bay lật từng ô chữ theo thứ tự.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "yellow": "#ffcf55",
+      "black": "#161819"
+    }
+  },
+  {
+    "id": "RippleLocale",
+    "name": "Ripple Locale",
+    "part": "access",
+    "kind": "controls",
+    "features": [
+      "transitions",
+      "picker"
+    ],
+    "themes": [
+      "glass"
+    ],
+    "edition": 25,
+    "background": "immersive",
+    "behavior": "Choose a language to send concentric color waves from the selected key and reveal a new greeting.",
+    "vi": "Chọn ngôn ngữ để sóng màu lan từ nút vừa bấm và hiện lời chào mới.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#1c3ec6",
+      "teal": "#76f9ed",
+      "pink": "#ff98ba"
+    }
   }
 ]

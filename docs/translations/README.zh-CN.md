@@ -26,7 +26,7 @@
 
 ![1.0.0 · React 19 · TypeScript · MIT](../badges.svg) [![CI](https://github.com/minh-kendo25/Fragma-UI/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/minh-kendo25/Fragma-UI/actions/workflows/verify.yml)
 
-这里有 300 个可交互的 React 和 TypeScript 示例。你可以在不同屏幕尺寸下体验导航栏、表单、加载动画、404 页面和动态场景，调整动效后复制代码，或为其他框架生成提示词。
+这里有 323 个可交互的 React 和 TypeScript 示例。你可以在不同屏幕尺寸下体验导航栏、表单、加载动画、404 页面和动态场景，调整动效后复制代码，或为其他框架生成提示词。
 
 **[打开 Fragma UI](https://fragmaui.io.vn/)** · 作者 [Pham Hoang Bao Minh](https://github.com/minh-kendo25) · 团队 [The Ocean Dev](https://theoceandev.com/)
 
