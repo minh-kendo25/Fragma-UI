@@ -1,3 +1,4 @@
+import { PieceTitle } from "./PieceTitle"
 import { returnToTop } from "./BackToTop"
 import { translator, type Language } from "./siteText"
 import { useRef, type ReactNode } from "react"
@@ -223,7 +224,7 @@ export function InfoPage({ name, lang }: { name: PageName; lang: Language }) {
               <p>
                 {t(en)}.{" "}
                 {item && (
-                  <a href={offline ? "#piece-" + item.slug : piecePath(item.slug)}>{item.name} →</a>
+                  <a href={offline ? "#piece-" + item.slug : piecePath(item.slug)}><PieceTitle piece={item} lang={lang} /> →</a>
                 )}
               </p>
             </section>

@@ -27,8 +27,11 @@ assert.deepEqual(
     .sort(),
   "Registry and React files differ",
 )
+const japaneseNames = JSON.parse(read("src/pieceNames.ja.json"))
+assert.deepEqual(Object.keys(japaneseNames).sort(), registry.map(p => p.id).sort(), "Check Japanese title coverage")
 const slugs = new Set()
 for (const p of registry) {
+  assert(/[ぁ-ヿ一-龯]/u.test(japaneseNames[p.id]), "Missing Japanese name for " + p.id)
   assert(Object.hasOwn(taxonomy.parts, p.part), "Missing UI part for " + p.id)
   assert.equal(taxonomy.kinds[p.kind]?.part, p.part, "Wrong component type for " + p.id)
   assert(

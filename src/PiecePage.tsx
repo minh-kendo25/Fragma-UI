@@ -1,3 +1,4 @@
+import { PieceTitle } from "./PieceTitle"
 import type { ReactNode } from "react"
 import { ArrowLeft, ArrowUpRight, Bookmark, CodeXml, Expand, Sparkles } from "lucide-react"
 import { deviceName, translator, type Language } from "./siteText"
@@ -31,7 +32,7 @@ export default function PiecePage({
           <span className="pieceKind">
             {parts[piece.part][lang]} / {kinds[piece.kind][lang]}
           </span>
-          <h1>{piece.name}</h1>
+          <h1><PieceTitle piece={piece} lang={lang} /></h1>
           <p>{description(piece, lang)}</p>
         </div>
         {open && (
@@ -66,7 +67,7 @@ export default function PiecePage({
           <h2>{t("Related components")}</h2>
           {related.map((p) => (
             <a key={p.id} href={piecePath(p.slug)}>
-              {p.name} <ArrowUpRight />
+              <PieceTitle piece={p} lang={lang} /> <ArrowUpRight />
             </a>
           ))}
         </div>

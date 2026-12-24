@@ -1,0 +1,31 @@
+.pieceTitleJa[lang="ja"] {
+  display: block;
+  font-family: var(--ui, system-ui), "Hiragino Sans", "Yu Gothic UI", Meiryo, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.38;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  padding: 0;
+}
+.cardName .pieceTitleJa {
+  font-size: clamp(16px, 1.28vw, 20px);
+}
+.pieceTitleJa > span[lang="en"] {
+  display: block;
+  margin-top: 3px;
+  padding: 0;
+  font: 500 clamp(13px, 0.65em, 18px)/1.35 var(--ui, system-ui);
+  color: var(--muted);
+  letter-spacing: 0.01em;
+  white-space: normal;
+}
+.cardName:has(.pieceTitleJa) small {
+  margin-top: 6px;
+}
+
+.readingPage a .pieceTitleJa {
+  display: inline-block;
+  vertical-align: middle;
+}

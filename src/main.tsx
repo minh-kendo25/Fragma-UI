@@ -1,3 +1,4 @@
+import { PieceTitle, pieceLabel, japaneseName } from "./PieceTitle"
 import taxonomy from "./taxonomy.json"
 import { searchPieces } from "./search.mjs"
 import { BackToTop } from "./BackToTop"
@@ -143,6 +144,8 @@ const terms = ({ en, vi, ja, ko, "zh-Hans": cn, "zh-Hant": tw }: Record<Language
 ]
 const normalize = (s: string) =>
   s
+    .normalize("NFKC")
+    .replace(/[ぁ-ゖ]/g, (kana) => String.fromCharCode(kana.charCodeAt(0) + 0x60))
     .toLowerCase()
     .normalize("NFD")
     .replace(/(\p{Script=Latin})\p{M}+/gu, "$1")
@@ -154,6 +157,7 @@ const keywords = new Map(
     normalize(
       [
         p.name,
+        japaneseName(p),
         headlineDemos.has(p.id) ? "bigtype chữ lớn big type typography" : "",
         p.id,
         p.behavior,
@@ -259,7 +263,7 @@ function Inspector({
     return <Detail piece={preview} {...props} />
   }
   return (
-    <dialog ref={pending} className="pending" onCancel={props.close} aria-label={piece.name}>
+    <dialog ref={pending} className="pending" onCancel={props.close} aria-label={pieceLabel(piece, props.lang)}>
       <span role="status">{failed ? t("Could not load source") : t("Loading…")}</span>
       {failed && (
         <button
@@ -321,7 +325,7 @@ function LanguageBadge({ piece, lang }: { piece: Piece; lang: Language }) {
   if (!demo) return null
   return (
     <DemoPicker
-      card={piece.name}
+      card={pieceLabel(piece, lang)}
       lang={lang}
       value={demo.lang}
       automatic={demo.auto}
@@ -354,7 +358,7 @@ const GalleryCard = memo(function GalleryCard({
   const enlarge = (
     <button
       className={piece.edition !== undefined ? "icon previewAction" : "float expand"}
-      aria-label={t("Preview") + " " + piece.name}
+      aria-label={t("Preview") + " " + pieceLabel(piece, lang)}
       onClick={() => open({ piece, tab: 0 })}
     >
       <Expand />
@@ -363,7 +367,7 @@ const GalleryCard = memo(function GalleryCard({
   const bookmark = (
     <button
       className={shell ? "icon mark" : "float mark"}
-      aria-label={t("Save ") + piece.name}
+      aria-label={t("Save ") + pieceLabel(piece, lang)}
       aria-pressed={marked}
       onClick={() => toggle(piece.id)}
     >
@@ -389,7 +393,7 @@ const GalleryCard = memo(function GalleryCard({
                 open({ piece, tab: 0 })
               }}
             >
-              {piece.name}
+              <PieceTitle piece={piece} lang={lang} />
             </a>
           </h2>
           <small>
@@ -413,7 +417,7 @@ const GalleryCard = memo(function GalleryCard({
         {shell && bookmark}
         <button
           className="icon source"
-          aria-label={t("Code") + " " + piece.name}
+          aria-label={t("Code") + " " + pieceLabel(piece, lang)}
           onClick={() => open({ piece, tab: 1 })}
         >
           <CodeXml />

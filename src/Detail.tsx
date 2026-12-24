@@ -1,3 +1,4 @@
+import { PieceTitle, pieceLabel } from "./PieceTitle"
 import { deviceName, translator, type Language } from "./siteText"
 import { DemoPicker } from "./DemoPicker"
 import { demoLanguages, demoSource, type DemoLocale } from "./demoLanguages"
@@ -308,7 +309,7 @@ export default function Detail({
     <dialog
       ref={dialog}
       className={cinema ? "cinema" : undefined}
-      aria-label={piece.name}
+      aria-label={pieceLabel(piece, lang)}
       onCancel={(e) => {
         if (cinema) {
           e.preventDefault()
@@ -322,7 +323,7 @@ export default function Detail({
       <section className="panel">
         <div className="line">
           <div className="identity">
-            <h2>{piece.name}</h2>
+            <h2><PieceTitle piece={piece} lang={lang} /></h2>
             <div>
               {parts[piece.part][lang]} / {kinds[piece.kind][lang]} <span>·</span>{" "}
               {piece.themes.map((t) => themes[t][lang]).join(" · ")}
