@@ -88,8 +88,8 @@ export default function EchoHero({
 & .poster{isolation:isolate;width:100%;height:100%;position:relative;overflow:hidden;padding:1.55em;display:flex;flex-direction:column;justify-content:space-between;transition:background .5s}
 & .disc{width:min(62cqw,87cqh);aspect-ratio:1;position:absolute;top:8%;right:-9%;z-index:-1;border-radius:50%;background:repeating-radial-gradient(circle,#0000 0 2px,#0009 2.5px 4px),conic-gradient(#090909,#676367,#070707 22%,#191719 46%,#888,#111 68%,#121212);box-shadow:-1em 1em 2em #12050040;display:grid;place-items:center;transition:transform calc(1.1s / var(--fg-rate,1)) cubic-bezier(.2,.7,.1,1)}
 & .disc i{width:37%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#130c0a 0 6%,transparent 6%),repeating-linear-gradient(32deg,#fff5cd 0 .6em,#ff7a37 .6em .74em)}
-& .headline{font:900 6.7em/.84 var(--fg-sans, "Inter Variable",system-ui);letter-spacing:-.105em;white-space:pre-line;animation:fgEcho .55s;color:#fff9df;mix-blend-mode:normal}
-& .ticket,& .row button{background:#161311;color:white;padding:.72em 1.14em;border-radius:2em}
+& .headline{pointer-events:none;font:900 6.7em/.84 var(--fg-sans, "Inter Variable",system-ui);letter-spacing:-.105em;white-space:pre-line;animation:fgEcho .55s;color:#fff9df;mix-blend-mode:normal}
+& .ticket,& .row button{position:relative;background:#161311;color:white;padding:.72em 1.14em;border-radius:2em}
 & .row button{padding:.7em;background:#fff9df;color:#111}
 & .headline:lang(vi){font-size:5.4em;line-height:1.07;letter-spacing:-.075em}
 & .headline:is(:lang(ko),:lang(ja),:lang(zh)){font-size:5.45em;line-height:1.06;letter-spacing:-.04em}
