@@ -26,10 +26,10 @@ export function ProjectLinks({ lang }: { lang: Language }) {
   }, [])
   const panel = useRef<HTMLDialogElement>(null)
   const [portrait, setPortrait] = useState(location.protocol !== "file:")
-  const taps = useRef(0)
+  const [taps, setTaps] = useState(0)
   const [gate, setGate] = useState(false)
   function resetGate() {
-    taps.current = 0
+    setTaps(0)
     setGate(false)
   }
   const [visible, show] = useState(false)
@@ -157,10 +157,30 @@ export function ProjectLinks({ lang }: { lang: Language }) {
                       className="avatar"
                       type="button"
                       aria-label="Pham Hoang Bao Minh"
-                      onClick={() => {
-                        if (++taps.current === 10) setGate(true)
+                      onClick={(event) => {
+                        if (taps === 9) {
+                          const avatar = event.currentTarget.getBoundingClientRect()
+                          const dialog = panel.current!
+                          const box = dialog.getBoundingClientRect()
+                          const x = avatar.left + avatar.width / 2 - box.left
+                          const y = avatar.top + avatar.height / 2 - box.top - box.height / 2
+                          dialog.style.setProperty("--burst", x + "px calc(50% + " + y + "px)")
+                          dialog.scrollTop = 0
+                          setGate(true)
+                        } else setTaps(taps + 1)
                       }}
                     >
+                      {taps >= 5 && (
+                        <span
+                          aria-hidden="true"
+                          key={taps}
+                          className="chargeArc"
+                          style={{
+                            backgroundImage:
+                              "conic-gradient(#172e1e, #80ff69 " + taps * 36 + "deg, #122e2730 0)",
+                          }}
+                        />
+                      )}
                       {portrait ? (
                         <img
                           src="https://avatars.githubusercontent.com/u/67198466?v=4&s=192"
