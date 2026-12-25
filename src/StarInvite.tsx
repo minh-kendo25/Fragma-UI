@@ -258,7 +258,11 @@ export function StarInvite({ lang, stars }: { lang: Language; stars: number | nu
   return createPortal(
     <>
       {phase !== "fly" && (
-        <aside className="starInvite" aria-label={title}>
+        <aside
+          className="starInvite"
+          data-enter={phase === "show" ? "" : undefined}
+          aria-label={title}
+        >
           <button className="starClose" type="button" aria-label={close} onClick={() => dismiss(3)}>
             <X />
           </button>
