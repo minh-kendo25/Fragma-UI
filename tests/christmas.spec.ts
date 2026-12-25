@@ -1,6 +1,20 @@
 import {chooseSiteLanguage} from "./visit"
 import { test, expect } from "@playwright/test"
 import { englishDemo, visitPreviews } from "./visit"
+test("All themes clears the Christmas highlight", async ({ page }) => {
+  await page.goto("/?theme=christmas")
+  await chooseSiteLanguage(page, "vi")
+  const themes = page.locator(".themeFilters")
+  const holiday = themes.getByText("Giáng sinh")
+  const all = themes.getByText("Tất cả")
+  await expect(holiday).toHaveAttribute("aria-pressed", "true")
+  await all.click()
+  await expect(all).toHaveAttribute("aria-pressed", "true")
+  await expect(holiday).toHaveAttribute("aria-pressed", "false")
+  const inactive = await themes.getByText("Kính", { exact: true }).evaluate(el => getComputedStyle(el).color)
+  await expect(holiday).toHaveCSS("color", inactive)
+})
+
 test("Christmas filter, replay, calendar, lights, cocoa and unsent greeting", async ({ page }) => {
   await page.goto("/?theme=christmas")
   await expect(page.locator("article")).toHaveCount(25)

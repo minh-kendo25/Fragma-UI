@@ -833,7 +833,6 @@ function App() {
                   return (
                     <button
                       key={id}
-                      data-holiday={id === "christmas" ? "" : undefined}
                       aria-pressed={style === id}
                       onClick={() => setStyle(id === style ? "" : id)}
                     >

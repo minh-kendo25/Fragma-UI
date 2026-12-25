@@ -1222,9 +1222,6 @@ dialog.pending {
   }
 }
 
-.themeFilters button[data-holiday] {
-  color: var(--accent);
-}
 @media (min-width: 1101px) and (max-width: 1350px) {
   .themeFilters {
     column-gap: 1px;
