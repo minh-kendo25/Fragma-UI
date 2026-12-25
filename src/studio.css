@@ -1451,3 +1451,24 @@ dialog.pending {
 }
 
 .formatChoice .installFont code { min-width:0; white-space:nowrap; overflow:auto; }
+
+.authorBox button.avatar {
+  touch-action: manipulation;
+  user-select: none;
+  padding: 0;
+}
+.avatar img { pointer-events:none }
+.previewGate { background:#101315;color:#f2f5ed; padding:18px; min-height:330px }
+.previewHead,.previewHead h2,.previewGate button {display:flex;align-items:center;gap:8px}
+.previewHead {justify-content:space-between;padding-right:44px}
+.previewHead h2 {font:600 clamp(15px,3vw,22px)/1.1 var(--sans,system-ui);margin:0}
+.previewHead svg {color:var(--lime);flex:none}
+.previewGate button {background:#303535;color:white;min-height:40px;padding:0 12px;border-radius:99px;justify-content:center;white-space:nowrap}
+.previewGate form {display:grid;gap:14px;width:min(100%,300px);margin:38px auto 0;text-align:center}
+.previewGate input {width:100%;border:1px solid #717973;background:#202524;color:white;border-radius:12px;font:600 26px/2 var(--mono);letter-spacing:.4em;text-align:center;padding-left:.4em}
+.previewGate :focus-visible,.avatar:focus-visible {outline:3px solid #77aaff;outline-offset:3px}
+.previewGate form button {background:var(--lime);color:#121810;min-height:46px;font-weight:700}
+.previewGate [role=alert] {min-height:24px;color:#ffb1a2}
+.previewGate iframe {display:block;width:100%;height:65dvh;border:0;margin-top:18px}
+
+.aboutBody .previewGate{grid-column:1/-1}

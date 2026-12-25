@@ -1,3 +1,4 @@
+import { PreviewGate } from "./PreviewGate"
 import { translator, type Language } from "./siteText"
 import { useRef, useState, useEffect } from "react"
 import { ArrowUpRight, CodeXml, Globe, BookOpen, Star, LockKeyhole, X } from "lucide-react"
@@ -25,6 +26,12 @@ export function ProjectLinks({ lang }: { lang: Language }) {
   }, [])
   const panel = useRef<HTMLDialogElement>(null)
   const [portrait, setPortrait] = useState(location.protocol !== "file:")
+  const taps = useRef(0)
+  const [gate, setGate] = useState(false)
+  function resetGate() {
+    taps.current = 0
+    setGate(false)
+  }
   const [visible, show] = useState(false)
   useEffect(() => {
     if (visible) panel.current?.showModal()
@@ -60,7 +67,10 @@ export function ProjectLinks({ lang }: { lang: Language }) {
       </a>
       {visible && (
         <dialog
-          onClose={() => show(false)}
+          onClose={() => {
+            resetGate()
+            show(false)
+          }}
           ref={panel}
           className="projectInfo"
           aria-labelledby="projectHeading"
@@ -77,88 +87,115 @@ export function ProjectLinks({ lang }: { lang: Language }) {
             >
               <X />
             </button>
-            <section className="aboutCopy">
-              <div className="aboutTitle">
-                <img className="aboutLogo" src="/mark.svg" alt="" />
-                <h2 id="projectHeading">{t("About Fragma UI")}</h2>
-              </div>
-              <p>
-                {t(
-                  "Fragma UI is a library of interactive interface components, from navigation bars to full-screen effects.",
-                )}
-              </p>
-              <p>
-                {t(
-                  "Try each piece at different screen sizes, tune the motion and copy the React code or AI prompt for your project.",
-                )}
-              </p>
-              <dl>
-                {[
-                  [pieces.length, t("Components")],
-                  [Object.keys(parts).length, t("UI parts")],
-                  [Object.keys(themes).length, t("Themes")],
-                ].map(([n, name]) => (
-                  <div key={name}>
-                    <dt>{name}</dt>
-                    <dd>{n}</dd>
+            {gate ? (
+              <PreviewGate
+                lang={lang}
+                lock={() => {
+                  resetGate()
+                  requestAnimationFrame(() =>
+                    panel.current?.querySelector<HTMLButtonElement>(".avatar")?.focus(),
+                  )
+                }}
+              />
+            ) : (
+              <>
+                <section className="aboutCopy">
+                  <div className="aboutTitle">
+                    <img className="aboutLogo" src="/mark.svg" alt="" />
+                    <h2 id="projectHeading">{t("About Fragma UI")}</h2>
                   </div>
-                ))}
-              </dl>
-              <a href={repo} target="_blank" rel="noopener noreferrer" className="repoNote">
-                {stars !== null ? (
-                  <>
-                    <Star aria-hidden="true" />
-                    Fragma-UI · {stars}
-                  </>
-                ) : (
-                  <>
-                    <LockKeyhole aria-hidden="true" />
-                    {t("Fragma-UI · Private repository")}
-                  </>
-                )}
-                <ArrowUpRight aria-hidden="true" />
-              </a>
-            </section>
-            <section className="authorBox" aria-labelledby="authorName">
-              <div className="authorArt" aria-hidden="true">
-                <svg viewBox="0 0 380 145" preserveAspectRatio="none" fill="none">
-                  {Array.from({ length: 50 }, (_, i) => (
-                    <path
-                      key={i}
-                      d={`M-45 ${24 + i * 3.4} C90 ${-114 + i * 6} 206 ${294 - i * 5} 430 ${-32 + i * 2.2}`}
-                    />
-                  ))}
-                </svg>
-              </div>
-              <div className="authorBio">
-                <div className="avatar">
-                  {portrait ? (
-                    <img
-                      src="https://avatars.githubusercontent.com/u/67198466?v=4&s=192"
-                      referrerPolicy="no-referrer"
-                      onError={() => setPortrait(false)}
-                      alt=""
-                    />
-                  ) : (
-                    "PM"
-                  )}
-                </div>
-                <small>{t("Creator & maintainer")}</small>
-                <h3 id="authorName">Pham Hoang Bao Minh</h3>
-                <a href={author} className="authorHandle" target="_blank" rel="noopener noreferrer">
-                  @minh-kendo25
-                </a>
-                <div className="authorLinks">
-                  <a href={ocean} target="_blank" rel="noopener noreferrer">
-                    <Globe aria-hidden="true" /> The Ocean Dev <ArrowUpRight aria-hidden="true" />
-                  </a>
-                  <a href={author} target="_blank" rel="noopener noreferrer">
-                    <CodeXml aria-hidden="true" /> {t("GitHub profile")}{" "}
+                  <p>
+                    {t(
+                      "Fragma UI is a library of interactive interface components, from navigation bars to full-screen effects.",
+                    )}
+                  </p>
+                  <p>
+                    {t(
+                      "Try each piece at different screen sizes, tune the motion and copy the React code or AI prompt for your project.",
+                    )}
+                  </p>
+                  <dl>
+                    {[
+                      [pieces.length, t("Components")],
+                      [Object.keys(parts).length, t("UI parts")],
+                      [Object.keys(themes).length, t("Themes")],
+                    ].map(([n, name]) => (
+                      <div key={name}>
+                        <dt>{name}</dt>
+                        <dd>{n}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <a href={repo} target="_blank" rel="noopener noreferrer" className="repoNote">
+                    {stars !== null ? (
+                      <>
+                        <Star aria-hidden="true" />
+                        Fragma-UI · {stars}
+                      </>
+                    ) : (
+                      <>
+                        <LockKeyhole aria-hidden="true" />
+                        {t("Fragma-UI · Private repository")}
+                      </>
+                    )}
                     <ArrowUpRight aria-hidden="true" />
                   </a>
-                </div>
-              </div>
-            </section>
+                </section>
+                <section className="authorBox" aria-labelledby="authorName">
+                  <div className="authorArt" aria-hidden="true">
+                    <svg viewBox="0 0 380 145" preserveAspectRatio="none" fill="none">
+                      {Array.from({ length: 50 }, (_, i) => (
+                        <path
+                          key={i}
+                          d={`M-45 ${24 + i * 3.4} C90 ${-114 + i * 6} 206 ${294 - i * 5} 430 ${-32 + i * 2.2}`}
+                        />
+                      ))}
+                    </svg>
+                  </div>
+                  <div className="authorBio">
+                    <button
+                      className="avatar"
+                      type="button"
+                      aria-label="Pham Hoang Bao Minh"
+                      onClick={() => {
+                        if (++taps.current === 10) setGate(true)
+                      }}
+                    >
+                      {portrait ? (
+                        <img
+                          src="https://avatars.githubusercontent.com/u/67198466?v=4&s=192"
+                          referrerPolicy="no-referrer"
+                          onError={() => setPortrait(false)}
+                          alt=""
+                        />
+                      ) : (
+                        "PM"
+                      )}
+                    </button>
+                    <small>{t("Creator & maintainer")}</small>
+                    <h3 id="authorName">Pham Hoang Bao Minh</h3>
+                    <a
+                      href={author}
+                      className="authorHandle"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      @minh-kendo25
+                    </a>
+                    <div className="authorLinks">
+                      <a href={ocean} target="_blank" rel="noopener noreferrer">
+                        <Globe aria-hidden="true" /> The Ocean Dev{" "}
+                        <ArrowUpRight aria-hidden="true" />
+                      </a>
+                      <a href={author} target="_blank" rel="noopener noreferrer">
+                        <CodeXml aria-hidden="true" /> {t("GitHub profile")}{" "}
+                        <ArrowUpRight aria-hidden="true" />
+                      </a>
+                    </div>
+                  </div>
+                </section>
+              </>
+            )}
           </div>
         </dialog>
       )}
