@@ -22,6 +22,8 @@ import {
 import { createRoot } from "react-dom/client"
 import { Analytics } from "@vercel/analytics/react"
 import {
+  LockKeyhole,
+  Terminal,
   TreePine,
   Bookmark,
   LayoutGrid,
@@ -72,6 +74,8 @@ import {
   type LoadedPiece,
   type Piece,
 } from "./catalog"
+import { PrivateGrid } from "./PrivateGrid"
+import { lockLabel } from "./PreviewGate"
 import { ProjectLinks } from "./ProjectLinks"
 import type DetailView from "./Detail"
 import { Stage } from "./Stage"
@@ -83,7 +87,7 @@ import "./site.css"
 const PiecePage = lazy(() => import("./PiecePage"))
 const offline = location.protocol === "file:"
 const normalizedPath = location.pathname.endsWith("/") ? location.pathname : location.pathname + "/"
-const direct = offline ? undefined : pieces.find((p) => piecePath(p.slug) === normalizedPath)
+const directPiece = offline ? undefined : pieces.find((p) => piecePath(p.slug) === normalizedPath)
 const route = () => (offline ? location.hash : normalizedPath)
 function initialPart() {
   const key = offline ? location.hash.slice(6) : new URL(location.href).searchParams.get("part")
@@ -265,7 +269,12 @@ function Inspector({
     return <Detail piece={preview} {...props} />
   }
   return (
-    <dialog ref={pending} className="pending" onCancel={props.close} aria-label={pieceLabel(piece, props.lang)}>
+    <dialog
+      ref={pending}
+      className="pending"
+      onCancel={props.close}
+      aria-label={pieceLabel(piece, props.lang)}
+    >
       <span role="status">{failed ? t("Could not load source") : t("Loading…")}</span>
       {failed && (
         <button
@@ -430,6 +439,35 @@ const GalleryCard = memo(function GalleryCard({
 })
 
 function App() {
+  const [drafts, setDrafts] = useState("")
+  const [privateTab, setPrivateTab] = useState(false)
+  const dev = !!drafts && privateTab
+  const [direct, setDirect] = useState(directPiece)
+  const devButton = useRef<HTMLButtonElement>(null)
+  const [draftQuery, filterDrafts] = useState("")
+  useEffect(() => {
+    if (dev) devButton.current?.focus({ preventScroll: true })
+  }, [dev])
+  function enterDeveloper(html: string) {
+    if (!offline) history.replaceState(null, "", home)
+    setDirect(undefined)
+    setInfo(undefined)
+    select(null)
+    setDrafts(html)
+    showDrafts()
+    window.scrollTo({ top: 0, behavior: "instant" })
+  }
+  function showDrafts() {
+    browse(false)
+    filterDrafts("")
+    setPrivateTab(true)
+  }
+  function lock() {
+    setDrafts("")
+    filterDrafts("")
+    setPrivateTab(false)
+    document.querySelector<HTMLButtonElement>(".aboutLink")?.focus({ preventScroll: true })
+  }
   const [discovery] = useState(() => mixGallery(initialDemos))
   const [stored, localize] = useStored<Language>("fragma.lang", "en")
   const lang = siteLanguage(stored)
@@ -472,7 +510,7 @@ function App() {
   const [technology, setTechnology] = useState("")
   const [detail, select] = useState(currentSelection)
   const selectedDemo = useDemo(detail?.piece.id)
-  useDemoRotation(!!detail || !!info)
+  useDemoRotation(!!detail || !!info || dev)
   useEffect(() => {
     const sync = () => select(currentSelection())
     function changePage() {
@@ -554,6 +592,7 @@ function App() {
     resetFilters()
   }
   function choosePart(id: Part | "") {
+    setPrivateTab(false)
     if (!offline) {
       const url = new URL(location.href)
       if (id) url.searchParams.set("part", id)
@@ -592,7 +631,7 @@ function App() {
   ].includes(normalized)
   const words = normalized.split(/\s+/)
   const active = !!(part || style || color || device || technology || query)
-  const collection = active || onlySaved ? pieces : discovery
+  const collection = dev ? [] : active || onlySaved ? pieces : discovery
   // Match ID prefixes without joining unrelated words (e.g. SpOTPickup).
   const matches = (p: Piece) =>
     words.every((word) => keywords.get(p.id)!.includes(word) || p.id.toLowerCase().startsWith(word))
@@ -610,9 +649,7 @@ function App() {
       (!kind || kind === p.kind) &&
       (!color || p.palette[color]) &&
       (!style || p.themes.includes(style)) &&
-      (buttonQuery
-        ? p.kind === "button"
-        : ranked !== null || matches(p)),
+      (buttonQuery ? p.kind === "button" : ranked !== null || matches(p)),
   )
   // Exclude the current function from the counts so users can switch directly.
   const counts = new Map<Feature, number>()
@@ -628,7 +665,11 @@ function App() {
     : []
   const limit = 6
   const shownFeatures = choices.filter((id, i) => expanded || i < limit || id === feature)
-  const visible = feature ? candidates.filter((p) => p.features.includes(feature)) : candidates
+  const visible = dev
+    ? []
+    : feature
+      ? candidates.filter((p) => p.features.includes(feature))
+      : candidates
   const startSignedIn = feature === "logout"
   const buttonScope = feature === "buttons" || kind === "button" || buttonQuery
   const allButtons = pieces.filter((p) => p.kind === "button").length
@@ -663,7 +704,7 @@ function App() {
               {saved.length > 0 && <small>{saved.length}</small>}
             </button>
           </nav>
-          <ProjectLinks lang={lang} gallery={!direct && !info} />
+          <ProjectLinks lang={lang} gallery={!direct && !info && !drafts} unlock={enterDeveloper} />
           <LanguageSwitch lang={lang} change={localize} />
           <button
             className="icon theme"
@@ -694,14 +735,28 @@ function App() {
           />
         </Suspense>
       ) : (
-        <main className="wrap">
+        <main className="wrap" data-developer={drafts ? (dev ? "new" : "public") : undefined}>
           <div className="intro">
             <div>
               <h1>
-                {onlySaved ? savedLabel : t("Components")}
+                {onlySaved ? (
+                  savedLabel
+                ) : drafts ? (
+                  <span className="devTitle" lang="en">
+                    <span>Developer</span> <span>Mode</span>
+                  </span>
+                ) : (
+                  t("Components")
+                )}
                 <em>.</em>
               </h1>
-              <p>
+              {drafts && (
+                <button type="button" className="devLock" onClick={lock}>
+                  <LockKeyhole />
+                  {lockLabel(lang)}
+                </button>
+              )}
+              <p hidden={dev}>
                 {onlySaved ? (
                   t("Your collection in this browser.")
                 ) : (
@@ -718,15 +773,15 @@ function App() {
                 <input
                   type="text"
                   ref={field}
-                  value={query}
+                  value={dev ? draftQuery : query}
                   placeholder={t("Search components…")}
                   onKeyDown={(e) => {
-                    if (e.key === "Escape") search("")
+                    if (e.key === "Escape") (dev ? filterDrafts : search)("")
                   }}
-                  onChange={(e) => search(e.target.value)}
+                  onChange={(e) => (dev ? filterDrafts : search)(e.target.value)}
                 />
-                {query ? (
-                  <button aria-label={t("Clear")} onClick={() => search("")}>
+                {(dev ? draftQuery : query) ? (
+                  <button aria-label={t("Clear")} onClick={() => (dev ? filterDrafts : search)("")}>
                     <X />
                   </button>
                 ) : (
@@ -768,7 +823,18 @@ function App() {
             <div className="filterRow">
               <b id="partLabel">{t("UI part")}</b>
               <div className="filters partFilters" role="group" aria-labelledby="partLabel">
-                <button aria-pressed={!part} onClick={() => choosePart("")}>
+                {drafts && (
+                  <button
+                    ref={devButton}
+                    className="devNew"
+                    aria-pressed={dev}
+                    onClick={showDrafts}
+                  >
+                    <Terminal />
+                    Dev New
+                  </button>
+                )}
+                <button aria-pressed={!dev && !part} onClick={() => choosePart("")}>
                   <LayoutGrid />
                   {t("All")}
                 </button>
@@ -898,6 +964,14 @@ function App() {
               </div>
             )}
           </div>
+          {dev && (
+            <PrivateGrid
+              html={drafts}
+              query={draftQuery}
+              light={light}
+              empty={t("No matching components")}
+            />
+          )}
           <div className="grid">
             <GalleryPaused.Provider value={!!detail}>
               {visible.map((piece) => (
@@ -914,7 +988,7 @@ function App() {
               ))}
             </GalleryPaused.Provider>
           </div>
-          {!visible.length && (
+          {!dev && !visible.length && (
             <section className="empty">
               <h2>
                 {onlySaved && !saved.length

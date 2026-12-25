@@ -1469,7 +1469,7 @@ dialog.pending {
 .previewGate :focus-visible,.avatar:focus-visible {outline:3px solid #77aaff;outline-offset:3px}
 .previewGate form button {background:var(--lime);color:#121810;min-height:46px;font-weight:700}
 .previewGate [role=alert] {min-height:24px;color:#ffb1a2}
-.previewGate iframe {display:block;width:100%;height:65dvh;border:0;margin-top:18px}
+
 
 .aboutBody .previewGate{grid-column:1/-1}
 
@@ -1487,7 +1487,7 @@ dialog.pending {
 .previewGate .previewHead h2 {font:600 clamp(15px,2.2vw,21px)/1.15 var(--sans,system-ui);letter-spacing:-.025em}
 .previewGate .previewHead button {font-size:14px;border:1px solid #ffffff24;background:#ffffff0d}
 .previewGate .previewHead button:hover {background:#ffffff24}
-.previewGate .gateField,.previewGate .gatePulse,.previewGate .gateRelease {
+.previewGate .gateField {
   position:absolute;inset:0;pointer-events:none;overflow:hidden
 }
 .previewGate .gateField {z-index:-1;color:#a4fb8e;mask-image:linear-gradient(transparent,#000 27%,#0009 55%,transparent 90%)}
@@ -1513,35 +1513,88 @@ dialog.pending {
 .previewGate[data-state=denied] .gateDigits i {background:#ff998c}
 .previewGate[data-state=denied] .gateCore {color:#ff998c}
 .previewGate[data-state=pending] form button {cursor:wait}
-.gateRelease,.gatePulse {display:none}
+.projectInfo:has(.previewGate)::backdrop {backdrop-filter:none;background:radial-gradient(ellipse at center,#17211c,#08090b 78%)}
+
+
 @media(prefers-reduced-motion:no-preference) {
   .chargeArc {animation:fgCharge .34s ease-out}
-  .previewGate .gatePulse {display:block;z-index:2;background:#baff6b;opacity:0;animation:fgSweep .65s cubic-bezier(.22,.68,.25,1)}
-  .app .projectInfo .gateField svg {transform-origin:50% 32%;animation:fgSpiral .94s cubic-bezier(.18,.74,.2,1)}
-  .previewGate form {animation:fgRise .52s .16s cubic-bezier(.18,.93,.35,1.14) backwards}
+  .previewGate form {animation:fgRise .29s ease-out backwards}
   .gateCore path {animation:fgForge .55s .18s cubic-bezier(.16,.9,.23,1.18) backwards}
   .gateCore path:nth-child(2) {animation-delay:.24s}
   .gateCore path:nth-child(3) {animation-delay:.30s}
   .gateDigits i[data-lit=true] {animation:fgDigit .27s ease-out}
   [data-state=pending] .gateCore::after {animation:fgSpin .8s linear infinite}
   [data-state=denied] input {animation:fgReject .34s ease-out}
-  .previewGate .gateRelease {display:flex;flex-direction:column;align-items:center;justify-content:center;visibility:hidden;animation:fgCurtain .84s step-end}
-  .gateRelease i {flex:none;width:150%;height:44%;transform:skewY(-7deg);background:#101a15;border-top:1px solid #bbff7b88;animation:fgSplit .52s .18s cubic-bezier(.8,0,.12,1) backwards;transform:translateX(100%) skewY(-7deg)}
-  .gateRelease i:nth-child(2) {animation-delay:.25s;animation-name:fgSplitBack;transform:translateX(-100%) skewY(-7deg);background:#182b20}
-  .gateRelease i:nth-child(3) {animation-delay:.32s}
-  .gateRelease img {position:absolute;width:76px;opacity:0;animation:fgRush .62s cubic-bezier(.65,0,.36,1) backwards}
-  .previewGate iframe {animation:fgDevelop .78s ease-out}
 }
 @keyframes fgCharge {from{transform:scale(.85)}45%{transform:scale(1.06)}}
-@keyframes fgSweep {0%{opacity:.9;clip-path:circle(0 at var(--burst,50% 50%))}45%{opacity:.5;clip-path:circle(125% at var(--burst,50% 50%))}100%{opacity:0;clip-path:circle(150% at var(--burst,50% 50%))}}
-@keyframes fgSpiral {from{transform:scale(.25) rotate(-64deg);opacity:.1}}
-@keyframes fgRise {from{opacity:0;transform:translateY(32px) scale(.89)}}
+@keyframes fgRise {from{opacity:0;transform:translateY(10px)}}
 @keyframes fgForge {from{transform:translate(44px,-9px);opacity:0}}
 @keyframes fgDigit {from{transform:scaleX(.1)}48%{transform:scaleY(2)}}
 @keyframes fgSpin {to{transform:rotate(396deg)}}
 @keyframes fgReject {20%,60%{translate:-6px}40%,80%{translate:5px}}
-@keyframes fgCurtain {from{visibility:visible}to{visibility:hidden}}
-@keyframes fgSplit {to{transform:translateX(100%) skewY(-7deg)}}
-@keyframes fgSplitBack {to{transform:translateX(-100%) skewY(-7deg)}}
-@keyframes fgRush {0%{opacity:0;transform:scale(.4)}30%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(8)}}
-@keyframes fgDevelop {from{transform:scale(.94);opacity:0}}
+
+.privateGrid {display:block;width:100%;height:1px;border:0;margin-top:24px}
+[data-developer="new"] :is(.platform,.browsePanel>.filterRow:not(:first-child),.grid){display:none}
+[data-developer] .intro h1 {font-size:clamp(32px,4.6vw,66px)}
+@media (prefers-reduced-motion: no-preference) {
+  .devTitle > span {
+    display: inline-block;
+    transform-origin: 50% 88%;
+    animation: devUnfold 610ms 310ms cubic-bezier(.18,.76,.24,1) backwards;
+  }
+  .devTitle > span + span {animation-delay: 410ms}
+  .devTitle + em {
+    position: relative;
+    display: inline-block;
+    transform-origin: 50% 84%;
+    animation: devLand 550ms 530ms ease-in-out backwards;
+  }
+  .devTitle + em::after {
+    content: "";
+    position: absolute;
+    width: .32em;
+    height: .32em;
+    left: 50%;
+    bottom: .16em;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    opacity: 0;
+    animation: devEcho 440ms 800ms ease-out;
+  }
+  @keyframes devUnfold {
+    0% {opacity: 0; transform: perspective(9em) translateY(.36em) rotateX(-82deg)}
+    55% {opacity: 1; transform: perspective(9em) translateY(-.055em) rotateX(9deg)}
+    80% {transform: perspective(9em) translateY(.02em) rotateX(-3deg)}
+    100% {transform: perspective(9em) translateY(0) rotateX(0)}
+  }
+  @keyframes devLand {
+    0% {opacity: 0; transform: translate(-.5em,-.86em) scale(.45)}
+    48% {opacity: 1; transform: scale(1.32,.68)}
+    73% {transform: translateY(-.18em) scale(.95,1.08)}
+    100% {transform: none}
+  }
+  @keyframes devEcho {
+    from {opacity: .9; transform: translate(-50%,50%) scale(.45)}
+    to {opacity: 0; transform: translate(-50%,50%) scale(2.5)}
+  }
+}
+.app .devLock {display:inline-flex;align-items:center;gap:7px;margin-top:10px;color:var(--secondary);font-size:14px}
+.app .devLock svg {width:16px;height:16px}
+.app .devLock:hover {color:var(--text)}
+@media (max-width:640px) {
+  .app [data-developer] .partFilters button:nth-child(2) {
+    position:absolute;
+    right:0;
+    top:-3px;
+    height:29px;
+    min-width:54px;
+    padding-inline:8px;
+    flex-direction:row;
+  }
+  .app [data-developer] .partFilters button:nth-child(2) svg {display:none}
+  .app [data-developer] .partFilters .devNew[aria-pressed=true] {
+    background:var(--accent);
+    color:var(--base);
+  }
+  .app [data-developer] .partFilters .devNew {right:72px}
+}

@@ -1,4 +1,5 @@
 import { StarInvite } from "./StarInvite"
+import { LocaleFlight } from "./LanguageSwitch"
 import { PreviewGate } from "./PreviewGate"
 import { translator, type Language } from "./siteText"
 import { useRef, useState, useEffect } from "react"
@@ -6,7 +7,15 @@ import { ArrowUpRight, CodeXml, Globe, BookOpen, Star, LockKeyhole, X } from "lu
 import { pieces, parts, themes } from "./catalog"
 import { author, repo, ocean } from "./Site"
 
-export function ProjectLinks({ lang, gallery }: { lang: Language; gallery: boolean }) {
+export function ProjectLinks({
+  lang,
+  gallery,
+  unlock,
+}: {
+  lang: Language
+  gallery: boolean
+  unlock: (html: string) => void
+}) {
   const t = translator(lang)
   const [stars, setStars] = useState<number | null>(null)
   useEffect(() => {
@@ -29,6 +38,22 @@ export function ProjectLinks({ lang, gallery }: { lang: Language; gallery: boole
   const [portrait, setPortrait] = useState(location.protocol !== "file:")
   const [taps, setTaps] = useState(0)
   const [gate, setGate] = useState(false)
+  const [flying, fly] = useState(false)
+  const timers = useRef<number[]>([])
+  useEffect(() => () => timers.current.forEach((id) => window.clearTimeout(id)), [])
+  function enter(html: string) {
+    if (!panel.current?.open) return
+    panel.current.close()
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      unlock(html)
+      return
+    }
+    fly(true)
+    timers.current = [
+      window.setTimeout(() => unlock(html), 460),
+      window.setTimeout(() => fly(false), 940),
+    ]
+  }
   function resetGate() {
     setTaps(0)
     setGate(false)
@@ -43,7 +68,9 @@ export function ProjectLinks({ lang, gallery }: { lang: Language; gallery: boole
         className="aboutLink"
         aria-haspopup="dialog"
         aria-label={t("About")}
-        onClick={() => show(true)}
+        onClick={() => {
+          if (!flying) show(true)
+        }}
       >
         <BookOpen aria-hidden="true" />
         <span>{t("About")}</span>
@@ -66,7 +93,8 @@ export function ProjectLinks({ lang, gallery }: { lang: Language; gallery: boole
           </>
         )}
       </a>
-      {gallery && <StarInvite lang={lang} stars={stars} />}
+      {flying && <LocaleFlight />}
+      {gallery && !flying && <StarInvite lang={lang} stars={stars} />}
       {visible && (
         <dialog
           onClose={() => {
@@ -91,6 +119,7 @@ export function ProjectLinks({ lang, gallery }: { lang: Language; gallery: boole
             </button>
             {gate ? (
               <PreviewGate
+                unlock={enter}
                 lang={lang}
                 lock={() => {
                   resetGate()
@@ -159,15 +188,9 @@ export function ProjectLinks({ lang, gallery }: { lang: Language; gallery: boole
                       className="avatar"
                       type="button"
                       aria-label="Pham Hoang Bao Minh"
-                      onClick={(event) => {
+                      onClick={() => {
                         if (taps === 9) {
-                          const avatar = event.currentTarget.getBoundingClientRect()
-                          const dialog = panel.current!
-                          const box = dialog.getBoundingClientRect()
-                          const x = avatar.left + avatar.width / 2 - box.left
-                          const y = avatar.top + avatar.height / 2 - box.top - box.height / 2
-                          dialog.style.setProperty("--burst", x + "px calc(50% + " + y + "px)")
-                          dialog.scrollTop = 0
+                          if (panel.current) panel.current.scrollTop = 0
                           setGate(true)
                         } else setTaps(taps + 1)
                       }}

@@ -239,3 +239,12 @@ html:is(:lang(ja), :lang(ko), :lang(zh)) .platform select {
     font-size: 12px;
   }
 }
+
+.localeWord[data-developer="true"] {
+  font-size:min(14vw,25vh);
+}
+.localeWord[data-developer="true"] img {
+  display:block;
+  width:.89em;
+  margin-right:.18em;
+}

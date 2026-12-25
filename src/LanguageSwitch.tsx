@@ -119,23 +119,34 @@ export function LanguageSwitch({
           </div>
         )}
       </div>
-      {target && (
-        <div className="localeFlight" aria-hidden="true" lang={target}>
-          <div className="localeRays" />
-          <div className="localeOrbit" />
-          <div
-            className="localeWord"
-            data-latin={target === "en" || target === "vi"}
-            data-long={labels[target][1].length > 3}
-          >
-            {Array.from(labels[target][1], (letter, i) => (
-              <span key={i} style={{ "--i": i } as CSSProperties}>
-                {letter}
-              </span>
-            ))}
-          </div>
-        </div>
-      )}
+      {target && <LocaleFlight target={target} />}
     </>
+  )
+}
+
+export function LocaleFlight({ target }: { target?: Language }) {
+  const word = target ? labels[target][1] : "Developer"
+  return (
+    <div className="localeFlight" aria-hidden="true" lang={target ?? "en"}>
+      <div className="localeRays" />
+      <div className="localeOrbit" />
+      <div
+        className="localeWord"
+        data-developer={!target}
+        data-latin={!target || target === "en" || target === "vi"}
+        data-long={word.length > 3}
+      >
+        {!target && (
+          <span style={{ "--i": 0 } as CSSProperties}>
+            <img src="/mark.svg" alt="" />
+          </span>
+        )}
+        {Array.from(word, (letter, i) => (
+          <span key={i} style={{ "--i": target ? i : (i + 1) / 3 } as CSSProperties}>
+            {letter}
+          </span>
+        ))}
+      </div>
+    </div>
   )
 }
