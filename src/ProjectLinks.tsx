@@ -1,3 +1,4 @@
+import { StarInvite } from "./StarInvite"
 import { PreviewGate } from "./PreviewGate"
 import { translator, type Language } from "./siteText"
 import { useRef, useState, useEffect } from "react"
@@ -5,7 +6,7 @@ import { ArrowUpRight, CodeXml, Globe, BookOpen, Star, LockKeyhole, X } from "lu
 import { pieces, parts, themes } from "./catalog"
 import { author, repo, ocean } from "./Site"
 
-export function ProjectLinks({ lang }: { lang: Language }) {
+export function ProjectLinks({ lang, gallery }: { lang: Language; gallery: boolean }) {
   const t = translator(lang)
   const [stars, setStars] = useState<number | null>(null)
   useEffect(() => {
@@ -65,6 +66,7 @@ export function ProjectLinks({ lang }: { lang: Language }) {
           </>
         )}
       </a>
+      {gallery && <StarInvite lang={lang} stars={stars} />}
       {visible && (
         <dialog
           onClose={() => {

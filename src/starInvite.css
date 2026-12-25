@@ -1,0 +1,232 @@
+.starInvite {
+  position: fixed;
+  z-index: 31;
+  right: max(22px, env(safe-area-inset-right));
+  bottom: calc(22px + env(safe-area-inset-bottom));
+  width: min(368px, calc(100vw - 32px));
+  display: grid;
+  grid-template-columns: 62px 1fr;
+  align-items: center;
+  gap: 16px 12px;
+  padding: 20px 18px 16px;
+  color: #faf9f2;
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse at 9% 5%, #ffc94736, transparent 48%),
+    linear-gradient(140deg, #262630ed, #101015f5);
+  border: 1px solid #ffffff36;
+  box-shadow:
+    inset 0 1px #fff4,
+    0 12px 48px #0004,
+    0 2px 6px #0003;
+  backdrop-filter: blur(20px) saturate(145%);
+}
+.app:has(.backFloat) .starInvite {
+  bottom: calc(80px + env(safe-area-inset-bottom));
+}
+body:has(dialog[open], .localeMenu, .localeFlight) .starInvite {
+  display: none;
+}
+.light .starInvite {
+  color: #211c13;
+  background:
+    radial-gradient(ellipse at 4% 5%, #ffc44455, transparent 48%),
+    linear-gradient(125deg, #fffdf3ef, #fffefaf5);
+  border-color: #fff9;
+}
+.starInvite .starClose {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  opacity: 0.78;
+}
+.starInvite .starClose:hover,
+.starActions button:hover {
+  background: #9992;
+  opacity: 1;
+}
+.starJewel {
+  position: relative;
+  display: block;
+  perspective: 220px;
+}
+.app .starJewel .starGem,
+.app .starTrail .starGem {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 4px 10px #ffa60055);
+}
+.starJewel i {
+  position: absolute;
+  right: 4%;
+  top: 0;
+  width: 12px;
+  height: 12px;
+  background: #fff6bb;
+  clip-path: polygon(50% 0, 62% 36%, 100% 50%, 62% 62%, 50% 100%, 37% 62%, 0 50%, 37% 36%);
+}
+.starJewel i:nth-child(3) {
+  left: 0;
+  top: 76%;
+  width: 9px;
+  height: 9px;
+}
+.starJewel i:nth-child(4) {
+  right: -3%;
+  top: 55%;
+  width: 7px;
+  height: 7px;
+}
+.starCopy strong {
+  display: block;
+  padding-right: 19px;
+  font: 650 19px/1.18 var(--heading);
+  letter-spacing: -0.035em;
+}
+.starCopy p {
+  margin: 6px 0 0;
+  font: 500 13px/1.45 var(--ui);
+  opacity: 0.85;
+}
+.starActions {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.starActions a,
+.starActions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  min-height: 44px;
+  font: 650 13px/1.25 var(--ui);
+  padding: 8px 10px;
+  text-align: center;
+}
+.starActions a {
+  flex: 1;
+  gap: 7px;
+  color: #241b05;
+  background: linear-gradient(170deg, #ffea94, #ffca46);
+  text-decoration: none;
+  box-shadow:
+    inset 0 1px #fff9,
+    0 3px 10px #d49a141f;
+}
+.starActions a:hover {
+  filter: brightness(1.06);
+}
+.starActions a span {
+  font-variant-numeric: tabular-nums;
+  border-left: 1px solid #3c250655;
+  padding-left: 8px;
+}
+.starActions button {
+  opacity: 0.85;
+}
+.starTrail {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  pointer-events: none;
+  overflow: hidden;
+}
+.starTrail > * {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-120%, -120%);
+  visibility: hidden;
+}
+.starTrail > *:first-child {
+  z-index: 1;
+}
+.app .starTrail .starGem {
+  width: 60px;
+}
+.starTrail i {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff6bc;
+  box-shadow: 0 0 10px 3px #ffbf25;
+}
+@media (max-width: 480px) {
+  .starInvite {
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    width: calc(100vw - 24px);
+    grid-template-columns: 45px 1fr;
+    padding: 15px 13px 12px;
+    gap: 10px;
+  }
+  .starCopy strong {
+    font-size: 17px;
+  }
+  .starActions a,
+  .starActions button {
+    padding: 8px;
+    font-size: 12px;
+  }
+  .starActions a {
+    gap: 5px;
+  }
+  .starActions a svg {
+    flex: none;
+  }
+  .starActions button {
+    max-width: 30%;
+  }
+}
+@media (max-height: 440px) {
+  .starInvite {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .starInvite {
+    animation: inviteIn 0.48s cubic-bezier(0.19, 1, 0.36, 1);
+  }
+  .starJewel .starGem {
+    animation: inviteSpin 0.88s cubic-bezier(0.16, 0.74, 0.23, 1.18);
+  }
+  .starJewel i {
+    animation: inviteGlimmer 0.55s 0.45s backwards;
+  }
+  .starJewel i:nth-child(3) {
+    animation-delay: 0.56s;
+  }
+  .starJewel i:nth-child(4) {
+    animation-delay: 0.64s;
+  }
+}
+@keyframes inviteIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+  }
+}
+@keyframes inviteSpin {
+  from {
+    transform: translateY(-24px) rotateY(-310deg) rotate(-35deg) scale(0.35);
+  }
+  70% {
+    transform: translateY(3px) rotateY(18deg) rotate(10deg) scale(1.1);
+  }
+}
+@keyframes inviteGlimmer {
+  from {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.1);
+  }
+  60% {
+    transform: rotate(12deg) scale(1.6);
+  }
+}

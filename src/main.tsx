@@ -663,7 +663,7 @@ function App() {
               {saved.length > 0 && <small>{saved.length}</small>}
             </button>
           </nav>
-          <ProjectLinks lang={lang} />
+          <ProjectLinks lang={lang} gallery={!direct && !info} />
           <LanguageSwitch lang={lang} change={localize} />
           <button
             className="icon theme"
