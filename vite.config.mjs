@@ -1,6 +1,23 @@
 import { defineConfig, loadEnv } from "vite"
 
 export default defineConfig({
+  build: {
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            // Keep shared icons together instead of loading a file per glyph.
+            {
+              name: "shared-icons",
+              minShareCount: 2,
+              includeDependenciesRecursively: false,
+              test: /[/\\]node_modules[/\\]lucide-react[/\\]/,
+            },
+          ],
+        },
+      },
+    },
+  },
   plugins: [
     {
       name: "local-preview-api",
