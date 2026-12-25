@@ -4,9 +4,10 @@ export default function UsageLedger() {
   const [week, toggle] = useState(true)
   const [n, set] = useState(4)
   const values = week ? [34, 63, 41, 78, 95, 73, 55] : [184, 234, 182, 375, 261, 315, 430]
+  const peak = Math.max(...values)
   const dates = week
-    ? ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"]
-    : ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul"]
+    ? ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+    : ["January", "February", "March", "April", "May", "June", "July"]
   return (
     <div className="fg-usageledger">
       <div className="sample-body">
@@ -16,21 +17,26 @@ export default function UsageLedger() {
               <Activity />
               Visits
             </span>
-            <button onClick={() => toggle(!week)}>{week ? "Week" : "Month"} ↔</button>
+            <button type="button" onClick={() => toggle((current) => !current)}>
+              {week ? "Week" : "Month"} ↔
+            </button>
           </div>
           <output>
-            {values[n]} <small>/ {dates[n]}</small>
+            {values[n]} <small>· {dates[n]}</small>
           </output>
-          <div data-foot="" className="spread">
+          <div className="bars">
             {values.map((v, i) => (
               <button
+                type="button"
                 key={i}
                 aria-label={dates[i] + " " + v + " visits"}
                 aria-pressed={n === i}
                 onClick={() => set(i)}
               >
-                <i style={{ height: (5.6 * v) / Math.max(...values) + "em" }} />
-                <small>{dates[i]}</small>
+                <span className="track">
+                  <i style={{ height: (100 * v) / peak + "%" }} />
+                </span>
+                <small>{dates[i].slice(0, 3)}</small>
               </button>
             ))}
           </div>
@@ -46,7 +52,17 @@ export default function UsageLedger() {
 & :focus-visible{outline:2px solid white;box-shadow:0 0 0 4px #184bfc;outline-offset:1px}
 & svg.lucide{width:1.32em;height:1.32em;flex:none}
 & small{font-size:.81em;letter-spacing:.04em}& .row{display:flex;align-items:center;gap:.65em}& .spread{display:flex;align-items:center;justify-content:space-between;gap:.5em}
-& section{width:20em}& section>div button{background:#ffffff19;border-radius:2em}& output{font-size:2.3em;font-weight:700}& output small{font-size:.42em;font-weight:400}& [data-foot] button{flex-direction:column;justify-content:end;flex:1;padding:0;height:7.5em}& i{background:#467065;width:90%;border-radius:.7em .7em .2em .2em;transition:height calc(320ms / var(--fg-rate,1)) ease-out}& [aria-pressed=true] i{background:var(--tone)}
+& section{width:20em}
+& .spread button{background:#ffffff19;border-radius:2em}
+& output{display:flex;align-items:baseline;gap:.22em;margin:0 0 .2em;font-size:2.3em;font-weight:700;font-variant-numeric:tabular-nums}
+& output small{font-size:.42em;font-weight:500;color:#c2d6ce;letter-spacing:0}
+& .bars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.35em}
+& .bars button{flex-direction:column;gap:.42em;padding:0;border-radius:.6em}
+& .bars small{font-size:.78em;letter-spacing:0;color:#c2d6ce}
+& .track{display:flex;align-items:flex-end;width:90%;height:5.6em;overflow:hidden;background:#ffffff16;border-radius:.8em}
+& .track i{width:100%;background:#467065;border-radius:.8em .8em 0 0;transition:height calc(320ms / var(--fg-rate,1)) ease-out}
+& [aria-pressed=true] i{background:var(--tone)}
+& [aria-pressed=true] small{color:var(--tone);font-weight:750}
 }
 @media(prefers-reduced-motion:reduce){.fg-usageledger *,.fg-usageledger *::before,.fg-usageledger *::after{animation:none!important;transition:none!important}}
 `}</style>
