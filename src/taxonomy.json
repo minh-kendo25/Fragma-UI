@@ -1131,6 +1131,96 @@
       "ko": "선형",
       "zh-Hans": "线性",
       "zh-Hant": "線性"
+    },
+    "todo": {
+      "part": "content",
+      "en": "To-do list",
+      "vi": "Việc cần làm",
+      "ja": "タスク管理",
+      "ko": "할 일",
+      "zh-Hans": "待办清单",
+      "zh-Hant": "待辦清單"
+    },
+    "workflow": {
+      "part": "content",
+      "en": "Workflow",
+      "vi": "Quy trình",
+      "ja": "ワークフロー",
+      "ko": "워크플로",
+      "zh-Hans": "工作流",
+      "zh-Hant": "工作流程"
+    },
+    "hrm": {
+      "part": "content",
+      "en": "HRM · People",
+      "vi": "HRM · Nhân sự",
+      "ja": "人事管理",
+      "ko": "인사 관리",
+      "zh-Hans": "人事管理",
+      "zh-Hant": "人事管理"
+    },
+    "crm": {
+      "part": "content",
+      "en": "CRM · Sales",
+      "vi": "CRM · Khách hàng",
+      "ja": "顧客管理",
+      "ko": "고객 관리",
+      "zh-Hans": "客户管理",
+      "zh-Hant": "客戶管理"
+    },
+    "dashboard": {
+      "part": "content",
+      "en": "Dashboard",
+      "vi": "Bảng điều khiển",
+      "ja": "ダッシュボード",
+      "ko": "대시보드",
+      "zh-Hans": "仪表盘",
+      "zh-Hant": "儀表板"
+    },
+    "calendar": {
+      "part": "content",
+      "en": "Calendar",
+      "vi": "Lịch",
+      "ja": "カレンダー",
+      "ko": "캘린더",
+      "zh-Hans": "日历",
+      "zh-Hant": "日曆"
+    },
+    "data-table": {
+      "part": "content",
+      "en": "Data table",
+      "vi": "Bảng dữ liệu",
+      "ja": "データ表",
+      "ko": "데이터 표",
+      "zh-Hans": "数据表",
+      "zh-Hant": "資料表"
+    },
+    "files": {
+      "part": "content",
+      "en": "Files",
+      "vi": "Tệp",
+      "ja": "ファイル",
+      "ko": "파일",
+      "zh-Hans": "文件",
+      "zh-Hant": "檔案"
+    },
+    "finance": {
+      "part": "content",
+      "en": "Finance",
+      "vi": "Tài chính",
+      "ja": "財務",
+      "ko": "재무",
+      "zh-Hans": "财务",
+      "zh-Hant": "財務"
+    },
+    "messaging": {
+      "part": "content",
+      "en": "Chat & alerts",
+      "vi": "Chat và thông báo",
+      "ja": "チャットと通知",
+      "ko": "채팅 및 알림",
+      "zh-Hans": "聊天和通知",
+      "zh-Hant": "聊天與通知"
     }
   },
   "colors": {

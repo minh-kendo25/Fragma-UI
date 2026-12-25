@@ -174,7 +174,7 @@ const fallback = {
 }
 // Read only the component's inline styles. Keep nested selectors, media queries
 // and keyframe names together. Never evaluate code from a template.
-export function visualBrief(source: string, lang: Language, layout: boolean, motion: boolean) {
+export function visualBrief(source: string, lang: Language, layout: boolean, motion: boolean, workDemo = false) {
   if (!layout && !motion) return ""
   const titles = headings[lang]
   const groups = titles.map(() => new Set<string>())
@@ -298,7 +298,15 @@ export function visualBrief(source: string, lang: Language, layout: boolean, mot
   if (!groups[2].size) add(2, fallback[lang][0])
   if (!groups[5].size) add(5, fallback[lang][1])
   if (!groups[8].size) add(8, fallback[lang][2])
-  const limits = [550, 1850, 1050, 1450, 1200, 1450, 850, 0, 1500]
+  // Preserve the sequence of a work demo's custom effects before generic button transitions.
+  if (workDemo) {
+    const effects = Array.from(groups[8])
+    const specific = effects.filter(row => /@keyframes|animation:|\.animate\(/.test(row))
+    groups[8] = new Set([...specific, ...effects])
+    for (const match of source.matchAll(/--[\w-]+:\s*calc\([^;}]+(?:ms|s)\s*\/[^;}]+/g))
+      add(8, match[0])
+  }
+  const limits = [550, 1850, 1050, 1450, 1200, 1450, 850, 0, workDemo ? 3200 : 1500]
   const blocks: string[] = []
   for (const [i, rows] of groups.entries()) {
     if (i === 8 ? !motion : !layout) continue

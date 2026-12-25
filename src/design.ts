@@ -26,8 +26,8 @@ export function design(piece: Piece, settings: Settings, lang: Language) {
   const timing = [
     ...new Set(
       Array.from(
-        source.matchAll(/(\d*\.?\d+)s\b/g),
-        (m) => Math.round((Number(m[1]) * 1000) / settings.speed) + "ms",
+        source.matchAll(/(\d*\.?\d+)(ms|s)\b/g),
+        (m) => Math.round((Number(m[1]) * (m[2] === "ms" ? 1 : 1000)) / settings.speed) + "ms",
       ),
     ),
   ].slice(0, 7)
@@ -118,7 +118,7 @@ export function prompt(
       ]
         .filter(Boolean)
         .join("\n"),
-    visualBrief(source, lang, include[0], include[1]),
+    visualBrief(source, lang, include[0], include[1], piece.edition === 26),
     include[2] &&
       t(
         "Support touch, keyboard and screen readers. Preserve visible focus, meaningful labels and a logical tab order.",

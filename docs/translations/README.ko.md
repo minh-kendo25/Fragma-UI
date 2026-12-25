@@ -26,9 +26,15 @@
 
 ![1.0.0 · React 19 · TypeScript · MIT](../badges.svg) [![CI](https://github.com/minh-kendo25/Fragma-UI/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/minh-kendo25/Fragma-UI/actions/workflows/verify.yml)
 
-React와 TypeScript로 만든 UI 예제 323개를 직접 사용해 보세요. 다양한 화면 크기에서 탐색 메뉴, 폼, 로딩 화면, 404 페이지와 애니메이션을 확인할 수 있습니다. 움직임을 조절한 뒤 코드를 복사하거나 다른 프레임워크용 프롬프트를 만들 수 있습니다.
+React와 TypeScript로 만든 UI 예제 400개를 직접 사용해 보세요. 다양한 화면 크기에서 탐색 메뉴, 폼, 로딩 화면, 404 페이지와 애니메이션을 확인할 수 있습니다. 움직임을 조절한 뒤 코드를 복사하거나 다른 프레임워크용 프롬프트를 만들 수 있습니다.
 
 **[Fragma UI 열기](https://fragmaui.io.vn/)** · 제작자 [Pham Hoang Bao Minh](https://github.com/minh-kendo25) · 소속 [The Ocean Dev](https://theoceandev.com/)
+
+## 업무 앱을 위한 새 컴포넌트 77개
+
+칸반 카드를 옮기고 워크플로를 연결하거나 경비를 승인해 보세요. `rc26`으로 검색하면 일정, 고객 관리, 인사, 재무 등 새 컴포넌트 77개를 볼 수 있습니다. 데모는 로컬 데이터를 사용합니다. React 코드를 복사하거나 AI 프롬프트로 프로젝트에 맞게 조정하세요.
+
+[Sprint Relay](https://fragmaui.io.vn/components/sprint-relay/) · [Node Loom](https://fragmaui.io.vn/components/node-loom/) · [Expense Inbox](https://fragmaui.io.vn/components/expense-inbox/) · [Savings Pots](https://fragmaui.io.vn/components/savings-pots/)
 
 ## 30초 만에 체험하기
 

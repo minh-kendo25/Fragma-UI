@@ -10,6 +10,8 @@ const clean = (text) =>
 
 // Rank matched concepts across metadata, with higher weight for rare words.
 const phrases = [
+  [/\bflow\b/g, "workflow"],
+  [/\bto[ -]?do(?:list)?\b/g, "todo"],
   [/thanh dieu huong|thanh menu|navigation bar|bottom nav|tab bar/g, "dock"],
   [/kinh mo|thuy tinh|glassmorphism|frosted glass/g, "glass"],
   [/dang tai|cho tai|\bloaders?\b|loading screen/g, "loading"],
@@ -55,6 +57,7 @@ export function searchPieces(pieces, query, taxonomy) {
       const tags = tokens(
         [
           p.id,
+          ...(p.edition === 26 ? ["productivity business erp rc26 doanh nghiệp quản lý"] : []),
           p.name,
           p.part,
           p.kind,

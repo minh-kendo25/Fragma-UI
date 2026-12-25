@@ -26,9 +26,15 @@
 
 ![1.0.0 · React 19 · TypeScript · MIT](../badges.svg) [![CI](https://github.com/minh-kendo25/Fragma-UI/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/minh-kendo25/Fragma-UI/actions/workflows/verify.yml)
 
-這裡有 323 個可互動的 React 與 TypeScript 範例。你可以在不同螢幕尺寸下體驗導覽列、表單、載入動畫、404 頁面和動態場景，調整動效後複製程式碼，或為其他框架產生提示詞。
+這裡有 400 個可互動的 React 與 TypeScript 範例。你可以在不同螢幕尺寸下體驗導覽列、表單、載入動畫、404 頁面和動態場景，調整動效後複製程式碼，或為其他框架產生提示詞。
 
 **[開啟 Fragma UI](https://fragmaui.io.vn/)** · 作者 [Pham Hoang Bao Minh](https://github.com/minh-kendo25) · 團隊 [The Ocean Dev](https://theoceandev.com/)
+
+## 新增 77 個辦公應用元件
+
+試試拖曳看板卡片、串接工作流程或蓋章核准費用。搜尋 `rc26` 可查看全部 77 個新元件，涵蓋行事曆、客戶管理、人事和財務。示範使用本機資料。你可以複製 React 原始碼，或用 AI 提示詞依專案需求調整。
+
+[Sprint Relay](https://fragmaui.io.vn/components/sprint-relay/) · [Node Loom](https://fragmaui.io.vn/components/node-loom/) · [Expense Inbox](https://fragmaui.io.vn/components/expense-inbox/) · [Savings Pots](https://fragmaui.io.vn/components/savings-pots/)
 
 ## 30 秒體驗一個元件
 

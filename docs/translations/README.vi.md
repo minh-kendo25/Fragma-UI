@@ -26,9 +26,15 @@
 
 ![1.0.0 · React 19 · TypeScript · MIT](../badges.svg) [![CI](https://github.com/minh-kendo25/Fragma-UI/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/minh-kendo25/Fragma-UI/actions/workflows/verify.yml)
 
-Khám phá 323 mẫu giao diện React và TypeScript. Thử thanh điều hướng, biểu mẫu, màn hình chờ, trang 404 và cảnh động trên nhiều kích thước màn hình. Bạn có thể chỉnh chuyển động, sao chép mã hoặc tạo prompt cho framework khác.
+Khám phá 400 mẫu giao diện React và TypeScript. Thử thanh điều hướng, biểu mẫu, màn hình chờ, trang 404 và cảnh động trên nhiều kích thước màn hình. Bạn có thể chỉnh chuyển động, sao chép mã hoặc tạo prompt cho framework khác.
 
 **[Mở Fragma UI](https://fragmaui.io.vn/)** · Tác giả [Pham Hoang Bao Minh](https://github.com/minh-kendo25) · tại [The Ocean Dev](https://theoceandev.com/)
+
+## 77 mẫu mới cho ứng dụng quản lý
+
+Thử kéo thả thẻ Kanban, nối luồng công việc hoặc đóng dấu duyệt chi phí. Tìm `rc26` để xem đủ 77 mẫu, gồm lịch, CRM, nhân sự và tài chính. Các mẫu dùng dữ liệu cục bộ. Bạn có thể sao chép mã React hoặc dùng prompt AI để điều chỉnh theo dự án.
+
+[Sprint Relay](https://fragmaui.io.vn/components/sprint-relay/) · [Node Loom](https://fragmaui.io.vn/components/node-loom/) · [Expense Inbox](https://fragmaui.io.vn/components/expense-inbox/) · [Savings Pots](https://fragmaui.io.vn/components/savings-pots/)
 
 ## Thử một mẫu trong 30 giây
 

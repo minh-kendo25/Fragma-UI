@@ -8625,5 +8625,2014 @@
       "teal": "#76f9ed",
       "pink": "#ff98ba"
     }
+  },
+  {
+    "id": "SprintRelay",
+    "name": "Sprint Relay",
+    "part": "content",
+    "kind": "app-shell",
+    "features": [
+      "kanban"
+    ],
+    "themes": [
+      "minimal"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Drag tasks between lanes or tap to advance and undo moves.",
+    "vi": "Kéo thả hoặc bấm chuyển việc giữa các cột và hoàn tác.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "black": "#151619",
+      "green": "#bcfa74"
+    }
+  },
+  {
+    "id": "BugPatrol",
+    "name": "Bug Patrol",
+    "part": "content",
+    "kind": "app-shell",
+    "features": [
+      "kanban"
+    ],
+    "themes": [
+      "retro"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Filter urgent bugs marked with a dot and drag issues to triage them.",
+    "vi": "Lọc lỗi khẩn có dấu chấm và kéo thả để phân loại.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "yellow": "#ffdc50",
+      "black": "#161616"
+    }
+  },
+  {
+    "id": "PressRoom",
+    "name": "Press Room",
+    "part": "content",
+    "kind": "app-shell",
+    "features": [
+      "kanban"
+    ],
+    "themes": [
+      "editorial"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Move stories by drag or tap with a two story limit per lane.",
+    "vi": "Kéo bài viết qua các bước với tối đa hai bài mỗi cột.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "green": "#bdc7b8",
+      "cream": "#fffdf3",
+      "red": "#c53420"
+    }
+  },
+  {
+    "id": "SwimlaneLens",
+    "name": "Swimlane Lens",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "kanban"
+    ],
+    "themes": [
+      "glass"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Inspect the active tickets and next handoff by owner.",
+    "vi": "Chọn người phụ trách để xem nhiệm vụ và bàn giao.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#122044",
+      "teal": "#86f8f0"
+    }
+  },
+  {
+    "id": "PriorityStack",
+    "name": "Priority Stack",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "kanban"
+    ],
+    "themes": [
+      "editorial"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Raise or lower backlog priorities with arrow controls.",
+    "vi": "Đổi thứ tự ưu tiên trong backlog bằng nút mũi tên.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "white": "#f9f8f4",
+      "teal": "#00735e"
+    }
+  },
+  {
+    "id": "TicketOwners",
+    "name": "Ticket Owners",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "kanban"
+    ],
+    "themes": [
+      "light"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Assign owners and track unclaimed cards.",
+    "vi": "Giao thẻ và đếm việc chưa có người nhận.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "white": "#fafbff",
+      "blue": "#3649da"
+    }
+  },
+  {
+    "id": "PointPool",
+    "name": "Point Pool",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "kanban"
+    ],
+    "themes": [
+      "minimal"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Estimate story points within sprint capacity.",
+    "vi": "Phân bổ điểm công việc theo sức chứa sprint.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#151b34",
+      "orange": "#ff9766"
+    }
+  },
+  {
+    "id": "BlockerDesk",
+    "name": "Blocker Desk",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "kanban"
+    ],
+    "themes": [
+      "nature"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Flag blocked tickets or release them and cycle through the queue.",
+    "vi": "Đánh dấu việc bị chặn hoặc gỡ chặn rồi xem thẻ tiếp.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "green": "#073f36",
+      "cream": "#fff3bc"
+    }
+  },
+  {
+    "id": "LaunchList",
+    "name": "Launch List",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "todo"
+    ],
+    "themes": [
+      "nature"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Check release steps to update launch readiness.",
+    "vi": "Đánh dấu các bước để theo dõi tiến độ phát hành.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "green": "#073f36",
+      "cream": "#fff3bc"
+    }
+  },
+  {
+    "id": "PocketTasks",
+    "name": "Pocket Tasks",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "todo"
+    ],
+    "themes": [
+      "playful"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Add tasks and check them off. Completed notes are crossed out and fold away.",
+    "vi": "Thêm việc và đánh dấu hoàn thành để gạch chữ và gấp tờ ghi chú.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "purple": "#cdacf3",
+      "cream": "#fff6d9"
+    }
+  },
+  {
+    "id": "DeadlineDeck",
+    "name": "Deadline Deck",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "todo"
+    ],
+    "themes": [
+      "editorial"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Reschedule tasks and see how many are due today.",
+    "vi": "Dời hạn việc và xem số việc đến hạn hôm nay.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "cream": "#fff6e4",
+      "red": "#c53420"
+    }
+  },
+  {
+    "id": "FocusOrder",
+    "name": "Focus Order",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "todo"
+    ],
+    "themes": [
+      "minimal"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Reorder the four tasks in a focus session.",
+    "vi": "Sắp xếp bốn việc trong phiên tập trung.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "black": "#151619",
+      "green": "#bcfa74"
+    }
+  },
+  {
+    "id": "HabitRow",
+    "name": "Habit Row",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "todo"
+    ],
+    "themes": [
+      "editorial"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Mark daily reading sessions to count days completed.",
+    "vi": "Đánh dấu ngày đọc sách trong tuần.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "white": "#f9f8f4",
+      "teal": "#00735e"
+    }
+  },
+  {
+    "id": "RepeatRules",
+    "name": "Repeat Rules",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "todo"
+    ],
+    "themes": [
+      "glass"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Set independent repeat frequencies for reminders.",
+    "vi": "Chọn chu kỳ lặp lại của từng lời nhắc.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#122044",
+      "teal": "#86f8f0"
+    }
+  },
+  {
+    "id": "InboxZero",
+    "name": "Inbox Zero",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "todo"
+    ],
+    "themes": [
+      "retro"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Triage incoming tasks for now or later.",
+    "vi": "Phân loại việc cần làm ngay hoặc để sau.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "yellow": "#ffdc50",
+      "black": "#161616"
+    }
+  },
+  {
+    "id": "NodeLoom",
+    "name": "Node Loom",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "workflow"
+    ],
+    "themes": [
+      "minimal"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Pick a source then a destination to link nodes or toggle the connection off.",
+    "vi": "Chọn nút nguồn và đích để nối hoặc ngắt luồng.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "black": "#151619",
+      "green": "#bcfa74"
+    }
+  },
+  {
+    "id": "FieldBridge",
+    "name": "Field Bridge",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "workflow"
+    ],
+    "themes": [
+      "light"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Map imported fields to database columns and tap again to unlink.",
+    "vi": "Ghép cột nhập liệu với trường dữ liệu và bấm lại để bỏ nối.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "white": "#fafbff",
+      "blue": "#3649da"
+    }
+  },
+  {
+    "id": "ReleaseRail",
+    "name": "Release Rail",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "workflow"
+    ],
+    "themes": [
+      "minimal"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Advance or rewind a simulated deployment checklist.",
+    "vi": "Tiến hoặc lùi trong quy trình triển khai mô phỏng.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#151b34",
+      "orange": "#ff9766"
+    }
+  },
+  {
+    "id": "SignoffQueue",
+    "name": "Signoff Queue",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "workflow"
+    ],
+    "themes": [
+      "editorial"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Approve or return draft requests for changes locally.",
+    "vi": "Duyệt hoặc trả lại từng đề xuất mẫu.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "white": "#f9f8f4",
+      "teal": "#00735e"
+    }
+  },
+  {
+    "id": "BranchRule",
+    "name": "Branch Rule",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "workflow"
+    ],
+    "themes": [
+      "nature"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Adjust order value to test the approval threshold.",
+    "vi": "Đổi giá trị đơn để thử nhánh phê duyệt.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "green": "#073f36",
+      "cream": "#fff3bc"
+    }
+  },
+  {
+    "id": "TriggerMap",
+    "name": "Trigger Map",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "workflow"
+    ],
+    "themes": [
+      "glass"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Change each event action to reroute the workflow. A pulse travels along the connection.",
+    "vi": "Đổi hành động của từng sự kiện để điều chỉnh luồng và xem tín hiệu chạy dọc đường nối.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "purple": "#2e1557",
+      "pink": "#ffd4fc"
+    }
+  },
+  {
+    "id": "MergeGate",
+    "name": "Merge Gate",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "workflow"
+    ],
+    "themes": [
+      "minimal"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Review conditions for merging a code change.",
+    "vi": "Kiểm tra điều kiện gộp mã nguồn.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "black": "#151619",
+      "green": "#bcfa74"
+    }
+  },
+  {
+    "id": "RunInspector",
+    "name": "Run Inspector",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "workflow"
+    ],
+    "themes": [
+      "light"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Inspect logs and errors at each pipeline stage.",
+    "vi": "Xem nhật ký và lỗi của từng bước xử lý.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "gray": "#eaecee",
+      "black": "#152129",
+      "green": "#b8fb78"
+    }
+  },
+  {
+    "id": "LeaveDesk",
+    "name": "Leave Desk",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "hrm"
+    ],
+    "themes": [
+      "light"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Review time off dates and accept or deny leave requests.",
+    "vi": "Xét duyệt hoặc từ chối đơn nghỉ phép.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#c8d4ff",
+      "cream": "#fffdf3"
+    }
+  },
+  {
+    "id": "OfficeWeek",
+    "name": "Office Week",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "hrm"
+    ],
+    "themes": [
+      "nature"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Toggle workdays spent in the office and count attendance.",
+    "vi": "Chọn ngày làm tại văn phòng để tính công.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "green": "#073f36",
+      "cream": "#fff3bc"
+    }
+  },
+  {
+    "id": "ShiftRoster",
+    "name": "Shift Roster",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "hrm"
+    ],
+    "themes": [
+      "minimal"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Schedule employee shifts and see morning coverage.",
+    "vi": "Phân ca nhân viên và xem số người trực sáng.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "black": "#151619",
+      "green": "#bcfa74"
+    }
+  },
+  {
+    "id": "PayStub",
+    "name": "Pay Stub",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "hrm"
+    ],
+    "themes": [
+      "editorial"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Change overtime hours to preview gross pay at a fixed rate.",
+    "vi": "Đổi số giờ tăng ca để xem lương gộp mẫu.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "green": "#637b69",
+      "cream": "#fffdf3",
+      "red": "#c53420"
+    }
+  },
+  {
+    "id": "FirstDay",
+    "name": "First Day",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "hrm"
+    ],
+    "themes": [
+      "glass"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Track employee onboarding and equipment setup.",
+    "vi": "Theo dõi các bước tiếp nhận nhân viên mới.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#122044",
+      "teal": "#86f8f0"
+    }
+  },
+  {
+    "id": "PeopleIndex",
+    "name": "People Index",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "hrm"
+    ],
+    "themes": [
+      "playful"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Look up employee roles and office locations.",
+    "vi": "Tra chức vụ và văn phòng của nhân viên.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "pink": "#ffe1ec",
+      "purple": "#62248e"
+    }
+  },
+  {
+    "id": "HiringLane",
+    "name": "Hiring Lane",
+    "part": "content",
+    "kind": "app-shell",
+    "features": [
+      "hrm"
+    ],
+    "themes": [
+      "editorial"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Drag candidates between recruitment stages or tap to move.",
+    "vi": "Kéo ứng viên qua từng vòng tuyển dụng hoặc bấm để chuyển.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "white": "#f9f8f4",
+      "teal": "#00735e"
+    }
+  },
+  {
+    "id": "TimeSheet",
+    "name": "Time Sheet",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "hrm"
+    ],
+    "themes": [
+      "light"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Allocate a forty hour work week across projects.",
+    "vi": "Phân bổ bốn mươi giờ công cho các dự án.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "gray": "#eaecee",
+      "black": "#141414"
+    }
+  },
+  {
+    "id": "SkillMap",
+    "name": "Skill Map",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "hrm"
+    ],
+    "themes": [
+      "minimal"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Toggle team skills by employee and see total coverage.",
+    "vi": "Bật tắt kỹ năng của từng nhân viên.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#151b34",
+      "orange": "#ff9766"
+    }
+  },
+  {
+    "id": "ReviewPulse",
+    "name": "Review Pulse",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "hrm"
+    ],
+    "themes": [
+      "retro"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Rate three review criteria to compute an average.",
+    "vi": "Chấm ba tiêu chí đánh giá và xem điểm trung bình.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "yellow": "#ffdc50",
+      "black": "#161616"
+    }
+  },
+  {
+    "id": "DealRiver",
+    "name": "Deal River",
+    "part": "content",
+    "kind": "app-shell",
+    "features": [
+      "crm"
+    ],
+    "themes": [
+      "glass"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Move sales leads from contact through negotiation to won.",
+    "vi": "Kéo khách hàng qua các giai đoạn bán hàng.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#122044",
+      "teal": "#86f8f0"
+    }
+  },
+  {
+    "id": "ClientFinder",
+    "name": "Client Finder",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "crm"
+    ],
+    "themes": [
+      "light"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Search accounts by company name or city.",
+    "vi": "Tìm khách hàng theo tên công ty hoặc thành phố.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "white": "#fafbff",
+      "blue": "#3649da"
+    }
+  },
+  {
+    "id": "LeadScore",
+    "name": "Lead Score",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "crm"
+    ],
+    "themes": [
+      "nature"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Score prospects by fit budget and intent.",
+    "vi": "Chấm khách hàng theo nhu cầu ngân sách và ý định mua.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "green": "#073f36",
+      "cream": "#fff3bc"
+    }
+  },
+  {
+    "id": "FollowUps",
+    "name": "Follow Ups",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "crm"
+    ],
+    "themes": [
+      "editorial"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Set the next contact channel for each lead.",
+    "vi": "Đặt kênh liên hệ tiếp theo cho từng khách hàng.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "white": "#f9f8f4",
+      "teal": "#00735e"
+    }
+  },
+  {
+    "id": "ClientTrail",
+    "name": "Client Trail",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "crm"
+    ],
+    "themes": [
+      "editorial"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Read past conversations for a customer by channel.",
+    "vi": "Xem lịch sử tương tác với khách theo kênh.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "cream": "#fff6e4",
+      "red": "#c53420"
+    }
+  },
+  {
+    "id": "DealOdds",
+    "name": "Deal Odds",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "crm"
+    ],
+    "themes": [
+      "minimal"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Estimate weighted revenue from the probability of closing.",
+    "vi": "Tính doanh thu kỳ vọng theo xác suất chốt hợp đồng.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "black": "#151619",
+      "green": "#bcfa74"
+    }
+  },
+  {
+    "id": "RenewalDesk",
+    "name": "Renewal Desk",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "crm"
+    ],
+    "themes": [
+      "playful"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Record renewal decisions for upcoming subscriptions.",
+    "vi": "Ghi nhận lựa chọn gia hạn từng hợp đồng.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "pink": "#ffe1ec",
+      "purple": "#471962"
+    }
+  },
+  {
+    "id": "RevenueLine",
+    "name": "Revenue Line",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "dashboard"
+    ],
+    "themes": [
+      "minimal"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Select a month to compare sales in thousands.",
+    "vi": "Chọn tháng để so sánh doanh thu theo nghìn.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "black": "#151619",
+      "green": "#bcfa74"
+    }
+  },
+  {
+    "id": "ChurnWatch",
+    "name": "Churn Watch",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "dashboard"
+    ],
+    "themes": [
+      "editorial"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Compare monthly churn percentages with the prior month.",
+    "vi": "So sánh tỷ lệ khách rời đi theo tháng.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "cream": "#fff6e4",
+      "red": "#c53420"
+    }
+  },
+  {
+    "id": "LatencyTrace",
+    "name": "Latency Trace",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "dashboard"
+    ],
+    "themes": [
+      "minimal"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Inspect monthly response times and changes in milliseconds.",
+    "vi": "Xem thời gian phản hồi theo tháng và chênh lệch mili giây.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#151b34",
+      "orange": "#ff9766"
+    }
+  },
+  {
+    "id": "ServerVitals",
+    "name": "Server Vitals",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "dashboard"
+    ],
+    "themes": [
+      "nature"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Switch between CPU memory and disk usage gauges.",
+    "vi": "Chuyển đồng hồ CPU bộ nhớ và ổ đĩa.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "green": "#073f36",
+      "cream": "#fff3bc"
+    }
+  },
+  {
+    "id": "GoalOrbit",
+    "name": "Goal Orbit",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "dashboard"
+    ],
+    "themes": [
+      "light"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Review progress toward each department target.",
+    "vi": "Xem tỷ lệ đạt mục tiêu theo bộ phận.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "white": "#fafbff",
+      "blue": "#3649da"
+    }
+  },
+  {
+    "id": "SourceMix",
+    "name": "Source Mix",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "dashboard"
+    ],
+    "themes": [
+      "retro"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Inspect traffic volume and share by referral source.",
+    "vi": "Xem số lượt và tỷ lệ theo nguồn truy cập.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "yellow": "#ffdc50",
+      "black": "#161616"
+    }
+  },
+  {
+    "id": "RegionSplit",
+    "name": "Region Split",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "dashboard"
+    ],
+    "themes": [
+      "glass"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Compare order counts and shares across regions.",
+    "vi": "So sánh đơn hàng theo khu vực.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "purple": "#2e1557",
+      "pink": "#ffd4fc"
+    }
+  },
+  {
+    "id": "MetricBrief",
+    "name": "Metric Brief",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "dashboard"
+    ],
+    "themes": [
+      "editorial"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Switch reporting periods to see active users and conversions.",
+    "vi": "Đổi kỳ báo cáo để xem người dùng và chuyển đổi.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "white": "#f9f8f4",
+      "teal": "#00735e"
+    }
+  },
+  {
+    "id": "StudioSlots",
+    "name": "Studio Slots",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "calendar"
+    ],
+    "themes": [
+      "editorial"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Select or clear a studio time slot per date.",
+    "vi": "Chọn hoặc bỏ khung giờ đặt phòng theo ngày.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "cream": "#fffaf1",
+      "red": "#c53420"
+    }
+  },
+  {
+    "id": "RoomGrid",
+    "name": "Room Grid",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "calendar"
+    ],
+    "themes": [
+      "light"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Reserve or release meeting rooms in a time grid.",
+    "vi": "Đặt và trả phòng họp trên lưới thời gian.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#273fbc",
+      "green": "#bffb97"
+    }
+  },
+  {
+    "id": "WeekPicker",
+    "name": "Week Picker",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "calendar"
+    ],
+    "themes": [
+      "glass"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Select recurring days for a weekly meeting.",
+    "vi": "Chọn các ngày họp lặp lại mỗi tuần.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "purple": "#2e1557",
+      "pink": "#ffd4fc"
+    }
+  },
+  {
+    "id": "DayStrip",
+    "name": "Day Strip",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "calendar"
+    ],
+    "themes": [
+      "nature"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Browse a three day agenda with scheduled events.",
+    "vi": "Xem lịch sự kiện theo ba ngày.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "green": "#073f36",
+      "cream": "#fff3bc"
+    }
+  },
+  {
+    "id": "TimeZonePair",
+    "name": "Time Zone Pair",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "calendar"
+    ],
+    "themes": [
+      "glass"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Convert a UTC hour to local Tokyo and Hanoi time.",
+    "vi": "Đổi giờ UTC sang giờ Tokyo và Hà Nội.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#122044",
+      "teal": "#86f8f0"
+    }
+  },
+  {
+    "id": "MeetingRSVP",
+    "name": "Meeting RSVP",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "calendar"
+    ],
+    "themes": [
+      "light"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Respond to calendar invitations and count accepted events.",
+    "vi": "Phản hồi lời mời họp và đếm sự kiện đã nhận.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "gray": "#eaecee",
+      "black": "#141414"
+    }
+  },
+  {
+    "id": "StockGrid",
+    "name": "Stock Grid",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "data-table"
+    ],
+    "themes": [
+      "light"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Sort stock by quantity and page through products.",
+    "vi": "Sắp xếp tồn kho theo số lượng và phân trang.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "white": "#fafbff",
+      "blue": "#3649da"
+    }
+  },
+  {
+    "id": "CellStudio",
+    "name": "Cell Studio",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "data-table"
+    ],
+    "themes": [
+      "minimal"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Edit inventory quantities inline and see a live total.",
+    "vi": "Chỉnh số lượng trong bảng và xem tổng.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "black": "#151619",
+      "green": "#bcfa74"
+    }
+  },
+  {
+    "id": "OrderLookup",
+    "name": "Order Lookup",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "data-table"
+    ],
+    "themes": [
+      "nature"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Filter the order table by reference or status.",
+    "vi": "Lọc bảng đơn hàng theo mã hoặc trạng thái.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "green": "#073f36",
+      "cream": "#fff3bc"
+    }
+  },
+  {
+    "id": "RoleMatrix",
+    "name": "Role Matrix",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "data-table"
+    ],
+    "themes": [
+      "light"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Configure create edit and export permissions by role.",
+    "vi": "Chọn quyền tạo sửa và xuất theo vai trò.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "gray": "#eaecee",
+      "green": "#156353"
+    }
+  },
+  {
+    "id": "BatchRows",
+    "name": "Batch Rows",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "data-table"
+    ],
+    "themes": [
+      "editorial"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Select and archive multiple customer rows locally.",
+    "vi": "Chọn và lưu trữ nhiều dòng khách hàng mẫu.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "cream": "#fff6e4",
+      "red": "#c53420"
+    }
+  },
+  {
+    "id": "ColumnChooser",
+    "name": "Column Chooser",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "data-table"
+    ],
+    "themes": [
+      "minimal"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Show or hide optional data table columns.",
+    "vi": "Bật tắt cột tùy chọn trong bảng.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#151b34",
+      "orange": "#ff9766"
+    }
+  },
+  {
+    "id": "DriveSearch",
+    "name": "Drive Search",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "files"
+    ],
+    "themes": [
+      "glass"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Find files by name extension or size.",
+    "vi": "Tìm tệp theo tên đuôi hoặc dung lượng.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#122044",
+      "teal": "#86f8f0"
+    }
+  },
+  {
+    "id": "TrashTray",
+    "name": "Trash Tray",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "files"
+    ],
+    "themes": [
+      "playful",
+      "retro"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Select sample documents and press Trash to feed them into the shredder. Restore all returns the files.",
+    "vi": "Chọn tài liệu mẫu và nhấn Trash để đưa vào máy hủy giấy. Nhấn Restore all để khôi phục.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "cream": "#fff1c7",
+      "orange": "#ff7041",
+      "black": "#232327"
+    }
+  },
+  {
+    "id": "ShareRoles",
+    "name": "Share Roles",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "files"
+    ],
+    "themes": [
+      "playful"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Set each collaborator’s file access level.",
+    "vi": "Chọn quyền truy cập tệp cho từng thành viên.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "pink": "#ffe1ec",
+      "purple": "#62248e"
+    }
+  },
+  {
+    "id": "DiskAtlas",
+    "name": "Disk Atlas",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "files"
+    ],
+    "themes": [
+      "minimal"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Inspect storage by file type and see its share.",
+    "vi": "Xem tỷ lệ dung lượng theo loại tệp.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "black": "#151619",
+      "green": "#bcfa74"
+    }
+  },
+  {
+    "id": "DropManifest",
+    "name": "Drop Manifest",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "files"
+    ],
+    "themes": [
+      "light"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Drop or select files to review names and total size on this device. Files stay local.",
+    "vi": "Thả hoặc chọn tệp để xem tên và tổng dung lượng cục bộ.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "white": "#fafbff",
+      "blue": "#3649da"
+    }
+  },
+  {
+    "id": "TeamThread",
+    "name": "Team Thread",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "messaging"
+    ],
+    "themes": [
+      "nature"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Send a local chat message or a quick reply without network access.",
+    "vi": "Gửi tin nhắn mẫu hoặc trả lời nhanh ngay trên máy.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "green": "#9edbc2",
+      "cream": "#fff3bb"
+    }
+  },
+  {
+    "id": "AlertChannels",
+    "name": "Alert Channels",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "messaging"
+    ],
+    "themes": [
+      "glass"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Route different alerts to email mobile or chat.",
+    "vi": "Đặt kênh nhận từng loại thông báo.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "purple": "#2e1557",
+      "pink": "#ffd4fc"
+    }
+  },
+  {
+    "id": "UnreadSweep",
+    "name": "Unread Sweep",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "messaging"
+    ],
+    "themes": [
+      "editorial"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Mark selected notifications read and reset the demo.",
+    "vi": "Đánh dấu đã đọc các thông báo được chọn.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "white": "#f9f8f4",
+      "teal": "#00735e"
+    }
+  },
+  {
+    "id": "MentionPeek",
+    "name": "Mention Peek",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "messaging"
+    ],
+    "themes": [
+      "minimal"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Preview mentions in different project channels.",
+    "vi": "Đọc lượt nhắc tên trong từng kênh dự án.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "black": "#151619",
+      "green": "#bcfa74"
+    }
+  },
+  {
+    "id": "QuietHours",
+    "name": "Quiet Hours",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "messaging"
+    ],
+    "themes": [
+      "glass"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Mute each channel for a chosen period.",
+    "vi": "Chọn thời gian tắt thông báo của từng kênh.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#122044",
+      "teal": "#86f8f0"
+    }
+  },
+  {
+    "id": "InvoiceDraft",
+    "name": "Invoice Draft",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "finance"
+    ],
+    "themes": [
+      "editorial"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Edit prices to recalculate the invoice. Print demo simulates the paper feed, and Reset restores the example.",
+    "vi": "Sửa giá để tính lại hóa đơn. Nhấn Print demo để xem hiệu ứng in giấy hoặc Reset để đặt lại.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "red": "#c95232",
+      "cream": "#fffae9"
+    }
+  },
+  {
+    "id": "BudgetSplit",
+    "name": "Budget Split",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "finance"
+    ],
+    "themes": [
+      "nature"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Allocate a fixed monthly budget across categories.",
+    "vi": "Phân bổ ngân sách tháng theo danh mục.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "green": "#073f36",
+      "cream": "#fff3bc"
+    }
+  },
+  {
+    "id": "TipSplit",
+    "name": "Tip Split",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "finance"
+    ],
+    "themes": [
+      "playful"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Adjust the service tip to divide a sixty dollar bill among three people.",
+    "vi": "Chỉnh phần trăm tiền tip để chia hóa đơn cho ba người.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "pink": "#ffe1ec",
+      "purple": "#62248e"
+    }
+  },
+  {
+    "id": "ExpenseInbox",
+    "name": "Expense Inbox",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "finance"
+    ],
+    "themes": [
+      "light"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Approve or flag sample reimbursement receipts for review.",
+    "vi": "Duyệt hoặc đánh dấu phiếu hoàn ứng mẫu.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "gray": "#eaecee",
+      "black": "#141414"
+    }
+  },
+  {
+    "id": "CashLog",
+    "name": "Cash Log",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "finance"
+    ],
+    "themes": [
+      "minimal"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Sort transactions by signed amount and browse pages.",
+    "vi": "Sắp xếp giao dịch theo số tiền và lật trang.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "black": "#151619",
+      "green": "#bcfa74"
+    }
+  },
+  {
+    "id": "SavingsPots",
+    "name": "Savings Pots",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "finance"
+    ],
+    "themes": [
+      "nature",
+      "glass"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Choose Travel, Home or Study. The landscape changes in layers as the savings bar moves to the funded percentage.",
+    "vi": "Chọn du lịch, nhà ở hoặc học tập. Phong cảnh chuyển lớp và thanh tích lũy chạy tới tỷ lệ đã tiết kiệm.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#162f4b",
+      "orange": "#ffb767",
+      "purple": "#454477"
+    }
+  },
+  {
+    "id": "SpendCurve",
+    "name": "Spend Curve",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "finance"
+    ],
+    "themes": [
+      "editorial"
+    ],
+    "edition": 26,
+    "background": "immersive",
+    "behavior": "Explore monthly expenses in dollars and changes from the preceding month.",
+    "vi": "Xem chi tiêu từng tháng và chênh lệch với tháng trước.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "white": "#f9f8f4",
+      "teal": "#00735e"
+    }
   }
 ]

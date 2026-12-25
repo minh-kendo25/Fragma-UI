@@ -13,7 +13,7 @@ test("gallery, filtering, preferences and saved items", async ({ page }) => {
   const parts = page.getByRole("group", { name: "UI part", exact: true })
   for (const [name, count] of Object.entries({
     Header: 15,
-    Content: 97,
+    Content: 174,
     Footer: 12,
     "Menu Bar": 38,
     Access: 78,
@@ -26,7 +26,7 @@ test("gallery, filtering, preferences and saved items", async ({ page }) => {
   }
   await parts.getByRole("button", { name: "All" }).click()
   await page.keyboard.press("/")
-  await page.keyboard.type("orbit")
+  await page.keyboard.type("orbit dock")
   await expect(cards).toHaveCount(1)
   await page.locator(".mark").click()
   await chooseSiteLanguage(page, "vi")
@@ -45,7 +45,7 @@ test("live interactions", async ({ page }) => {
   await expect(pieces).toHaveCount(catalog.length)
   for (const piece of await pieces.all()) {
     await piece.locator("..").scrollIntoViewIfNeeded()
-    const first = piece.locator("button:enabled,a,select:enabled,input[type=radio]:enabled").first()
+    const first = piece.locator("button:enabled,a,select:enabled,input[type=radio]:enabled,input[type=checkbox]:enabled,input[type=search]:enabled,input[placeholder]:enabled").first()
     const slider = piece.locator("input[type=range]:enabled").first()
     const control = first.or(slider).first()
     await control.waitFor({ state: "attached", timeout: 15000 })
@@ -66,6 +66,83 @@ test("live interactions", async ({ page }) => {
   await expect(page.locator(".stage output").filter({ hasText: "Test" })).toBeVisible()
 })
 const mapping: Record<string, string> = {
+  "Sprint Relay": "SprintRelay",
+  "Bug Patrol": "BugPatrol",
+  "Press Room": "PressRoom",
+  "Swimlane Lens": "SwimlaneLens",
+  "Priority Stack": "PriorityStack",
+  "Ticket Owners": "TicketOwners",
+  "Point Pool": "PointPool",
+  "Blocker Desk": "BlockerDesk",
+  "Launch List": "LaunchList",
+  "Pocket Tasks": "PocketTasks",
+  "Deadline Deck": "DeadlineDeck",
+  "Focus Order": "FocusOrder",
+  "Habit Row": "HabitRow",
+  "Repeat Rules": "RepeatRules",
+  "Inbox Zero": "InboxZero",
+  "Node Loom": "NodeLoom",
+  "Field Bridge": "FieldBridge",
+  "Release Rail": "ReleaseRail",
+  "Signoff Queue": "SignoffQueue",
+  "Branch Rule": "BranchRule",
+  "Trigger Map": "TriggerMap",
+  "Merge Gate": "MergeGate",
+  "Run Inspector": "RunInspector",
+  "Leave Desk": "LeaveDesk",
+  "Office Week": "OfficeWeek",
+  "Shift Roster": "ShiftRoster",
+  "Pay Stub": "PayStub",
+  "First Day": "FirstDay",
+  "People Index": "PeopleIndex",
+  "Hiring Lane": "HiringLane",
+  "Time Sheet": "TimeSheet",
+  "Skill Map": "SkillMap",
+  "Review Pulse": "ReviewPulse",
+  "Deal River": "DealRiver",
+  "Client Finder": "ClientFinder",
+  "Lead Score": "LeadScore",
+  "Follow Ups": "FollowUps",
+  "Client Trail": "ClientTrail",
+  "Deal Odds": "DealOdds",
+  "Renewal Desk": "RenewalDesk",
+  "Revenue Line": "RevenueLine",
+  "Churn Watch": "ChurnWatch",
+  "Latency Trace": "LatencyTrace",
+  "Server Vitals": "ServerVitals",
+  "Goal Orbit": "GoalOrbit",
+  "Source Mix": "SourceMix",
+  "Region Split": "RegionSplit",
+  "Metric Brief": "MetricBrief",
+  "Studio Slots": "StudioSlots",
+  "Room Grid": "RoomGrid",
+  "Week Picker": "WeekPicker",
+  "Day Strip": "DayStrip",
+  "Time Zone Pair": "TimeZonePair",
+  "Meeting RSVP": "MeetingRSVP",
+  "Stock Grid": "StockGrid",
+  "Cell Studio": "CellStudio",
+  "Order Lookup": "OrderLookup",
+  "Role Matrix": "RoleMatrix",
+  "Batch Rows": "BatchRows",
+  "Column Chooser": "ColumnChooser",
+  "Drive Search": "DriveSearch",
+  "Trash Tray": "TrashTray",
+  "Share Roles": "ShareRoles",
+  "Disk Atlas": "DiskAtlas",
+  "Drop Manifest": "DropManifest",
+  "Team Thread": "TeamThread",
+  "Alert Channels": "AlertChannels",
+  "Unread Sweep": "UnreadSweep",
+  "Mention Peek": "MentionPeek",
+  "Quiet Hours": "QuietHours",
+  "Invoice Draft": "InvoiceDraft",
+  "Budget Split": "BudgetSplit",
+  "Tip Split": "TipSplit",
+  "Expense Inbox": "ExpenseInbox",
+  "Cash Log": "CashLog",
+  "Savings Pots": "SavingsPots",
+  "Spend Curve": "SpendCurve",
   "Locale Rush": "LocaleRush",
   "Gate Flip": "GateFlip",
   "Ripple Locale": "RippleLocale",
