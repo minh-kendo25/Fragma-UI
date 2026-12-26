@@ -1,0 +1,47 @@
+name: Request Pages sync
+on:
+  workflow_run:
+    workflows: ["Verify Fragma UI"]
+    types: [completed]
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  notify:
+    if: >-
+      github.repository == 'minh-kendo25/Fragma-UI' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.path == '.github/workflows/verify.yml' &&
+      github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      # No checkout, commands from the build, or downloaded artifacts in this job.
+      - name: Request a sync for this verified revision
+        env:
+          REVISION: ${{ github.event.workflow_run.head_sha }}
+          TARGET: ${{ secrets.FRAGMA_SYNC_TARGET }}
+          SYNC_TOKEN: ${{ secrets.FRAGMA_SYNC_TOKEN }}
+        run: |
+          node --input-type=module <<'JS'
+          const {REVISION, SYNC_TOKEN, TARGET} = process.env
+          if (!/^[0-9a-f]{40}$/.test(REVISION)) throw Error('Invalid revision')
+          if (!SYNC_TOKEN || !TARGET) {
+            console.warn('::warning::Immediate sync is not configured. Scheduled sync remains active.')
+            process.exit(0)
+          }
+          if (!/^minh-kendo25\/[A-Za-z0-9_-]+$/.test(TARGET)) throw Error('Invalid target')
+          const result = await fetch('https://api.github.com/repos/' + TARGET + '/actions/workflows/health.yml/dispatches', {
+            method: 'POST', redirect: 'error', signal: AbortSignal.timeout(15000),
+            headers: {
+              Accept: 'application/vnd.github+json',
+              Authorization: 'Bearer ' + SYNC_TOKEN,
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ref:'main', inputs:{sha:REVISION}}),
+          })
+          if (!result.ok) throw Error('Could not notify the deploy workflow. HTTP ' + result.status)
+          console.log('Requested sync for ' + REVISION)
+          JS

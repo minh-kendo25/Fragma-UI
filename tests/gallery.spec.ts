@@ -38,33 +38,47 @@ test("gallery, filtering, preferences and saved items", async ({ page }) => {
   await page.locator(".mark").click()
   await expect(cards).toHaveCount(0)
 })
-test("live interactions", async ({ page }) => {
-  await page.goto("/")
-  test.setTimeout(360000)
-  const pieces = page.locator(".demo")
-  await expect(pieces).toHaveCount(catalog.length)
-  for (const piece of await pieces.all()) {
-    await piece.locator("..").scrollIntoViewIfNeeded()
-    const first = piece.locator("button:enabled,a,select:enabled,input[type=radio]:enabled,input[type=checkbox]:enabled,input[type=search]:enabled,input[placeholder]:enabled").first()
-    const slider = piece.locator("input[type=range]:enabled").first()
-    const control = first.or(slider).first()
-    await control.waitFor({ state: "attached", timeout: 15000 })
-    if (!(await first.count())) {
-      await slider.press("ArrowRight")
-    } else if (await first.evaluate((el) => el.tagName === "SELECT")) {
-      await first.selectOption((await first.locator("option").allTextContents()).includes("VI") ? "VI" : { index: 1 })
-    } else await first.click()
-  }
-  await expect(page.locator(".fg-photostack img").nth(1)).toHaveAttribute("data-depth", "0")
-  await expect(page.locator(".fg-frostforecast")).toContainText("75°F")
-  await expect(page.locator(".fg-pulselike")).toContainText("129")
-  await expect(page.locator(".fg-localefooter")).toContainText("Bảo mật")
-  await page.locator(".fg-orbitdock button").last().click()
-  await expect(page.locator(".fg-orbitdock button").last()).toHaveAttribute("aria-pressed", "true")
-  await page.locator(".fg-searchheader input").fill("Test")
-  await page.locator(".fg-searchheader input").press("Enter")
-  await expect(page.locator(".stage output").filter({ hasText: "Test" })).toBeVisible()
-})
+// A fresh page per part lets the browser release expensive previews between groups.
+for (const part of new Set(catalog.map((p) => p.part))) {
+  test(`live interactions · ${part}`, async ({ page }) => {
+    test.setTimeout(360000)
+    await page.goto("/?part=" + part)
+    const cards = page.locator("article[data-piece]")
+    await expect(cards).toHaveCount(catalog.filter((p) => p.part === part).length)
+    const ids = await cards.evaluateAll((nodes) => nodes.map((n) => n.getAttribute("data-piece")))
+    expect(ids.sort()).toEqual(catalog.filter((p) => p.part === part).map((p) => p.id).sort())
+    for (const card of await cards.all()) {
+      const id = await card.getAttribute("data-piece")
+      const piece = card.locator(".demo")
+      await card.scrollIntoViewIfNeeded()
+      const first = piece.locator("button:enabled,a,select:enabled,input[type=radio]:enabled,input[type=checkbox]:enabled,input[type=search]:enabled,input[placeholder]:enabled").first()
+      const slider = piece.locator("input[type=range]:enabled").first()
+      await first.or(slider).first().waitFor({ state: "attached", timeout: 15000 })
+      if (!(await first.count())) {
+        await slider.press("ArrowRight")
+      } else if (await first.evaluate((el) => el.tagName === "SELECT")) {
+        await first.selectOption((await first.locator("option").allTextContents()).includes("VI") ? "VI" : { index: 1 })
+      } else await first.click()
+
+      // Assert while each lazy preview is mounted, before scrolling it out of view.
+      if (id === "PhotoStack") await expect(piece.locator(".fg-photostack img").nth(1)).toHaveAttribute("data-depth", "0")
+      if (id === "FrostForecast") await expect(piece.locator(".fg-frostforecast")).toContainText("75°F")
+      if (id === "PulseLike") await expect(piece.locator(".fg-pulselike")).toContainText("129")
+      if (id === "LocaleFooter") await expect(piece.locator(".fg-localefooter")).toContainText("Bảo mật")
+      if (id === "OrbitDock") {
+        const last = piece.locator(".fg-orbitdock button").last()
+        await last.click()
+        await expect(last).toHaveAttribute("aria-pressed", "true")
+      }
+      if (id === "SearchHeader") {
+        const input = piece.locator(".fg-searchheader input")
+        await input.fill("Test")
+        await input.press("Enter")
+        await expect(card.locator(".stage output").filter({ hasText: "Test" })).toBeVisible()
+      }
+    }
+  })
+}
 const mapping: Record<string, string> = {
   "Ion Helix": "IonHelix",
   "Synth Mesa": "SynthMesa",

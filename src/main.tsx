@@ -608,9 +608,11 @@ function App() {
   const collection = dev ? [] : active || onlySaved ? pieces : discovery
   const ranked = useMemo(
     () =>
-      !dev && normalized && !buttonQuery
-        ? searchPieces(pieces, normalized, taxonomy, keywords)
-        : null,
+      dev || !normalized || buttonQuery
+        ? null
+        : normalized === "bigtype"
+          ? pieces.filter((p) => headlineDemos.has(p.id))
+          : searchPieces(pieces, normalized, taxonomy, keywords),
     [dev, normalized, buttonQuery],
   )
   const candidates = (ranked ?? collection).filter(
