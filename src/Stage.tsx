@@ -38,6 +38,7 @@ export function Stage({
   speed = 1,
   bounce = 0.82,
   intensity = 1,
+  profile,
   wordmark,
   demoLang,
   autoLanguage = false,
@@ -50,6 +51,7 @@ export function Stage({
   speed?: number
   bounce?: number
   intensity?: number
+  profile?: Record<string, string>
   wordmark?: string
   demoLang?: DemoLocale
   autoLanguage?: boolean
@@ -166,6 +168,7 @@ export function Stage({
         bend={bend}
         bounce={bounce}
         intensity={intensity}
+        profile={profile}
         wordmark={wordmark}
         labels={demoLabels(piece.id, renderedLang)}
       />
@@ -180,6 +183,7 @@ export function Stage({
     bend,
     bounce,
     intensity,
+    profile,
     wordmark,
     renderedLang,
   ])
@@ -199,7 +203,7 @@ export function Stage({
       className={"stage " + piece.background}
       onClick={(e) => {
         const link = (e.target as Element).closest("a")
-        if (link) {
+        if (link && !(piece.id === "ResumeFold" && link.hasAttribute("download"))) {
           e.preventDefault()
           const href = link.getAttribute("href") || ""
           report(piece.part === "not-found" ? link.textContent + " · " + href : href)

@@ -1,3 +1,4 @@
+import { ProfileEditor } from "./ProfileEditor"
 import { PieceTitle, pieceLabel } from "./PieceTitle"
 import { deviceName, translator, type Language } from "./siteText"
 import { DemoPicker } from "./DemoPicker"
@@ -44,6 +45,7 @@ import {
 const sizes = { Desktop: 1024, Tablet: 768, Mobile: 360 }
 type Device = keyof typeof sizes
 function Viewport({
+  profile,
   piece,
   startSignedIn,
   paused = false,
@@ -55,6 +57,7 @@ function Viewport({
   startSignedIn: boolean
   paused?: boolean
   device: Device
+  profile?: Record<string, string>
   settings: Settings
   demoLang?: DemoLocale
 }) {
@@ -82,6 +85,7 @@ function Viewport({
     <div className={"viewport " + device.toLowerCase()} ref={frame} style={vars}>
       <div className="actual" style={{ width: sizes[device] }}>
         <Stage
+          profile={profile}
           demoLang={demoLang}
           piece={piece}
           startSignedIn={startSignedIn}
@@ -257,7 +261,9 @@ export default function Detail({
   const specTab = tab === tabs.length - 1
   const spec = design(piece, settings, lang)
   const recipe = design(piece, settings, language)
-  const content = specTab
+  const [profile, setProfile] = useState<Record<string,string>>({})
+  const fields = piece.features.includes("portfolio") ? piece.source.match(/const identity = \{[^}]+\}/)?.[0] : undefined
+  const rawContent = specTab
     ? JSON.stringify(spec, null, 2)
     : tab === 1
       ? selectFont(tuned(piece, settings), piece.id, font, demoLang)
@@ -274,6 +280,14 @@ export default function Detail({
               selectFont(tuned(piece, settings), piece.id, font, demoLang),
             )
         : (piece.rustSource ?? "")
+  // Apply overrides after tuning so user data is never processed as source tokens.
+  const personalized = fields && Object.keys(profile).length
+  const content = personalized && tab === 1
+    ? rawContent.replace(fields, () => fields.replace(/(\w+):\s*"[^"]*"/g, (original, key) =>
+        Object.hasOwn(profile,key) ? key + ": " + JSON.stringify(profile[key]) : original))
+    : personalized && tab === 2 && !short
+      ? rawContent + "\nProfile data (user copy): " + JSON.stringify({...profile,photo:profile.photo?"Use the attached portrait":undefined})
+      : rawContent
   const suffix =
     specTab || (tab === 2 && short) ? ".json" : tab === 1 ? ".tsx" : tab === 2 ? ".txt" : ".rs"
   useEffect(() => {
@@ -445,9 +459,11 @@ export default function Detail({
                 </button>
               )}
             </div>
+            {fields && !cinema && <ProfileEditor fields={fields} lang={lang} value={profile} change={setProfile}/>}
             {play && <Playground piece={piece} value={settings} change={adjust} lang={lang} />}
             <div className="mat" data-light={light} lang={font === "auto" ? undefined : font}>
               <Viewport
+                profile={profile}
                 demoLang={demoLang}
                 startSignedIn={startSignedIn}
                 key={reset}

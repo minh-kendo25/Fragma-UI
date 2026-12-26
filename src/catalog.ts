@@ -18,6 +18,7 @@ const views = import.meta.glob<
     bend?: number
     bounce?: number
     intensity?: number
+    profile?: Record<string, string>
     wordmark?: string
     labels?: Record<string, string>
   }>

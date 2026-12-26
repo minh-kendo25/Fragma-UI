@@ -1,6 +1,6 @@
 import { PieceTitle, pieceLabel, japaneseName } from "./PieceTitle"
 import taxonomy from "./taxonomy.json"
-import { searchPieces } from "./search.mjs"
+import { normalizeSearch as normalize, searchPieces } from "./search.mjs"
 import { BackToTop } from "./BackToTop"
 import { translator, type Language, siteLanguage } from "./siteText"
 import { LanguageSwitch } from "./LanguageSwitch"
@@ -12,6 +12,7 @@ import {
   createContext,
   useContext,
   useCallback,
+  useMemo,
   lazy,
   memo,
   Suspense,
@@ -138,40 +139,13 @@ const colorIds = Object.keys(colors) as Color[]
 const themeIds = Object.keys(themes) as Theme[]
 const featureIds = Object.keys(features) as Feature[]
 const kindIds = Object.keys(kinds) as Kind[]
-const terms = ({ en, vi, ja, ko, "zh-Hans": cn, "zh-Hant": tw }: Record<Language, string>) => [
-  en,
-  vi,
-  ja,
-  ko,
-  cn,
-  tw,
-]
-const normalize = (s: string) =>
-  s
-    .normalize("NFKC")
-    .replace(/[ぁ-ゖ]/g, (kana) => String.fromCharCode(kana.charCodeAt(0) + 0x60))
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/(\p{Script=Latin})\p{M}+/gu, "$1")
-    .normalize("NFC")
-    .replaceAll("đ", "d")
 const keywords = new Map(
   pieces.map((p) => [
     p.id,
-    normalize(
-      [
-        p.name,
-        japaneseName(p),
+    {
+      title: japaneseName(p),
+      tags: [
         headlineDemos.has(p.id) ? "bigtype chữ lớn big type typography" : "",
-        p.behavior,
-        p.vi,
-        ...p.devices,
-        ...terms(parts[p.part]),
-        ...(p.kind === "account"
-          ? ["account tài khoản", ...terms(kinds[p.kind]).slice(2)]
-          : terms(kinds[p.kind])),
-        ...p.features.flatMap((id) => terms(features[id])),
-        ...p.themes.flatMap((t) => terms(themes[t])),
         p.features.includes("todo") ? "todo todolist" : "",
         p.features.includes("workflow") ? "flow luồng" : "",
         p.edition === 26 ? "rc26 productivity business erp doanh nghiệp quản lý" : "",
@@ -209,7 +183,7 @@ const keywords = new Map(
         p.cssOnly ? "css only" : "",
         p.rust ? "rust dioxus" : "",
       ].join(" "),
-    ),
+    },
   ]),
 )
 type Selection = { piece: Piece; tab: number }
@@ -629,16 +603,16 @@ function App() {
     "按钮",
     "按鈕",
   ].includes(normalized)
-  const words = normalized.split(/\s+/)
+
   const active = !!(part || style || color || device || technology || query)
   const collection = dev ? [] : active || onlySaved ? pieces : discovery
-  // Match ID prefixes without joining unrelated words (e.g. SpOTPickup).
-  const matches = (p: Piece) =>
-    words.every((word) => keywords.get(p.id)!.includes(word) || p.id.toLowerCase().startsWith(word))
-  const ranked =
-    words.length > 1 && !buttonQuery && !collection.some(matches)
-      ? searchPieces(pieces, query, taxonomy)
-      : null
+  const ranked = useMemo(
+    () =>
+      !dev && normalized && !buttonQuery
+        ? searchPieces(pieces, normalized, taxonomy, keywords)
+        : null,
+    [dev, normalized, buttonQuery],
+  )
   const candidates = (ranked ?? collection).filter(
     (p) =>
       (!technology ||
@@ -649,7 +623,7 @@ function App() {
       (!kind || kind === p.kind) &&
       (!color || p.palette[color]) &&
       (!style || p.themes.includes(style)) &&
-      (buttonQuery ? p.kind === "button" : ranked !== null || matches(p)),
+      (!buttonQuery || p.kind === "button"),
   )
   // Exclude the current function from the counts so users can switch directly.
   const counts = new Map<Feature, number>()

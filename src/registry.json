@@ -10634,5 +10634,2195 @@
       "white": "#f9f8f4",
       "teal": "#00735e"
     }
+  },
+  {
+    "id": "LanyardID",
+    "name": "Lanyard ID",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "portfolio"
+    ],
+    "themes": [
+      "playful"
+    ],
+    "edition": 27,
+    "background": "immersive",
+    "behavior": "Pull the elastic pass down or sideways and release. Tap to flip, or tug with arrow keys.",
+    "vi": "Giật thẻ xuống hoặc sang ngang rồi thả. Chạm để lật, dùng phím mũi tên để kéo.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "black": "#141417",
+      "white": "#ffffff",
+      "red": "#ff442e"
+    }
+  },
+  {
+    "id": "BentoProfile",
+    "name": "Bento Profile",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "portfolio"
+    ],
+    "themes": [
+      "editorial"
+    ],
+    "edition": 27,
+    "background": "immersive",
+    "behavior": "Switch between biography, availability and featured work.",
+    "vi": "Chọn tiểu sử, lịch nhận việc hoặc dự án nổi bật.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "black": "#141417",
+      "white": "#ffffff",
+      "red": "#ff442e"
+    }
+  },
+  {
+    "id": "GlassIdentity",
+    "name": "Glass Identity",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "portfolio"
+    ],
+    "themes": [
+      "glass"
+    ],
+    "edition": 27,
+    "background": "immersive",
+    "behavior": "Tilt the glass and tap to reveal contact details.",
+    "vi": "Rê để nghiêng kính, nhấn xem địa chỉ liên hệ.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#203bd9",
+      "white": "#ffffff",
+      "teal": "#62e6d8"
+    }
+  },
+  {
+    "id": "PolaroidBio",
+    "name": "Polaroid Bio",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "portfolio"
+    ],
+    "themes": [
+      "retro"
+    ],
+    "edition": 27,
+    "background": "immersive",
+    "behavior": "Drag the photo or flip it to read the note.",
+    "vi": "Kéo ảnh hoặc lật để xem lời nhắn.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "brown": "#482922",
+      "cream": "#fff1d7",
+      "yellow": "#ffda43"
+    }
+  },
+  {
+    "id": "DeveloperTerminal",
+    "name": "Developer Terminal",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "portfolio"
+    ],
+    "themes": [
+      "minimal"
+    ],
+    "edition": 27,
+    "background": "immersive",
+    "behavior": "Run a profile command by typing or selecting it. Unknown commands show a hint.",
+    "vi": "Gõ lệnh hoặc chọn để xem hồ sơ lập trình viên.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "black": "#141417",
+      "white": "#ffffff",
+      "green": "#bcff61"
+    }
+  },
+  {
+    "id": "PassportProfile",
+    "name": "Passport Profile",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "portfolio"
+    ],
+    "themes": [
+      "retro"
+    ],
+    "edition": 27,
+    "background": "immersive",
+    "behavior": "Turn the passport page, then press a new city seal.",
+    "vi": "Nhấn để lật trang hộ chiếu rồi đóng dấu thành phố tiếp theo.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "cream": "#fff1d7",
+      "black": "#141417",
+      "red": "#ff442e"
+    }
+  },
+  {
+    "id": "VinylProfile",
+    "name": "Vinyl Profile",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "portfolio"
+    ],
+    "themes": [
+      "retro"
+    ],
+    "edition": 27,
+    "background": "immersive",
+    "behavior": "Drag the record to scratch, or tap to cue the next interest. Silent turntable.",
+    "vi": "Miết đĩa để xoay, chạm để chuyển sở thích. Bàn đĩa không phát âm thanh.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "pink": "#ffbcd9",
+      "black": "#141417",
+      "red": "#ff442e"
+    }
+  },
+  {
+    "id": "EditorialHero",
+    "name": "Editorial Hero",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "portfolio"
+    ],
+    "themes": [
+      "editorial"
+    ],
+    "edition": 27,
+    "background": "immersive",
+    "behavior": "Turn magazine covers to change the headline.",
+    "vi": "Đổi bìa tạp chí và tiêu đề.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "cream": "#fff1d7",
+      "black": "#141417",
+      "red": "#ff442e"
+    }
+  },
+  {
+    "id": "ResumeFold",
+    "name": "Resume Fold",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "portfolio"
+    ],
+    "themes": [
+      "minimal"
+    ],
+    "edition": 27,
+    "background": "immersive",
+    "behavior": "Open the résumé and tear the tab to download a text CV.",
+    "vi": "Mở hồ sơ, nhấn xé theo đường đứt để tải CV dạng văn bản.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "white": "#ffffff",
+      "black": "#141417",
+      "blue": "#203bd9"
+    }
+  },
+  {
+    "id": "StudioTicket",
+    "name": "Studio Ticket",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "portfolio"
+    ],
+    "themes": [
+      "retro"
+    ],
+    "edition": 27,
+    "background": "immersive",
+    "behavior": "Tear off the stub to reveal an email address, then reset.",
+    "vi": "Xé cuống vé để xem email rồi ghép lại.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "yellow": "#ffda43",
+      "black": "#141417",
+      "white": "#ffffff"
+    }
+  },
+  {
+    "id": "SplitPersona",
+    "name": "Split Persona",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "portfolio"
+    ],
+    "themes": [
+      "playful"
+    ],
+    "edition": 27,
+    "background": "immersive",
+    "behavior": "Select a side to switch creative roles.",
+    "vi": "Chọn một trong hai vai trò sáng tạo.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "purple": "#ceb4ff",
+      "black": "#141417",
+      "white": "#ffffff"
+    }
+  },
+  {
+    "id": "LetterBio",
+    "name": "Letter Bio",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "portfolio"
+    ],
+    "themes": [
+      "editorial"
+    ],
+    "edition": 27,
+    "background": "immersive",
+    "behavior": "Lift a letter out of its envelope.",
+    "vi": "Rút thư giới thiệu khỏi phong bì.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "brown": "#482922",
+      "cream": "#fff1d7",
+      "yellow": "#ffda43"
+    }
+  },
+  {
+    "id": "CityBadge",
+    "name": "City Badge",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "portfolio"
+    ],
+    "themes": [
+      "minimal"
+    ],
+    "edition": 27,
+    "background": "immersive",
+    "behavior": "Browse the cities behind a freelance practice.",
+    "vi": "Đổi thành phố để xem địa điểm làm việc.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "teal": "#62e6d8",
+      "black": "#141417",
+      "cream": "#fff1d7"
+    }
+  },
+  {
+    "id": "TypeSignature",
+    "name": "Type Signature",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "portfolio"
+    ],
+    "themes": [
+      "editorial"
+    ],
+    "edition": 27,
+    "background": "immersive",
+    "behavior": "Cycle through three typographic signatures.",
+    "vi": "Thử ba phong cách chữ ký.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "black": "#141417",
+      "white": "#ffffff",
+      "red": "#ff442e"
+    }
+  },
+  {
+    "id": "PocketBio",
+    "name": "Pocket Bio",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "portfolio"
+    ],
+    "themes": [
+      "playful"
+    ],
+    "edition": 27,
+    "background": "immersive",
+    "behavior": "Pull a profile, work or contact card out of a stitched pocket.",
+    "vi": "Chọn ngăn để rút thẻ giới thiệu, công việc hoặc liên hệ.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "black": "#141417",
+      "white": "#ffffff",
+      "purple": "#ceb4ff"
+    }
+  },
+  {
+    "id": "ProjectDeck",
+    "name": "Project Deck",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "portfolio"
+    ],
+    "themes": [
+      "playful"
+    ],
+    "edition": 27,
+    "background": "immersive",
+    "behavior": "Swipe the stack or tap next to deal a project.",
+    "vi": "Vuốt chồng thẻ hoặc bấm để đổi dự án.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "gray": "#deded9",
+      "black": "#141417",
+      "orange": "#ff8238"
+    }
+  },
+  {
+    "id": "FloatingGallery",
+    "name": "Floating Gallery",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "portfolio"
+    ],
+    "themes": [
+      "cosmos"
+    ],
+    "edition": 27,
+    "background": "immersive",
+    "behavior": "Swipe, tap the side prints or use arrow keys to spin a continuous gallery.",
+    "vi": "Vuốt, nhấn ảnh hai bên hoặc dùng phím mũi tên để xoay vòng triển lãm.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "black": "#141417",
+      "white": "#ffffff",
+      "purple": "#ceb4ff"
+    }
+  },
+  {
+    "id": "ProjectIndex",
+    "name": "Project Index",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "portfolio"
+    ],
+    "themes": [
+      "editorial"
+    ],
+    "edition": 27,
+    "background": "immersive",
+    "behavior": "Hover, focus or tap a project to unfold its print in three panels.",
+    "vi": "Rê chuột, dùng Tab hoặc chạm để mở ảnh dự án theo ba nếp gấp.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "cream": "#fff1d7",
+      "black": "#141417",
+      "red": "#ff442e"
+    }
+  },
+  {
+    "id": "CaseSlider",
+    "name": "Case Slider",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "portfolio"
+    ],
+    "themes": [
+      "minimal"
+    ],
+    "edition": 27,
+    "background": "immersive",
+    "behavior": "Slide to compare a wireframe to the finished print.",
+    "vi": "Kéo thanh so sánh phác thảo và bản in.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "black": "#141417",
+      "white": "#ffffff",
+      "green": "#bcff61"
+    }
+  },
+  {
+    "id": "FilmContact",
+    "name": "Film Contact",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "portfolio"
+    ],
+    "themes": [
+      "retro"
+    ],
+    "edition": 27,
+    "background": "immersive",
+    "behavior": "Choose a negative to develop the print.",
+    "vi": "Chọn khung phim để rửa ảnh.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "brown": "#482922",
+      "cream": "#fff1d7",
+      "yellow": "#ffda43"
+    }
+  },
+  {
+    "id": "LaunchLog",
+    "name": "Launch Log",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "portfolio"
+    ],
+    "themes": [
+      "minimal"
+    ],
+    "edition": 27,
+    "background": "immersive",
+    "behavior": "Expand project release notes.",
+    "vi": "Mở ghi chú từng lần ra mắt.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "white": "#ffffff",
+      "black": "#141417",
+      "blue": "#203bd9"
+    }
+  },
+  {
+    "id": "ProjectReel",
+    "name": "Project Reel",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "portfolio"
+    ],
+    "themes": [
+      "retro"
+    ],
+    "edition": 27,
+    "background": "immersive",
+    "behavior": "Scrub three keyframes on the timeline.",
+    "vi": "Tua qua ba khung hình dự án.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "black": "#141417",
+      "white": "#ffffff",
+      "red": "#ff442e"
+    }
+  },
+  {
+    "id": "PosterRoll",
+    "name": "Poster Roll",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "portfolio"
+    ],
+    "themes": [
+      "editorial"
+    ],
+    "edition": 27,
+    "background": "immersive",
+    "behavior": "Advance a hanging poster roll.",
+    "vi": "Bấm để cuộn tới áp phích tiếp theo.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "yellow": "#ffda43",
+      "black": "#141417",
+      "white": "#ffffff"
+    }
+  },
+  {
+    "id": "CaseFile",
+    "name": "Case File",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "portfolio"
+    ],
+    "themes": [
+      "retro"
+    ],
+    "edition": 27,
+    "background": "immersive",
+    "behavior": "Open an indexed project folder.",
+    "vi": "Mở hồ sơ dự án theo mục.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "purple": "#ceb4ff",
+      "black": "#141417",
+      "white": "#ffffff"
+    }
+  },
+  {
+    "id": "WorkLoupe",
+    "name": "Work Loupe",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "portfolio"
+    ],
+    "themes": [
+      "glass"
+    ],
+    "edition": 27,
+    "background": "immersive",
+    "behavior": "Tap the artwork to magnify and use arrows to move the lens.",
+    "vi": "Nhấn ảnh để phóng đại, dùng phím mũi tên di chuyển kính.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#203bd9",
+      "white": "#ffffff",
+      "teal": "#62e6d8"
+    }
+  },
+  {
+    "id": "SkillOrbit",
+    "name": "Skill Orbit",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "portfolio"
+    ],
+    "themes": [
+      "cosmos"
+    ],
+    "edition": 27,
+    "background": "immersive",
+    "behavior": "Select a satellite to inspect a skill.",
+    "vi": "Chọn vệ tinh để xem kỹ năng.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "black": "#141417",
+      "white": "#ffffff",
+      "purple": "#ceb4ff"
+    }
+  },
+  {
+    "id": "ExperienceJourney",
+    "name": "Experience Journey",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "portfolio"
+    ],
+    "themes": [
+      "editorial"
+    ],
+    "edition": 27,
+    "background": "immersive",
+    "behavior": "Swipe or select a career milestone.",
+    "vi": "Vuốt hoặc chọn cột mốc nghề nghiệp.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "cream": "#fff1d7",
+      "black": "#141417",
+      "red": "#ff442e"
+    }
+  },
+  {
+    "id": "AchievementShelf",
+    "name": "Achievement Shelf",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "portfolio"
+    ],
+    "themes": [
+      "retro"
+    ],
+    "edition": 27,
+    "background": "immersive",
+    "behavior": "Pick a trophy to view the award.",
+    "vi": "Chọn cúp trên kệ để xem giải thưởng.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "brown": "#482922",
+      "cream": "#fff1d7",
+      "yellow": "#ffda43"
+    }
+  },
+  {
+    "id": "GitHubPulse",
+    "name": "GitHub Pulse",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "portfolio"
+    ],
+    "themes": [
+      "minimal"
+    ],
+    "edition": 27,
+    "background": "immersive",
+    "behavior": "Inspect sample contributions by week.",
+    "vi": "Xem số đóng góp GitHub minh họa từng tuần.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "black": "#141417",
+      "white": "#ffffff",
+      "green": "#bcff61"
+    }
+  },
+  {
+    "id": "SkillRadar",
+    "name": "Skill Radar",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "portfolio"
+    ],
+    "themes": [
+      "cosmos"
+    ],
+    "edition": 27,
+    "background": "immersive",
+    "behavior": "Compare three disciplines on a radar chart.",
+    "vi": "Đổi lĩnh vực trên biểu đồ radar.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#203bd9",
+      "white": "#ffffff",
+      "teal": "#62e6d8"
+    }
+  },
+  {
+    "id": "ToolBelt",
+    "name": "Tool Belt",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "portfolio"
+    ],
+    "themes": [
+      "playful"
+    ],
+    "edition": 27,
+    "background": "immersive",
+    "behavior": "Select a tool to see its purpose.",
+    "vi": "Chọn công cụ để xem cách sử dụng.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "yellow": "#ffda43",
+      "black": "#141417",
+      "white": "#ffffff"
+    }
+  },
+  {
+    "id": "LanguageDial",
+    "name": "Language Dial",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "portfolio"
+    ],
+    "themes": [
+      "minimal"
+    ],
+    "edition": 27,
+    "background": "immersive",
+    "behavior": "Dial a language to see fluency and a greeting.",
+    "vi": "Xoay núm chọn ngôn ngữ để xem lời chào.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "teal": "#62e6d8",
+      "black": "#141417",
+      "cream": "#fff1d7"
+    }
+  },
+  {
+    "id": "StudyStack",
+    "name": "Study Stack",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "portfolio"
+    ],
+    "themes": [
+      "editorial"
+    ],
+    "edition": 27,
+    "background": "immersive",
+    "behavior": "Open notebooks to explore courses.",
+    "vi": "Chọn sổ để xem khóa học.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "purple": "#ceb4ff",
+      "black": "#141417",
+      "white": "#ffffff"
+    }
+  },
+  {
+    "id": "SocialDock",
+    "name": "Social Dock",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "portfolio"
+    ],
+    "themes": [
+      "glass"
+    ],
+    "edition": 27,
+    "background": "immersive",
+    "behavior": "Focus a dock icon to reveal its destination.",
+    "vi": "Chọn biểu tượng để xem đường dẫn liên hệ.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#203bd9",
+      "white": "#ffffff",
+      "teal": "#62e6d8"
+    }
+  },
+  {
+    "id": "AvailabilityCard",
+    "name": "Availability Card",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "portfolio"
+    ],
+    "themes": [
+      "minimal"
+    ],
+    "edition": 27,
+    "background": "immersive",
+    "behavior": "Convert a Tokyo meeting slot across three time zones.",
+    "vi": "Quy đổi khung giờ hẹn qua ba múi giờ.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "black": "#141417",
+      "white": "#ffffff",
+      "green": "#bcff61"
+    }
+  },
+  {
+    "id": "ContactCapsule",
+    "name": "Contact Capsule",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "portfolio"
+    ],
+    "themes": [
+      "playful"
+    ],
+    "edition": 27,
+    "background": "immersive",
+    "behavior": "Unseal the capsule for a mail link.",
+    "vi": "Mở viên nang để gửi email.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "pink": "#ffbcd9",
+      "black": "#141417",
+      "red": "#ff442e"
+    }
+  },
+  {
+    "id": "MailPress",
+    "name": "Mail Press",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "portfolio"
+    ],
+    "themes": [
+      "retro"
+    ],
+    "edition": 27,
+    "background": "immersive",
+    "behavior": "Print a contact slip and copy the address.",
+    "vi": "In phiếu liên hệ rồi sao chép email.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "gray": "#deded9",
+      "black": "#141417",
+      "orange": "#ff8238"
+    }
+  },
+  {
+    "id": "BookingStrip",
+    "name": "Booking Strip",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "portfolio"
+    ],
+    "themes": [
+      "minimal"
+    ],
+    "edition": 27,
+    "background": "immersive",
+    "behavior": "Pick a UTC time to draft an email enquiry.",
+    "vi": "Chọn giờ UTC để soạn email hẹn.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "white": "#ffffff",
+      "black": "#141417",
+      "blue": "#203bd9"
+    }
+  },
+  {
+    "id": "ProjectBrief",
+    "name": "Project Brief",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "portfolio"
+    ],
+    "themes": [
+      "editorial"
+    ],
+    "edition": 27,
+    "background": "immersive",
+    "behavior": "Choose a service to prepare an email subject.",
+    "vi": "Chọn dịch vụ để soạn tiêu đề email.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "cream": "#fff1d7",
+      "black": "#141417",
+      "red": "#ff442e"
+    }
+  },
+  {
+    "id": "BusinessFlip",
+    "name": "Business Flip",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "portfolio"
+    ],
+    "themes": [
+      "editorial"
+    ],
+    "edition": 27,
+    "background": "immersive",
+    "behavior": "Flip the business card for contact details.",
+    "vi": "Lật danh thiếp xem liên hệ.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "brown": "#482922",
+      "cream": "#fff1d7",
+      "yellow": "#ffda43"
+    }
+  },
+  {
+    "id": "PixelAvatar",
+    "name": "Pixel Avatar",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "portfolio"
+    ],
+    "themes": [
+      "retro"
+    ],
+    "edition": 27,
+    "background": "immersive",
+    "behavior": "Move the pointer to guide the eyes or tap to blink.",
+    "vi": "Rê chuột để mắt nhìn theo, chạm để chớp mắt.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "black": "#141417",
+      "white": "#ffffff",
+      "green": "#bcff61"
+    }
+  },
+  {
+    "id": "PersonalOS",
+    "name": "Personal OS",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "portfolio"
+    ],
+    "themes": [
+      "retro"
+    ],
+    "edition": 27,
+    "background": "immersive",
+    "behavior": "Open and close a desktop profile window.",
+    "vi": "Mở và đóng cửa sổ hồ sơ trên desktop.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "purple": "#ceb4ff",
+      "black": "#141417",
+      "white": "#ffffff"
+    }
+  },
+  {
+    "id": "HoloPass",
+    "name": "Holo Pass",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "portfolio"
+    ],
+    "themes": [
+      "glass"
+    ],
+    "edition": 27,
+    "background": "immersive",
+    "behavior": "Tilt the foil pass and cycle holographic finishes.",
+    "vi": "Nghiêng vé và đổi lớp phủ hologram.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "black": "#141417",
+      "white": "#ffffff",
+      "red": "#ff442e"
+    }
+  },
+  {
+    "id": "PortraitShutter",
+    "name": "Portrait Shutter",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "portfolio"
+    ],
+    "themes": [
+      "playful"
+    ],
+    "edition": 27,
+    "background": "immersive",
+    "behavior": "Press the shutter to switch portrait treatments.",
+    "vi": "Bấm màn trập để đổi hiệu ứng chân dung.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "yellow": "#ffda43",
+      "black": "#141417",
+      "white": "#ffffff"
+    }
+  },
+  {
+    "id": "GravityType",
+    "name": "Gravity Type",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "portfolio"
+    ],
+    "themes": [
+      "playful"
+    ],
+    "edition": 27,
+    "background": "immersive",
+    "behavior": "Bounce individual letters to spell the name.",
+    "vi": "Nhấn từng chữ cái trong tên để tung lên.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "pink": "#ffbcd9",
+      "black": "#141417",
+      "red": "#ff442e"
+    }
+  },
+  {
+    "id": "SignalPortrait",
+    "name": "Signal Portrait",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "portfolio"
+    ],
+    "themes": [
+      "cosmos"
+    ],
+    "edition": 27,
+    "background": "immersive",
+    "behavior": "Tune a scanline portrait through three channels.",
+    "vi": "Đổi kênh tín hiệu chân dung.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "black": "#141417",
+      "white": "#ffffff",
+      "purple": "#ceb4ff"
+    }
+  },
+  {
+    "id": "PaperFan",
+    "name": "Paper Fan",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "portfolio"
+    ],
+    "themes": [
+      "editorial"
+    ],
+    "edition": 27,
+    "background": "immersive",
+    "behavior": "Fan out the cards and choose a profile facet.",
+    "vi": "Xòe quạt thẻ và chọn một mặt hồ sơ.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "teal": "#62e6d8",
+      "black": "#141417",
+      "cream": "#fff1d7"
+    }
+  },
+  {
+    "id": "NeonMonogram",
+    "name": "Neon Monogram",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "portfolio"
+    ],
+    "themes": [
+      "light"
+    ],
+    "edition": 27,
+    "background": "immersive",
+    "behavior": "Ignite the initials and cycle neon colors.",
+    "vi": "Thắp sáng chữ viết tắt và đổi màu neon.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "black": "#141417",
+      "white": "#ffffff",
+      "red": "#ff442e"
+    }
+  },
+  {
+    "id": "OrbitClock",
+    "name": "Orbit Clock",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "portfolio"
+    ],
+    "themes": [
+      "minimal"
+    ],
+    "edition": 27,
+    "background": "immersive",
+    "behavior": "Switch the analog studio clock across cities.",
+    "vi": "Chọn thành phố để đổi giờ trên đồng hồ kim.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "cream": "#fff1d7",
+      "black": "#141417",
+      "red": "#ff442e"
+    }
+  },
+  {
+    "id": "DiscoBloom",
+    "name": "Disco Bloom",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "portfolio"
+    ],
+    "themes": [
+      "playful"
+    ],
+    "edition": 27,
+    "background": "immersive",
+    "behavior": "Change the petal count to reshape a personal mark.",
+    "vi": "Đổi số cánh hoa để tạo biểu tượng cá nhân.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#203bd9",
+      "white": "#ffffff",
+      "teal": "#62e6d8"
+    }
+  },
+  {
+    "id": "IonHelix",
+    "name": "Ion Helix",
+    "part": "background",
+    "kind": "scene",
+    "features": [
+      "portfolio-scenes",
+      "technology"
+    ],
+    "themes": [
+      "cosmos"
+    ],
+    "edition": 28,
+    "background": "immersive",
+    "behavior": "Twist the luminous double helix. Use the corner control to switch views.",
+    "vi": "Xoắn hai dải hạt sáng. Nhấn nút ở góc để đổi cảnh.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "black": "#070c21",
+      "teal": "#58fbe6",
+      "purple": "#cb8cff"
+    }
+  },
+  {
+    "id": "SynthMesa",
+    "name": "Synth Mesa",
+    "part": "background",
+    "kind": "scene",
+    "features": [
+      "portfolio-scenes",
+      "technology"
+    ],
+    "themes": [
+      "retro"
+    ],
+    "edition": 28,
+    "background": "immersive",
+    "behavior": "Move the sun below the digital horizon. Use the corner control to switch views.",
+    "vi": "Hạ mặt trời sau đường chân trời kỹ thuật số. Nhấn nút ở góc để đổi cảnh.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "purple": "#221444",
+      "pink": "#ff84ac",
+      "blue": "#897cff"
+    }
+  },
+  {
+    "id": "SiliconPulse",
+    "name": "Silicon Pulse",
+    "part": "background",
+    "kind": "scene",
+    "features": [
+      "portfolio-scenes",
+      "technology"
+    ],
+    "themes": [
+      "light"
+    ],
+    "edition": 28,
+    "background": "immersive",
+    "behavior": "Energize the processor grid. Use the corner control to switch views.",
+    "vi": "Bật sáng các đường mạch quanh vi xử lý. Nhấn nút ở góc để đổi cảnh.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "black": "#061e23",
+      "green": "#8affca",
+      "teal": "#117668"
+    }
+  },
+  {
+    "id": "GravityDisc",
+    "name": "Gravity Disc",
+    "part": "background",
+    "kind": "scene",
+    "features": [
+      "portfolio-scenes",
+      "technology"
+    ],
+    "themes": [
+      "cosmos"
+    ],
+    "edition": 28,
+    "background": "immersive",
+    "behavior": "Tilt the accretion rings. Use the corner control to switch views.",
+    "vi": "Nghiêng các vòng sáng quanh tâm tối. Nhấn nút ở góc để đổi cảnh.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "black": "#050617",
+      "orange": "#ffaf67",
+      "cream": "#fff2ce"
+    }
+  },
+  {
+    "id": "VectorTunnel",
+    "name": "Vector Tunnel",
+    "part": "background",
+    "kind": "scene",
+    "features": [
+      "portfolio-scenes",
+      "technology"
+    ],
+    "themes": [
+      "cosmos"
+    ],
+    "edition": 28,
+    "background": "immersive",
+    "behavior": "Bank through the polygon tunnel. Use the corner control to switch views.",
+    "vi": "Đổi góc bay qua đường hầm đa giác. Nhấn nút ở góc để đổi cảnh.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#0b1030",
+      "purple": "#bf97ff",
+      "pink": "#fc57b8"
+    }
+  },
+  {
+    "id": "SpectralCore",
+    "name": "Spectral Core",
+    "part": "background",
+    "kind": "scene",
+    "features": [
+      "portfolio-scenes",
+      "technology"
+    ],
+    "themes": [
+      "glass"
+    ],
+    "edition": 28,
+    "background": "immersive",
+    "behavior": "Split the iridescent sphere into orbits. Use the corner control to switch views.",
+    "vi": "Tách khối cầu ngũ sắc thành các quỹ đạo. Nhấn nút ở góc để đổi cảnh.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#122760",
+      "teal": "#7dfff6",
+      "pink": "#ff8bc1"
+    }
+  },
+  {
+    "id": "MagneticDrift",
+    "name": "Magnetic Drift",
+    "part": "background",
+    "kind": "scene",
+    "features": [
+      "portfolio-scenes",
+      "technology"
+    ],
+    "themes": [
+      "light"
+    ],
+    "edition": 28,
+    "background": "immersive",
+    "behavior": "Invert the magnetic field. Use the corner control to switch views.",
+    "vi": "Đảo chiều từ trường của các hạt sáng. Nhấn nút ở góc để đổi cảnh.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "black": "#100f11",
+      "yellow": "#ffdd67",
+      "orange": "#f77321"
+    }
+  },
+  {
+    "id": "CloudLayers",
+    "name": "Cloud Layers",
+    "part": "background",
+    "kind": "scene",
+    "features": [
+      "portfolio-scenes",
+      "technology"
+    ],
+    "themes": [
+      "glass"
+    ],
+    "edition": 28,
+    "background": "immersive",
+    "behavior": "Unstack the floating glass servers. Use the corner control to switch views.",
+    "vi": "Tách các lớp máy chủ kính lơ lửng. Nhấn nút ở góc để đổi cảnh.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#102550",
+      "teal": "#63ffed",
+      "purple": "#a780ff"
+    }
+  },
+  {
+    "id": "CodeMonsoon",
+    "name": "Code Monsoon",
+    "part": "background",
+    "kind": "scene",
+    "features": [
+      "portfolio-scenes",
+      "technology"
+    ],
+    "themes": [
+      "retro"
+    ],
+    "edition": 28,
+    "background": "immersive",
+    "behavior": "Change the falling code to binary. Use the corner control to switch views.",
+    "vi": "Chuyển cơn mưa ký tự sang nhị phân. Nhấn nút ở góc để đổi cảnh.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "black": "#061414",
+      "green": "#9dff8b",
+      "teal": "#226459"
+    }
+  },
+  {
+    "id": "RadarEcho",
+    "name": "Radar Echo",
+    "part": "background",
+    "kind": "scene",
+    "features": [
+      "portfolio-scenes",
+      "technology"
+    ],
+    "themes": [
+      "minimal"
+    ],
+    "edition": 28,
+    "background": "immersive",
+    "behavior": "Expand the radar to a second range. Use the corner control to switch views.",
+    "vi": "Mở rộng phạm vi quét radar. Nhấn nút ở góc để đổi cảnh.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "black": "#091b24",
+      "green": "#b3ff80",
+      "teal": "#137a75"
+    }
+  },
+  {
+    "id": "AmberBlinds",
+    "name": "Amber Blinds",
+    "part": "background",
+    "kind": "scene",
+    "features": [
+      "portfolio-scenes",
+      "office"
+    ],
+    "themes": [
+      "light"
+    ],
+    "edition": 28,
+    "background": "immersive",
+    "behavior": "Open the blinds for afternoon light. Use the corner control to switch views.",
+    "vi": "Mở rèm đón nắng chiều. Nhấn nút ở góc để đổi cảnh.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "cream": "#fff0d4",
+      "orange": "#efad64",
+      "brown": "#a66748"
+    }
+  },
+  {
+    "id": "PaperTides",
+    "name": "Paper Tides",
+    "part": "background",
+    "kind": "scene",
+    "features": [
+      "portfolio-scenes",
+      "office"
+    ],
+    "themes": [
+      "editorial"
+    ],
+    "edition": 28,
+    "background": "immersive",
+    "behavior": "Lift the layers of cut paper. Use the corner control to switch views.",
+    "vi": "Nâng từng lớp giấy cắt. Nhấn nút ở góc để đổi cảnh.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "cream": "#f9f1e1",
+      "teal": "#548978",
+      "green": "#afba8c"
+    }
+  },
+  {
+    "id": "OliveWindow",
+    "name": "Olive Window",
+    "part": "background",
+    "kind": "scene",
+    "features": [
+      "portfolio-scenes",
+      "office"
+    ],
+    "themes": [
+      "nature"
+    ],
+    "edition": 28,
+    "background": "immersive",
+    "behavior": "Swing the olive branch across the window. Use the corner control to switch views.",
+    "vi": "Đung đưa cành ô liu bên cửa sổ. Nhấn nút ở góc để đổi cảnh.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "cream": "#f5e8cf",
+      "green": "#535e38",
+      "white": "#fffdf5"
+    }
+  },
+  {
+    "id": "QuietAtrium",
+    "name": "Quiet Atrium",
+    "part": "background",
+    "kind": "scene",
+    "features": [
+      "portfolio-scenes",
+      "office"
+    ],
+    "themes": [
+      "editorial"
+    ],
+    "edition": 28,
+    "background": "immersive",
+    "behavior": "Shift the shadows inside the archway. Use the corner control to switch views.",
+    "vi": "Đổi bóng nắng trong hành lang vòm. Nhấn nút ở góc để đổi cảnh.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "cream": "#f6dbbe",
+      "brown": "#b66d55",
+      "blue": "#8fcbd7"
+    }
+  },
+  {
+    "id": "SilkCurrent",
+    "name": "Silk Current",
+    "part": "background",
+    "kind": "scene",
+    "features": [
+      "portfolio-scenes",
+      "office"
+    ],
+    "themes": [
+      "light"
+    ],
+    "edition": 28,
+    "background": "immersive",
+    "behavior": "Cross the silk ribbons. Use the corner control to switch views.",
+    "vi": "Đan hai dải lụa mềm. Nhấn nút ở góc để đổi cảnh.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "purple": "#d1c4e9",
+      "cream": "#fff4dc",
+      "pink": "#f3c2c3"
+    }
+  },
+  {
+    "id": "GildedPond",
+    "name": "Gilded Pond",
+    "part": "background",
+    "kind": "scene",
+    "features": [
+      "portfolio-scenes",
+      "office"
+    ],
+    "themes": [
+      "minimal"
+    ],
+    "edition": 28,
+    "background": "immersive",
+    "behavior": "Scatter the gold ripples. Use the corner control to switch views.",
+    "vi": "Tách các vòng sóng ánh kim. Nhấn nút ở góc để đổi cảnh.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "cream": "#f7f4e7",
+      "brown": "#ac8445",
+      "green": "#becfb9"
+    }
+  },
+  {
+    "id": "PetalMemo",
+    "name": "Petal Memo",
+    "part": "background",
+    "kind": "scene",
+    "features": [
+      "portfolio-scenes",
+      "office"
+    ],
+    "themes": [
+      "nature"
+    ],
+    "edition": 28,
+    "background": "immersive",
+    "behavior": "Reverse the petal breeze. Use the corner control to switch views.",
+    "vi": "Đảo hướng gió thổi cánh hoa. Nhấn nút ở góc để đổi cảnh.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "pink": "#f7d8dc",
+      "cream": "#fff6ed",
+      "red": "#bb465c"
+    }
+  },
+  {
+    "id": "FrostPanes",
+    "name": "Frost Panes",
+    "part": "background",
+    "kind": "scene",
+    "features": [
+      "portfolio-scenes",
+      "office"
+    ],
+    "themes": [
+      "glass"
+    ],
+    "edition": 28,
+    "background": "immersive",
+    "behavior": "Open the frosted partitions. Use the corner control to switch views.",
+    "vi": "Trượt các tấm kính mờ. Nhấn nút ở góc để đổi cảnh.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#a6c7f3",
+      "white": "#ffffff",
+      "purple": "#aea1da"
+    }
+  },
+  {
+    "id": "LinenBay",
+    "name": "Linen Bay",
+    "part": "background",
+    "kind": "scene",
+    "features": [
+      "portfolio-scenes",
+      "office"
+    ],
+    "themes": [
+      "nature"
+    ],
+    "edition": 28,
+    "background": "immersive",
+    "behavior": "Send the sailboat across the bay. Use the corner control to switch views.",
+    "vi": "Cho thuyền buồm băng qua vịnh. Nhấn nút ở góc để đổi cảnh.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "teal": "#99c6c5",
+      "cream": "#fff5d9",
+      "blue": "#2e5e73"
+    }
+  },
+  {
+    "id": "DeskHorizon",
+    "name": "Desk Horizon",
+    "part": "background",
+    "kind": "scene",
+    "features": [
+      "portfolio-scenes",
+      "office"
+    ],
+    "themes": [
+      "editorial"
+    ],
+    "edition": 28,
+    "background": "immersive",
+    "behavior": "Dim the skyline at sundown. Use the corner control to switch views.",
+    "vi": "Chuyển văn phòng sang buổi tối. Nhấn nút ở góc để đổi cảnh.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "orange": "#ffa677",
+      "cream": "#ffedbd",
+      "blue": "#394b75"
+    }
+  },
+  {
+    "id": "SpanStudy",
+    "name": "Span Study",
+    "part": "background",
+    "kind": "scene",
+    "features": [
+      "portfolio-scenes",
+      "engineering"
+    ],
+    "themes": [
+      "minimal"
+    ],
+    "edition": 28,
+    "background": "immersive",
+    "behavior": "Light up the bridge cables. Use the corner control to switch views.",
+    "vi": "Thắp sáng hệ cáp cầu treo. Nhấn nút ở góc để đổi cảnh.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#072044",
+      "teal": "#83e7ef",
+      "white": "#ffffff"
+    }
+  },
+  {
+    "id": "AxisTower",
+    "name": "Axis Tower",
+    "part": "background",
+    "kind": "scene",
+    "features": [
+      "portfolio-scenes",
+      "engineering"
+    ],
+    "themes": [
+      "editorial"
+    ],
+    "edition": 28,
+    "background": "immersive",
+    "behavior": "Twist the tower floor plates. Use the corner control to switch views.",
+    "vi": "Xoắn sàn quanh trục lõi tòa tháp. Nhấn nút ở góc để đổi cảnh.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "cream": "#e9e6dc",
+      "black": "#2a323a",
+      "orange": "#f86940"
+    }
+  },
+  {
+    "id": "RibbedVault",
+    "name": "Ribbed Vault",
+    "part": "background",
+    "kind": "scene",
+    "features": [
+      "portfolio-scenes",
+      "engineering"
+    ],
+    "themes": [
+      "light"
+    ],
+    "edition": 28,
+    "background": "immersive",
+    "behavior": "Move the vanishing point of the vaulted hall. Use the corner control to switch views.",
+    "vi": "Dời điểm tụ của hành lang mái vòm. Nhấn nút ở góc để đổi cảnh.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "brown": "#543d35",
+      "cream": "#f8d8ae",
+      "orange": "#d89161"
+    }
+  },
+  {
+    "id": "ExplodedHabitat",
+    "name": "Exploded Habitat",
+    "part": "background",
+    "kind": "scene",
+    "features": [
+      "portfolio-scenes",
+      "engineering"
+    ],
+    "themes": [
+      "minimal"
+    ],
+    "edition": 28,
+    "background": "immersive",
+    "behavior": "Separate the roof, walls and foundation. Use the corner control to switch views.",
+    "vi": "Tách mái, tường và móng ngôi nhà. Nhấn nút ở góc để đổi cảnh.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "cream": "#efe7dc",
+      "orange": "#f25c32",
+      "black": "#263f48"
+    }
+  },
+  {
+    "id": "WindArray",
+    "name": "Wind Array",
+    "part": "background",
+    "kind": "scene",
+    "features": [
+      "portfolio-scenes",
+      "engineering"
+    ],
+    "themes": [
+      "nature"
+    ],
+    "edition": 28,
+    "background": "immersive",
+    "behavior": "Reverse the wind turbines. Use the corner control to switch views.",
+    "vi": "Đổi chiều quay của tua-bin gió. Nhấn nút ở góc để đổi cảnh.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#a8c9d9",
+      "cream": "#fff5d4",
+      "teal": "#396b71"
+    }
+  },
+  {
+    "id": "CraneYard",
+    "name": "Crane Yard",
+    "part": "background",
+    "kind": "scene",
+    "features": [
+      "portfolio-scenes",
+      "engineering"
+    ],
+    "themes": [
+      "editorial"
+    ],
+    "edition": 28,
+    "background": "immersive",
+    "behavior": "Lower the crane hook over the skyline. Use the corner control to switch views.",
+    "vi": "Hạ móc cẩu xuống công trường. Nhấn nút ở góc để đổi cảnh.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "orange": "#ff8a53",
+      "yellow": "#ffe397",
+      "black": "#292944"
+    }
+  },
+  {
+    "id": "FloorPlan",
+    "name": "Floor Plan",
+    "part": "background",
+    "kind": "scene",
+    "features": [
+      "portfolio-scenes",
+      "engineering"
+    ],
+    "themes": [
+      "minimal"
+    ],
+    "edition": 28,
+    "background": "immersive",
+    "behavior": "Reveal room dimensions and door swings. Use the corner control to switch views.",
+    "vi": "Hiện kích thước phòng và cung mở cửa. Nhấn nút ở góc để đổi cảnh.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#072044",
+      "teal": "#83e7ef",
+      "white": "#ffffff"
+    }
+  },
+  {
+    "id": "BrassMechanics",
+    "name": "Brass Mechanics",
+    "part": "background",
+    "kind": "scene",
+    "features": [
+      "portfolio-scenes",
+      "engineering"
+    ],
+    "themes": [
+      "retro"
+    ],
+    "edition": 28,
+    "background": "immersive",
+    "behavior": "Reverse the meshed brass gears. Use the corner control to switch views.",
+    "vi": "Đảo chiều các bánh răng đồng. Nhấn nút ở góc để đổi cảnh.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "brown": "#371f1b",
+      "yellow": "#eebe71",
+      "cream": "#ffefce"
+    }
+  },
+  {
+    "id": "ContourSurvey",
+    "name": "Contour Survey",
+    "part": "background",
+    "kind": "scene",
+    "features": [
+      "portfolio-scenes",
+      "engineering"
+    ],
+    "themes": [
+      "minimal"
+    ],
+    "edition": 28,
+    "background": "immersive",
+    "behavior": "Shift the survey contour lines. Use the corner control to switch views.",
+    "vi": "Dịch chuyển các đường đồng mức địa hình. Nhấn nút ở góc để đổi cảnh.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "cream": "#efeed8",
+      "teal": "#286859",
+      "orange": "#de663c"
+    }
+  },
+  {
+    "id": "Spillway",
+    "name": "Spillway",
+    "part": "background",
+    "kind": "scene",
+    "features": [
+      "portfolio-scenes",
+      "engineering"
+    ],
+    "themes": [
+      "nature"
+    ],
+    "edition": 28,
+    "background": "immersive",
+    "behavior": "Open the dam spillways. Use the corner control to switch views.",
+    "vi": "Mở các cửa xả nước của đập. Nhấn nút ở góc để đổi cảnh.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#618b9c",
+      "white": "#f2fbff",
+      "teal": "#235861"
+    }
   }
 ]

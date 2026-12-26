@@ -358,6 +358,51 @@
     }
   },
   "features": {
+    "portfolio-scenes": {
+      "part": "background",
+      "en": "Portfolio",
+      "vi": "Hồ sơ cá nhân",
+      "ja": "ポートフォリオ",
+      "ko": "포트폴리오",
+      "zh-Hans": "个人作品集",
+      "zh-Hant": "個人作品集"
+    },
+    "technology": {
+      "part": "background",
+      "en": "Technology",
+      "vi": "Công nghệ",
+      "ja": "テクノロジー",
+      "ko": "기술",
+      "zh-Hans": "科技",
+      "zh-Hant": "科技"
+    },
+    "office": {
+      "part": "background",
+      "en": "Office",
+      "vi": "Văn phòng",
+      "ja": "オフィス",
+      "ko": "오피스",
+      "zh-Hans": "办公",
+      "zh-Hant": "辦公"
+    },
+    "engineering": {
+      "part": "background",
+      "en": "Engineering",
+      "vi": "Kỹ thuật",
+      "ja": "工学・建築",
+      "ko": "공학·건축",
+      "zh-Hans": "工程建筑",
+      "zh-Hant": "工程建築"
+    },
+    "portfolio": {
+      "part": "content",
+      "en": "Portfolio",
+      "vi": "Hồ sơ cá nhân",
+      "ja": "ポートフォリオ",
+      "ko": "포트폴리오",
+      "zh-Hans": "个人作品集",
+      "zh-Hant": "個人作品集"
+    },
     "notifications": {
       "part": "header",
       "en": "Notifications",
