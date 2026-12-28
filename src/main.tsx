@@ -21,7 +21,6 @@ import {
   useState,
   useEffect,
   useLayoutEffect,
-  useDeferredValue,
   useRef,
 } from "react"
 import { createRoot } from "react-dom/client"
@@ -671,9 +670,7 @@ function App() {
     setStyle("")
     search("")
   }
-  // Keep typing responsive while React filters and reconciles the preview grid.
-  const deferredQuery = useDeferredValue(query)
-  const normalized = normalize(deferredQuery.trim())
+  const normalized = normalize(query.trim())
   const buttonQuery = [
     "button",
     "buttons",
@@ -685,7 +682,7 @@ function App() {
     "按鈕",
   ].includes(normalized)
 
-  const active = !!(part || style || color || device || technology || deferredQuery)
+  const active = !!(part || style || color || device || technology || query)
   const special = part === "new" ? featured : part === "dashboard" ? dashboards : null
   const basePart = special ? "" : part
   const collection = dev ? [] : (special ?? (active || onlySaved ? pieces : discovery))
