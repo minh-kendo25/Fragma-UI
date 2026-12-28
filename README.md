@@ -1,11 +1,13 @@
 <p align="center">
   <a href="https://fragmaui.io.vn/"><img src="docs/fragma.svg" width="100%" alt="Fragma UI — interactive React components" /></a>
 </p>
+
 <p align="center">
   <a href="https://fragmaui.io.vn/"><img src="docs/open.svg" width="212" alt="Open Fragma UI" /></a>
   &nbsp;
   <a href="https://theoceandev.com/"><img src="docs/ocean.svg" width="212" alt="Visit The Ocean Dev" /></a>
 </p>
+
 <p align="center">
   <strong>English</strong> ·
   <a href="docs/translations/README.vi.md">Tiếng Việt</a> ·
@@ -14,6 +16,7 @@
   <a href="docs/translations/README.zh-CN.md">简体中文</a> ·
   <a href="docs/translations/README.zh-TW.md">繁體中文</a>
 </p>
+
 <p align="center">
   <a href="https://fragmaui.io.vn/guide/">Guide</a> ·
   <a href="https://fragmaui.io.vn/changelog/">Changelog</a> ·
@@ -30,6 +33,30 @@
 
 **[Open Fragma UI](https://fragmaui.io.vn/)** · Built by [Pham Hoang Bao Minh](https://github.com/minh-kendo25) at [The Ocean Dev](https://theoceandev.com/).
 
+<p align="center"><strong>520 React components.</strong> Pick a preview to drag the badge, try a shoe size or switch on a light.</p>
+<p align="center">
+  <a href="https://fragmaui.io.vn/components/lanyard-id/"><img src="docs/showcase/lanyard-id.jpg" width="32%" alt="Lanyard ID — Drag the ID badge" /></a>
+  <a href="https://fragmaui.io.vn/components/pace-shift/"><img src="docs/showcase/pace-shift.jpg" width="32%" alt="Pace Shift — Choose a sneaker size" /></a>
+  <a href="https://fragmaui.io.vn/components/archive-lens/"><img src="docs/showcase/archive-lens.jpg" width="32%" alt="Archive Lens — A lens magnifies the middle letters of Dream in blue" /></a>
+  <br />
+  <a href="https://fragmaui.io.vn/components/lantern-house/"><img src="docs/showcase/lantern-house.jpg" width="32%" alt="Lantern House — Control the lights in a 3D apartment" /></a>
+  <a href="https://fragmaui.io.vn/components/type-deck/"><img src="docs/showcase/type-deck.jpg" width="32%" alt="Type Deck — Try the mechanical keyboard and switch keycap colors" /></a>
+  <a href="https://fragmaui.io.vn/components/pleat-fan/"><img src="docs/showcase/pleat-fan.jpg" width="32%" alt="Pleat Fan — Open and close a folding fan" /></a>
+</p>
+
+## Try a component in 30 seconds
+
+1. Open [Liquid Dock](https://fragmaui.io.vn/components/liquid-dock/) and choose **Preview**.
+2. Switch to **Mobile**. In **Playground**, adjust the glass blur and try the dock.
+3. Select **React** and copy the tuned component, or choose **AI prompt** and select your stack.
+
+<p align="center">
+  <a href="https://fragmaui.io.vn/components/liquid-dock/"><img src="docs/liquid-dock.gif" width="48%" alt="Liquid Dock — Drag the glass lens between four destinations" /></a>
+  <a href="https://fragmaui.io.vn/components/warp-drive/"><img src="docs/warp-drive.gif" width="48%" alt="Warp Drive — Launch a burst of stars" /></a>
+  <br />
+  Drag the lens in <a href="https://fragmaui.io.vn/components/liquid-dock/">Liquid Dock</a> or press Launch in <a href="https://fragmaui.io.vn/components/warp-drive/">Warp Drive</a>.
+</p>
+
 ## Themes, icons and motion
 
 Choose a library in the top bar. **Themes** includes 32 editable palettes with type, radius, shadow and CSS or Tailwind v4 tokens. **Icons** has 320 [Lucide](https://lucide.dev/) icons with adjustable strokes, static or animated SVG, and React code. **Motion** has 25 effects, including scroll reveals and pointer interactions. Each library has its own search, filters and bookmarks.
@@ -40,6 +67,10 @@ Use **Mix** to put your choices on a working component, then copy the React code
 
 Press `/` and describe what you need. Try `CV`, `landing page`, `developer portfolio` or `web bán giày`. Search runs locally and keeps the active filters. An exact component name or ID still opens a single result.
 
+## 50 portfolio components and 30 backgrounds
+
+Search for `portfolio` to explore both collections. Pull the strap on [Lanyard ID](https://fragmaui.io.vn/components/lanyard-id/), turn a page in [Passport Profile](https://fragmaui.io.vn/components/passport-profile/) or tear a tab off [Resume Fold](https://fragmaui.io.vn/components/resume-fold/) to download the sample CV.
+
 ## [10 new interactive dashboards](https://fragmaui.io.vn/?part=dashboard)
 
 Run an AI workflow, control room lights, rotate a coupe or pack orders. All ten use local sample data.
@@ -48,36 +79,26 @@ Run an AI workflow, control room lights, rotate a coupe or pack orders. All ten 
 
 Try a pearl necklace at three lengths, angle a flashlight or turn the pages of a book. Each card has a simulated add-to-cart action. Pass `onAdd(name, variant, price)` to connect your own cart. Prices are examples in Vietnamese đồng.
 
-## 77 new components for work apps
+## 77 components for work apps
 
 Try a sprint board, map a workflow or approve an expense. Search for `rc26` to see all 77 additions, including calendars, CRM, HR tools and finance. These demos use local data. Explore the interactions, copy the React source or use the AI prompt to adapt them to your project.
 
 [Sprint Relay](https://fragmaui.io.vn/components/sprint-relay/) · [Node Loom](https://fragmaui.io.vn/components/node-loom/) · [Expense Inbox](https://fragmaui.io.vn/components/expense-inbox/) · [Savings Pots](https://fragmaui.io.vn/components/savings-pots/)
 
-## Try a component in 30 seconds
-
-1. Open [Liquid Dock](https://fragmaui.io.vn/components/liquid-dock/) and choose **Preview**.
-2. Switch to **Mobile**. In **Playground**, adjust the glass blur and try the dock.
-3. Select **React** and copy the tuned component, or choose **AI prompt** and select your stack.
-
-<p align="center"><a href="https://fragmaui.io.vn/components/stocking-dock/"><img src="docs/dock.gif" width="420" alt="Stocking Dock switches between four destinations" /></a></p>
-
 ## Explore the collection
-
-[![Interactive examples from the gallery](docs/gallery.jpg)](https://fragmaui.io.vn/)
 
 | UI part | Try it live |
 | --- | --- |
-| [Headers](https://fragmaui.io.vn/?part=header) | [Alpine Header](https://fragmaui.io.vn/components/alpine-header/) |
+| [Headers](https://fragmaui.io.vn/?part=header) | [Lucent Header](https://fragmaui.io.vn/components/lucent-header/) |
 | [Content](https://fragmaui.io.vn/?part=content) | [Fusion OTP](https://fragmaui.io.vn/components/fusion-otp/) |
 | [Footers](https://fragmaui.io.vn/?part=footer) | [Studio Contact](https://fragmaui.io.vn/components/studio-contact/) |
 | [Menu bars](https://fragmaui.io.vn/?part=menu) | [Orbit Dock](https://fragmaui.io.vn/components/orbit-dock/) |
 | [Access](https://fragmaui.io.vn/?part=access) | [Ion Burst](https://fragmaui.io.vn/components/ion-burst/) |
-| [Backgrounds](https://fragmaui.io.vn/?part=background) | [Midnight Express](https://fragmaui.io.vn/components/midnight-express/) |
+| [Backgrounds](https://fragmaui.io.vn/?part=background) | [Gravity Disc](https://fragmaui.io.vn/components/gravity-disc/) |
 | [Loading](https://fragmaui.io.vn/?part=loading) | [Bare Arc](https://fragmaui.io.vn/components/bare-arc/) |
-| [404](https://fragmaui.io.vn/?part=not-found) | [Last Roar](https://fragmaui.io.vn/components/last-roar/) |
+| [404](https://fragmaui.io.vn/?part=not-found) | [Void Wake](https://fragmaui.io.vn/components/void-wake/) |
 
-Browse [Glass](https://fragmaui.io.vn/?theme=glass), [Christmas](https://fragmaui.io.vn/?theme=christmas) or [Cosmos](https://fragmaui.io.vn/?theme=cosmos). Components use local demo data. Connect your own authentication, mail, navigation and application services before shipping.
+Browse [Glass](https://fragmaui.io.vn/?theme=glass), [Retro](https://fragmaui.io.vn/?theme=retro) or [Cosmos](https://fragmaui.io.vn/?theme=cosmos). Components use local demo data. Connect your own authentication, mail, navigation and application services before shipping.
 
 The gallery loads previews as they approach the viewport, pauses offscreen CSS animations and reduces WebGL resolution on lower-end devices.
 

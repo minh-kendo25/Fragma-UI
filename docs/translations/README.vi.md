@@ -1,11 +1,13 @@
 <p align="center">
   <a href="https://fragmaui.io.vn/"><img src="../fragma.svg" width="100%" alt="Fragma UI — Khám phá thư viện" /></a>
 </p>
+
 <p align="center">
   <a href="https://fragmaui.io.vn/"><img src="../open.svg" width="212" alt="Mở Fragma UI" /></a>
   &nbsp;
   <a href="https://theoceandev.com/"><img src="../ocean.svg" width="212" alt="Ghé thăm The Ocean Dev" /></a>
 </p>
+
 <p align="center">
   <a href="../../README.md">English</a> ·
   <strong>Tiếng Việt</strong> ·
@@ -14,6 +16,7 @@
   <a href="README.zh-CN.md">简体中文</a> ·
   <a href="README.zh-TW.md">繁體中文</a>
 </p>
+
 <p align="center">
   <a href="https://fragmaui.io.vn/guide/">Hướng dẫn</a> ·
   <a href="https://fragmaui.io.vn/changelog/">Nhật ký thay đổi</a> ·
@@ -28,7 +31,31 @@
 
 Khám phá 520 mẫu giao diện React và TypeScript. Thử thanh điều hướng, biểu mẫu, màn hình chờ, trang 404 và cảnh động trên nhiều kích thước màn hình. Bạn có thể chỉnh chuyển động, sao chép mã hoặc tạo prompt cho framework khác.
 
-**[Mở Fragma UI](https://fragmaui.io.vn/)** · Tác giả [Pham Hoang Bao Minh](https://github.com/minh-kendo25) · tại [The Ocean Dev](https://theoceandev.com/)
+**[Mở Fragma UI](https://fragmaui.io.vn/)** · Tác giả [Pham Hoang Bao Minh](https://github.com/minh-kendo25) · [The Ocean Dev](https://theoceandev.com/)
+
+<p align="center"><strong>520 mẫu React.</strong> Bấm vào ảnh để thử kéo thẻ đeo, chọn cỡ giày hoặc bật đèn trong căn hộ.</p>
+<p align="center">
+  <a href="https://fragmaui.io.vn/components/lanyard-id/"><img src="../showcase/lanyard-id.jpg" width="32%" alt="Lanyard ID — Kéo thẻ đeo để thử độ đàn hồi" /></a>
+  <a href="https://fragmaui.io.vn/components/pace-shift/"><img src="../showcase/pace-shift.jpg" width="32%" alt="Pace Shift — Chọn cỡ giày" /></a>
+  <a href="https://fragmaui.io.vn/components/archive-lens/"><img src="../showcase/archive-lens.jpg" width="32%" alt="Archive Lens — Kính lúp phóng to các chữ cái ở giữa từ Dream và chuyển chúng sang màu xanh lam" /></a>
+  <br />
+  <a href="https://fragmaui.io.vn/components/lantern-house/"><img src="../showcase/lantern-house.jpg" width="32%" alt="Lantern House — Bật tắt đèn trong căn hộ 3D" /></a>
+  <a href="https://fragmaui.io.vn/components/type-deck/"><img src="../showcase/type-deck.jpg" width="32%" alt="Type Deck — Gõ thử và đổi màu phím cơ" /></a>
+  <a href="https://fragmaui.io.vn/components/pleat-fan/"><img src="../showcase/pleat-fan.jpg" width="32%" alt="Pleat Fan — Kéo để xòe hoặc gấp quạt" /></a>
+</p>
+
+## Thử một mẫu trong 30 giây
+
+1. Mở [Liquid Dock](https://fragmaui.io.vn/components/liquid-dock/) rồi chọn **Xem trước**.
+2. Chuyển sang **Điện thoại**. Trong **Playground**, chỉnh độ mờ của kính và thử chuyển mục trên thanh điều hướng.
+3. Chọn **React** để sao chép mã đã chỉnh hoặc **Prompt AI** để chọn công nghệ bạn dùng.
+
+<p align="center">
+  <a href="https://fragmaui.io.vn/components/liquid-dock/"><img src="../liquid-dock.gif" width="48%" alt="Liquid Dock — Kéo thấu kính qua bốn mục điều hướng" /></a>
+  <a href="https://fragmaui.io.vn/components/warp-drive/"><img src="../warp-drive.gif" width="48%" alt="Warp Drive — Bấm Launch để các vệt sáng tỏa ra" /></a>
+  <br />
+  Kéo thấu kính trên <a href="https://fragmaui.io.vn/components/liquid-dock/">Liquid Dock</a> hoặc bấm Launch trên <a href="https://fragmaui.io.vn/components/warp-drive/">Warp Drive</a>.
+</p>
 
 ## Chủ đề, biểu tượng và chuyển động
 
@@ -40,6 +67,10 @@ Bấm **Phối thử** để ghép chủ đề, biểu tượng và chuyển đ�
 
 Nhấn `/` rồi gõ theo ý tưởng như `CV`, `trang cá nhân`, `portfolio lập trình viên` hoặc `web bán giày`. Tìm kiếm chạy ngay trên máy và giữ các bộ lọc đang chọn. Nếu biết tên hay ID chính xác, bạn vẫn có thể tìm riêng mẫu đó.
 
+## 50 mẫu portfolio và 30 nền động
+
+Tìm `portfolio` để xem cả hai bộ. Thử kéo dây đeo [Lanyard ID](https://fragmaui.io.vn/components/lanyard-id/), lật trang [Passport Profile](https://fragmaui.io.vn/components/passport-profile/) hoặc xé phiếu trên [Resume Fold](https://fragmaui.io.vn/components/resume-fold/) để tải CV mẫu.
+
 ## [10 bảng điều khiển tương tác mới](https://fragmaui.io.vn/?part=dashboard)
 
 Thử chạy luồng AI, chỉnh đèn từng phòng, xoay xe hoặc đóng gói đơn hàng. Cả 10 mẫu dùng dữ liệu mô phỏng trên máy.
@@ -48,36 +79,26 @@ Thử chạy luồng AI, chỉnh đèn từng phòng, xoay xe hoặc đóng gói
 
 Dán tem lên vali, chọn màu son hoặc thử áo khoác dưới mưa. Truyền hàm `onAdd(name, variant, price)` để nối thẻ với giỏ hàng của bạn. Giá minh họa tính bằng đồng Việt Nam.
 
-## 77 mẫu mới cho ứng dụng quản lý
+## 77 mẫu cho ứng dụng quản lý
 
 Thử kéo thả thẻ Kanban, nối luồng công việc hoặc đóng dấu duyệt chi phí. Tìm `rc26` để xem đủ 77 mẫu, gồm lịch, CRM, nhân sự và tài chính. Các mẫu dùng dữ liệu cục bộ. Bạn có thể sao chép mã React hoặc dùng prompt AI để điều chỉnh theo dự án.
 
 [Sprint Relay](https://fragmaui.io.vn/components/sprint-relay/) · [Node Loom](https://fragmaui.io.vn/components/node-loom/) · [Expense Inbox](https://fragmaui.io.vn/components/expense-inbox/) · [Savings Pots](https://fragmaui.io.vn/components/savings-pots/)
 
-## Thử một mẫu trong 30 giây
-
-1. Mở [Liquid Dock](https://fragmaui.io.vn/components/liquid-dock/) rồi chọn **Xem trước**.
-2. Chuyển sang **Điện thoại**. Trong **Playground**, chỉnh độ mờ của kính và thử chuyển mục trên thanh điều hướng.
-3. Chọn **React** để sao chép mã đã chỉnh hoặc **Prompt AI** để chọn công nghệ bạn dùng.
-
-<p align="center"><a href="https://fragmaui.io.vn/components/stocking-dock/"><img src="../dock.gif" width="420" alt="Stocking Dock" /></a></p>
-
 ## Khám phá thư viện
-
-[![Khám phá thư viện](../gallery.jpg)](https://fragmaui.io.vn/)
 
 | Nhóm giao diện | Thử trực tiếp |
 | --- | --- |
-| [Đầu trang](https://fragmaui.io.vn/?part=header) | [Alpine Header](https://fragmaui.io.vn/components/alpine-header/) |
+| [Đầu trang](https://fragmaui.io.vn/?part=header) | [Lucent Header](https://fragmaui.io.vn/components/lucent-header/) |
 | [Nội dung](https://fragmaui.io.vn/?part=content) | [Fusion OTP](https://fragmaui.io.vn/components/fusion-otp/) |
 | [Chân trang](https://fragmaui.io.vn/?part=footer) | [Studio Contact](https://fragmaui.io.vn/components/studio-contact/) |
 | [Thanh menu](https://fragmaui.io.vn/?part=menu) | [Orbit Dock](https://fragmaui.io.vn/components/orbit-dock/) |
 | [Điều khiển](https://fragmaui.io.vn/?part=access) | [Ion Burst](https://fragmaui.io.vn/components/ion-burst/) |
-| [Nền](https://fragmaui.io.vn/?part=background) | [Midnight Express](https://fragmaui.io.vn/components/midnight-express/) |
+| [Nền](https://fragmaui.io.vn/?part=background) | [Gravity Disc](https://fragmaui.io.vn/components/gravity-disc/) |
 | [Đang tải](https://fragmaui.io.vn/?part=loading) | [Bare Arc](https://fragmaui.io.vn/components/bare-arc/) |
-| [Trang 404](https://fragmaui.io.vn/?part=not-found) | [Last Roar](https://fragmaui.io.vn/components/last-roar/) |
+| [Trang 404](https://fragmaui.io.vn/?part=not-found) | [Void Wake](https://fragmaui.io.vn/components/void-wake/) |
 
-Thử các chủ đề [Glass](https://fragmaui.io.vn/?theme=glass) · [Christmas](https://fragmaui.io.vn/?theme=christmas) · [Cosmos](https://fragmaui.io.vn/?theme=cosmos). Các mẫu dùng dữ liệu cục bộ. Trước khi phát hành, hãy kết nối hệ thống đăng nhập, email, điều hướng và dịch vụ của ứng dụng.
+Thử các chủ đề [Glass](https://fragmaui.io.vn/?theme=glass) · [Retro](https://fragmaui.io.vn/?theme=retro) · [Cosmos](https://fragmaui.io.vn/?theme=cosmos). Các mẫu dùng dữ liệu cục bộ. Trước khi phát hành, hãy kết nối hệ thống đăng nhập, email, điều hướng và dịch vụ của ứng dụng.
 
 Để giảm tải trên máy yếu, thư viện chỉ nạp mẫu khi bạn cuộn đến gần, tạm dừng hiệu ứng CSS ngoài màn hình và giảm độ phân giải WebGL trên máy có ít tài nguyên.
 

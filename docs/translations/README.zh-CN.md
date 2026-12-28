@@ -1,11 +1,13 @@
 <p align="center">
   <a href="https://fragmaui.io.vn/"><img src="../fragma.svg" width="100%" alt="Fragma UI — 浏览组件库" /></a>
 </p>
+
 <p align="center">
   <a href="https://fragmaui.io.vn/"><img src="../open.svg" width="212" alt="打开 Fragma UI" /></a>
   &nbsp;
   <a href="https://theoceandev.com/"><img src="../ocean.svg" width="212" alt="访问 The Ocean Dev" /></a>
 </p>
+
 <p align="center">
   <a href="../../README.md">English</a> ·
   <a href="README.vi.md">Tiếng Việt</a> ·
@@ -14,6 +16,7 @@
   <strong>简体中文</strong> ·
   <a href="README.zh-TW.md">繁體中文</a>
 </p>
+
 <p align="center">
   <a href="https://fragmaui.io.vn/guide/">使用指南</a> ·
   <a href="https://fragmaui.io.vn/changelog/">更新日志</a> ·
@@ -30,6 +33,30 @@
 
 **[打开 Fragma UI](https://fragmaui.io.vn/)** · 作者 [Pham Hoang Bao Minh](https://github.com/minh-kendo25) · 团队 [The Ocean Dev](https://theoceandev.com/)
 
+<p align="center"><strong>520 个 React 组件。</strong>点击图片，试试拉动工牌、选择鞋码或打开房间的灯。</p>
+<p align="center">
+  <a href="https://fragmaui.io.vn/components/lanyard-id/"><img src="../showcase/lanyard-id.jpg" width="32%" alt="Lanyard ID — 拖动工牌" /></a>
+  <a href="https://fragmaui.io.vn/components/pace-shift/"><img src="../showcase/pace-shift.jpg" width="32%" alt="Pace Shift — 选择鞋码" /></a>
+  <a href="https://fragmaui.io.vn/components/archive-lens/"><img src="../showcase/archive-lens.jpg" width="32%" alt="Archive Lens — 放大镜将 Dream 中间的字母放大并显示为蓝色" /></a>
+  <br />
+  <a href="https://fragmaui.io.vn/components/lantern-house/"><img src="../showcase/lantern-house.jpg" width="32%" alt="Lantern House — 控制 3D 公寓的灯光" /></a>
+  <a href="https://fragmaui.io.vn/components/type-deck/"><img src="../showcase/type-deck.jpg" width="32%" alt="Type Deck — 试打机械键盘并切换键帽配色" /></a>
+  <a href="https://fragmaui.io.vn/components/pleat-fan/"><img src="../showcase/pleat-fan.jpg" width="32%" alt="Pleat Fan — 展开和收起折扇" /></a>
+</p>
+
+## 30 秒体验一个组件
+
+1. 打开 [Liquid Dock](https://fragmaui.io.vn/components/liquid-dock/)，选择**预览**。
+2. 切换到**移动端**，在 **Playground** 中调整玻璃模糊程度，试着切换导航项。
+3. 选择 **React** 复制调整后的代码，或在 **AI 提示词**中选择技术栈。
+
+<p align="center">
+  <a href="https://fragmaui.io.vn/components/liquid-dock/"><img src="../liquid-dock.gif" width="48%" alt="Liquid Dock — 拖动玻璃透镜，切换四个导航项" /></a>
+  <a href="https://fragmaui.io.vn/components/warp-drive/"><img src="../warp-drive.gif" width="48%" alt="Warp Drive — 点击 Launch 让星光向外迸发" /></a>
+  <br />
+  拖动 <a href="https://fragmaui.io.vn/components/liquid-dock/">Liquid Dock</a> 的透镜，或点击 <a href="https://fragmaui.io.vn/components/warp-drive/">Warp Drive</a> 的 Launch 按钮。
+</p>
+
 ## 主题、图标与动效
 
 通过顶部导航浏览 32 套可调整字体、圆角和阴影的主题、320 个 [Lucide](https://lucide.dev/) 图标和 25 种动效。每个资源库都能单独搜索、筛选和收藏。
@@ -40,40 +67,38 @@
 
 按 `/`，输入 `简历`、`作品集` 或 `落地页` 等用途即可查找组件。搜索在本地运行，并保留当前筛选条件。也可以用准确的组件名称或 ID 查找单个结果。
 
+## 50 个作品集组件和 30 款动态背景
+
+搜索 `作品集` 即可查看这两组示例。试试拉动 [Lanyard ID](https://fragmaui.io.vn/components/lanyard-id/) 的挂绳、翻动 [Passport Profile](https://fragmaui.io.vn/components/passport-profile/) 的内页，或撕下 [Resume Fold](https://fragmaui.io.vn/components/resume-fold/) 的纸条下载简历示例。
+
 ## [10 个全新交互式仪表盘](https://fragmaui.io.vn/?part=dashboard)
 
 使用本地模拟数据体验 AI 流程、房间灯光控制、车辆旋转和订单打包。
 
-## 新增 77 个办公应用组件
+## [30 张互动商品卡片](https://fragmaui.io.vn/?q=product-cards)
+
+试试调整项链长度或翻阅书页。通过 `onAdd(name, variant, price)` 接入自己的购物车。示例价格以越南盾显示。
+
+## 77 个办公应用组件
 
 试试拖动看板卡片、连接工作流或盖章审批费用。搜索 `rc26` 可查看全部 77 个新组件，涵盖日历、客户管理、人事和财务。演示使用本地数据。你可以复制 React 源码，或用 AI 提示词按项目需求调整。
 
 [Sprint Relay](https://fragmaui.io.vn/components/sprint-relay/) · [Node Loom](https://fragmaui.io.vn/components/node-loom/) · [Expense Inbox](https://fragmaui.io.vn/components/expense-inbox/) · [Savings Pots](https://fragmaui.io.vn/components/savings-pots/)
 
-## 30 秒体验一个组件
-
-1. 打开 [Liquid Dock](https://fragmaui.io.vn/components/liquid-dock/)，选择**预览**。
-2. 切换到**移动端**，在 **Playground** 中调整玻璃模糊程度，试着切换导航项。
-3. 选择 **React** 复制调整后的代码，或在 **AI 提示词**中选择技术栈。
-
-<p align="center"><a href="https://fragmaui.io.vn/components/stocking-dock/"><img src="../dock.gif" width="420" alt="Stocking Dock" /></a></p>
-
 ## 浏览组件库
-
-[![浏览组件库](../gallery.jpg)](https://fragmaui.io.vn/)
 
 | 界面类型 | 在线体验 |
 | --- | --- |
-| [页头](https://fragmaui.io.vn/?part=header) | [Alpine Header](https://fragmaui.io.vn/components/alpine-header/) |
+| [页头](https://fragmaui.io.vn/?part=header) | [Lucent Header](https://fragmaui.io.vn/components/lucent-header/) |
 | [内容](https://fragmaui.io.vn/?part=content) | [Fusion OTP](https://fragmaui.io.vn/components/fusion-otp/) |
 | [页脚](https://fragmaui.io.vn/?part=footer) | [Studio Contact](https://fragmaui.io.vn/components/studio-contact/) |
 | [菜单栏](https://fragmaui.io.vn/?part=menu) | [Orbit Dock](https://fragmaui.io.vn/components/orbit-dock/) |
 | [交互控件](https://fragmaui.io.vn/?part=access) | [Ion Burst](https://fragmaui.io.vn/components/ion-burst/) |
-| [背景](https://fragmaui.io.vn/?part=background) | [Midnight Express](https://fragmaui.io.vn/components/midnight-express/) |
+| [背景](https://fragmaui.io.vn/?part=background) | [Gravity Disc](https://fragmaui.io.vn/components/gravity-disc/) |
 | [加载动画](https://fragmaui.io.vn/?part=loading) | [Bare Arc](https://fragmaui.io.vn/components/bare-arc/) |
-| [404 页面](https://fragmaui.io.vn/?part=not-found) | [Last Roar](https://fragmaui.io.vn/components/last-roar/) |
+| [404 页面](https://fragmaui.io.vn/?part=not-found) | [Void Wake](https://fragmaui.io.vn/components/void-wake/) |
 
-试试 [Glass](https://fragmaui.io.vn/?theme=glass) · [Christmas](https://fragmaui.io.vn/?theme=christmas) · [Cosmos](https://fragmaui.io.vn/?theme=cosmos) 主题。示例使用本地数据。上线前请接入自己的身份验证、邮件、导航及应用服务。
+试试 [Glass](https://fragmaui.io.vn/?theme=glass) · [Retro](https://fragmaui.io.vn/?theme=retro) · [Cosmos](https://fragmaui.io.vn/?theme=cosmos) 主题。示例使用本地数据。上线前请接入自己的身份验证、邮件、导航及应用服务。
 
 组件接近可视区域时才会加载。屏幕外的 CSS 动画会暂停，配置较低的设备也会降低 WebGL 渲染分辨率。
 

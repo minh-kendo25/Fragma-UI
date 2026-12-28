@@ -1,11 +1,13 @@
 <p align="center">
   <a href="https://fragmaui.io.vn/"><img src="../fragma.svg" width="100%" alt="Fragma UI — 瀏覽元件庫" /></a>
 </p>
+
 <p align="center">
   <a href="https://fragmaui.io.vn/"><img src="../open.svg" width="212" alt="開啟 Fragma UI" /></a>
   &nbsp;
   <a href="https://theoceandev.com/"><img src="../ocean.svg" width="212" alt="前往 The Ocean Dev" /></a>
 </p>
+
 <p align="center">
   <a href="../../README.md">English</a> ·
   <a href="README.vi.md">Tiếng Việt</a> ·
@@ -14,6 +16,7 @@
   <a href="README.zh-CN.md">简体中文</a> ·
   <strong>繁體中文</strong>
 </p>
+
 <p align="center">
   <a href="https://fragmaui.io.vn/guide/">使用指南</a> ·
   <a href="https://fragmaui.io.vn/changelog/">更新紀錄</a> ·
@@ -30,6 +33,30 @@
 
 **[開啟 Fragma UI](https://fragmaui.io.vn/)** · 作者 [Pham Hoang Bao Minh](https://github.com/minh-kendo25) · 團隊 [The Ocean Dev](https://theoceandev.com/)
 
+<p align="center"><strong>520 個 React 元件。</strong>點選圖片，試試拉動識別證、選擇鞋碼或打開房間的燈。</p>
+<p align="center">
+  <a href="https://fragmaui.io.vn/components/lanyard-id/"><img src="../showcase/lanyard-id.jpg" width="32%" alt="Lanyard ID — 拖曳識別證" /></a>
+  <a href="https://fragmaui.io.vn/components/pace-shift/"><img src="../showcase/pace-shift.jpg" width="32%" alt="Pace Shift — 選擇鞋碼" /></a>
+  <a href="https://fragmaui.io.vn/components/archive-lens/"><img src="../showcase/archive-lens.jpg" width="32%" alt="Archive Lens — 放大鏡將 Dream 中間的字母放大並顯示為藍色" /></a>
+  <br />
+  <a href="https://fragmaui.io.vn/components/lantern-house/"><img src="../showcase/lantern-house.jpg" width="32%" alt="Lantern House — 控制 3D 公寓的燈光" /></a>
+  <a href="https://fragmaui.io.vn/components/type-deck/"><img src="../showcase/type-deck.jpg" width="32%" alt="Type Deck — 試打機械鍵盤並切換鍵帽配色" /></a>
+  <a href="https://fragmaui.io.vn/components/pleat-fan/"><img src="../showcase/pleat-fan.jpg" width="32%" alt="Pleat Fan — 展開和收起摺扇" /></a>
+</p>
+
+## 30 秒體驗一個元件
+
+1. 開啟 [Liquid Dock](https://fragmaui.io.vn/components/liquid-dock/)，選擇**預覽**。
+2. 切換至**行動裝置**，在 **Playground** 中調整玻璃的模糊程度，試著切換導覽項目。
+3. 選擇 **React** 複製調整後的程式碼，或在 **AI 提示詞**中選擇使用的技術。
+
+<p align="center">
+  <a href="https://fragmaui.io.vn/components/liquid-dock/"><img src="../liquid-dock.gif" width="48%" alt="Liquid Dock — 拖曳玻璃透鏡，切換四個導覽項目" /></a>
+  <a href="https://fragmaui.io.vn/components/warp-drive/"><img src="../warp-drive.gif" width="48%" alt="Warp Drive — 點選 Launch 讓星光向外迸發" /></a>
+  <br />
+  拖曳 <a href="https://fragmaui.io.vn/components/liquid-dock/">Liquid Dock</a> 的透鏡，或點選 <a href="https://fragmaui.io.vn/components/warp-drive/">Warp Drive</a> 的 Launch 按鈕。
+</p>
+
 ## 主題、圖示與動效
 
 透過頂端導覽列瀏覽 32 套可調整字型、圓角和陰影的主題、320 個 [Lucide](https://lucide.dev/) 圖示和 25 種動效。每個資源庫都能獨立搜尋、篩選與收藏。
@@ -40,40 +67,38 @@
 
 按 `/`，輸入 `履歷`、`作品集` 或 `落地頁` 等用途即可查找元件。搜尋在本機執行，並保留目前的篩選條件。也可以用完整的元件名稱或 ID 找到指定元件。
 
+## 50 個作品集元件和 30 款動態背景
+
+搜尋 `作品集` 即可查看這兩組範例。試試拉動 [Lanyard ID](https://fragmaui.io.vn/components/lanyard-id/) 的掛繩、翻動 [Passport Profile](https://fragmaui.io.vn/components/passport-profile/) 的內頁，或撕下 [Resume Fold](https://fragmaui.io.vn/components/resume-fold/) 的紙條下載履歷範例。
+
 ## [10 個全新互動式儀表板](https://fragmaui.io.vn/?part=dashboard)
 
 使用本機模擬資料體驗 AI 流程、房間燈光控制、車輛旋轉與訂單包裝。
 
-## 新增 77 個辦公應用元件
+## [30 張互動商品卡片](https://fragmaui.io.vn/?q=product-cards)
+
+試試調整項鍊長度或翻閱書頁。透過 `onAdd(name, variant, price)` 串接自己的購物車。範例價格以越南盾顯示。
+
+## 77 個辦公應用元件
 
 試試拖曳看板卡片、串接工作流程或蓋章核准費用。搜尋 `rc26` 可查看全部 77 個新元件，涵蓋行事曆、客戶管理、人事和財務。示範使用本機資料。你可以複製 React 原始碼，或用 AI 提示詞依專案需求調整。
 
 [Sprint Relay](https://fragmaui.io.vn/components/sprint-relay/) · [Node Loom](https://fragmaui.io.vn/components/node-loom/) · [Expense Inbox](https://fragmaui.io.vn/components/expense-inbox/) · [Savings Pots](https://fragmaui.io.vn/components/savings-pots/)
 
-## 30 秒體驗一個元件
-
-1. 開啟 [Liquid Dock](https://fragmaui.io.vn/components/liquid-dock/)，選擇**預覽**。
-2. 切換至**行動裝置**，在 **Playground** 中調整玻璃的模糊程度，試著切換導覽項目。
-3. 選擇 **React** 複製調整後的程式碼，或在 **AI 提示詞**中選擇使用的技術。
-
-<p align="center"><a href="https://fragmaui.io.vn/components/stocking-dock/"><img src="../dock.gif" width="420" alt="Stocking Dock" /></a></p>
-
 ## 瀏覽元件庫
-
-[![瀏覽元件庫](../gallery.jpg)](https://fragmaui.io.vn/)
 
 | 介面類型 | 線上體驗 |
 | --- | --- |
-| [頁首](https://fragmaui.io.vn/?part=header) | [Alpine Header](https://fragmaui.io.vn/components/alpine-header/) |
+| [頁首](https://fragmaui.io.vn/?part=header) | [Lucent Header](https://fragmaui.io.vn/components/lucent-header/) |
 | [內容](https://fragmaui.io.vn/?part=content) | [Fusion OTP](https://fragmaui.io.vn/components/fusion-otp/) |
 | [頁尾](https://fragmaui.io.vn/?part=footer) | [Studio Contact](https://fragmaui.io.vn/components/studio-contact/) |
 | [選單列](https://fragmaui.io.vn/?part=menu) | [Orbit Dock](https://fragmaui.io.vn/components/orbit-dock/) |
 | [互動控制項](https://fragmaui.io.vn/?part=access) | [Ion Burst](https://fragmaui.io.vn/components/ion-burst/) |
-| [背景](https://fragmaui.io.vn/?part=background) | [Midnight Express](https://fragmaui.io.vn/components/midnight-express/) |
+| [背景](https://fragmaui.io.vn/?part=background) | [Gravity Disc](https://fragmaui.io.vn/components/gravity-disc/) |
 | [載入動畫](https://fragmaui.io.vn/?part=loading) | [Bare Arc](https://fragmaui.io.vn/components/bare-arc/) |
-| [404 頁面](https://fragmaui.io.vn/?part=not-found) | [Last Roar](https://fragmaui.io.vn/components/last-roar/) |
+| [404 頁面](https://fragmaui.io.vn/?part=not-found) | [Void Wake](https://fragmaui.io.vn/components/void-wake/) |
 
-試試 [Glass](https://fragmaui.io.vn/?theme=glass) · [Christmas](https://fragmaui.io.vn/?theme=christmas) · [Cosmos](https://fragmaui.io.vn/?theme=cosmos) 主題。範例使用本機資料。上線前請串接自己的身分驗證、電子郵件、導覽及應用程式服務。
+試試 [Glass](https://fragmaui.io.vn/?theme=glass) · [Retro](https://fragmaui.io.vn/?theme=retro) · [Cosmos](https://fragmaui.io.vn/?theme=cosmos) 主題。範例使用本機資料。上線前請串接自己的身分驗證、電子郵件、導覽及應用程式服務。
 
 元件接近可視範圍時才會載入。螢幕外的 CSS 動畫會暫停，效能較低的裝置也會降低 WebGL 算圖解析度。
 

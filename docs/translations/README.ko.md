@@ -1,11 +1,13 @@
 <p align="center">
   <a href="https://fragmaui.io.vn/"><img src="../fragma.svg" width="100%" alt="Fragma UI — 컬렉션 둘러보기" /></a>
 </p>
+
 <p align="center">
   <a href="https://fragmaui.io.vn/"><img src="../open.svg" width="212" alt="Fragma UI 열기" /></a>
   &nbsp;
   <a href="https://theoceandev.com/"><img src="../ocean.svg" width="212" alt="The Ocean Dev 방문" /></a>
 </p>
+
 <p align="center">
   <a href="../../README.md">English</a> ·
   <a href="README.vi.md">Tiếng Việt</a> ·
@@ -14,6 +16,7 @@
   <a href="README.zh-CN.md">简体中文</a> ·
   <a href="README.zh-TW.md">繁體中文</a>
 </p>
+
 <p align="center">
   <a href="https://fragmaui.io.vn/guide/">사용 안내</a> ·
   <a href="https://fragmaui.io.vn/changelog/">변경 기록</a> ·
@@ -30,6 +33,30 @@ React와 TypeScript로 만든 UI 예제 520개를 직접 사용해 보세요. �
 
 **[Fragma UI 열기](https://fragmaui.io.vn/)** · 제작자 [Pham Hoang Bao Minh](https://github.com/minh-kendo25) · 소속 [The Ocean Dev](https://theoceandev.com/)
 
+<p align="center"><strong>React 컴포넌트 520개.</strong> 이미지를 눌러 명찰을 당기거나 신발 사이즈를 고르고 방 조명을 켜 보세요.</p>
+<p align="center">
+  <a href="https://fragmaui.io.vn/components/lanyard-id/"><img src="../showcase/lanyard-id.jpg" width="32%" alt="Lanyard ID — 명찰 드래그하기" /></a>
+  <a href="https://fragmaui.io.vn/components/pace-shift/"><img src="../showcase/pace-shift.jpg" width="32%" alt="Pace Shift — 신발 사이즈 고르기" /></a>
+  <a href="https://fragmaui.io.vn/components/archive-lens/"><img src="../showcase/archive-lens.jpg" width="32%" alt="Archive Lens — Dream 가운데 글자를 파란색으로 확대하는 렌즈" /></a>
+  <br />
+  <a href="https://fragmaui.io.vn/components/lantern-house/"><img src="../showcase/lantern-house.jpg" width="32%" alt="Lantern House — 3D 아파트의 조명 제어하기" /></a>
+  <a href="https://fragmaui.io.vn/components/type-deck/"><img src="../showcase/type-deck.jpg" width="32%" alt="Type Deck — 키보드를 눌러 보고 키캡 색상 바꾸기" /></a>
+  <a href="https://fragmaui.io.vn/components/pleat-fan/"><img src="../showcase/pleat-fan.jpg" width="32%" alt="Pleat Fan — 부채를 펼치고 접기" /></a>
+</p>
+
+## 30초 만에 체험하기
+
+1. [Liquid Dock](https://fragmaui.io.vn/components/liquid-dock/) 페이지를 열고 **미리보기**를 선택합니다.
+2. **모바일**로 전환한 뒤 **Playground**에서 유리의 흐림 정도를 조절하고 메뉴를 눌러 봅니다.
+3. **React**에서 수정한 코드를 복사하거나 **AI 프롬프트**에서 기술 스택을 선택합니다.
+
+<p align="center">
+  <a href="https://fragmaui.io.vn/components/liquid-dock/"><img src="../liquid-dock.gif" width="48%" alt="Liquid Dock — 유리 렌즈를 드래그해 네 메뉴 사이를 이동하기" /></a>
+  <a href="https://fragmaui.io.vn/components/warp-drive/"><img src="../warp-drive.gif" width="48%" alt="Warp Drive — Launch 버튼으로 별빛 퍼뜨리기" /></a>
+  <br />
+  <a href="https://fragmaui.io.vn/components/liquid-dock/">Liquid Dock</a>의 렌즈를 드래그하거나 <a href="https://fragmaui.io.vn/components/warp-drive/">Warp Drive</a>의 Launch 버튼을 눌러 보세요.
+</p>
+
 ## 테마, 아이콘, 모션
 
 상단 메뉴에서 글꼴, 모서리, 그림자를 조절할 수 있는 테마 32개, [Lucide](https://lucide.dev/) 아이콘 320개, 모션 25개를 살펴보세요. 각 라이브러리에서 검색, 필터, 북마크를 사용할 수 있습니다.
@@ -40,40 +67,38 @@ React와 TypeScript로 만든 UI 예제 520개를 직접 사용해 보세요. �
 
 `/` 키를 누르고 `이력서`, `포트폴리오`, `랜딩 페이지`처럼 용도를 입력해 보세요. 선택한 필터를 유지한 채 기기에서 검색합니다. 정확한 이름이나 ID로도 검색할 수 있습니다.
 
+## 포트폴리오 컴포넌트 50개와 배경 30개
+
+`포트폴리오`를 검색하면 두 모음을 함께 볼 수 있습니다. [Lanyard ID](https://fragmaui.io.vn/components/lanyard-id/)의 끈을 당기고 [Passport Profile](https://fragmaui.io.vn/components/passport-profile/)의 페이지를 넘겨 보세요. [Resume Fold](https://fragmaui.io.vn/components/resume-fold/)의 절취선을 뜯으면 예시 이력서를 내려받을 수 있습니다.
+
 ## [새로운 대시보드 10종](https://fragmaui.io.vn/?part=dashboard)
 
 로컬 샘플 데이터로 AI 흐름 실행, 방 조명 조절, 차량 회전, 주문 포장을 체험하세요.
 
-## 업무 앱을 위한 새 컴포넌트 77개
+## [인터랙티브 상품 카드 30개](https://fragmaui.io.vn/?q=product-cards)
+
+목걸이 길이를 바꾸거나 책장을 넘겨 보세요. `onAdd(name, variant, price)`로 장바구니를 연결할 수 있습니다. 가격은 베트남 동으로 표시한 예시입니다.
+
+## 업무 앱을 위한 컴포넌트 77개
 
 칸반 카드를 옮기고 워크플로를 연결하거나 경비를 승인해 보세요. `rc26`으로 검색하면 일정, 고객 관리, 인사, 재무 등 새 컴포넌트 77개를 볼 수 있습니다. 데모는 로컬 데이터를 사용합니다. React 코드를 복사하거나 AI 프롬프트로 프로젝트에 맞게 조정하세요.
 
 [Sprint Relay](https://fragmaui.io.vn/components/sprint-relay/) · [Node Loom](https://fragmaui.io.vn/components/node-loom/) · [Expense Inbox](https://fragmaui.io.vn/components/expense-inbox/) · [Savings Pots](https://fragmaui.io.vn/components/savings-pots/)
 
-## 30초 만에 체험하기
-
-1. [Liquid Dock](https://fragmaui.io.vn/components/liquid-dock/) 페이지를 열고 **미리보기**를 선택합니다.
-2. **모바일**로 전환한 뒤 **Playground**에서 유리의 흐림 정도를 조절하고 메뉴를 눌러 봅니다.
-3. **React**에서 수정한 코드를 복사하거나 **AI 프롬프트**에서 기술 스택을 선택합니다.
-
-<p align="center"><a href="https://fragmaui.io.vn/components/stocking-dock/"><img src="../dock.gif" width="420" alt="Stocking Dock" /></a></p>
-
 ## 컬렉션 둘러보기
-
-[![컬렉션 둘러보기](../gallery.jpg)](https://fragmaui.io.vn/)
 
 | UI 유형 | 체험하기 |
 | --- | --- |
-| [헤더](https://fragmaui.io.vn/?part=header) | [Alpine Header](https://fragmaui.io.vn/components/alpine-header/) |
+| [헤더](https://fragmaui.io.vn/?part=header) | [Lucent Header](https://fragmaui.io.vn/components/lucent-header/) |
 | [콘텐츠](https://fragmaui.io.vn/?part=content) | [Fusion OTP](https://fragmaui.io.vn/components/fusion-otp/) |
 | [푸터](https://fragmaui.io.vn/?part=footer) | [Studio Contact](https://fragmaui.io.vn/components/studio-contact/) |
 | [메뉴 바](https://fragmaui.io.vn/?part=menu) | [Orbit Dock](https://fragmaui.io.vn/components/orbit-dock/) |
 | [조작 요소](https://fragmaui.io.vn/?part=access) | [Ion Burst](https://fragmaui.io.vn/components/ion-burst/) |
-| [배경](https://fragmaui.io.vn/?part=background) | [Midnight Express](https://fragmaui.io.vn/components/midnight-express/) |
+| [배경](https://fragmaui.io.vn/?part=background) | [Gravity Disc](https://fragmaui.io.vn/components/gravity-disc/) |
 | [로딩](https://fragmaui.io.vn/?part=loading) | [Bare Arc](https://fragmaui.io.vn/components/bare-arc/) |
-| [404 페이지](https://fragmaui.io.vn/?part=not-found) | [Last Roar](https://fragmaui.io.vn/components/last-roar/) |
+| [404 페이지](https://fragmaui.io.vn/?part=not-found) | [Void Wake](https://fragmaui.io.vn/components/void-wake/) |
 
-[Glass](https://fragmaui.io.vn/?theme=glass) · [Christmas](https://fragmaui.io.vn/?theme=christmas) · [Cosmos](https://fragmaui.io.vn/?theme=cosmos) 테마도 살펴보세요. 예제는 로컬 데이터를 사용합니다. 배포 전 인증, 이메일, 화면 이동 등을 실제 서비스에 연결하세요.
+[Glass](https://fragmaui.io.vn/?theme=glass) · [Retro](https://fragmaui.io.vn/?theme=retro) · [Cosmos](https://fragmaui.io.vn/?theme=cosmos) 테마도 살펴보세요. 예제는 로컬 데이터를 사용합니다. 배포 전 인증, 이메일, 화면 이동 등을 실제 서비스에 연결하세요.
 
 화면 가까이에 있는 예제부터 불러오고 화면 밖의 CSS 애니메이션은 일시 정지합니다. 사양이 낮은 기기에서는 WebGL 해상도도 낮춥니다.
 
