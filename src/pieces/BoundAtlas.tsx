@@ -99,76 +99,81 @@ export default function BoundAtlas({
   }
   return (
     <div className="fg-boundatlas">
-      <header>
-        <span>NÉT</span>
-        <small>KIẾN TRÚC &nbsp; / &nbsp; 144 TRANG</small>
-      </header>
-      <strong>Hình &amp; Khối</strong>
-      <div className="ba-book" aria-hidden="true">
-        <div className="ba-first">{face(0, true)}</div>
-        <div className="ba-last">{face(2, false)}</div>
-        {[0, 1].map((j) => (
-          <div
-            key={j}
-            className="ba-leaf"
-            style={{ transform: "rotateY(" + (page > j ? -180 : 0) + "deg)", zIndex: page > j ? j + 2 : 3 - j }}
+      <div className="pc-surface">
+        <header>
+          <span>NÉT</span>
+          <small>KIẾN TRÚC &nbsp; / &nbsp; 144 TRANG</small>
+        </header>
+        <strong>Hình &amp; Khối</strong>
+        <div className="ba-book" aria-hidden="true">
+          <div className="ba-first">{face(0, true)}</div>
+          <div className="ba-last">{face(2, false)}</div>
+          {[0, 1].map((j) => (
+            <div
+              key={j}
+              className="ba-leaf"
+              style={{ transform: "rotateY(" + (page > j ? -180 : 0) + "deg)", zIndex: page > j ? j + 2 : 3 - j }}
+            >
+              {face(j, false)}
+              {face(j + 1, true)}
+            </div>
+          ))}
+        </div>
+        <div className="ba-pages">
+          <button
+            type="button"
+            className="ba-prev"
+            disabled={!page}
+            onClick={() => turn(page - 1)}
+            aria-label="Lật trang trước"
           >
-            {face(j, false)}
-            {face(j + 1, true)}
-          </div>
-        ))}
-      </div>
-      <div className="ba-pages">
-        <button
-          type="button"
-          className="ba-prev"
-          disabled={!page}
-          onClick={() => turn(page - 1)}
-          aria-label="Lật trang trước"
-        >
-          <ArrowLeft />
-        </button>
-        <span aria-live="polite">
-          0{page + 1} &nbsp; / &nbsp; {chapters[page]}
-        </span>
-        <button
-          type="button"
-          className="ba-next"
-          disabled={page === 2}
-          onClick={() => turn(page + 1)}
-          aria-label="Lật trang sau"
-        >
-          <ArrowRight />
-        </button>
-      </div>
-      <div className="ba-foot">
-        520.000 ₫
-        <button
-          type="button"
-          className="buy"
-          aria-live="polite"
-          onClick={() => {
-            onAdd?.("Hình & Khối", "Bìa cứng · 144 trang", 520000)
-            notify((i) => i + 1)
-          }}
-        >
-          {added ? (
-            <>
-              <Check />
-              Đã thêm
-            </>
-          ) : (
-            <>
-              <Plus />
-              Thêm sách
-            </>
-          )}
-        </button>
+            <ArrowLeft />
+          </button>
+          <span aria-live="polite">
+            0{page + 1} &nbsp; / &nbsp; {chapters[page]}
+          </span>
+          <button
+            type="button"
+            className="ba-next"
+            disabled={page === 2}
+            onClick={() => turn(page + 1)}
+            aria-label="Lật trang sau"
+          >
+            <ArrowRight />
+          </button>
+        </div>
+        <div className="ba-foot">
+          520.000 ₫
+          <button
+            type="button"
+            className="buy"
+            aria-live="polite"
+            onClick={() => {
+              onAdd?.("Hình & Khối", "Bìa cứng · 144 trang", 520000)
+              notify((i) => i + 1)
+            }}
+          >
+            {added ? (
+              <>
+                <Check />
+                Đã thêm
+              </>
+            ) : (
+              <>
+                <Plus />
+                Thêm sách
+              </>
+            )}
+          </button>
+        </div>
       </div>
       <style>{`
 .fg-boundatlas{
- width:100%;height:auto;aspect-ratio:4/5;border-radius:var(--fg-radius,20px);box-sizing:border-box;container-type:inline-size;position:relative;overflow:hidden;isolation:isolate;
+ width:100%;height:auto;border-radius:var(--fg-radius,20px);box-sizing:border-box;container-type:inline-size;position:relative;overflow:hidden;isolation:isolate;
  font:500 16px/1.15 var(--fg-sans,Inter,sans-serif);text-align:left;
+ & .pc-surface{position:relative;isolation:isolate;width:100%;container:product / size;aspect-ratio:var(--fg-product-ratio,4/5)}
+ @container (min-width:600px){& .pc-surface{aspect-ratio:var(--fg-product-ratio,1.6)}}
+ @container (min-width:840px){& .pc-surface{aspect-ratio:var(--fg-product-ratio,2.2)}}
  & *,& *:before,& *:after{box-sizing:border-box}
  & button{padding:0;border:none;color:inherit;font:inherit;background:none;display:flex;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation}
  & button:active:not(:disabled){scale:.97}
@@ -196,6 +201,20 @@ export default function BoundAtlas({
  & .ba-foot{border-top:1px solid #2b211a;padding-top:3cqw;margin-top:1.5cqw;font-size:5.6cqw;font-weight:700;letter-spacing:-.04em}
  & .buy{background:#201d18;color:#fffae5;font-size:4.1cqw;height:11cqw;gap:1.5cqw;padding:0 4cqw}
  & .buy:hover{background:#2246b9}
+ @container product (aspect-ratio > 1) {
+   & header,& strong,& .ba-pages,& .ba-foot{position:absolute;margin:0}
+   & header{inset:10% 4% auto auto;width:38%;font-size:2.4cqw;letter-spacing:0;white-space:nowrap}
+   & header span{padding:.65cqw 1.1cqw}
+   & header small{font-size:1.88cqw}
+   & strong{left:58%;top:30%;font-size:7.15cqw;text-align:left}
+   & .ba-book{position:absolute;margin:0;left:4%;top:43%;translate:0 -50%;width:49cqw;height:33.65cqw;perspective:170cqw;box-shadow:0 .45cqw #cec4af,0 .7cqw #fffce4,0 1.2cqw 0 .35cqw #252c40,.6cqw 2cqw 2cqw #58361355}
+   & .ba-pages{inset:84% auto auto 4%;width:49%;font-size:2.8cqw}
+   & .ba-pages button{width:7cqw;height:6cqw}
+   & .ba-pages button>svg{width:4.5cqw;height:4.5cqw}
+   & .ba-foot{inset:auto 4% 10% auto;width:38%;flex-direction:column;align-items:stretch;padding-top:2cqw;gap:2cqw;font-size:4cqw}
+   & .buy{font-size:3cqw;height:8cqw}
+   & .buy svg{width:3.5cqw;height:3.5cqw}
+ }
 }
 @media(prefers-reduced-motion:reduce){.fg-boundatlas *,.fg-boundatlas *::before,.fg-boundatlas *::after{transition:none!important;animation:none!important}}
 `}</style>

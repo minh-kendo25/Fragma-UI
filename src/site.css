@@ -219,6 +219,18 @@
   border: 1px solid var(--line);
   border-radius: 11px;
 }
+/* On a component permalink the card sets its own height, just like its React export. */
+.pieceStage:has(> .stage[data-product]),
+.pieceStage > .stage[data-product],
+.pieceStage > .stage[data-product] > .demo {
+  height: auto;
+}
+.pieceStage > .stage[data-product] {
+  container-type: inline-size;
+}
+.pieceStage > .stage[data-product] > .demo {
+  position: relative;
+}
 .pieceStage {
   height: clamp(310px, 51vw, 560px);
   border-radius: 22px;

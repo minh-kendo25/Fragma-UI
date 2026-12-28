@@ -134,111 +134,116 @@ export default function TypeDeck({
         } as CSSProperties
       }
     >
-      <div className="td-paper" aria-hidden="true" />
-      <div className="td-intro">
-        <div>
-          <strong>Miso</strong>
-          <b>68</b>
+      <div className="pc-surface">
+        <div className="td-paper" aria-hidden="true" />
+        <div className="td-intro">
+          <div>
+            <strong>Miso</strong>
+            <b>68</b>
+          </div>
+          <div className="td-stamp">
+            <small>PBT</small>
+            <small>65%</small>
+          </div>
         </div>
-        <div className="td-stamp">
-          <small>PBT</small>
-          <small>65%</small>
-        </div>
-      </div>
-      <button
-        type="button"
-        className="td-board"
-        ref={plate}
-        aria-label="Gõ thử bàn phím Miso 68"
-        onKeyDown={(e) => {
-          if (e.metaKey || e.altKey || e.ctrlKey || e.repeat || e.key === " ") return
-          const idx = board
-            .flat()
-            .findIndex(
-              (k) => k.label === (Object.hasOwn(aliases, e.key) ? aliases[e.key] : e.key.toUpperCase()),
-            )
-          if (idx >= 0) {
-            e.preventDefault()
-            wave(idx)
-          }
-        }}
-        onClick={(e) => {
-          const nodes = e.currentTarget.querySelectorAll(".td-cap")
-          const target = (e.target as Element).closest(".td-cap")
-          wave(target ? Array.prototype.indexOf.call(nodes, target) : 61)
-        }}
-      >
-        {board.map((row, j) => (
-          <span className="td-row" key={j}>
-            {row.map(({ label, width, x, y, color }, k) => (
-              <span
-                className="td-cap"
-                key={k}
-                data-label={label}
-                data-x={x}
-                data-y={y}
-                style={
-                  {
-                    width: (100 * width) / 16 + "%",
-                    "--td-key": "var(--" + color + ")",
-                  } as CSSProperties
-                }
-              >
-                <span style={{ fontSize: label.length > 2 ? "1.44cqw" : "2.13cqw" }}>
-                  {label === "space" ? <i>✳ &nbsp; MISO LAB</i> : label}
+        <button
+          type="button"
+          className="td-board"
+          ref={plate}
+          aria-label="Gõ thử bàn phím Miso 68"
+          onKeyDown={(e) => {
+            if (e.metaKey || e.altKey || e.ctrlKey || e.repeat || e.key === " ") return
+            const idx = board
+              .flat()
+              .findIndex(
+                (k) => k.label === (Object.hasOwn(aliases, e.key) ? aliases[e.key] : e.key.toUpperCase()),
+              )
+            if (idx >= 0) {
+              e.preventDefault()
+              wave(idx)
+            }
+          }}
+          onClick={(e) => {
+            const nodes = e.currentTarget.querySelectorAll(".td-cap")
+            const target = (e.target as Element).closest(".td-cap")
+            wave(target ? Array.prototype.indexOf.call(nodes, target) : 61)
+          }}
+        >
+          {board.map((row, j) => (
+            <span className="td-row" key={j}>
+              {row.map(({ label, width, x, y, color }, k) => (
+                <span
+                  className="td-cap"
+                  key={k}
+                  data-label={label}
+                  data-x={x}
+                  data-y={y}
+                  style={
+                    {
+                      width: (100 * width) / 16 + "%",
+                      "--td-key": "var(--" + color + ")",
+                    } as CSSProperties
+                  }
+                >
+                  <span style={{ fontSize: label.length > 2 ? "1.44cqw" : "2.13cqw" }}>
+                    {label === "space" ? <i>✳ &nbsp; MISO LAB</i> : label}
+                  </span>
                 </span>
-              </span>
-            ))}
-          </span>
-        ))}
-      </button>
-      <div className="td-hint" aria-live="polite">
-        {pressed ? (
-          <b key={pressed}>{pressed.toUpperCase()}</b>
-        ) : (
-          <>
-            <ArrowUpRight /> Gõ thử
-          </>
-        )}
-      </div>
-      <div className="td-bottom">
-        <div className="td-spec">
-          <span>Bàn phím cơ</span>
-          <b>1.490.000 ₫</b>
-        </div>
-        <div role="group" aria-label="Chọn phối màu" className="td-picker">
-          {finishes.map((s, j) => (
-            <button
-              key={s.name}
-              type="button"
-              title={s.name}
-              aria-label={s.name}
-              aria-pressed={index === j}
-              onClick={() => {
-                pick(j)
-                wave(j === 1 ? 61 : j === 0 ? 0 : 14, true)
-                note(false)
-              }}
-            >
-              <i
-                style={{
-                  background:
-                    "linear-gradient(120deg," + s.mod + " 36%," + s.cap + " 36% 64%," + s.accent + " 64%)",
-                }}
-              />
-            </button>
+              ))}
+            </span>
           ))}
-          <strong aria-live="polite">{finish.name}</strong>
-        </div>
-        <button type="button" className="td-buy" aria-live="polite" onClick={add}>
-          {added ? "Đã thêm" : "Thêm vào giỏ"}
-          {added ? <Check /> : <Plus />}
         </button>
+        <div className="td-hint" aria-live="polite">
+          {pressed ? (
+            <b key={pressed}>{pressed.toUpperCase()}</b>
+          ) : (
+            <>
+              <ArrowUpRight /> Gõ thử
+            </>
+          )}
+        </div>
+        <div className="td-bottom">
+          <div className="td-spec">
+            <span>Bàn phím cơ</span>
+            <b>1.490.000 ₫</b>
+          </div>
+          <div role="group" aria-label="Chọn phối màu" className="td-picker">
+            {finishes.map((s, j) => (
+              <button
+                key={s.name}
+                type="button"
+                title={s.name}
+                aria-label={s.name}
+                aria-pressed={index === j}
+                onClick={() => {
+                  pick(j)
+                  wave(j === 1 ? 61 : j === 0 ? 0 : 14, true)
+                  note(false)
+                }}
+              >
+                <i
+                  style={{
+                    background:
+                      "linear-gradient(120deg," + s.mod + " 36%," + s.cap + " 36% 64%," + s.accent + " 64%)",
+                  }}
+                />
+              </button>
+            ))}
+            <strong aria-live="polite">{finish.name}</strong>
+          </div>
+          <button type="button" className="td-buy" aria-live="polite" onClick={add}>
+            {added ? "Đã thêm" : "Thêm vào giỏ"}
+            {added ? <Check /> : <Plus />}
+          </button>
+        </div>
       </div>
       <style>{`
 .fg-typedeck{
- width:100%;height:auto;aspect-ratio:4/5;border-radius:var(--fg-radius,20px);box-sizing:border-box;position:relative;isolation:isolate;container-type:inline-size;overflow:hidden;
+ width:100%;height:auto;border-radius:var(--fg-radius,20px);box-sizing:border-box;position:relative;isolation:isolate;container-type:inline-size;overflow:hidden;
  color:#211c38;background:var(--floor);font-family:var(--fg-sans,Inter,sans-serif);transition:background .32s;
+ & .pc-surface{position:relative;isolation:isolate;width:100%;container:product / size;aspect-ratio:var(--fg-product-ratio,4/5)}
+ @container (min-width:600px){& .pc-surface{aspect-ratio:var(--fg-product-ratio,1.6)}}
+ @container (min-width:840px){& .pc-surface{aspect-ratio:var(--fg-product-ratio,2.2)}}
  & *{box-sizing:border-box}
  & button{color:inherit;font:inherit;border:none;appearance:none;padding:0;background:none;cursor:pointer;touch-action:manipulation}
  & button:focus-visible{outline:2px solid #211c38;outline-offset:3px}
@@ -272,6 +277,26 @@ export default function TypeDeck({
  & .td-buy{color:#fff;background:#211c38;box-shadow:0 .94cqw 0 #594e7b;border-radius:3.2cqw;display:flex;width:100%;height:13cqw;align-items:center;justify-content:space-between;padding-inline:5cqw 4cqw;font-size:4.6cqw;font-weight:660;letter-spacing:-.18cqw;transition:transform .12s,box-shadow .12s}
  & .td-buy svg{height:6.6cqw;width:6.6cqw;animation:td-hit .32s ease-out}
  & .td-buy:active{transform:translateY(.75cqw);box-shadow:0 .2cqw 0 #594e7b}
+ @container product (aspect-ratio > 1) {
+   & .td-intro{position:static}
+   & .td-intro>div:first-child{position:absolute;left:58%;top:7%;gap:1.8cqw}
+   & .td-intro strong{font-size:min(11.6cqw,21cqh);letter-spacing:-.075em}
+   & .td-intro b{font-size:min(4.3cqw,8cqh);letter-spacing:-.06em;padding:.1em .22em;border-radius:.3em;margin-top:1cqh}
+   & .td-stamp{position:absolute;top:8%;left:5%;font-size:min(3.2cqw,5.4cqh);padding:.22em .42em;transform:rotate(-5deg)}
+   & .td-board{container-type:inline-size;left:3.5%;top:52%;translate:0 -50%;width:51%;padding:1.5cqw 1.3cqw 1.9cqw;border-radius:2cqw;transform:perspective(110cqw) rotateZ(-13deg) rotateX(16deg);box-shadow:inset 0 .25cqw .15cqw #fff7,inset 0 -.3cqw .1cqw #25143d3d,0 1.2cqw 0 -.1cqw color-mix(in srgb,var(--case),#150624 32%),.4cqw 3.3cqw 3cqw -.6cqw #26193965}
+   & .td-hint{top:auto;bottom:8%;right:47%;font-size:min(2.9cqw,5.4cqh);letter-spacing:-.03em}
+   & .td-hint b{font-size:1em}
+   & .td-hint svg{width:1.2em;height:1.2em}
+   & .td-bottom{container-type:inline-size;inset:34% 4% 7% 58%;display:flex;flex-direction:column;justify-content:space-between}
+   & .td-spec{flex-direction:column;gap:1cqw;line-height:1.1;padding-bottom:3cqw}
+   & .td-spec span{font-size:7cqw}
+   & .td-spec b{font-size:10cqw}
+   & .td-picker button{width:17cqw;height:17cqw}
+   & .td-picker i{width:12cqw;height:12cqw}
+   & .td-picker strong{font-size:6.5cqw}
+   & .td-buy{height:19cqw;font-size:7cqw}
+   & .td-buy svg{width:9cqw;height:9cqw}
+ }
 }
 @keyframes td-hit{from{transform:scale(.68) rotate(-12deg)}}
 @media (prefers-reduced-motion:reduce){.fg-typedeck,.fg-typedeck *{transition:none!important;animation:none!important}}

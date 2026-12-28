@@ -25,166 +25,171 @@ export default function PocketPixel({
   }
   return (
     <div className="fg-pocketpixel">
-      <div className="pp-bezel">
-        <div className="pp-screen">
-          <svg
-            key={theme}
-            viewBox="0 0 128 66"
-            preserveAspectRatio="none"
-            shapeRendering="crispEdges"
-            aria-hidden
+      <div className="pc-surface">
+        <div className="pp-bezel">
+          <div className="pp-screen">
+            <svg
+              key={theme}
+              viewBox="0 0 128 66"
+              preserveAspectRatio="none"
+              shapeRendering="crispEdges"
+              aria-hidden
+            >
+              <defs>
+                <linearGradient id={id + "sky"} x2="0" y2="100%">
+                  <stop stopColor={sky} />
+                  <stop offset="1" stopColor={horizon} />
+                </linearGradient>
+              </defs>
+              <path fill={`url(#${id}sky)`} d="M0 0h128v66H0z" />
+              <g fill="#fff7c4">
+                {Array.from({ length: 23 }, (_, i) => (
+                  <path
+                    key={i}
+                    transform={`translate(${(i * 41) % 126},${2 + ((i * i * 7) % 25)})`}
+                    d={i % 7 ? "M0 0h1v1H0z" : "M0 -1h1v1h1v1h-1v1H0V1h-1V0H0z"}
+                  />
+                ))}
+                <path
+                  transform={`translate(${91 - theme * 6},${16 - theme * 2})`}
+                  d="M-5 0h10v1h3v2h2v2h1v3h1v8h-1v3h-2v2h-2v2H-7v-2h-2v-2h-2v-3h-1V8h1V5h1V3h2V1h3z"
+                />
+                <path
+                  opacity=".76"
+                  d="M8 20h5v-2h5v-2h8v2h4v3h6v1H8zM53 13h9v-2h7v2h5v1H53zM102 24h6v-2h8v2h6v1h-20z"
+                />
+              </g>
+              <path
+                fill={far}
+                d="M0 29h16v3h8v-4h5v-3h4v-3h7v4h5v3h4v-4h5v-3h4v-4h5v3h3v3h5v4h4v3h7v4h19v-3h8v-4h12v-2h7v21H0z"
+              />
+              <path
+                fill={mid}
+                d="M0 27h7v4h5v2h8v3h11v-3h6v-3h5v-2h5v2h6v3h4v2h5v2h10v3H0zM128 28h-7v4h-7v3h-6v2h-7v3h27z"
+              />
+              <path fill={far} d="M0 40h128v26H0z" opacity=".55" />
+              <g fill="#fff4ab">
+                {Array.from({ length: 13 }, (_, i) => (
+                  <rect
+                    key={i}
+                    x={84 - theme * 6 + ((i * 7) % 11)}
+                    y={40 + 2 * i}
+                    width={4 + ((i * 3) % 10)}
+                    height="1"
+                  />
+                ))}
+              </g>
+              <g fill={front}>
+                <path d="M0 28h6v2h7v4h6v3h5v3h8v3h8v4h10v2H32v3h-7v3h10v3h14v4h14v4H0zM128 32h-5v5h-7v4h-4v4h-5v2h9v4h12zm0 24h-7v2h-12v2h-7v3h-8v3h34z" />
+                {[3, 9, 15, 23, 110, 119, 125].map((x, i) => (
+                  <path
+                    key={x}
+                    transform={`translate(${x} ${[14, 20, 25, 32, 33, 23, 16][i]})`}
+                    d="M0 0h1v4h1v3h1v2H2v2h2v3H1v6h-2v-6h-3v-3h2V9h-1V7h1V4h2z"
+                  />
+                ))}
+                <path d="M62 49h12v1h-1v1h-1v1h-9zM68 38h1v11h-1zM53 10h2v1h2v-1h2v1h-2v1h-2v-1h-2z" />
+              </g>
+              <path fill="#fffce4" d="M67 39v9h-6v-2h2v-3h2v-2h1v-2zM70 41v7h4v-2h-1v-2h-2v-3z" />
+            </svg>
+            <div className="pp-led" aria-live="polite">
+              <span>▶ {title}</span>
+              <span>0{theme + 1}/04</span>
+            </div>
+          </div>
+          <b>
+            <i /> Pocket Pixel
+          </b>
+          <small>PX – 08</small>
+        </div>
+        <div className="pp-controls">
+          <div
+            className="pp-pad"
+            role="group"
+            aria-label="Đổi giao diện"
+            onKeyDown={(e) => {
+              const step: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: 2, ArrowDown: -2 }
+              if (step[e.key]) {
+                e.preventDefault()
+                turn(step[e.key])
+              }
+            }}
           >
-            <defs>
-              <linearGradient id={id + "sky"} x2="0" y2="100%">
-                <stop stopColor={sky} />
-                <stop offset="1" stopColor={horizon} />
-              </linearGradient>
-            </defs>
-            <path fill={`url(#${id}sky)`} d="M0 0h128v66H0z" />
-            <g fill="#fff7c4">
-              {Array.from({ length: 23 }, (_, i) => (
-                <path
-                  key={i}
-                  transform={`translate(${(i * 41) % 126},${2 + ((i * i * 7) % 25)})`}
-                  d={i % 7 ? "M0 0h1v1H0z" : "M0 -1h1v1h1v1h-1v1H0V1h-1V0H0z"}
-                />
-              ))}
-              <path
-                transform={`translate(${91 - theme * 6},${16 - theme * 2})`}
-                d="M-5 0h10v1h3v2h2v2h1v3h1v8h-1v3h-2v2h-2v2H-7v-2h-2v-2h-2v-3h-1V8h1V5h1V3h2V1h3z"
+            {["Trước", "Tiếp", "Lên", "Xuống"].map((t, i) => (
+              <button
+                type="button"
+                key={t}
+                className={i === 1 ? "pp-next" : ""}
+                aria-label={t}
+                onClick={() => turn([-1, 1, 2, -2][i])}
+              >
+                {"◀▶▲▼"[i]}
+              </button>
+            ))}
+          </div>
+          <div className="pp-grid">
+            {themes.map(([name, c], i) => (
+              <button
+                type="button"
+                key={name}
+                aria-label={name}
+                aria-pressed={theme === i}
+                style={{ backgroundColor: c }}
+                onClick={() => {
+                  change(i)
+                  ack(0)
+                }}
               />
-              <path
-                opacity=".76"
-                d="M8 20h5v-2h5v-2h8v2h4v3h6v1H8zM53 13h9v-2h7v2h5v1H53zM102 24h6v-2h8v2h6v1h-20z"
-              />
-            </g>
-            <path
-              fill={far}
-              d="M0 29h16v3h8v-4h5v-3h4v-3h7v4h5v3h4v-4h5v-3h4v-4h5v3h3v3h5v4h4v3h7v4h19v-3h8v-4h12v-2h7v21H0z"
-            />
-            <path
-              fill={mid}
-              d="M0 27h7v4h5v2h8v3h11v-3h6v-3h5v-2h5v2h6v3h4v2h5v2h10v3H0zM128 28h-7v4h-7v3h-6v2h-7v3h27z"
-            />
-            <path fill={far} d="M0 40h128v26H0z" opacity=".55" />
-            <g fill="#fff4ab">
-              {Array.from({ length: 13 }, (_, i) => (
-                <rect
-                  key={i}
-                  x={84 - theme * 6 + ((i * 7) % 11)}
-                  y={40 + 2 * i}
-                  width={4 + ((i * 3) % 10)}
-                  height="1"
-                />
-              ))}
-            </g>
-            <g fill={front}>
-              <path d="M0 28h6v2h7v4h6v3h5v3h8v3h8v4h10v2H32v3h-7v3h10v3h14v4h14v4H0zM128 32h-5v5h-7v4h-4v4h-5v2h9v4h12zm0 24h-7v2h-12v2h-7v3h-8v3h34z" />
-              {[3, 9, 15, 23, 110, 119, 125].map((x, i) => (
-                <path
-                  key={x}
-                  transform={`translate(${x} ${[14, 20, 25, 32, 33, 23, 16][i]})`}
-                  d="M0 0h1v4h1v3h1v2H2v2h2v3H1v6h-2v-6h-3v-3h2V9h-1V7h1V4h2z"
-                />
-              ))}
-              <path d="M62 49h12v1h-1v1h-1v1h-9zM68 38h1v11h-1zM53 10h2v1h2v-1h2v1h-2v1h-2v-1h-2z" />
-            </g>
-            <path fill="#fffce4" d="M67 39v9h-6v-2h2v-3h2v-2h1v-2zM70 41v7h4v-2h-1v-2h-2v-3z" />
-          </svg>
-          <div className="pp-led" aria-live="polite">
-            <span>▶ {title}</span>
-            <span>0{theme + 1}/04</span>
+            ))}
+          </div>
+          <div className="pp-action">
+            {["B", "A"].map((t, i) => (
+              <button
+                type="button"
+                key={t}
+                aria-label={i ? "Giao diện tiếp" : "Giao diện trước"}
+                onClick={() => turn(i ? 1 : -1)}
+              >
+                {t}
+              </button>
+            ))}
           </div>
         </div>
-        <b>
-          <i /> Pocket Pixel
-        </b>
-        <small>PX – 08</small>
-      </div>
-      <div className="pp-controls">
-        <div
-          className="pp-pad"
-          role="group"
-          aria-label="Đổi giao diện"
-          onKeyDown={(e) => {
-            const step: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: 2, ArrowDown: -2 }
-            if (step[e.key]) {
-              e.preventDefault()
-              turn(step[e.key])
-            }
-          }}
-        >
-          {["Trước", "Tiếp", "Lên", "Xuống"].map((t, i) => (
-            <button
-              type="button"
-              key={t}
-              className={i === 1 ? "pp-next" : ""}
-              aria-label={t}
-              onClick={() => turn([-1, 1, 2, -2][i])}
-            >
-              {"◀▶▲▼"[i]}
-            </button>
-          ))}
+        <div className="pp-sale">
+          <div>
+            <small>Máy chơi game</small>
+            <strong>1.650.000 ₫</strong>
+          </div>
+          <button
+            type="button"
+            className="buy"
+            onClick={() => {
+              onAdd?.("Pocket Pixel", title, 1650000)
+              ack((v) => v + 1)
+            }}
+            aria-live="polite"
+          >
+            {added ? (
+              <>
+                <Check />
+                Đã thêm
+              </>
+            ) : (
+              <>
+                <ShoppingBag />
+                Thêm vào giỏ
+              </>
+            )}
+          </button>
         </div>
-        <div className="pp-grid">
-          {themes.map(([name, c], i) => (
-            <button
-              type="button"
-              key={name}
-              aria-label={name}
-              aria-pressed={theme === i}
-              style={{ backgroundColor: c }}
-              onClick={() => {
-                change(i)
-                ack(0)
-              }}
-            />
-          ))}
-        </div>
-        <div className="pp-action">
-          {["B", "A"].map((t, i) => (
-            <button
-              type="button"
-              key={t}
-              aria-label={i ? "Giao diện tiếp" : "Giao diện trước"}
-              onClick={() => turn(i ? 1 : -1)}
-            >
-              {t}
-            </button>
-          ))}
-        </div>
-      </div>
-      <div className="pp-sale">
-        <div>
-          <small>Máy chơi game</small>
-          <strong>1.650.000 ₫</strong>
-        </div>
-        <button
-          type="button"
-          className="buy"
-          onClick={() => {
-            onAdd?.("Pocket Pixel", title, 1650000)
-            ack((v) => v + 1)
-          }}
-          aria-live="polite"
-        >
-          {added ? (
-            <>
-              <Check />
-              Đã thêm
-            </>
-          ) : (
-            <>
-              <ShoppingBag />
-              Thêm vào giỏ
-            </>
-          )}
-        </button>
       </div>
       <style>{`
 .fg-pocketpixel{
-position:relative;overflow:hidden;isolation:isolate;container-type:inline-size;width:100%;height:auto;aspect-ratio:4/5;box-sizing:border-box;border-radius:var(--fg-radius,20px);font:500 16px/1.25 var(--fg-sans,Inter,Arial,sans-serif);text-align:left;
-& *, & *:before, & *:after{box-sizing:border-box}
+position:relative;overflow:hidden;isolation:isolate;container-type:inline-size;width:100%;height:auto;box-sizing:border-box;border-radius:var(--fg-radius,20px);font:500 16px/1.25 var(--fg-sans,Inter,Arial,sans-serif);text-align:left;
+ & .pc-surface{position:relative;isolation:isolate;width:100%;container:product / size;aspect-ratio:var(--fg-product-ratio,4/5)}
+ @container (min-width:600px){& .pc-surface{aspect-ratio:var(--fg-product-ratio,1.6)}}
+ @container (min-width:840px){& .pc-surface{aspect-ratio:var(--fg-product-ratio,2.2)}}
+ & *, & *:before, & *:after{box-sizing:border-box}
 & button{border:none;cursor:pointer;padding:0;appearance:none;font:inherit;color:inherit;background:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 & button:focus-visible,& input:focus-visible{outline:2px solid #ffe958;outline-offset:1px;box-shadow:0 0 0 5px #1c1c1c;z-index:5}
 & button:active{scale:.97}
@@ -217,6 +222,26 @@ background:linear-gradient(132deg,#fff08f,#ffcc32 42%,#ffb019);box-shadow:inset 
 & strong{display:block;font-size:5.2cqw;letter-spacing:-.05em}
 & .buy{width:45cqw;height:13cqw;background:#2a2430;color:#fff3dc;font-size:4cqw;border-radius:3cqw;box-shadow:0 1cqw #000;transition:background .2s}
 & .buy:hover{background:#494054}
+ @container product (aspect-ratio > 1) {
+   & .pp-bezel{position:absolute;left:3%;top:50%;translate:0 -50%;width:52%;height:35cqw;margin:0;padding:2.5cqw 2.5cqw .5cqw;border-radius:3cqw 3cqw 5cqw 3cqw;container-type:inline-size}
+   & .pp-screen{height:52cqw}
+   & .pp-led{font-size:4.6cqw}
+   & b{font-size:6.5cqw}
+   & small{font-size:4.5cqw}
+   & .pp-controls,& .pp-sale{position:absolute;right:4%;width:38%;padding:0;container-type:inline-size}
+   & .pp-controls{top:8%;height:37%}
+   & .pp-pad{width:38cqw;height:38cqw}
+   & .pp-pad button{font-size:5cqw}
+   & .pp-grid{grid-template-columns:repeat(2,9cqw);gap:2cqw}
+   & .pp-grid button{height:9cqw}
+   & .pp-action button{width:14cqw;height:14cqw;font-size:6cqw}
+   & .pp-sale{bottom:11%;height:39%;flex-direction:column;justify-content:space-evenly;border-width:1px}
+   & .pp-sale>div{width:100%;display:flex;align-items:center;justify-content:space-between}
+   & .pp-sale small{width:38%;font-size:6.2cqw}
+   & strong{font-size:9.4cqw}
+   & .buy{width:100%;height:20cqw;font-size:7cqw;gap:3cqw}
+   & .buy svg{width:8cqw;height:8cqw}
+ }
 }
 @keyframes pp-boot{0%{transform:translateY(-60%);opacity:0}75%{transform:translateY(3%)}100%{transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.fg-pocketpixel *,.fg-pocketpixel *::before,.fg-pocketpixel *::after{transition:none!important;animation:none!important}}

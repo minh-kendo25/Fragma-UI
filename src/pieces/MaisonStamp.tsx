@@ -49,77 +49,82 @@ export default function MaisonStamp({ onAdd, image = asset }: Props = {}) {
         }
       }}
     >
-      <div className="stylebook">
-        <img src={image} alt="Túi đeo vai Lune da đỏ rượu" />
-        {stamp && (
-          <span className="initials" key={stamp}>
-            {stamp}
-          </span>
-        )}
-      </div>
-      <div className="copy">
-        <strong>Lune</strong>
-        <span>Da hạt · Đỏ rượu</span>
-      </div>
-      <button
-        type="button"
-        className="monogram"
-        aria-expanded={editing}
-        ref={toggle}
-        onClick={() => edit(!editing)}
-      >
-        {editing ? <X /> : <PenLine />}
-        {editing ? "Đóng" : stamp ? "Sửa chữ" : "Ép tên"}
-      </button>
-      <div className="bottom">
-        {editing && (
-          <div className="personal">
-            <label>
-              Ép nhũ vàng miễn phí <span>Tối đa 3 chữ</span>
-              <input
-                ref={field}
-                type="text"
-                aria-label="Chữ ép trên túi, tối đa ba ký tự"
-                maxLength={3}
-                spellCheck={false}
-                placeholder="ABC"
-                value={text}
-                onChange={(e) => {
-                  engrave(e.target.value)
-                  setAdded(false)
-                }}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" && !e.nativeEvent.isComposing) finish()
-                }}
-              />
-            </label>
-            <button type="button" className="done" onClick={finish}>
-              Xong
-            </button>
-          </div>
-        )}
+      <div className="pc-surface">
+        <div className="stylebook">
+          <img src={image} alt="Túi đeo vai Lune da đỏ rượu" />
+          {stamp && (
+            <span className="initials" key={stamp}>
+              {stamp}
+            </span>
+          )}
+        </div>
+        <div className="copy">
+          <strong>Lune</strong>
+          <span>Da hạt · Đỏ rượu</span>
+        </div>
         <button
           type="button"
-          className="buy"
-          onClick={() => {
-            if (editing) edit(false)
-            add()
-          }}
-          aria-live="polite"
+          className="monogram"
+          aria-expanded={editing}
+          ref={toggle}
+          onClick={() => edit(!editing)}
         >
-          <b>{money(price)}</b>
-          <span>
-            {added ? <Check /> : <ShoppingBag />}
-            {added ? "Đã thêm" : "Thêm vào giỏ"}
-          </span>
+          {editing ? <X /> : <PenLine />}
+          {editing ? "Đóng" : stamp ? "Sửa chữ" : "Ép tên"}
         </button>
+        <div className="bottom">
+          {editing && (
+            <div className="personal">
+              <label>
+                Ép nhũ vàng miễn phí <span>Tối đa 3 chữ</span>
+                <input
+                  ref={field}
+                  type="text"
+                  aria-label="Chữ ép trên túi, tối đa ba ký tự"
+                  maxLength={3}
+                  spellCheck={false}
+                  placeholder="ABC"
+                  value={text}
+                  onChange={(e) => {
+                    engrave(e.target.value)
+                    setAdded(false)
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" && !e.nativeEvent.isComposing) finish()
+                  }}
+                />
+              </label>
+              <button type="button" className="done" onClick={finish}>
+                Xong
+              </button>
+            </div>
+          )}
+          <button
+            type="button"
+            className="buy"
+            onClick={() => {
+              if (editing) edit(false)
+              add()
+            }}
+            aria-live="polite"
+          >
+            <b>{money(price)}</b>
+            <span>
+              {added ? <Check /> : <ShoppingBag />}
+              {added ? "Đã thêm" : "Thêm vào giỏ"}
+            </span>
+          </button>
+        </div>
       </div>
       <style>{`
 @keyframes MaisonStampImprint{0%{transform:scale(1.7);opacity:0}55%{transform:scale(.84)}75%{transform:scale(1.04);color:white}100%{transform:scale(1)}}
 @keyframes MaisonStampOpen{0%{transform:translateY(10cqw);opacity:0}100%{transform:none;opacity:1}}
 .fg-maisonstamp{
-width:100%;height:auto;aspect-ratio:4/5;border-radius:var(--fg-radius,20px);box-sizing:border-box;container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;font-family:var(--fg-sans,Inter,Arial,sans-serif);line-height:1.2;text-align:left;
-& *, & *::before, & *::after{box-sizing:border-box}
+width:100%;height:auto;border-radius:var(--fg-radius,20px);box-sizing:border-box;container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;font-family:var(--fg-sans,Inter,Arial,sans-serif);line-height:1.2;text-align:left;
+ & .pc-surface{position:relative;isolation:isolate;width:100%;container:product / size;aspect-ratio:var(--fg-product-ratio,4/5)}
+ @container (min-width:600px){& .pc-surface{aspect-ratio:var(--fg-product-ratio,1.6)}}
+ @container (min-width:840px){& .pc-surface{aspect-ratio:var(--fg-product-ratio,2.2)}}
+ & *, & *::before, & *::after{box-sizing:border-box}
 & button {position:relative;cursor:pointer;background:none;color:inherit;padding:0;border:0;font:inherit;display:inline-flex;align-items:center;justify-content:center;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 & button:active:not(:disabled){scale:.95}
 & button:focus-visible, & input:focus-visible{outline:solid 2px #fff;box-shadow:0 0 0 4px #121212;outline-offset:0;z-index:6}
@@ -148,7 +153,30 @@ width:100%;height:auto;aspect-ratio:4/5;border-radius:var(--fg-radius,20px);box-
  & label span{font-size:3.5cqw;float:right;font-weight:460}
  & input{display:block;margin-top:3cqw;border:none;background:#f2e6d6;color:inherit;font:600 max(16px,4cqw) Inter,Arial,sans-serif;border-radius:2cqw;width:52cqw;height:11cqw;padding:1cqw 3cqw;text-transform:uppercase;letter-spacing:.24em}
  & .done{position:absolute;right:5cqw;background:#521815;color:#fff8e6;font-weight:610;font-size:4cqw;height:11cqw;width:26cqw;border-radius:2cqw}
-
+ @container product (aspect-ratio > 1) {
+  & .stylebook{width:53%;overflow:hidden;transform-origin:46% 75%}
+  & .stylebook img{object-position:50% 75%;transition:transform calc(.55s / var(--fg-rate,1)) cubic-bezier(.2,.8,.16,1);transform-origin:46% 75%}
+  &[data-open=true] .stylebook{transform:none}
+  &[data-open=true] .stylebook img{transform:scale(1.35)}
+  & .initials{font-size:2.55cqw}
+  & .copy{top:10%;left:58%}
+  & .copy strong{font-size:min(13cqw,24cqh)}
+  & .copy span{font-size:2.65cqw;margin:2cqh 0 0 .3cqw;color:#efcbb3}
+  & .monogram{left:58%;right:auto;top:53%;border-radius:6cqw;font-size:2.5cqw;padding:2.8cqh 3.1cqw;gap:1.4cqw;background:transparent;border:1px solid #fadfc4a3;color:#ffebd4}
+  & .monogram svg{width:3cqw;height:3cqw}
+  &[data-open=true] .copy strong{font-size:7.3cqw}
+  &[data-open=true] .copy span{display:none}
+  &[data-open=true] .monogram{top:10%;left:auto;right:4.5%;padding:2cqh 2cqw}
+  & .bottom{left:58%;right:4.5%;bottom:9%;container-type:inline-size}
+  & .personal{margin-bottom:6cqh;padding:6cqw;border-radius:4cqw}
+  & label{font-size:5.3cqw}
+  & label span{font-size:4.4cqw}
+  & input{width:54cqw;height:15cqw;font-size:max(14px,6cqw)}
+  & .done{right:6cqw;height:15cqw;font-size:5.6cqw}
+  & .buy{height:15cqh;padding:0 5cqw;letter-spacing:-.045em;font-size:5.9cqw;background:#fbe7d3;color:#3a160f}
+  & .buy b{font-size:6.4cqw}
+  & .buy svg{width:6cqw;height:6cqw}
+ }
 }
 @media(prefers-reduced-motion:reduce){.fg-maisonstamp *,.fg-maisonstamp *::after,.fg-maisonstamp *::before{animation:none!important;transition:none!important}}
 `}</style>

@@ -65,92 +65,97 @@ export default function PuzzleCut({ onAdd, image = asset }: Props = {}) {
   const gaps = [n - 1, n * n - n, n * n - 1]
   return (
     <div className="fg-puzzlecut">
-      <div className="pc-head">
-        <Puzzle />
-        Capri
-        <span className="mono">
-          TRANH GHÉP
-          <br />
-          20 × 20 CM
-        </span>
-      </div>
-      <button
-        className="pc-board"
-        type="button"
-        aria-label={joined ? "Tách ba mảnh ghép" : "Ghép ba mảnh còn lại"}
-        aria-pressed={joined}
-        onClick={() => place(!joined)}
-      >
-        <svg viewBox={"0 0 " + n + " " + n} aria-hidden="true" key={n}>
-          <defs>
-            <image id={uid + "poster"} href={image} width={n} height={n} />
-            <clipPath id={uid + "edge"}>
-              {pieces.map((d, i) => !gaps.includes(i) && <path key={i} d={d} />)}
-            </clipPath>
-            {gaps.map((i) => (
-              <clipPath key={i} id={uid + "gap" + i}>
-                <path d={pieces[i]} />
-              </clipPath>
-            ))}
-          </defs>
-          <rect width={n} height={n} fill="#1c1532" />
-          <use href={"#" + uid + "poster"} opacity=".2" />
-          <use clipPath={"url(#" + uid + "edge)"} href={"#" + uid + "poster"} />
-          <path d={pieces.join(" ")} fill="none" stroke="#170831" strokeOpacity=".65" strokeWidth={n * 0.004} />
-          <g>
-            {gaps.map((i, j) => (
-              <g
-                key={i}
-                style={{
-                  transformOrigin:
-                    (((i % n) + 0.5) * 100) / n + "% " + ((Math.floor(i / n) + 0.5) * 100) / n + "%",
-                }}
-                className={"pc-bit pc-bit" + j}
-              >
-                <use clipPath={"url(#" + uid + "gap" + i + ")"} href={"#" + uid + "poster"} />
-                <path
-                  d={pieces[i]}
-                  stroke="#fffaf0"
-                  strokeWidth={n * 0.004}
-                  strokeOpacity={joined ? 0 : 1}
-                  fill="none"
-                />
-              </g>
-            ))}
-          </g>
-        </svg>
-      </button>
-      <div className="pc-footer">
-        <div>
-          <b>{money(price)}</b>
-          <div role="group" aria-label="Số mảnh của tranh">
-            {[4, 6, 8].map((k) => (
-              <button
-                key={k}
-                type="button"
-                className="pc-n"
-                aria-label={k * k + " mảnh"}
-                aria-pressed={k === n}
-                onClick={() => {
-                  cut(k)
-                  place(false)
-                  setAdded(false)
-                }}
-              >
-                {k * k}
-              </button>
-            ))}
-            <span>mảnh</span>
-          </div>
+      <div className="pc-surface">
+        <div className="pc-head">
+          <Puzzle />
+          Capri
+          <span className="mono">
+            TRANH GHÉP
+            <br />
+            20 × 20 CM
+          </span>
         </div>
-        <button className="buy" type="button" onClick={add} aria-label={"Thêm tranh " + variant + " vào giỏ"}>
-          {added ? <Check /> : <ShoppingBag />}
+        <button
+          className="pc-board"
+          type="button"
+          aria-label={joined ? "Tách ba mảnh ghép" : "Ghép ba mảnh còn lại"}
+          aria-pressed={joined}
+          onClick={() => place(!joined)}
+        >
+          <svg viewBox={"0 0 " + n + " " + n} aria-hidden="true" key={n}>
+            <defs>
+              <image id={uid + "poster"} href={image} width={n} height={n} />
+              <clipPath id={uid + "edge"}>
+                {pieces.map((d, i) => !gaps.includes(i) && <path key={i} d={d} />)}
+              </clipPath>
+              {gaps.map((i) => (
+                <clipPath key={i} id={uid + "gap" + i}>
+                  <path d={pieces[i]} />
+                </clipPath>
+              ))}
+            </defs>
+            <rect width={n} height={n} fill="#1c1532" />
+            <use href={"#" + uid + "poster"} opacity=".2" />
+            <use clipPath={"url(#" + uid + "edge)"} href={"#" + uid + "poster"} />
+            <path d={pieces.join(" ")} fill="none" stroke="#170831" strokeOpacity=".65" strokeWidth={n * 0.004} />
+            <g>
+              {gaps.map((i, j) => (
+                <g
+                  key={i}
+                  style={{
+                    transformOrigin:
+                      (((i % n) + 0.5) * 100) / n + "% " + ((Math.floor(i / n) + 0.5) * 100) / n + "%",
+                  }}
+                  className={"pc-bit pc-bit" + j}
+                >
+                  <use clipPath={"url(#" + uid + "gap" + i + ")"} href={"#" + uid + "poster"} />
+                  <path
+                    d={pieces[i]}
+                    stroke="#fffaf0"
+                    strokeWidth={n * 0.004}
+                    strokeOpacity={joined ? 0 : 1}
+                    fill="none"
+                  />
+                </g>
+              ))}
+            </g>
+          </svg>
         </button>
+        <div className="pc-footer">
+          <div>
+            <b>{money(price)}</b>
+            <div role="group" aria-label="Số mảnh của tranh">
+              {[4, 6, 8].map((k) => (
+                <button
+                  key={k}
+                  type="button"
+                  className="pc-n"
+                  aria-label={k * k + " mảnh"}
+                  aria-pressed={k === n}
+                  onClick={() => {
+                    cut(k)
+                    place(false)
+                    setAdded(false)
+                  }}
+                >
+                  {k * k}
+                </button>
+              ))}
+              <span>mảnh</span>
+            </div>
+          </div>
+          <button className="buy" type="button" onClick={add} aria-label={"Thêm tranh " + variant + " vào giỏ"}>
+            {added ? <Check /> : <ShoppingBag />}
+          </button>
+        </div>
       </div>
       <style>{`
 .fg-puzzlecut{
-width:100%;height:auto;aspect-ratio:4/5;border-radius:var(--fg-radius,20px);box-sizing:border-box;container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;font-family:var(--fg-sans,Inter,Arial,sans-serif);line-height:1.2;text-align:left;
-& *, & *::before, & *::after{box-sizing:border-box}
+width:100%;height:auto;border-radius:var(--fg-radius,20px);box-sizing:border-box;container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;font-family:var(--fg-sans,Inter,Arial,sans-serif);line-height:1.2;text-align:left;
+ & .pc-surface{position:relative;isolation:isolate;width:100%;container:product / size;aspect-ratio:var(--fg-product-ratio,4/5)}
+ @container (min-width:600px){& .pc-surface{aspect-ratio:var(--fg-product-ratio,1.6)}}
+ @container (min-width:840px){& .pc-surface{aspect-ratio:var(--fg-product-ratio,2.2)}}
+ & *, & *::before, & *::after{box-sizing:border-box}
 & button {position:relative;cursor:pointer;background:none;color:inherit;padding:0;border:0;font:inherit;display:inline-flex;align-items:center;justify-content:center;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 & button:active:not(:disabled){scale:.95}
 & button:focus-visible, & input:focus-visible{outline:solid 2px #fff;box-shadow:0 0 0 4px #121212;outline-offset:0;z-index:6}
@@ -178,7 +183,20 @@ width:100%;height:auto;aspect-ratio:4/5;border-radius:var(--fg-radius,20px);box-
  & .pc-n[aria-pressed=true]{background:#282044;color:white}
  & .buy{width:17cqw;height:17cqw;border-radius:50%;background:#282044;color:#e0d9ff}
  & .buy svg{width:7cqw;height:7cqw}
-
+ @container product (aspect-ratio > 1){
+   & .pc-board{inset:50% auto auto 27%;translate:-50% -50%;width:min(43cqw,78cqh);height:min(43cqw,78cqh)}
+   & .pc-head,& .pc-footer{left:55%;right:5%}
+   & .pc-head{top:12%;height:19%;font-size:7.2cqw}
+   & .pc-head svg{width:5.5cqw;height:5.5cqw;margin-right:1.5cqw}
+   & .pc-head .mono{font-size:2.1cqw}
+   & .pc-footer{bottom:12%;display:grid;grid-template-columns:1fr auto;gap:10cqh 0}
+   & .pc-footer>div{display:contents}
+   & .pc-footer b{font-size:5.3cqw}
+   & .pc-footer [role=group]{grid-column:1/-1;grid-row:1;margin:0;font-size:2.65cqw;justify-content:space-between;gap:0}
+   & .pc-n{width:8.7cqw;height:13cqh}
+   & .buy{width:10cqw;height:10cqw}
+   & .buy svg{width:5.2cqw;height:5.2cqw}
+ }
 }
 @media(prefers-reduced-motion:reduce){.fg-puzzlecut *,.fg-puzzlecut *::after,.fg-puzzlecut *::before{animation:none!important;transition:none!important}}
 `}</style>

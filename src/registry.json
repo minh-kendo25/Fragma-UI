@@ -12840,7 +12840,7 @@
     "background": "immersive",
     "behavior": "Apply city stickers to a silver carry-on suitcase.",
     "vi": "Chọn từng tem để dán lên vali.",
-    "size": "320 × 400",
+    "size": "320 × 400 / 768 × 480 / 968 × 440",
     "devices": [
       "Web",
       "Mobile",
@@ -12867,7 +12867,7 @@
     "background": "immersive",
     "behavior": "Pick a milk or strawberry base to pour a fresh matcha latte.",
     "vi": "Đổi vị để rót lại ly matcha.",
-    "size": "320 × 400",
+    "size": "320 × 400 / 768 × 480 / 968 × 440",
     "devices": [
       "Web",
       "Mobile",
@@ -12894,7 +12894,7 @@
     "background": "immersive",
     "behavior": "Use the handheld console controls to switch pixel landscapes.",
     "vi": "Dùng các nút trên máy cầm tay để đổi cảnh đồ họa pixel.",
-    "size": "320 × 400",
+    "size": "320 × 400 / 768 × 480 / 968 × 440",
     "devices": [
       "Web",
       "Mobile",
@@ -12921,7 +12921,7 @@
     "background": "immersive",
     "behavior": "Try three necklace lengths and watch the pearl settle into place.",
     "vi": "Chọn độ dài để thử dây trên cổ.",
-    "size": "320 × 400",
+    "size": "320 × 400 / 768 × 480 / 968 × 440",
     "devices": [
       "Web",
       "Mobile",
@@ -12948,7 +12948,7 @@
     "background": "immersive",
     "behavior": "Drag the angle slider or tap the paper fan to fold it.",
     "vi": "Kéo để xếp quạt theo từng nếp.",
-    "size": "320 × 400",
+    "size": "320 × 400 / 768 × 480 / 968 × 440",
     "devices": [
       "Web",
       "Mobile",
@@ -12975,7 +12975,7 @@
     "background": "immersive",
     "behavior": "Switch between half a pizza and a whole pie to compare prices.",
     "vi": "Chọn nửa bánh hoặc nguyên bánh.",
-    "size": "320 × 400",
+    "size": "320 × 400 / 768 × 480 / 968 × 440",
     "devices": [
       "Web",
       "Mobile",
@@ -13002,7 +13002,7 @@
     "background": "immersive",
     "behavior": "Switch on the flashlight and aim it along the forest trail.",
     "vi": "Bật đèn rồi quét sáng dọc đường mòn.",
-    "size": "320 × 400",
+    "size": "320 × 400 / 768 × 480 / 968 × 440",
     "devices": [
       "Web",
       "Mobile",
@@ -13029,7 +13029,7 @@
     "background": "immersive",
     "behavior": "Turn the pages to preview an illustrated architecture book.",
     "vi": "Lật từng trang để xem bản in.",
-    "size": "320 × 400",
+    "size": "320 × 400 / 768 × 480 / 968 × 440",
     "devices": [
       "Web",
       "Mobile",
@@ -13056,7 +13056,7 @@
     "background": "immersive",
     "behavior": "Swatch a lipstick shade and see the color on the bullet.",
     "vi": "Chọn màu để quệt thử chất son.",
-    "size": "320 × 400",
+    "size": "320 × 400 / 768 × 480 / 968 × 440",
     "devices": [
       "Web",
       "Mobile",
@@ -13083,7 +13083,7 @@
     "background": "immersive",
     "behavior": "Open the earbuds case and compare USB-C and wireless charging.",
     "vi": "Bật nắp hộp và chọn kiểu sạc.",
-    "size": "320 × 400",
+    "size": "320 × 400 / 768 × 480 / 968 × 440",
     "devices": [
       "Web",
       "Mobile",
@@ -13110,7 +13110,7 @@
     "background": "immersive",
     "behavior": "Unroll the rug to a custom length and check the price.",
     "vi": "Kéo để trải thảm theo chiều dài.",
-    "size": "320 × 400",
+    "size": "320 × 400 / 768 × 480 / 968 × 440",
     "devices": [
       "Web",
       "Mobile",
@@ -13137,7 +13137,7 @@
     "background": "immersive",
     "behavior": "Weigh a bag of coffee beans and compare pack sizes.",
     "vi": "Đổi khối lượng và xem cân dịch chuyển.",
-    "size": "320 × 400",
+    "size": "320 × 400 / 768 × 480 / 968 × 440",
     "devices": [
       "Web",
       "Mobile",
@@ -13164,7 +13164,7 @@
     "background": "immersive",
     "behavior": "Compare glare on the water with standard and polarized sunglasses.",
     "vi": "Thử tròng phân cực dưới nắng.",
-    "size": "320 × 400",
+    "size": "320 × 400 / 768 × 480 / 968 × 440",
     "devices": [
       "Web",
       "Mobile",
@@ -13191,7 +13191,7 @@
     "background": "immersive",
     "behavior": "Build a bouquet one flower at a time and see the total.",
     "vi": "Thêm hoặc bớt hoa để bó theo ý bạn.",
-    "size": "320 × 400",
+    "size": "320 × 400 / 768 × 480 / 968 × 440",
     "devices": [
       "Web",
       "Mobile",
@@ -13218,7 +13218,7 @@
     "background": "immersive",
     "behavior": "Test a rain jacket in a simulated downpour, then choose a size.",
     "vi": "Bật mưa thử rồi chọn cỡ áo.",
-    "size": "320 × 400",
+    "size": "320 × 400 / 768 × 480 / 968 × 440",
     "devices": [
       "Web",
       "Mobile",
@@ -13245,7 +13245,7 @@
     "background": "immersive",
     "behavior": "Move along the conveyor belt to choose a plate of sushi.",
     "vi": "Đưa đĩa sushi bạn thích đến trước mặt.",
-    "size": "320 × 400",
+    "size": "320 × 400 / 768 × 480 / 968 × 440",
     "devices": [
       "Web",
       "Mobile",
@@ -13272,7 +13272,7 @@
     "background": "immersive",
     "behavior": "Choose a jigsaw size and tap the picture to fit the loose pieces.",
     "vi": "Chọn số mảnh rồi chạm tranh để ghép.",
-    "size": "320 × 400",
+    "size": "320 × 400 / 768 × 480 / 968 × 440",
     "devices": [
       "Web",
       "Mobile",
@@ -13299,7 +13299,7 @@
     "background": "immersive",
     "behavior": "Try three desk fan speeds and watch the blades coast to a stop.",
     "vi": "Bấm từng nấc để thử tốc độ gió.",
-    "size": "320 × 400",
+    "size": "320 × 400 / 768 × 480 / 968 × 440",
     "devices": [
       "Web",
       "Mobile",
@@ -13326,7 +13326,7 @@
     "background": "immersive",
     "behavior": "Unbox the pralines and add optional gift wrapping.",
     "vi": "Mở hộp và chọn cách gói quà.",
-    "size": "320 × 400",
+    "size": "320 × 400 / 768 × 480 / 968 × 440",
     "devices": [
       "Web",
       "Mobile",
@@ -13353,7 +13353,7 @@
     "background": "immersive",
     "behavior": "Stack up to three scoops of gelato and undo the last flavor.",
     "vi": "Thêm từng viên, bấm hoàn tác để đổi vị.",
-    "size": "320 × 400",
+    "size": "320 × 400 / 768 × 480 / 968 × 440",
     "devices": [
       "Web",
       "Mobile",
@@ -13380,7 +13380,7 @@
     "background": "immersive",
     "behavior": "Choose an available shoe size and save the sneaker to favorites.",
     "vi": "Chọn cỡ giày và lưu vào yêu thích.",
-    "size": "320 × 400",
+    "size": "320 × 400 / 768 × 480 / 968 × 440",
     "devices": [
       "Web",
       "Mobile",
@@ -13407,7 +13407,7 @@
     "background": "immersive",
     "behavior": "Reveal perfume notes and pick a bottle volume.",
     "vi": "Mở tầng hương và chọn dung tích.",
-    "size": "320 × 400",
+    "size": "320 × 400 / 768 × 480 / 968 × 440",
     "devices": [
       "Web",
       "Mobile",
@@ -13434,7 +13434,7 @@
     "background": "immersive",
     "behavior": "Type on the mechanical keyboard and switch keycap colors.",
     "vi": "Gõ thử phím hoặc đổi màu bàn phím.",
-    "size": "320 × 400",
+    "size": "320 × 400 / 768 × 480 / 968 × 440",
     "devices": [
       "Web",
       "Mobile",
@@ -13461,7 +13461,7 @@
     "background": "immersive",
     "behavior": "Change the watch dial finish to see the price.",
     "vi": "Đổi màu mặt đồng hồ để xem giá.",
-    "size": "320 × 400",
+    "size": "320 × 400 / 768 × 480 / 968 × 440",
     "devices": [
       "Web",
       "Mobile",
@@ -13488,7 +13488,7 @@
     "background": "immersive",
     "behavior": "Use the arrows to cycle through soda flavors.",
     "vi": "Dùng mũi tên để đổi vị soda.",
-    "size": "320 × 400",
+    "size": "320 × 400 / 768 × 480 / 968 × 440",
     "devices": [
       "Web",
       "Mobile",
@@ -13515,7 +13515,7 @@
     "background": "immersive",
     "behavior": "Slide the vinyl record out of its sleeve and pick a pressing color.",
     "vi": "Kéo đĩa khỏi bìa, chọn màu đĩa.",
-    "size": "320 × 400",
+    "size": "320 × 400 / 768 × 480 / 968 × 440",
     "devices": [
       "Web",
       "Mobile",
@@ -13542,7 +13542,7 @@
     "background": "immersive",
     "behavior": "Emboss up to three initials on the leather handbag.",
     "vi": "Ép tối đa ba chữ lên túi da.",
-    "size": "320 × 400",
+    "size": "320 × 400 / 768 × 480 / 968 × 440",
     "devices": [
       "Web",
       "Mobile",
@@ -13569,7 +13569,7 @@
     "background": "immersive",
     "behavior": "Inspect the camera with the loupe and choose a film stock.",
     "vi": "Bấm vào ảnh để soi kỹ và chọn phim.",
-    "size": "320 × 400",
+    "size": "320 × 400 / 768 × 480 / 968 × 440",
     "devices": [
       "Web",
       "Mobile",
@@ -13596,7 +13596,7 @@
     "background": "immersive",
     "behavior": "Build a burger with extra toppings and check the price.",
     "vi": "Thêm nhân và xem giá thay đổi.",
-    "size": "320 × 400",
+    "size": "320 × 400 / 768 × 480 / 968 × 440",
     "devices": [
       "Web",
       "Mobile",
@@ -13623,7 +13623,7 @@
     "background": "immersive",
     "behavior": "Switch the pendant lamp on or off and dim the light.",
     "vi": "Bật đèn và chỉnh độ sáng.",
-    "size": "320 × 400",
+    "size": "320 × 400 / 768 × 480 / 968 × 440",
     "devices": [
       "Web",
       "Mobile",

@@ -26,96 +26,101 @@ export default function PrismFinder({ onAdd, image = asset }: Props = {}) {
   }
   return (
     <div className="fg-prismfinder">
-      <button
-        className="view"
-        type="button"
-        aria-label="Soi chi tiết máy ảnh, dùng phím mũi tên để dịch chuyển"
-        aria-pressed={zoom}
-        onClick={(e) => {
-          if (!zoom) {
-            if (!e.detail || (e.target as Element).closest(".hint")) place([56, 54])
-            else {
-              const b = e.currentTarget.getBoundingClientRect()
-              place([(100 * (e.clientX - b.left)) / b.width, (100 * (e.clientY - b.top)) / b.height])
+      <div className="pc-surface">
+        <button
+          className="view"
+          type="button"
+          aria-label="Soi chi tiết máy ảnh, dùng phím mũi tên để dịch chuyển"
+          aria-pressed={zoom}
+          onClick={(e) => {
+            if (!zoom) {
+              if (!e.detail || (e.target as Element).closest(".hint")) place([56, 54])
+              else {
+                const b = e.currentTarget.getBoundingClientRect()
+                place([(100 * (e.clientX - b.left)) / b.width, (100 * (e.clientY - b.top)) / b.height])
+              }
             }
-          }
-          toggle(!zoom)
-        }}
-        onPointerMove={(e) => {
-          if (zoom && e.pointerType !== "touch") {
-            const b = e.currentTarget.getBoundingClientRect()
-            place([
-              clamp((100 * (e.clientX - b.left)) / b.width),
-              clamp((100 * (e.clientY - b.top)) / b.height),
-            ])
-          }
-        }}
-        onKeyDown={(e) => {
-          if (e.key === "Escape" && zoom) {
-            e.preventDefault()
-            e.stopPropagation()
-            toggle(false)
-          }
-          if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.key)) {
-            e.preventDefault()
-            toggle(true)
-            place(([x, y]) => [
-              clamp(x + (e.key === "ArrowRight" ? 8 : e.key === "ArrowLeft" ? -8 : 0)),
-              clamp(y + (e.key === "ArrowDown" ? 8 : e.key === "ArrowUp" ? -8 : 0)),
-            ])
-          }
-        }}
-      >
-        <img
-          src={image}
-          alt="Kino 35"
-          style={{
-            transform: zoom
-              ? "scale(2.2) translate(" + (50 - point[0]) * 0.46 + "%," + (50 - point[1]) * 0.46 + "%)"
-              : "none",
+            toggle(!zoom)
           }}
-        />
-        <i aria-hidden="true" className="brackets" />
-        <span className="mono count">{zoom ? "2.2×" : "35 MM"}</span>
-        <span className="hint">
-          {zoom ? <Shrink /> : <ScanSearch />}
-          {zoom ? "Thu nhỏ" : "Soi chi tiết"}
-        </span>
-      </button>
-      <div className="ticket">
-        <div className="info">
-          <strong>Kino 35</strong>
-          <b className="mono" aria-live="polite">
-            {money(price)}
-          </b>
-        </div>
-        <div className="buyrow">
-          <button
-            className="film"
-            type="button"
-            aria-pressed={film}
-            onClick={() => {
-              roll(!film)
-              setAdded(false)
+          onPointerMove={(e) => {
+            if (zoom && e.pointerType !== "touch") {
+              const b = e.currentTarget.getBoundingClientRect()
+              place([
+                clamp((100 * (e.clientX - b.left)) / b.width),
+                clamp((100 * (e.clientY - b.top)) / b.height),
+              ])
+            }
+          }}
+          onKeyDown={(e) => {
+            if (e.key === "Escape" && zoom) {
+              e.preventDefault()
+              e.stopPropagation()
+              toggle(false)
+            }
+            if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.key)) {
+              e.preventDefault()
+              toggle(true)
+              place(([x, y]) => [
+                clamp(x + (e.key === "ArrowRight" ? 8 : e.key === "ArrowLeft" ? -8 : 0)),
+                clamp(y + (e.key === "ArrowDown" ? 8 : e.key === "ArrowUp" ? -8 : 0)),
+              ])
+            }
+          }}
+        >
+          <img
+            src={image}
+            alt="Kino 35"
+            style={{
+              transform: zoom
+                ? "scale(2.2) translate(" + (50 - point[0]) * 0.46 + "%," + (50 - point[1]) * 0.46 + "%)"
+                : "none",
             }}
-          >
-            <Film />
-            <span>
-              Phim ISO 400<small>+240.000 ₫</small>
-            </span>
-            <i>{film && <Check />}</i>
-          </button>
-          <button className="buy" type="button" onClick={add} aria-live="polite">
-            {added ? <Check /> : <ShoppingBag />}
-            {added ? "Đã thêm" : "Thêm vào giỏ"}
-          </button>
+          />
+          <i aria-hidden="true" className="brackets" />
+          <span className="mono count">{zoom ? "2.2×" : "35 MM"}</span>
+          <span className="hint">
+            {zoom ? <Shrink /> : <ScanSearch />}
+            {zoom ? "Thu nhỏ" : "Soi chi tiết"}
+          </span>
+        </button>
+        <div className="ticket">
+          <div className="info">
+            <strong>Kino 35</strong>
+            <b className="mono" aria-live="polite">
+              {money(price)}
+            </b>
+          </div>
+          <div className="buyrow">
+            <button
+              className="film"
+              type="button"
+              aria-pressed={film}
+              onClick={() => {
+                roll(!film)
+                setAdded(false)
+              }}
+            >
+              <Film />
+              <span>
+                Phim ISO 400<small>+240.000 ₫</small>
+              </span>
+              <i>{film && <Check />}</i>
+            </button>
+            <button className="buy" type="button" onClick={add} aria-live="polite">
+              {added ? <Check /> : <ShoppingBag />}
+              {added ? "Đã thêm" : "Thêm vào giỏ"}
+            </button>
+          </div>
         </div>
       </div>
       <style>{`
 @keyframes PrismFinderMark{0%{opacity:.2;transform:scale(1.25)}65%{transform:scale(.95)}100%{opacity:1;transform:none}}
 .fg-prismfinder{
-width:100%;height:auto;aspect-ratio:4/5;border-radius:var(--fg-radius,20px);box-sizing:border-box;container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;font-family:var(--fg-sans,Inter,Arial,sans-serif);line-height:1.2;text-align:left;
-& *, & *::before, & *::after{box-sizing:border-box}
+width:100%;height:auto;border-radius:var(--fg-radius,20px);box-sizing:border-box;container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;font-family:var(--fg-sans,Inter,Arial,sans-serif);line-height:1.2;text-align:left;
+ & .pc-surface{position:relative;isolation:isolate;width:100%;container:product / size;aspect-ratio:var(--fg-product-ratio,4/5)}
+ @container (min-width:600px){& .pc-surface{aspect-ratio:var(--fg-product-ratio,1.6)}}
+ @container (min-width:840px){& .pc-surface{aspect-ratio:var(--fg-product-ratio,2.2)}}
+ & *, & *::before, & *::after{box-sizing:border-box}
 & button {position:relative;cursor:pointer;background:none;color:inherit;padding:0;border:0;font:inherit;display:inline-flex;align-items:center;justify-content:center;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 & button:active:not(:disabled){scale:.95}
 & button:focus-visible, & input:focus-visible{outline:solid 2px #fff;box-shadow:0 0 0 4px #121212;outline-offset:0;z-index:6}
@@ -146,7 +151,21 @@ width:100%;height:auto;aspect-ratio:4/5;border-radius:var(--fg-radius,20px);box-
  & .film svg{width:6cqw;height:6cqw}
  & .film i svg{width:4.5cqw;height:4.5cqw;animation:PrismFinderMark .25s}
  & .buy{border-radius:1.3cqw;color:#fff;background:#033ed4;font-size:3.75cqw;letter-spacing:-.025em;font-weight:625;height:16cqw;gap:1.7cqw}
-
+ @container product (aspect-ratio > 1) {
+  & .view{width:55%;height:100%;container-type:inline-size}
+  & .ticket{right:0;width:45%;height:100%;display:grid;grid-template-rows:45% 55%;container-type:inline-size}
+  & .info{padding:0 9cqw;align-items:start;flex-direction:column;justify-content:center;gap:2.2cqh}
+  & strong{font-size:16cqw;font-weight:850}
+  & b{font-size:7.2cqw;color:#033ed4}
+  & .buyrow{grid-template-columns:1fr;grid-template-rows:1fr 17cqh;padding:2cqh 9cqw 8cqh;gap:3cqh}
+  & .film{font-size:6.1cqw;gap:3cqw}
+  & .film small{font-size:5.1cqw}
+  & .film i{width:10cqw;height:10cqw;flex-shrink:0}
+  & .film i svg{width:8cqw;height:8cqw}
+  & .film svg{width:10cqw;height:10cqw}
+  & .buy{border-radius:2cqw;height:100%;font-size:6.2cqw;gap:3cqw}
+  & .buy svg{width:7cqw;height:7cqw}
+ }
 }
 @media(prefers-reduced-motion:reduce){.fg-prismfinder *,.fg-prismfinder *::after,.fg-prismfinder *::before{animation:none!important;transition:none!important}}
 `}</style>

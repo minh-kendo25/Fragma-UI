@@ -24,76 +24,78 @@ export default function StormShell({ onAdd, image = asset }: Props = {}) {
   }
   return (
     <div className="fg-stormshell" data-rain={rain}>
-      <img src={image} alt="Áo khoác đi núi Strata màu cam trên nền hồ" />
-      {rain && (
-        <div className="ss-shower" aria-hidden="true">
-          {Array.from({ length: 38 }, (_, i) => (
-            <i
-              key={i}
-              style={{
-                left: ((i * 47) % 116) + "%",
-                top: ((i * 73) % 100) + "%",
-                height: 3 + (i % 4) * 2 + "cqw",
-                animationDelay: -(i % 13) * 0.06 + "s",
-                animationDuration: 0.46 + (i % 5) * 0.07 + "s",
-              }}
-            />
-          ))}
-          {Array.from({ length: 17 }, (_, i) => (
-            <b
-              key={i}
-              style={{
-                width: 1 + (i % 4) * 0.45 + "cqw",
-                left: ((i * 23) % 42) + 29 + "%",
-                top: ((i * 41) % 62) + 9 + "%",
-                animationDelay: (i % 8) * 0.14 + "s",
-              }}
-            />
-          ))}
-        </div>
-      )}
-      <span className="ss-mark">
-        <Mountain strokeWidth={2.6} /> RIDGE
-      </span>
-      <button
-        type="button"
-        onClick={() => test(!rain)}
-        aria-label="Thử mưa"
-        aria-pressed={rain}
-        className="ss-test"
-      >
-        {rain ? <CloudSun /> : <CloudRain />}
-        {rain ? "Tạnh mưa" : "Thử mưa"}
-      </button>
-      <div className="ss-spec">
-        <small className="mono">ÁO KHOÁC / 3 LỚP</small>
-        <b>
-          STRATA<span>®</span>
-        </b>
-        <div role="group" aria-label="Chọn cỡ áo">
-          {["S", "M", "L", "XL"].map((s) => (
+      <div className="pc-surface">
+        <img src={image} alt="Áo khoác đi núi Strata màu cam trên nền hồ" />
+        {rain && (
+          <div className="ss-shower" aria-hidden="true">
+            {Array.from({ length: 38 }, (_, i) => (
+              <i
+                key={i}
+                style={{
+                  left: ((i * 47) % 116) + "%",
+                  top: ((i * 73) % 100) + "%",
+                  height: 3 + (i % 4) * 2 + "cqw",
+                  animationDelay: -(i % 13) * 0.06 + "s",
+                  animationDuration: 0.46 + (i % 5) * 0.07 + "s",
+                }}
+              />
+            ))}
+            {Array.from({ length: 17 }, (_, i) => (
+              <b
+                key={i}
+                style={{
+                  width: 1 + (i % 4) * 0.45 + "cqw",
+                  left: ((i * 23) % 42) + 29 + "%",
+                  top: ((i * 41) % 62) + 9 + "%",
+                  animationDelay: (i % 8) * 0.14 + "s",
+                }}
+              />
+            ))}
+          </div>
+        )}
+        <span className="ss-mark">
+          <Mountain strokeWidth={2.6} /> RIDGE
+        </span>
+        <button
+          type="button"
+          onClick={() => test(!rain)}
+          aria-label="Thử mưa"
+          aria-pressed={rain}
+          className="ss-test"
+        >
+          {rain ? <CloudSun /> : <CloudRain />}
+          {rain ? "Tạnh mưa" : "Thử mưa"}
+        </button>
+        <div className="ss-spec">
+          <small className="mono">ÁO KHOÁC / 3 LỚP</small>
+          <b>
+            STRATA<span>®</span>
+          </b>
+          <div role="group" aria-label="Chọn cỡ áo">
+            {["S", "M", "L", "XL"].map((s) => (
+              <button
+                key={s}
+                type="button"
+                className="ss-size"
+                aria-pressed={s === size}
+                onClick={() => {
+                  fit(s)
+                  setAdded(false)
+                }}
+              >
+                {s}
+              </button>
+            ))}
             <button
-              key={s}
               type="button"
-              className="ss-size"
-              aria-pressed={s === size}
-              onClick={() => {
-                fit(s)
-                setAdded(false)
-              }}
+              className="buy"
+              aria-label={"Thêm " + name + " cỡ " + size + " · " + money(price)}
+              onClick={add}
             >
-              {s}
+              {added ? <Check /> : <ShoppingBag />}
+              {money(price)}
             </button>
-          ))}
-          <button
-            type="button"
-            className="buy"
-            aria-label={"Thêm " + name + " cỡ " + size + " · " + money(price)}
-            onClick={add}
-          >
-            {added ? <Check /> : <ShoppingBag />}
-            {money(price)}
-          </button>
+          </div>
         </div>
       </div>
       <style>{`
@@ -101,8 +103,11 @@ export default function StormShell({ onAdd, image = asset }: Props = {}) {
 @keyframes SsPearls{0%{scale:0}14%{scale:1;translate:0 0}36%{translate:0 3cqw}47%{translate:-1cqw 4cqw}69%{scale:.92 1.53;translate:-2cqw 21cqw}78%{opacity:0}89%{scale:0;translate:0 0}100%{scale:1;opacity:1}}
 @keyframes SsSky{0%,7%,14%,100%{opacity:0}4%,9%{opacity:.63}}
 .fg-stormshell{
-width:100%;height:auto;aspect-ratio:4/5;border-radius:var(--fg-radius,20px);box-sizing:border-box;container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;font-family:var(--fg-sans,Inter,Arial,sans-serif);line-height:1.2;text-align:left;
-& *, & *::before, & *::after{box-sizing:border-box}
+width:100%;height:auto;border-radius:var(--fg-radius,20px);box-sizing:border-box;container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;font-family:var(--fg-sans,Inter,Arial,sans-serif);line-height:1.2;text-align:left;
+ & .pc-surface{position:relative;isolation:isolate;width:100%;container:product / size;aspect-ratio:var(--fg-product-ratio,4/5)}
+ @container (min-width:600px){& .pc-surface{aspect-ratio:var(--fg-product-ratio,1.6)}}
+ @container (min-width:840px){& .pc-surface{aspect-ratio:var(--fg-product-ratio,2.2)}}
+ & *, & *::before, & *::after{box-sizing:border-box}
 & button {position:relative;cursor:pointer;background:none;color:inherit;padding:0;border:0;font:inherit;display:inline-flex;align-items:center;justify-content:center;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 & button:active:not(:disabled){scale:.95}
 & button:focus-visible, & input:focus-visible{outline:solid 2px #fff;box-shadow:0 0 0 4px #121212;outline-offset:0;z-index:6}
@@ -134,7 +139,23 @@ width:100%;height:auto;aspect-ratio:4/5;border-radius:var(--fg-radius,20px);box-
  & .ss-size:nth-child(4){border-right:1px solid #fffa;border-radius:0 1.6cqw 1.6cqw 0}
  & .ss-size[aria-pressed=true]{background:white;color:black}
  & .buy{margin-left:auto;gap:2.5cqw;width:44cqw;height:11.5cqw;font-size:4.3cqw;background:#daff73;color:#142024;font-weight:740;border-radius:1.6cqw}
-
+ @container product (aspect-ratio > 1){
+   & img,& .ss-shower{width:54%;object-position:50% 10%}
+   & .ss-shower{overflow:hidden;container-type:inline-size}
+   & .ss-mark,& .ss-test{top:8%;height:13%;gap:1cqw;font-size:2.7cqw}
+   & .ss-mark{left:3%;text-shadow:0 0 1cqw #ffffff60}
+   & .ss-mark svg{width:5cqw;height:5cqw}
+   & .ss-test{left:58%;right:auto;padding:0 2.5cqw;background:#ffffff20}
+   & .ss-test svg{width:1.25em;height:1.25em}
+   & .ss-spec{inset:29% 4% 8% 58%;padding:0;background:none;container-type:inline-size;display:flex;flex-direction:column;justify-content:space-between}
+   & small{font-size:6cqw}
+   & .ss-spec b{font-size:23cqw;margin:0}
+   & .ss-spec b span{font-size:7cqw}
+   & .ss-spec div{display:grid;grid-template-columns:repeat(4,1fr);gap:4cqh 0}
+   & .ss-size{width:100%;height:13cqh;font-size:6.7cqw}
+   & .buy{grid-column:1/-1;font-size:7.8cqw;width:100%;height:16cqh;border-radius:3cqw}
+   & .buy svg{width:1.2em;height:1.2em}
+ }
 }
 @media(prefers-reduced-motion:reduce){.fg-stormshell *,.fg-stormshell *::after,.fg-stormshell *::before{animation:none!important;transition:none!important}}
 `}</style>

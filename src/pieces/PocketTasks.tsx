@@ -95,7 +95,7 @@ export default function PocketTasks() {
               </button>
             </div>
           ))}
-          {!tasks.length && <div className="empty">All done ✓</div>}
+          {!tasks.length && <div className="pt-empty">All done ✓</div>}
           {finished && (
             <div
               key={"done-" + finished.id}
@@ -133,7 +133,7 @@ export default function PocketTasks() {
  & .notes{position:relative;height:7.4em;overflow:clip}
  & .notes .row,& .finished{height:50%;border-bottom:1px solid #c8bdaa}
  & .notes span{overflow-wrap:anywhere;min-width:0;font-size:.91em}
- & .empty{display:grid;place-items:center;height:100%;font:italic 1.45em Georgia}
+ & .pt-empty{display:grid;place-items:center;height:100%;font:italic 1.45em Georgia}
  & .finished{position:absolute;inset-inline:0;display:flex;align-items:center;pointer-events:none;background:#fff6d9;transform-origin:right;animation:PocketFold calc(360ms / var(--fg-rate,1)) ease-in forwards}
  & .finished span{position:relative;max-width:84%}
  & .finished span:after{content:"";position:absolute;left:0;top:50%;height:2px;width:100%;background:#ae342a;rotate:-3deg;transform-origin:left;animation:PocketLine calc(130ms / var(--fg-rate,1)) ease-out}

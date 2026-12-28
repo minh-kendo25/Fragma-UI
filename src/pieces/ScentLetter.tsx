@@ -33,66 +33,71 @@ export default function ScentLetter({ onAdd, image = asset }: Props = {}) {
         }
       }}
     >
-      <img className={opened ? "blossom" : ""} src={image} alt="Néroli, nước hoa hương hoa cam" />
-      <button type="button" aria-expanded={opened} className="sniff" onClick={() => open(!opened)}>
-        {opened ? <X /> : <Flower2 />}
-        {opened ? "Thu gọn" : "Tầng hương"}
-      </button>
-      {opened && (
-        <div className="aroma" role="region" aria-label="Tầng hương Néroli">
-          {[
-            ["Đầu", "Cam Bergamot"],
-            ["Giữa", "Hoa cam"],
-            ["Cuối", "Gỗ tuyết tùng"],
-          ].map(([step, item], i) => (
-            <div className="strip" key={step} style={{ animationDelay: i * 65 + "ms" }}>
-              <span className="mono">
-                0{i + 1} · {step}
-              </span>
-              <em>{item}</em>
-            </div>
-          ))}
-        </div>
-      )}
-      <section>
-        <div className="head">
-          <strong>Néroli</strong>
-          <b aria-live="polite">{money(price)}</b>
-        </div>
-        <div className="options">
-          <div className="sizes" role="group" aria-label="Dung tích">
-            {[30, 50, 100].map((n) => (
-              <button
-                key={n}
-                type="button"
-                aria-pressed={n === ml}
-                onClick={() => {
-                  choose(n)
-                  setAdded(false)
-                }}
-              >
-                {n} ml
-              </button>
+      <div className="pc-surface">
+        <img className={opened ? "blossom" : ""} src={image} alt="Néroli, nước hoa hương hoa cam" />
+        <button type="button" aria-expanded={opened} className="sniff" onClick={() => open(!opened)}>
+          {opened ? <X /> : <Flower2 />}
+          {opened ? "Thu gọn" : "Tầng hương"}
+        </button>
+        {opened && (
+          <div className="aroma" role="region" aria-label="Tầng hương Néroli">
+            {[
+              ["Đầu", "Cam Bergamot"],
+              ["Giữa", "Hoa cam"],
+              ["Cuối", "Gỗ tuyết tùng"],
+            ].map(([step, item], i) => (
+              <div className="strip" key={step} style={{ animationDelay: i * 65 + "ms" }}>
+                <span className="mono">
+                  0{i + 1} · {step}
+                </span>
+                <em>{item}</em>
+              </div>
             ))}
           </div>
-          <button
-            type="button"
-            className="buy"
-            onClick={add}
-            aria-label={added ? "Đã thêm " + variant : "Thêm vào giỏ"}
-            aria-live="polite"
-          >
-            {added ? <Check /> : <Plus />}
-            {added ? "Đã thêm" : "Giỏ hàng"}
-          </button>
-        </div>
-      </section>
+        )}
+        <section>
+          <div className="head">
+            <strong>Néroli</strong>
+            <b aria-live="polite">{money(price)}</b>
+          </div>
+          <div className="options">
+            <div className="sizes" role="group" aria-label="Dung tích">
+              {[30, 50, 100].map((n) => (
+                <button
+                  key={n}
+                  type="button"
+                  aria-pressed={n === ml}
+                  onClick={() => {
+                    choose(n)
+                    setAdded(false)
+                  }}
+                >
+                  {n} ml
+                </button>
+              ))}
+            </div>
+            <button
+              type="button"
+              className="buy"
+              onClick={add}
+              aria-label={added ? "Đã thêm " + variant : "Thêm vào giỏ"}
+              aria-live="polite"
+            >
+              {added ? <Check /> : <Plus />}
+              {added ? "Đã thêm" : "Giỏ hàng"}
+            </button>
+          </div>
+        </section>
+      </div>
       <style>{`
 @keyframes ScentLetterOpen{from{transform:translateY(48cqw) rotate(19deg);opacity:.1}to{transform:translateY(0) rotate(0);opacity:1}}
 @keyframes ScentLetterClick{0%{opacity:0;transform:translateY(3cqw)}100%{opacity:1;transform:none}}
 .fg-scentletter{
-width:100%;height:auto;aspect-ratio:4/5;border-radius:var(--fg-radius,20px);box-sizing:border-box;container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;font-family:var(--fg-sans,Inter,Arial,sans-serif);line-height:1.2;text-align:left;
-& *, & *::before, & *::after{box-sizing:border-box}
+width:100%;height:auto;border-radius:var(--fg-radius,20px);box-sizing:border-box;container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;font-family:var(--fg-sans,Inter,Arial,sans-serif);line-height:1.2;text-align:left;
+ & .pc-surface{position:relative;isolation:isolate;width:100%;container:product / size;aspect-ratio:var(--fg-product-ratio,4/5)}
+ @container (min-width:600px){& .pc-surface{aspect-ratio:var(--fg-product-ratio,1.6)}}
+ @container (min-width:840px){& .pc-surface{aspect-ratio:var(--fg-product-ratio,2.2)}}
+ & *, & *::before, & *::after{box-sizing:border-box}
 & button {position:relative;cursor:pointer;background:none;color:inherit;padding:0;border:0;font:inherit;display:inline-flex;align-items:center;justify-content:center;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 & button:active:not(:disabled){scale:.95}
 & button:focus-visible, & input:focus-visible{outline:solid 2px #fff;box-shadow:0 0 0 4px #121212;outline-offset:0;z-index:6}
@@ -123,7 +128,23 @@ width:100%;height:auto;aspect-ratio:4/5;border-radius:var(--fg-radius,20px);box-
  & .sizes button[aria-pressed=true]{border-color:#594723;background:#f0e7d0;font-weight:660}
  & .buy{background:#342719;color:#fffae9;font-size:3.7cqw;font-weight:570;width:30cqw;height:11.3cqw;gap:1cqw;border-radius:20cqw;letter-spacing:-.04em}
  & .buy svg{width:4.6cqw;animation:ScentLetterClick .25s ease-out}
-
+ @container product (aspect-ratio > 1){
+   & img{width:56%;object-position:50% 40%}
+   & .sniff{left:2cqw;top:5cqh;padding:0 1.7cqw;height:13%;gap:.8cqw;font-size:min(2.7cqw,5cqh)}
+   & .sniff svg{width:1.3em;height:1.3em}
+   & .aroma{inset:0 44% 0 0;gap:3cqh;padding-top:12cqh;container-type:inline-size}
+   & .strip{padding:3.5cqh 4cqw}
+   & .strip em{font-size:6.5cqw}
+   & .strip span{font-size:4cqw}
+   & section{inset:0 0 0 56%;border-radius:0;padding:9cqh 4cqw;display:flex;flex-direction:column;justify-content:space-between;container-type:inline-size}
+   & .head,& .options{flex-direction:column;gap:5cqh;margin:0;align-items:flex-start}
+   & .head strong{font-size:27cqw}
+   & .head b{font-size:9cqw}
+   & .sizes{width:100%;gap:2cqw}
+   & .sizes button{flex:1;height:13cqh;padding:0;font-size:6.4cqw;white-space:nowrap}
+   & .buy{width:100%;height:16cqh;font-size:8cqw;gap:3cqw}
+   & .buy svg{width:1.2em;height:1.2em}
+ }
 }
 @media(prefers-reduced-motion:reduce){.fg-scentletter *,.fg-scentletter *::after,.fg-scentletter *::before{animation:none!important;transition:none!important}}
 `}</style>

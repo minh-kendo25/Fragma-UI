@@ -142,120 +142,125 @@ export default function GroovePress({
       className="fg-groovepress"
       style={{ "--vinyl": edition.color, "--fleck": edition.stripe } as CSSProperties}
     >
-      <button
-        type="button"
-        className="gp-tray"
-        aria-label={out ? "Cất đĩa vào bìa" : "Rút đĩa khỏi bìa"}
-        aria-pressed={out}
-        onPointerDown={(e) => {
-          if (!e.isPrimary || e.button !== 0) return
-          suppress.current = false
-          e.currentTarget.setPointerCapture(e.pointerId)
-          hand.current = {
-            id: e.pointerId,
-            x: e.clientX,
-            dragged: false,
-            scale: e.currentTarget.getBoundingClientRect().width * 0.282,
-          }
-        }}
-        onPointerMove={(e) => {
-          const d = hand.current
-          if (!d || d.id !== e.pointerId) return
-          const dx = e.clientX - d.x
-          if (!d.dragged && Math.abs(dx) < 5) return
-          d.dragged = true
-          e.currentTarget.dataset.drag = "true"
-          e.currentTarget.style.setProperty(
-            "--gp",
-            String(Math.max(0, Math.min(1, Number(out) + dx / d.scale))),
-          )
-        }}
-        onPointerUp={(e) => {
-          const d = hand.current
-          if (!d || d.id !== e.pointerId) return
-          if (d.dragged) {
-            suppress.current = true
-            if (Math.abs(e.clientX - d.x) > d.scale * 0.16) reveal(e.clientX > d.x)
-          }
-          settle(e.currentTarget)
-        }}
-        onPointerCancel={(e) => {
-          if (hand.current?.id === e.pointerId) settle(e.currentTarget)
-        }}
-        onLostPointerCapture={(e) => {
-          if (hand.current?.id === e.pointerId) settle(e.currentTarget)
-        }}
-        onBlur={(e) => settle(e.currentTarget)}
-        onKeyDown={(e) => {
-          if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
-            e.preventDefault()
-            reveal(e.key === "ArrowRight")
-          }
-        }}
-        onClick={(e) => {
-          if (!e.detail || !suppress.current) reveal((s) => !s)
-          suppress.current = false
-        }}
-      >
-        <span className="gp-top">
-          <b>
-            <i />
-            KOMA
-          </b>
-          <span>
-            {out ? "Cất đĩa" : "Kéo đĩa"} <MoveHorizontal />
+      <div className="pc-surface">
+        <button
+          type="button"
+          className="gp-tray"
+          aria-label={out ? "Cất đĩa vào bìa" : "Rút đĩa khỏi bìa"}
+          aria-pressed={out}
+          onPointerDown={(e) => {
+            if (!e.isPrimary || e.button !== 0) return
+            suppress.current = false
+            e.currentTarget.setPointerCapture(e.pointerId)
+            hand.current = {
+              id: e.pointerId,
+              x: e.clientX,
+              dragged: false,
+              scale: e.currentTarget.getBoundingClientRect().width * 0.282,
+            }
+          }}
+          onPointerMove={(e) => {
+            const d = hand.current
+            if (!d || d.id !== e.pointerId) return
+            const dx = e.clientX - d.x
+            if (!d.dragged && Math.abs(dx) < 5) return
+            d.dragged = true
+            e.currentTarget.dataset.drag = "true"
+            e.currentTarget.style.setProperty(
+              "--gp",
+              String(Math.max(0, Math.min(1, Number(out) + dx / d.scale))),
+            )
+          }}
+          onPointerUp={(e) => {
+            const d = hand.current
+            if (!d || d.id !== e.pointerId) return
+            if (d.dragged) {
+              suppress.current = true
+              if (Math.abs(e.clientX - d.x) > d.scale * 0.16) reveal(e.clientX > d.x)
+            }
+            settle(e.currentTarget)
+          }}
+          onPointerCancel={(e) => {
+            if (hand.current?.id === e.pointerId) settle(e.currentTarget)
+          }}
+          onLostPointerCapture={(e) => {
+            if (hand.current?.id === e.pointerId) settle(e.currentTarget)
+          }}
+          onBlur={(e) => settle(e.currentTarget)}
+          onKeyDown={(e) => {
+            if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+              e.preventDefault()
+              reveal(e.key === "ArrowRight")
+            }
+          }}
+          onClick={(e) => {
+            if (!e.detail || !suppress.current) reveal((s) => !s)
+            suppress.current = false
+          }}
+        >
+          <span className="gp-top">
+            <b>
+              <i />
+              KOMA
+            </b>
+            <span>
+              {out ? "Cất đĩa" : "Kéo đĩa"} <MoveHorizontal />
+            </span>
           </span>
-        </span>
-        <span className="gp-disc" aria-hidden="true">
-          <span key={index}>
-            <i>
-              <strong>KIRI</strong>
-              <small>01 • A</small>
-            </i>
+          <span className="gp-disc" aria-hidden="true">
+            <span key={index}>
+              <i>
+                <strong>KIRI</strong>
+                <small>01 • A</small>
+              </i>
+            </span>
           </span>
-        </span>
-        <span className="gp-sleeve">
-          <Jacket />
-        </span>
-      </button>
-      <div className="gp-order">
-        <div className="gp-name">
-          <strong>Kiri Vol. 01</strong>
-          <b aria-live="polite">{edition.price.toLocaleString("vi-VN")} ₫</b>
-        </div>
-        <div className="gp-stock" aria-live="polite">
-          LP 12″ &nbsp; / &nbsp; 180 g &nbsp; / &nbsp; {edition.text}
-        </div>
-        <div className="gp-controls">
-          <div role="group" aria-label="Chọn màu đĩa">
-            {editions.map((e, j) => (
-              <button
-                key={j}
-                type="button"
-                title={e.text}
-                aria-label={e.text}
-                aria-pressed={index === j}
-                onClick={() => {
-                  pick(j)
-                  reveal(true)
-                  note(false)
-                }}
-              >
-                <i style={{ background: e.color }} />
-              </button>
-            ))}
+          <span className="gp-sleeve">
+            <Jacket />
+          </span>
+        </button>
+        <div className="gp-order">
+          <div className="gp-name">
+            <strong>Kiri Vol. 01</strong>
+            <b aria-live="polite">{edition.price.toLocaleString("vi-VN")} ₫</b>
           </div>
-          <button type="button" className="gp-buy" onClick={add} aria-live="polite">
-            {added ? <Check /> : <ShoppingBag />}
-            {added ? "Đã thêm" : "Thêm vào giỏ"}
-          </button>
+          <div className="gp-stock" aria-live="polite">
+            LP 12″ &nbsp; / &nbsp; 180 g &nbsp; / &nbsp; {edition.text}
+          </div>
+          <div className="gp-controls">
+            <div role="group" aria-label="Chọn màu đĩa">
+              {editions.map((e, j) => (
+                <button
+                  key={j}
+                  type="button"
+                  title={e.text}
+                  aria-label={e.text}
+                  aria-pressed={index === j}
+                  onClick={() => {
+                    pick(j)
+                    reveal(true)
+                    note(false)
+                  }}
+                >
+                  <i style={{ background: e.color }} />
+                </button>
+              ))}
+            </div>
+            <button type="button" className="gp-buy" onClick={add} aria-live="polite">
+              {added ? <Check /> : <ShoppingBag />}
+              {added ? "Đã thêm" : "Thêm vào giỏ"}
+            </button>
+          </div>
         </div>
       </div>
       <style>{`
 .fg-groovepress{
-  width:100%;height:auto;aspect-ratio:4/5;border-radius:var(--fg-radius,20px);box-sizing:border-box;container-type:inline-size;overflow:hidden;isolation:isolate;
+  width:100%;height:auto;border-radius:var(--fg-radius,20px);box-sizing:border-box;container-type:inline-size;overflow:hidden;isolation:isolate;
   font-family:var(--fg-sans,Inter,system-ui,sans-serif);color:#24232d;background:#f7efde;
-  & *{box-sizing:border-box}
+ & .pc-surface{position:relative;isolation:isolate;width:100%;container:product / size;aspect-ratio:var(--fg-product-ratio,4/5)}
+ @container (min-width:600px){& .pc-surface{aspect-ratio:var(--fg-product-ratio,1.6)}}
+ @container (min-width:840px){& .pc-surface{aspect-ratio:var(--fg-product-ratio,2.2)}}
+ & *{box-sizing:border-box}
   & button{border:none;appearance:none;color:inherit;font:inherit;cursor:pointer;padding:0;background:none;touch-action:manipulation}
   & button:focus-visible{outline:2px solid #d83a11;outline-offset:2px}
   & .gp-tray{--gp:0;width:100%;height:74.5cqw;display:block;position:relative;overflow:hidden;background:linear-gradient(116deg,#493b64,#272037 80%);color:#fff3dd;cursor:grab;touch-action:pan-y;user-select:none}
@@ -292,6 +297,25 @@ export default function GroovePress({
   & .gp-buy{background:#24202f;color:#fff4df;display:flex;justify-content:center;align-items:center;gap:1.8cqw;border-radius:1.6cqw;font-weight:700;font-size:4cqw;letter-spacing:-.1cqw;width:46cqw;height:13cqw;transition:transform .13s}
   & .gp-buy:active{transform:scale(.95)}
   & .gp-buy svg{width:4.7cqw;height:4.7cqw;animation:gp-stamp .3s ease-out}
+  @container product (aspect-ratio > 1) {
+    & .gp-tray{container-type:inline-size;width:55%;height:100%}
+    & .gp-top{top:7%}
+    & .gp-top b{font-size:6.2cqw}
+    & .gp-top span{font-size:5.1cqw}
+    & .gp-sleeve,& .gp-disc{top:55%;translate:0 -50%}
+    & .gp-order{container-type:inline-size;position:absolute;inset:9% 4% 9% 59%;padding:0;height:auto;display:flex;flex-direction:column}
+    & .gp-name{flex-direction:column;align-items:flex-start;gap:3cqw}
+    & .gp-name strong{font-size:16.3cqw;letter-spacing:-.055em}
+    & .gp-name b{font-size:9.2cqw}
+    & .gp-stock{font-size:5.2cqw;margin-top:3.5cqw}
+    & .gp-controls{flex:1;flex-direction:column;align-items:stretch;margin-top:5cqh;padding-top:0}
+    & .gp-controls div{margin:auto 0 auto -1cqw;gap:3cqw}
+    & .gp-controls div button{width:19cqw;height:19cqw}
+    & .gp-controls i{width:14cqw;height:14cqw}
+    & .gp-controls i:after{width:2.1cqw;height:2.1cqw}
+    & .gp-buy{width:100%;height:19cqw;font-size:6.8cqw;border-radius:3cqw;gap:3cqw}
+    & .gp-buy svg{width:1.15em;height:1.15em}
+  }
 }
 @keyframes gp-turn{from{transform:rotate(-120deg)}}
 @keyframes gp-stamp{from{transform:translateY(-35%) scale(.3)}}

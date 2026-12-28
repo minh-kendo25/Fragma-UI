@@ -37,7 +37,7 @@ export default function ToolBelt() {
           <strong>{items[n]}</strong>
           <small>MY KIT</small>
         </div>
-        <div className="tools">
+        <div className="tb-tools">
           {items.map((x, i) => (
             <button
               type="button"
@@ -70,7 +70,7 @@ export default function ToolBelt() {
 & small{font:700 .82em/1.24 monospace;text-transform:uppercase;letter-spacing:.04em}
 & .row{display:flex;align-items:center;justify-content:space-between;gap:.6em}
 & .fx{animation:ToolBeltReveal calc(560ms / var(--fg-rate,1)) var(--fg-curve,cubic-bezier(.18,.8,.22,1)) both}
-& .tools{display:flex;background:black;padding:.55em;border-radius:1em;gap:.35em;margin-top:1em}
+& .tb-tools{display:flex;background:black;padding:.55em;border-radius:1em;gap:.35em;margin-top:1em}
 & button{font:3em/2 Georgia;flex:1;border-radius:.25em;background:var(--a);text-align:center}
 & button[aria-pressed=true]{transform:translateY(-.45em) rotate(-6deg);background:#ff6a39}
 }
