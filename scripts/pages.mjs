@@ -103,9 +103,13 @@ try {
     )
   }
   for (const piece of pieces) {
-    const title = piece.name + " — React " + kinds[piece.kind].en + " | Fragma UI"
-    const description =
-      piece.name + ". " + piece.behavior + " Preview and copy React code or an AI prompt."
+    const wrongTurn = piece.id === "WrongTurn"
+    const title = wrongTurn
+      ? "Wrong Turn — React map and routing example | Fragma UI"
+      : piece.name + " — React " + kinds[piece.kind].en + " | Fragma UI"
+    const description = wrongTurn
+      ? "Preview the Wrong Turn React component, copy the illustrated 404 screen and set its return link with homeHref. Includes reduced motion support."
+      : piece.name + ". " + piece.behavior + " Preview and copy React code or an AI prompt."
     await page(
       piecePath(piece.slug),
       title,

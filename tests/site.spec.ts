@@ -111,3 +111,26 @@ test("the floating shortcut only appears beyond two screens and returns keyboard
   await expect(page.locator(".bar .brand")).toBeFocused()
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(0)
 })
+
+test("Wrong Turn documents a React component separately from its live example", async ({ page }) => {
+  const file = "dist/components/wrong-turn/index.html"
+  if (existsSync(file)) {
+    const html = readFileSync(file, "utf8")
+    expect(html).toContain("Wrong Turn — React map and routing example")
+    expect(html).toContain("Set the return link")
+    expect(html).toContain("&lt;WrongTurn homeHref=")
+  }
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await page.goto("/components/wrong-turn/")
+  await expect(page.locator(".piecePage h1")).toHaveText("Wrong Turn")
+  await expect(page.locator(".pieceUsage code")).toHaveText('<WrongTurn homeHref="/dashboard" />')
+  await expect(page.locator(".pieceStage")).toHaveAttribute("data-nosnippet", "")
+  await page.locator(".pieceTools button").nth(1).click()
+  await expect(page.locator("dialog pre")).toContainText("function WrongTurn")
+  await page.keyboard.press("Escape")
+  await expect(page.locator("dialog")).toHaveCount(0)
+  await chooseSiteLanguage(page, "vi")
+  await expect(page.locator(".pieceUsage h2")).toHaveText("Chọn đường dẫn quay về")
+  await page.setViewportSize({ width: 320, height: 720 })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
+})
