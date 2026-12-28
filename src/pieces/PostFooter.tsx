@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { ArrowRight, Globe } from "lucide-react"
 
-export default function PostFooter() {
+export default function PostFooter({ glyph }: { glyph?: React.ReactNode } = {}) {
   const [vi, change] = useState(false),
     [done, set] = useState(false)
   return (
@@ -32,7 +32,7 @@ export default function PostFooter() {
             )}
             <button type="submit">
               {done ? (vi ? "Thử lại" : "Reset") : vi ? "Đăng ký" : "Join"}
-              <ArrowRight />
+              {glyph ?? <ArrowRight />}
             </button>
           </form>
           <div role="status">

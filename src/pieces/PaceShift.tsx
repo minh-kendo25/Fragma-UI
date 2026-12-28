@@ -1,13 +1,14 @@
 import { useState, useEffect, useRef } from "react"
 import { ShoppingBag, Check, Heart, ArrowUpRight } from "lucide-react"
 type Props = {
+  glyph?: React.ReactNode
   onAdd?: (name: string, variant: string, price: number) => void
   image?: string
 }
 const money = (n: number) => n.toLocaleString("vi-VN") + " ₫"
 
 const asset = "/products/Stride.webp"
-export default function PaceShift({ onAdd, image = asset }: Props = {}) {
+export default function PaceShift({ glyph, onAdd, image = asset }: Props = {}) {
   const [size, choose] = useState(41)
   const [saved, save] = useState(false)
   const name = "Pace Aero 02",
@@ -68,7 +69,7 @@ export default function PaceShift({ onAdd, image = asset }: Props = {}) {
             ))}
           </div>
           <button type="button" className="buy" aria-live="polite" onClick={add}>
-            {added ? <Check /> : <ShoppingBag />}
+            {added ? <Check /> : (glyph ?? <ShoppingBag />)}
             {added ? "Đã thêm · EU " + size : "Thêm vào giỏ"}
             <ArrowUpRight />
           </button>

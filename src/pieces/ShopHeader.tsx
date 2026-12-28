@@ -1,12 +1,12 @@
 import { useState } from "react"
 import { ShoppingBag, Flower } from "lucide-react"
 
-export default function ShopHeader({ items = [] }: { items?: string[] } = {}) {
+export default function ShopHeader({ glyph, items = [] }: { glyph?: React.ReactNode; items?: string[] } = {}) {
   const [open, set] = useState(false)
   return (
     <div className="fg-shopheader">
       <header>
-        <Flower /> Flora
+        {glyph ?? <Flower />} Flora
         <button aria-expanded={open} onClick={() => set(!open)}>
           <ShoppingBag size={17} /> Bag ({items.length})
         </button>

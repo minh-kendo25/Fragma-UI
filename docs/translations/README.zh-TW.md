@@ -26,9 +26,23 @@
 
 ![1.0.0 · React 19 · TypeScript · MIT](../badges.svg) [![CI](https://github.com/minh-kendo25/Fragma-UI/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/minh-kendo25/Fragma-UI/actions/workflows/verify.yml)
 
-這裡有 510 個可互動的 React 與 TypeScript 範例。你可以在不同螢幕尺寸下體驗導覽列、表單、載入動畫、404 頁面和動態場景，調整動效後複製程式碼，或為其他框架產生提示詞。
+這裡有 520 個可互動的 React 與 TypeScript 範例。你可以在不同螢幕尺寸下體驗導覽列、表單、載入動畫、404 頁面和動態場景，調整動效後複製程式碼，或為其他框架產生提示詞。
 
 **[開啟 Fragma UI](https://fragmaui.io.vn/)** · 作者 [Pham Hoang Bao Minh](https://github.com/minh-kendo25) · 團隊 [The Ocean Dev](https://theoceandev.com/)
+
+## 主題、圖示與動效
+
+透過頂端導覽列瀏覽 32 套可調整字型、圓角和陰影的主題、320 個 [Lucide](https://lucide.dev/) 圖示和 25 種動效。每個資源庫都能獨立搜尋、篩選與收藏。
+
+點選**組合**，在 8 個支援的元件中選擇一個預覽效果，再複製 React 程式碼或 AI 提示詞。組合會保留到重新載入頁面，收藏會儲存在瀏覽器中。
+
+[最新](https://fragmaui.io.vn/?part=new) 分兩行捲動展示近期推出的精選元件。可以拖曳任一行、暫停捲動或切換成格狀檢視。開啟元件庫時預設顯示全部元件。
+
+按 `/`，輸入 `履歷`、`作品集` 或 `落地頁` 等用途即可查找元件。搜尋在本機執行，並保留目前的篩選條件。也可以用完整的元件名稱或 ID 找到指定元件。
+
+## [10 個全新互動式儀表板](https://fragmaui.io.vn/?part=dashboard)
+
+使用本機模擬資料體驗 AI 流程、房間燈光控制、車輛旋轉與訂單包裝。
 
 ## 新增 77 個辦公應用元件
 

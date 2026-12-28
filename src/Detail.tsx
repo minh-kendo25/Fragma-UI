@@ -1,11 +1,13 @@
+import { slots } from "./library/slots"
 import { ProfileEditor } from "./ProfileEditor"
 import { PieceTitle, pieceLabel } from "./PieceTitle"
 import { deviceName, translator, type Language } from "./siteText"
 import { DemoPicker } from "./DemoPicker"
 import { demoLanguages, demoSource, type DemoLocale } from "./demoLanguages"
 import { fontPackages, fontProfiles, selectFont, type FontOption } from "./fonts.mjs"
-import { useState, useEffect, useRef, type CSSProperties } from "react"
+import { useState, useEffect, useRef, lazy, Suspense, type CSSProperties } from "react"
 import {
+  Blend,
   Bookmark,
   Link2,
   X,
@@ -193,6 +195,8 @@ function Playground({
   )
 }
 
+const PieceMix = lazy(() => import("./library/Editor").then((mod) => ({ default: mod.PieceMix })))
+
 export default function Detail({
   piece: original,
   demoLang,
@@ -223,6 +227,7 @@ export default function Detail({
   const [reset, restart] = useState(0)
   const [light, theme] = useState(false)
   const [settings, adjust] = useState(defaults)
+  const [mixing, mix] = useState(false)
   const [play, configure] = useState(false)
   const [cinema, expand] = useState(false)
   const [stack, target] = useState(platforms[0])
@@ -472,7 +477,19 @@ export default function Detail({
                 device={device}
               />
             </div>
-            <div className="usage">{spec.behavior}</div>
+            <div className="usage">
+              {spec.behavior}
+              {slots.includes(piece.id) && (
+                <button className="frMixLink" onClick={() => mix(true)}>
+                  <Blend /> {t("Mix")}
+                </button>
+              )}
+            </div>
+            {mixing && (
+              <Suspense fallback={<span role="status">{t("Loading…")}</span>}>
+                <PieceMix id={piece.id} lang={lang} dismiss={() => mix(false)} />
+              </Suspense>
+            )}
           </div>
         ) : (
           <>

@@ -13634,5 +13634,274 @@
       "brown": "#664530",
       "black": "#2a211b"
     }
+  },
+  {
+    "id": "AgentCircuit",
+    "name": "Agent Circuit",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "dashboard"
+    ],
+    "themes": [
+      "cosmos"
+    ],
+    "edition": 30,
+    "background": "immersive",
+    "behavior": "Run or pause a simulated AI workflow and inspect token counts at each step.",
+    "vi": "Chạy hoặc tạm dừng luồng AI mô phỏng và xem số token từng bước.",
+    "size": "360 × 425 / 768 × 425 / 1024 × 425",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "purple": "#bca0ff",
+      "black": "#161124"
+    }
+  },
+  {
+    "id": "LanternHouse",
+    "name": "Lantern House",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "dashboard"
+    ],
+    "themes": [
+      "nature"
+    ],
+    "edition": 30,
+    "background": "immersive",
+    "behavior": "Pick a room, set its temperature and switch its light to see total lighting power.",
+    "vi": "Chọn phòng, chỉnh nhiệt độ và bật tắt đèn để xem tổng công suất chiếu sáng.",
+    "size": "360 × 425 / 768 × 425 / 1024 × 425",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "green": "#163b33",
+      "cream": "#f5f0db",
+      "yellow": "#ffc05f"
+    }
+  },
+  {
+    "id": "ApexGarage",
+    "name": "Apex Garage",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "dashboard"
+    ],
+    "themes": [
+      "minimal"
+    ],
+    "edition": 30,
+    "background": "immersive",
+    "behavior": "Rotate a 3D coupe, open its doors and toggle the headlamps.",
+    "vi": "Xoay xe 3D, mở cửa và bật tắt đèn pha.",
+    "size": "360 × 425 / 768 × 425 / 1024 × 425",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#9bb6c7",
+      "black": "#162936",
+      "white": "#f3f8fd"
+    }
+  },
+  {
+    "id": "CounterClub",
+    "name": "Counter Club",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "dashboard"
+    ],
+    "themes": [
+      "playful"
+    ],
+    "edition": 30,
+    "background": "immersive",
+    "behavior": "Pack notebook orders and track inventory and packed sales as they change.",
+    "vi": "Chọn đơn sổ tay để đóng gói và theo dõi tồn kho cùng doanh thu.",
+    "size": "360 × 425 / 768 × 425 / 1024 × 425",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "orange": "#ff913e",
+      "pink": "#f3c8e8",
+      "green": "#c2de7f"
+    }
+  },
+  {
+    "id": "TeamWeave",
+    "name": "Team Weave",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "dashboard"
+    ],
+    "themes": [
+      "editorial"
+    ],
+    "edition": 30,
+    "background": "immersive",
+    "behavior": "Move a team task earlier or later to resolve overloaded days in a weekly plan.",
+    "vi": "Dời lịch công việc trong tuần để xử lý những ngày nhóm quá tải.",
+    "size": "360 × 425 / 768 × 425 / 1024 × 425",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "purple": "#c8bcff",
+      "white": "#faf9f5",
+      "green": "#97d9ae"
+    }
+  },
+  {
+    "id": "CardCurrent",
+    "name": "Card Current",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "dashboard"
+    ],
+    "themes": [
+      "glass"
+    ],
+    "edition": 30,
+    "background": "immersive",
+    "behavior": "Swipe or switch cards to compare sample balances, trends and recent transactions.",
+    "vi": "Vuốt hoặc chuyển thẻ để so sánh số dư, biểu đồ và giao dịch mẫu.",
+    "size": "360 × 425 / 768 × 425 / 1024 × 425",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "purple": "#cbacff",
+      "black": "#181823",
+      "teal": "#99efca"
+    }
+  },
+  {
+    "id": "RackSignal",
+    "name": "Rack Signal",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "dashboard"
+    ],
+    "themes": [
+      "retro"
+    ],
+    "edition": 30,
+    "background": "immersive",
+    "behavior": "Select a simulated server and start or stop it to see CPU load, temperature and power.",
+    "vi": "Chọn máy chủ mô phỏng, bật hoặc tắt để xem tải CPU, nhiệt độ và công suất.",
+    "size": "360 × 425 / 768 × 425 / 1024 × 425",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "black": "#121516",
+      "gray": "#464b4f",
+      "green": "#bafa85"
+    }
+  },
+  {
+    "id": "HarborDispatch",
+    "name": "Harbor Dispatch",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "dashboard"
+    ],
+    "themes": [
+      "light"
+    ],
+    "edition": 30,
+    "background": "immersive",
+    "behavior": "Advance a delivery van across a harbor map and check arrival times at each stop.",
+    "vi": "Đưa xe giao hàng qua từng điểm trên bản đồ cảng và xem giờ đến.",
+    "size": "360 × 425 / 768 × 425 / 1024 × 425",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#1366ed",
+      "yellow": "#ffc646",
+      "orange": "#ff592e"
+    }
+  },
+  {
+    "id": "PulseStudio",
+    "name": "Pulse Studio",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "dashboard"
+    ],
+    "themes": [
+      "cosmos"
+    ],
+    "edition": 30,
+    "background": "immersive",
+    "behavior": "Scrub a sample run to see the heart rate and training zone for each minute.",
+    "vi": "Rê trên biểu đồ buổi chạy mẫu để xem nhịp tim và vùng tập luyện từng phút.",
+    "size": "360 × 425 / 768 × 425 / 1024 × 425",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "purple": "#231632",
+      "green": "#d6fd7d",
+      "red": "#ff705e"
+    }
+  },
+  {
+    "id": "VisitorTides",
+    "name": "Visitor Tides",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "dashboard"
+    ],
+    "themes": [
+      "editorial"
+    ],
+    "edition": 30,
+    "background": "immersive",
+    "behavior": "Filter the traffic heatmap by channel and select a day to find peak visiting hours.",
+    "vi": "Lọc bản đồ nhiệt theo nguồn truy cập rồi chọn ngày để xem giờ cao điểm.",
+    "size": "360 × 425 / 768 × 425 / 1024 × 425",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#2e4bbb",
+      "yellow": "#ffde6b",
+      "white": "#e9f3ff"
+    }
   }
 ]

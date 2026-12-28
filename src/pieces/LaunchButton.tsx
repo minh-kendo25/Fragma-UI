@@ -3,15 +3,16 @@ import { ArrowUpRight } from "lucide-react"
 const defaultLabels = { action: "Explore work" }
 
 export default function LaunchButton({
+  glyph,
   href = "#work",
   labels = defaultLabels,
-}: { href?: string; labels?: typeof defaultLabels } = {}) {
+}: { glyph?: React.ReactNode; href?: string; labels?: typeof defaultLabels } = {}) {
   return (
     <div className="fg-launchbutton">
       <a href={href}>
         {labels.action}{" "}
         <span>
-          <ArrowUpRight size={20} />
+          {glyph ?? <ArrowUpRight size={20} />}
         </span>
       </a>
       <style>{`

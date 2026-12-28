@@ -20,6 +20,7 @@ test("touch navigation, photo swipe and phone sheet", async ({ page }) => {
   const preview = page.getByRole("dialog", { name: "Photo Stack" })
   await expect(preview).toBeVisible()
   const photo = preview.locator(".fg-photostack button")
+  await expect(photo).toBeVisible()
   await preview.evaluate(async (node) => {
     await Promise.all(node.getAnimations().map((animation) => animation.finished))
   })

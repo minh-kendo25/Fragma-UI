@@ -26,9 +26,23 @@
 
 ![1.0.0 · React 19 · TypeScript · MIT](../badges.svg) [![CI](https://github.com/minh-kendo25/Fragma-UI/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/minh-kendo25/Fragma-UI/actions/workflows/verify.yml)
 
-这里有 510 个可交互的 React 和 TypeScript 示例。你可以在不同屏幕尺寸下体验导航栏、表单、加载动画、404 页面和动态场景，调整动效后复制代码，或为其他框架生成提示词。
+这里有 520 个可交互的 React 和 TypeScript 示例。你可以在不同屏幕尺寸下体验导航栏、表单、加载动画、404 页面和动态场景，调整动效后复制代码，或为其他框架生成提示词。
 
 **[打开 Fragma UI](https://fragmaui.io.vn/)** · 作者 [Pham Hoang Bao Minh](https://github.com/minh-kendo25) · 团队 [The Ocean Dev](https://theoceandev.com/)
+
+## 主题、图标与动效
+
+通过顶部导航浏览 32 套可调整字体、圆角和阴影的主题、320 个 [Lucide](https://lucide.dev/) 图标和 25 种动效。每个资源库都能单独搜索、筛选和收藏。
+
+点击**组合**，在 8 个支持的组件中选择一个预览效果，再复制 React 代码或 AI 提示词。组合保留至刷新页面，收藏保存在浏览器中。
+
+[最新](https://fragmaui.io.vn/?part=new) 分两行滚动展示近期推出的精选组件。可以拖动任意一行、暂停滚动或切换到网格视图。打开组件库时默认显示全部组件。
+
+按 `/`，输入 `简历`、`作品集` 或 `落地页` 等用途即可查找组件。搜索在本地运行，并保留当前筛选条件。也可以用准确的组件名称或 ID 查找单个结果。
+
+## [10 个全新交互式仪表盘](https://fragmaui.io.vn/?part=dashboard)
+
+使用本地模拟数据体验 AI 流程、房间灯光控制、车辆旋转和订单打包。
 
 ## 新增 77 个办公应用组件
 

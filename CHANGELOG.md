@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- Search by use case across the gallery, CLI and MCP. Try `CV`, `landing page` or `developer portfolio`. Added related terms for themes, icons and motion.
+- Pause individual animations inside the rolling New view on lower-memory or low-core devices. Open a preview for the full interaction.
+
+- Added a handpicked New reel to Components and a Dashboard filter for the new dashboard collection. All remains the default view.
+
+- Added 32 editable themes, 320 Lucide icons, 25 motion effects and a Mix editor for eight components. New library transitions respect reduced motion.
+
+- Added 10 interactive dashboards with simulated data, bringing the gallery to 520 examples. Search for `dashboard` to see all 18.
+
 - Added 30 interactive product cards, bringing the gallery to 510 examples. Search for `product cards` or `thẻ sản phẩm`.
 
 - Added 25 six-language demos for 60 total, including 38 large-type previews. Keep handwritten greetings and selected chapters while switching languages.

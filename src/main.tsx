@@ -1,5 +1,7 @@
 import { PieceTitle, pieceLabel, japaneseName } from "./PieceTitle"
 import taxonomy from "./taxonomy.json"
+import { limitedDevice } from "./previewPool"
+import newPicks from "./newPicks.json"
 import { normalizeSearch as normalize, searchPieces } from "./search.mjs"
 import { BackToTop } from "./BackToTop"
 import { translator, type Language, siteLanguage } from "./siteText"
@@ -18,6 +20,8 @@ import {
   Suspense,
   useState,
   useEffect,
+  useLayoutEffect,
+  useDeferredValue,
   useRef,
 } from "react"
 import { createRoot } from "react-dom/client"
@@ -48,6 +52,7 @@ import {
   Layers,
   Eclipse,
   Sparkles,
+  LayoutDashboard,
   Square,
   Newspaper,
   Radio,
@@ -82,16 +87,32 @@ import type DetailView from "./Detail"
 import { Stage } from "./Stage"
 import "./style.css"
 import "./studio.css"
+import { NewReel, ReelControls, useReel } from "./NewReel"
 import { Footer, InfoPage, infoName, home, piecePath } from "./Site"
 import "./site.css"
+import { Blend } from "lucide-react"
+import { currentLibrary, sections, Shift, type Section } from "./library/Switch"
+import "./library/nav.css"
+
+const ResourceLibrary = lazy(() => import("./library/Library"))
 
 const PiecePage = lazy(() => import("./PiecePage"))
 const offline = location.protocol === "file:"
 const normalizedPath = location.pathname.endsWith("/") ? location.pathname : location.pathname + "/"
 const directPiece = offline ? undefined : pieces.find((p) => piecePath(p.slug) === normalizedPath)
 const route = () => (offline ? location.hash : normalizedPath)
-function initialPart() {
+type PartFilter = Part | "" | "new" | "dashboard"
+// Each pair is one pick per lane. Interleave them for the grid and keep
+// the same Piece references for search, bookmarks and the inspector.
+const piecesById = new Map(pieces.map((piece) => [piece.id, piece]))
+const featured = newPicks
+  .flat()
+  .map((id) => piecesById.get(id))
+  .filter((piece) => piece !== undefined)
+const dashboards = pieces.filter((p) => (p.edition ?? 0) >= 30 && p.features.includes("dashboard"))
+function initialPart(): PartFilter {
   const key = offline ? location.hash.slice(6) : new URL(location.href).searchParams.get("part")
+  if (key === "new" || key === "dashboard") return key
   return partIds.find((id) => id === key) ?? ""
 }
 
@@ -137,7 +158,7 @@ const themeIcons = {
 }
 const colorIds = Object.keys(colors) as Color[]
 const themeIds = Object.keys(themes) as Theme[]
-const shareableSearches = new Set(["bigtype", "product-cards"])
+const shareableSearches = new Set(["bigtype", "product-cards", "dashboard"])
 const featureIds = Object.keys(features) as Feature[]
 const kindIds = Object.keys(kinds) as Kind[]
 const keywords = new Map(
@@ -201,7 +222,10 @@ function Inspector({
   piece,
   ...props
 }: Omit<Parameters<typeof DetailView>[0], "piece"> & { piece: Piece }) {
-  const [result, setLoaded] = useState<{ loaded: LoadedPiece; Detail: typeof DetailView }>()
+  const [result, setLoaded] = useState<{
+    loaded: LoadedPiece
+    Detail: typeof DetailView
+  }>()
   const [failed, fail] = useState(false)
   const [attempt, retry] = useState(0)
   const t = translator(props.lang)
@@ -324,6 +348,7 @@ function LanguageBadge({ piece, lang }: { piece: Piece; lang: Language }) {
 const GalleryPaused = createContext(false)
 const GalleryCard = memo(function GalleryCard({
   piece,
+  rolling,
   marked,
   lang,
   style,
@@ -332,6 +357,7 @@ const GalleryCard = memo(function GalleryCard({
   toggle,
 }: {
   piece: Piece
+  rolling: boolean
   marked: boolean
   lang: Language
   style: Theme | ""
@@ -363,7 +389,22 @@ const GalleryCard = memo(function GalleryCard({
   return (
     <article data-piece={piece.id}>
       <div className="frame">
-        <GalleryStage startSignedIn={startSignedIn} piece={piece} />
+        {rolling ? (
+          <>
+            <div inert>
+              <GalleryStage startSignedIn={startSignedIn} piece={piece} />
+            </div>
+            <button
+              type="button"
+              className="reelOpen"
+              tabIndex={-1}
+              aria-label={t("Preview") + " " + pieceLabel(piece, lang)}
+              onClick={() => open({ piece, tab: 0 })}
+            />
+          </>
+        ) : (
+          <GalleryStage startSignedIn={startSignedIn} piece={piece} />
+        )}
         {!shell && bookmark}
         {piece.edition === undefined && enlarge}
       </div>
@@ -399,7 +440,7 @@ const GalleryCard = memo(function GalleryCard({
             {initialDemos[piece.id] && <LanguageBadge piece={piece} lang={lang} />}
           </small>
         </div>
-        {piece.edition !== undefined && enlarge}
+        {!rolling && piece.edition !== undefined && enlarge}
         {shell && bookmark}
         <button
           className="icon source"
@@ -417,6 +458,12 @@ function App() {
   const [drafts, setDrafts] = useState("")
   const [privateTab, setPrivateTab] = useState(false)
   const dev = !!drafts && privateTab
+  const [library, setLibrary] = useState(currentLibrary)
+  const [mixOnOpen, setMixOnOpen] = useState(false)
+  const [flight, setFlight] = useState<Section | null>(null)
+  const endFlight = useCallback(() => setFlight(null), [])
+  const [assets, setAssets] = useStored<string[]>("fragma.library.saved", [])
+  const [assetFilter, showAssets] = useState(false)
   const [direct, setDirect] = useState(directPiece)
   const devButton = useRef<HTMLButtonElement>(null)
   const [draftQuery, filterDrafts] = useState("")
@@ -425,6 +472,8 @@ function App() {
   }, [dev])
   function enterDeveloper(html: string) {
     if (!offline) history.replaceState(null, "", home)
+    if (offline) history.replaceState(null, "", "#library")
+    setLibrary("components")
     setDirect(undefined)
     setInfo(undefined)
     select(null)
@@ -453,7 +502,9 @@ function App() {
     () => !offline && new URL(location.href).searchParams.has("saved"),
   )
   const [device, platform] = useState("")
-  const [part, setPart] = useState<Part | "">(initialPart)
+  const [part, setPart] = useState<PartFilter>(initialPart)
+  const reel = useReel()
+  const [refineNew, setRefineNew] = useState(() => new URL(location.href).searchParams.has("theme"))
   const [kind, setKind] = useState<Kind | "">("")
   const [feature, setFeature] = useState<Feature | "">("")
   const [expanded, expand] = useState(false)
@@ -486,12 +537,21 @@ function App() {
   const [technology, setTechnology] = useState("")
   const [detail, select] = useState(currentSelection)
   const selectedDemo = useDemo(detail?.piece.id)
-  useDemoRotation(!!detail || !!info || dev)
+  useDemoRotation(!!detail || !!info || dev || library !== "components")
   useEffect(() => {
-    const sync = () => select(currentSelection())
+    const sync = () => {
+      select(currentSelection())
+      setLibrary(currentLibrary())
+      setMixOnOpen(false)
+      showAssets(false)
+    }
     function changePage() {
       if (!offline) return
       setInfo(infoName(route()))
+      if (location.hash.startsWith("#lib-")) {
+        sync()
+        return
+      }
       browse(location.hash === "#saved")
       setPart(initialPart())
       if (location.hash === "#christmas") changeTheme("christmas")
@@ -531,11 +591,11 @@ function App() {
   useEffect(() => {
     document.documentElement.lang = lang
   }, [lang])
-  useEffect(() => {
+  useLayoutEffect(() => {
     function focus(e: KeyboardEvent) {
       if (
         detail ||
-        document.querySelector(".projectInfo[open]") ||
+        document.querySelector("dialog[open]") ||
         (e.target instanceof HTMLElement &&
           e.target.matches("input,textarea,select,[contenteditable]")) ||
         e.ctrlKey ||
@@ -545,7 +605,7 @@ function App() {
         return
       if (e.key === "/") {
         e.preventDefault()
-        field.current?.focus()
+        ;(field.current ?? document.querySelector<HTMLInputElement>(".lab .search input"))?.focus()
       }
     }
     window.addEventListener("keydown", focus)
@@ -567,7 +627,23 @@ function App() {
     }
     resetFilters()
   }
-  function choosePart(id: Part | "") {
+  const panelRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (
+      part !== "new" ||
+      library !== "components" ||
+      !panelRef.current ||
+      document.querySelector("dialog[open]")
+    )
+      return
+    const panel = panelRef.current
+    if (panel.getBoundingClientRect().top > 54)
+      panel.scrollIntoView({
+        block: "start",
+        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+      })
+  }, [part, library])
+  function choosePart(id: PartFilter) {
     setPrivateTab(false)
     if (!offline) {
       const url = new URL(location.href)
@@ -576,6 +652,7 @@ function App() {
       history.replaceState(history.state, "", url)
     }
     setPart(id)
+    if (id === "new") setRefineNew(!!style || !!color)
     setKind("")
     setFeature("")
     expand(false)
@@ -594,7 +671,9 @@ function App() {
     setStyle("")
     search("")
   }
-  const normalized = normalize(query.trim())
+  // Keep typing responsive while React filters and reconciles the preview grid.
+  const deferredQuery = useDeferredValue(query)
+  const normalized = normalize(deferredQuery.trim())
   const buttonQuery = [
     "button",
     "buttons",
@@ -606,8 +685,10 @@ function App() {
     "按鈕",
   ].includes(normalized)
 
-  const active = !!(part || style || color || device || technology || query)
-  const collection = dev ? [] : active || onlySaved ? pieces : discovery
+  const active = !!(part || style || color || device || technology || deferredQuery)
+  const special = part === "new" ? featured : part === "dashboard" ? dashboards : null
+  const basePart = special ? "" : part
+  const collection = dev ? [] : (special ?? (active || onlySaved ? pieces : discovery))
   const ranked = useMemo(
     () =>
       dev || !normalized || buttonQuery
@@ -623,7 +704,8 @@ function App() {
         (technology === "rust" ? p.rust : technology === "webgl" ? p.webgl : p.cssOnly)) &&
       (!device || p.devices.includes(device)) &&
       (!onlySaved || saved.includes(p.id)) &&
-      (!part || part === p.part) &&
+      (!special || !ranked || special.includes(p)) &&
+      (!basePart || basePart === p.part) &&
       (!kind || kind === p.kind) &&
       (!color || p.palette[color]) &&
       (!style || p.themes.includes(style)) &&
@@ -631,10 +713,10 @@ function App() {
   )
   // Exclude the current function from the counts so users can switch directly.
   const counts = new Map<Feature, number>()
-  if (part)
+  if (basePart)
     for (const p of candidates)
       for (const id of p.features) counts.set(id, (counts.get(id) ?? 0) + 1)
-  const choices = part
+  const choices = basePart
     ? featureIds.filter(
         (id) =>
           features[id].part === part &&
@@ -656,15 +738,69 @@ function App() {
     choosePart("access")
     setFeature("buttons")
   }
+  function switchLibrary(next: Section, mix = false) {
+    if (info || direct) {
+      location.href = next === "components" ? home : offline ? "#lib-" + next : "/?library=" + next
+      return
+    }
+    if (next === library) {
+      if (next === "components") browse(false)
+      else showAssets(false)
+    } else {
+      const url = new URL(location.href)
+      if (offline) url.hash = next === "components" ? "library" : "lib-" + next
+      else if (next === "components") url.searchParams.delete("library")
+      else url.searchParams.set("library", next)
+      history.pushState(null, "", url)
+      setPrivateTab(false)
+      setLibrary(next)
+      showAssets(false)
+      setMixOnOpen(mix)
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setFlight(next)
+    }
+    window.scrollTo({ top: 0, behavior: "instant" })
+  }
   function goHome(savedOnly: boolean) {
+    if (!direct && !info && library !== "components") switchLibrary("components")
     if (direct || info) {
       location.href = savedOnly ? (offline ? "#saved" : "/?saved=1") : home
     } else browse(savedOnly)
   }
+  const canRoll = part === "new" && !dev && visible.length >= 6
+  const rolling = canRoll && !reel.grid
+  const cards =
+    direct || info || library !== "components"
+      ? []
+      : visible.map((piece) => (
+          <GalleryCard
+            rolling={rolling}
+            key={piece.id}
+            piece={piece}
+            marked={saved.includes(piece.id)}
+            lang={lang}
+            style={style}
+            startSignedIn={startSignedIn}
+            open={open}
+            toggle={toggle}
+          />
+        ))
   const savedLabel = t("Saved")
+  const inAssets = !direct && !info && library !== "components"
+  const viewingSaved = inAssets ? assetFilter : onlySaved
+  const bookmarkCount = inAssets
+    ? assets.filter((k) => k.startsWith(library + "/")).length
+    : saved.length
   return (
     <div className={"app" + (light ? " light" : "")}>
       <style>{fontRules(".demo")}</style>
+      {flight && (
+        <Shift
+          key={flight}
+          name={flight}
+          label={t(sections.find(([id]) => id === flight)![1])}
+          done={endFlight}
+        />
+      )}
       <header className="bar">
         <div className="wrap">
           <button className="brand" aria-label="Fragma UI" onClick={() => goHome(false)}>
@@ -672,14 +808,26 @@ function App() {
             Fragma <span>UI</span>
           </button>
           <nav>
-            <button aria-pressed={!direct && !info && !onlySaved} onClick={() => goHome(false)}>
-              <LayoutGrid />
-              {t("Explore")}
-            </button>
-            <button aria-pressed={onlySaved} onClick={() => goHome(!onlySaved)}>
+            {sections.map(([id, name, Icon]) => (
+              <button
+                key={id}
+                data-library={id}
+                aria-pressed={!info && !direct && !viewingSaved && id === library}
+                onClick={() => switchLibrary(id)}
+              >
+                <Icon />
+                {t(name)}
+              </button>
+            ))}
+            <button
+              aria-pressed={viewingSaved}
+              aria-label={savedLabel}
+              title={savedLabel}
+              onClick={() => (inAssets ? showAssets(!assetFilter) : goHome(!onlySaved))}
+            >
               <Bookmark />
-              {savedLabel}
-              {saved.length > 0 && <small>{saved.length}</small>}
+              <span className="frSavedLabel">{savedLabel}</span>
+              {bookmarkCount > 0 && <small>{bookmarkCount}</small>}
             </button>
           </nav>
           <ProjectLinks lang={lang} gallery={!direct && !info && !drafts} unlock={enterDeveloper} />
@@ -712,9 +860,35 @@ function App() {
             toggle={() => toggle(direct.id)}
           />
         </Suspense>
+      ) : library !== "components" ? (
+        <Suspense
+          fallback={
+            <main className="wrap" aria-busy="true">
+              {t("Loading…")}
+            </main>
+          }
+        >
+          <ResourceLibrary
+            key={library}
+            section={library}
+            lang={lang}
+            saved={assets}
+            onlySaved={assetFilter}
+            mixOnOpen={mixOnOpen}
+            onBrowse={() => showAssets(false)}
+            toggle={(id) =>
+              setAssets((prev) =>
+                prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id],
+              )
+            }
+          />
+        </Suspense>
       ) : (
-        <main className="wrap" data-developer={drafts ? (dev ? "new" : "public") : undefined}>
-          <div className="intro">
+        <main
+          className={rolling ? undefined : "wrap"}
+          data-developer={drafts ? (dev ? "new" : "public") : undefined}
+        >
+          <div className={rolling ? "intro wrap" : "intro"}>
             <div>
               <h1>
                 {onlySaved ? (
@@ -740,7 +914,16 @@ function App() {
                 ) : (
                   <>
                     <strong>{pieces.length}</strong>{" "}
-                    {t("interactive React components with code and AI prompts.")}
+                    {t("interactive React components with code and AI prompts.")}{" "}
+                    <button
+                      className="frMixLink"
+                      title={t(
+                        "Pick a component, then try a theme, icon and motion together. Open React to copy the code.",
+                      )}
+                      onClick={() => switchLibrary("themes", true)}
+                    >
+                      <Blend /> {t("Mix")}
+                    </button>
                   </>
                 )}
               </p>
@@ -752,7 +935,8 @@ function App() {
                   type="text"
                   ref={field}
                   value={dev ? draftQuery : query}
-                  placeholder={t("Search components…")}
+                  aria-label={t("Search components…")}
+                  placeholder={dev ? t("Search components…") : t("Search by idea, e.g. CV, landing page…")}
                   onKeyDown={(e) => {
                     if (e.key === "Escape") (dev ? filterDrafts : search)("")
                   }}
@@ -797,7 +981,11 @@ function App() {
               </label>
             </div>
           </div>
-          <div className="browsePanel">
+          <div
+            ref={panelRef}
+            className={rolling ? "browsePanel wrap" : "browsePanel"}
+            data-new={part === "new" && !dev ? (refineNew ? "expanded" : "compact") : undefined}
+          >
             <div className="filterRow">
               <b id="partLabel">{t("UI part")}</b>
               <div className="filters partFilters" role="group" aria-labelledby="partLabel">
@@ -816,6 +1004,23 @@ function App() {
                   <LayoutGrid />
                   {t("All")}
                 </button>
+                <button
+                  className="newPart"
+                  title={t("Handpicked from recent releases")}
+                  aria-pressed={part === "new"}
+                  onClick={() => choosePart(part === "new" ? "" : "new")}
+                >
+                  <Sparkles aria-hidden="true" />
+                  {t("New")}
+                </button>
+                <button
+                  className="dashboardPart"
+                  aria-pressed={part === "dashboard"}
+                  onClick={() => choosePart(part === "dashboard" ? "" : "dashboard")}
+                >
+                  <LayoutDashboard aria-hidden="true" />
+                  {features.dashboard[lang]}
+                </button>
                 {partIds.map((id) => {
                   const Icon = icons[id]
                   return (
@@ -831,7 +1036,7 @@ function App() {
                 })}
               </div>
             </div>
-            {part && (
+            {basePart && (
               <div className="filterRow featureRow">
                 <b id="featureLabel">{t("Function")}</b>
                 <div className="filters featureFilters" role="group" aria-labelledby="featureLabel">
@@ -911,7 +1116,7 @@ function App() {
             </div>
             {active && (
               <div className="filterSummary">
-                {part && (
+                {basePart && (
                   <select
                     aria-label={t("Component type")}
                     value={kind}
@@ -928,8 +1133,26 @@ function App() {
                   </select>
                 )}
                 <span role="status">
-                  {visible.length} {t(visible.length === 1 ? "result" : "results")}
+                  {part === "new" && visible.length === featured.length ? (
+                    t("{n} picks").replace("{n}", String(visible.length))
+                  ) : (
+                    <>
+                      {visible.length} {t(visible.length === 1 ? "result" : "results")}
+                    </>
+                  )}
                 </span>
+                {part === "new" && !dev && (
+                  <button
+                    className="reelFilter"
+                    aria-expanded={refineNew}
+                    onClick={() => setRefineNew(!refineNew)}
+                  >
+                    <SlidersHorizontal />
+                    {t("Filters")}
+                    {(!!style || !!color) && " · " + (Number(!!style) + Number(!!color))}
+                  </button>
+                )}
+                {canRoll && <ReelControls settings={reel} lang={lang} />}
                 {buttonScope && visible.length < allButtons && (
                   <button className="clearExtras14" onClick={showAllButtons}>
                     {t("Show all {n} buttons").replace("{n}", String(allButtons))}
@@ -950,22 +1173,23 @@ function App() {
               empty={t("No matching components")}
             />
           )}
-          <div className="grid" data-products={visible.every(p => p.features.includes("product-cards")) || undefined}>
-            <GalleryPaused.Provider value={!!detail}>
-              {visible.map((piece) => (
-                <GalleryCard
-                  key={piece.id}
-                  piece={piece}
-                  marked={saved.includes(piece.id)}
-                  lang={lang}
-                  style={style}
-                  startSignedIn={startSignedIn}
-                  open={open}
-                  toggle={toggle}
-                />
-              ))}
-            </GalleryPaused.Provider>
-          </div>
+          {/* On small devices only the belts animate. Opening a pick still runs the full demo. */}
+          <GalleryPaused.Provider value={!!detail || (rolling && limitedDevice())}>
+            {rolling ? (
+              <NewReel settings={reel} blocked={!!detail}>
+                {cards}
+              </NewReel>
+            ) : (
+              <div
+                className="grid"
+                data-products={
+                  visible.every((p) => p.features.includes("product-cards")) || undefined
+                }
+              >
+                {cards}
+              </div>
+            )}
+          </GalleryPaused.Provider>
           {!dev && !visible.length && (
             <section className="empty">
               <h2>
@@ -990,6 +1214,7 @@ function App() {
           info || direct
             ? undefined
             : (id) => {
+                if (inAssets) switchLibrary("components")
                 browse(false)
                 choosePart(id)
               }

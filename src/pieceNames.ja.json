@@ -508,5 +508,15 @@
   "MaisonStamp": "革バッグの刻印",
   "PrismFinder": "フィルムカメラ",
   "LayerDeli": "重ねるバーガー",
-  "FoldLight": "ペンダント照明"
+  "FoldLight": "ペンダント照明",
+  "AgentCircuit": "AIエージェントの回路",
+  "LanternHouse": "灯りの間取り",
+  "ApexGarage": "クーペのガレージ",
+  "CounterClub": "ノート店の出荷台",
+  "TeamWeave": "週間チーム日程",
+  "CardCurrent": "カード別の明細",
+  "RackSignal": "サーバーラック監視",
+  "HarborDispatch": "港の配送ルート",
+  "PulseStudio": "ランニング心拍ログ",
+  "VisitorTides": "訪問者の時間帯マップ"
 }

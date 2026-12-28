@@ -8,7 +8,7 @@ test("part, type, theme and language remain independent", async ({ page }) => {
   const themes = page.locator(".themeFilters")
   const cards = page.locator("article")
   const type = page.getByLabel("Component type")
-  await expect(part.getByRole("button")).toHaveCount(9)
+  await expect(part.getByRole("button")).toHaveCount(11)
   await expect(themes.getByRole("button")).toHaveCount(10)
   await part.getByText("Menu Bar").click()
   await type.selectOption("sidebar")

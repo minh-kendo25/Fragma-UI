@@ -1,0 +1,326 @@
+.app .partFilters .newPart {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  font-weight: 650;
+}
+.app .newPart:not([aria-pressed="true"]) {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, var(--base));
+  border-color: color-mix(in srgb, var(--accent) 46%, var(--base));
+}
+.partFilters .newPart svg {
+  fill: currentColor;
+  fill-opacity: 0.38;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .newPart svg {
+    animation: newTwinkle 4.6s ease-in-out infinite;
+  }
+  .newPart:after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 40%, #fff6 50%, transparent 60%);
+    background-size: 300% 100%;
+    animation: newSheen 4.6s ease-in-out infinite;
+    pointer-events: none;
+  }
+}
+@keyframes newSheen {
+  0%,
+  72% {
+    background-position: 100% 50%;
+  }
+  95%,
+  100% {
+    background-position: 0 50%;
+  }
+}
+@keyframes newTwinkle {
+  0%,
+  70%,
+  95%,
+  100% {
+    transform: none;
+  }
+  79% {
+    transform: rotate(-13deg) scale(1.22);
+    filter: drop-shadow(0 0 3px color-mix(in srgb, currentColor 35%, transparent));
+  }
+}
+@media (min-width: 641px) {
+  .app .partFilters {
+    gap: 5px;
+  }
+  .app .partFilters button {
+    font-size: 13px;
+    padding-inline: 9px;
+    gap: 5px;
+  }
+}
+@media (min-width: 960px) and (max-width: 1420px) {
+  .app .partFilters button {
+    padding-inline: 6px;
+    gap: 4px;
+  }
+}
+@media (max-width: 640px) {
+  .app .partFilters button:is(.newPart, .dashboardPart) {
+    grid-column: span 2;
+    flex-direction: row;
+    height: 35px;
+    gap: 6px;
+  }
+}
+
+.filterSummary .reelControls {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 3px;
+  border-radius: 13px;
+  color: var(--text);
+}
+.filterSummary .reelControls button {
+  margin: 0;
+  justify-content: center;
+  min-width: 34px;
+  height: 32px;
+  border-radius: 9px;
+  padding: 0 8px;
+  font-weight: 550;
+}
+.filterSummary .reelControls button:hover {
+  background: var(--hover);
+}
+.filterSummary .reelControls button:nth-child(2) {
+  color: var(--accent);
+  background: var(--hover);
+}
+.filterSummary .reelControls button:nth-child(4) {
+  min-width: 48px;
+  font-variant-numeric: tabular-nums;
+}
+.filterSummary .reelControls button:last-child:not(:only-child) {
+  box-shadow: -1px 0 var(--line);
+  padding-inline: 12px;
+}
+.reelControls svg {
+  width: 16px;
+  height: 16px;
+}
+@media (max-width: 680px) {
+  .app .filterSummary:has(.reelControls) {
+    gap: 10px;
+  }
+  .filterSummary .reelControls {
+    order: 3;
+    flex: 1 0 100%;
+    justify-content: center;
+  }
+  .filterSummary .reelControls button {
+    height: 36px;
+    padding-inline: 6px;
+  }
+  .filterSummary .reelControls button:last-child:not(:only-child) {
+    padding-inline: 7px;
+  }
+}
+.browsePanel.wrap {
+  margin-inline: auto;
+}
+.grid.newReel {
+  --columns: 1;
+  --edge: clamp(28px, 9vw, 52px);
+  --gap: 12px;
+  display: block;
+  min-width: 0;
+}
+.reelLane {
+  overflow: clip;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  cursor: grab;
+  padding-block: 4px 14px;
+  padding-inline: var(--edge);
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    rgb(0 0 0 / 0.14) calc(var(--edge) * 0.25),
+    rgb(0 0 0 / 0.86) calc(var(--edge) * 0.75),
+    #000 var(--edge),
+    #000 calc(100% - var(--edge)),
+    rgb(0 0 0 / 0.86) calc(100% - var(--edge) * 0.75),
+    rgb(0 0 0 / 0.14) calc(100% - var(--edge) * 0.25),
+    transparent
+  );
+}
+.reelTrack {
+  display: flex;
+  align-items: flex-start;
+  position: relative;
+  gap: var(--gap);
+  width: 100%;
+  will-change: transform;
+}
+.reelLane[data-sign="-1"] .reelTrack {
+  flex-direction: row-reverse;
+}
+.reelTrack > article {
+  flex: none;
+  /* A short filtered row still needs a spare tile at each end while moving. */
+  --visible: min(var(--columns), var(--tiles, 100) - 3);
+  width: calc((100% + var(--gap)) / var(--visible) - var(--gap));
+  min-width: 0;
+}
+.reelTrack .frame > [inert] {
+  width: 100%;
+  height: 100%;
+}
+.reelTrack .reelOpen {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+  border-radius: inherit;
+}
+.reelLane:active,
+.reelOpen:active {
+  cursor: grabbing;
+}
+.reelLane[data-hover] .reelOpen:hover {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+.reelTrack .meta {
+  cursor: auto;
+  margin-top: 6px;
+}
+.reelTrack .cardName small {
+  display: none;
+}
+.reelTrack .cardName h2 {
+  font-size: 19px;
+}
+.reelLane:not([data-single]) article[data-clipped] .meta,
+.reelLane[data-single] .meta:not([data-centered]) {
+  opacity: 0;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .reelLane:not([data-single]) .meta {
+    transition: opacity 150ms ease-out;
+  }
+  .reelLane .meta[data-centered] {
+    animation: reelLabel 150ms ease-out;
+  }
+}
+@keyframes reelLabel {
+  from {
+    opacity: 0.3;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (min-width: 560px) {
+  .grid.newReel {
+    --columns: 2;
+    --edge: min(6vw, 112px);
+    --gap: 16px;
+  }
+}
+@media (min-width: 940px) {
+  .grid.newReel {
+    --columns: 3;
+  }
+}
+@media (min-width: 1310px) {
+  .grid.newReel {
+    --columns: 4;
+  }
+}
+@media (min-width: 1690px) {
+  .grid.newReel {
+    --columns: 5;
+  }
+}
+@media (min-width: 2100px) {
+  .grid.newReel {
+    --columns: 6;
+  }
+}
+@media (min-width: 2470px) {
+  .grid.newReel {
+    --columns: 7;
+  }
+}
+
+.browsePanel[data-new] {
+  scroll-margin-top: 18px;
+}
+.browsePanel[data-new] > .filterRow:not(:first-child) {
+  order: 1;
+}
+.browsePanel[data-new="compact"] > .filterRow:not(:first-child) {
+  display: none;
+}
+.filterSummary button.reelFilter {
+  border: 1px solid var(--line);
+  padding: 6px 9px;
+  margin: 0;
+  border-radius: 8px;
+  color: var(--secondary);
+}
+.filterSummary button.reelFilter[aria-expanded="true"] {
+  color: var(--accent);
+  background: var(--surface);
+}
+@media (min-width: 641px) and (max-width: 1300px) {
+  .app .partFilters {
+    gap: 5px;
+  }
+  .app .partFilters button {
+    font-size: 12.5px;
+    gap: 4px;
+    padding-inline: 6px;
+  }
+  .app .partFilters button:not(.newPart) svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+@media (min-width: 641px) and (max-width: 994px) {
+  .app .partFilters button {
+    flex: auto;
+    padding-inline: 9px;
+  }
+}
+@media (max-width: 640px) {
+  html:is(:lang(ja), :lang(ko), :lang(zh)) .app .filters.partFilters {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  html:is(:lang(ja), :lang(ko), :lang(zh))
+    .app
+    .filters.partFilters
+    button:not(:first-child):not(.newPart, .dashboardPart) {
+    flex-direction: column;
+    font-size: clamp(10px, 2.8vw, 12px);
+  }
+  .app .filterSummary:has(.reelFilter) {
+    gap: 6px;
+  }
+  .filterSummary button.reelFilter {
+    padding: 6px;
+  }
+  .filterSummary:has(.reelFilter) [role="status"] {
+    font-size: 11px;
+  }
+  .filterSummary .reelFilter svg {
+    width: 14px;
+  }
+}

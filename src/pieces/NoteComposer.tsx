@@ -1,7 +1,7 @@
 import { useState, useRef } from "react"
 import { Send, Smile } from "lucide-react"
 
-export default function NoteComposer() {
+export default function NoteComposer({ glyph }: { glyph?: React.ReactNode } = {}) {
   const [text, type] = useState("See you at six")
   const [msg, send] = useState("On my way!")
   const field = useRef<HTMLInputElement>(null)
@@ -43,7 +43,7 @@ export default function NoteComposer() {
               placeholder="Write a note"
             />
             <button type="submit" aria-label="Post note" disabled={!text.trim()}>
-              <Send />
+              {glyph ?? <Send />}
             </button>
           </form>
         </section>

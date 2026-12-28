@@ -1,5 +1,14 @@
 import type { Language } from "./siteText"
 
+export const dashboardNotes = {
+  en: "Use local sample data. Keep metrics and charts in sync with the selection. Connect external services only when explicitly requested.",
+  vi: "Dùng dữ liệu mô phỏng trên máy. Đồng bộ chỉ số và biểu đồ với lựa chọn. Chỉ kết nối dịch vụ ngoài khi có yêu cầu tích hợp.",
+  ja: "ローカルのサンプルデータを使い、選択に合わせて指標とグラフを更新します。明示的な指定がある場合に限り外部サービスを接続します。",
+  ko: "로컬 예제 데이터를 사용하고 선택에 따라 지표와 차트를 함께 업데이트하세요. 명시적으로 요청한 경우에만 외부 서비스를 연결하세요.",
+  "zh-Hans": "使用本地模拟数据，按选择同步更新指标和图表。仅在明确要求时接入外部服务。",
+  "zh-Hant": "使用本機模擬資料，依選取項目同步更新指標和圖表。僅在明確要求時連接外部服務。",
+} satisfies Record<Language, string>
+
 // Keep the cart contract in the brief even when the React reference is omitted.
 const productNotes = {
   en: "Call onAdd(name, variant, price) with the selected options and the unit price in VND. Show local feedback when no handler is supplied. Do not place a real order.",

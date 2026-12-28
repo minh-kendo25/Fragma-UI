@@ -1,4 +1,4 @@
-import { guidance, productBrief, visualBrief } from "./promptGuide"
+import { dashboardNotes, guidance, productBrief, visualBrief } from "./promptGuide"
 import { deviceName, translator, type Language } from "./siteText"
 import { description } from "./descriptions"
 import type { LoadedPiece as Piece } from "./catalog"
@@ -86,6 +86,7 @@ export function prompt(
       .replace("{name}", piece.name)
       .replace("{stack}", stack),
     spec.behavior,
+    include[3] && piece.features.includes("dashboard") && dashboardNotes[lang],
     piece.features.includes("product-cards") && productBrief(source, lang, include[0], include[3]),
     source.match(/const defaultLabels = \{[^}]+\}/)?.[0],
     g.inspect +
@@ -121,7 +122,7 @@ export function prompt(
       ]
         .filter(Boolean)
         .join("\n"),
-    visualBrief(source, lang, include[0], include[1], piece.edition === 26),
+    visualBrief(source, lang, include[0], include[1], piece.edition === 26 || piece.edition === 30),
     include[2] &&
       t(
         "Support touch, keyboard and screen readers. Preserve visible focus, meaningful labels and a logical tab order.",

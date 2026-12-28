@@ -58,7 +58,7 @@ test("switching the site keeps the search and demo preference", async ({ page })
   for (const lang of languages.slice(1).concat("en")) {
     await chooseSiteLanguage(page, lang)
     await expect(input).toHaveValue("Mercury Type")
-    await expect(input).toHaveAttribute("placeholder", translator(lang)("Search components…"))
+    await expect(input).toHaveAttribute("placeholder", translator(lang)("Search by idea, e.g. CV, landing page…"))
     await expect(picker).toHaveValue("ko")
     await expect(page.locator(".siteFoot")).toContainText(translator(lang)("Getting started"))
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360)

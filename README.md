@@ -26,9 +26,23 @@
 
 ![Version 1.0.0, React 19, TypeScript, MIT](docs/badges.svg) [![CI](https://github.com/minh-kendo25/Fragma-UI/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/minh-kendo25/Fragma-UI/actions/workflows/verify.yml)
 
-510 interactive interface examples for React and TypeScript. Preview headers, docks, forms, [loading states](https://fragmaui.io.vn/?part=loading), [404 pages](https://fragmaui.io.vn/?part=not-found) and animated scenes at different screen sizes. Tune the motion, copy the code or generate a prompt for another framework. The gallery supports English, Vietnamese, Japanese, Korean, Simplified Chinese and Traditional Chinese.
+520 interactive interface examples for React and TypeScript. Preview headers, docks, forms, [loading states](https://fragmaui.io.vn/?part=loading), [404 pages](https://fragmaui.io.vn/?part=not-found) and animated scenes at different screen sizes. Tune the motion, copy the code or generate a prompt for another framework. The gallery supports English, Vietnamese, Japanese, Korean, Simplified Chinese and Traditional Chinese.
 
 **[Open Fragma UI](https://fragmaui.io.vn/)** · Built by [Pham Hoang Bao Minh](https://github.com/minh-kendo25) at [The Ocean Dev](https://theoceandev.com/).
+
+## Themes, icons and motion
+
+Choose a library in the top bar. **Themes** includes 32 editable palettes with type, radius, shadow and CSS or Tailwind v4 tokens. **Icons** has 320 [Lucide](https://lucide.dev/) icons with adjustable strokes, static or animated SVG, and React code. **Motion** has 25 effects, including scroll reveals and pointer interactions. Each library has its own search, filters and bookmarks.
+
+Use **Mix** to put your choices on a working component, then copy the React code or an AI prompt. The eight compatible examples are Launch Button, Pulse Like, Flora Header, Note Composer, Post Footer, Pace Shift, Counter Club and Rack Signal. Your mix lasts until reload. Bookmarks stay in this browser. Switch animations respect reduced motion.
+
+[New](https://fragmaui.io.vn/?part=new) features handpicked highlights from recent releases in two scrolling rows. Drag a row, pause playback or switch to the grid. The gallery opens on **All**.
+
+Press `/` and describe what you need. Try `CV`, `landing page`, `developer portfolio` or `web bán giày`. Search runs locally and keeps the active filters. An exact component name or ID still opens a single result.
+
+## [10 new interactive dashboards](https://fragmaui.io.vn/?part=dashboard)
+
+Run an AI workflow, control room lights, rotate a coupe or pack orders. All ten use local sample data.
 
 ## [30 interactive product cards](https://fragmaui.io.vn/?q=product-cards)
 

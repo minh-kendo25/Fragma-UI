@@ -13,7 +13,7 @@ test("gallery, filtering, preferences and saved items", async ({ page }) => {
   const parts = page.getByRole("group", { name: "UI part", exact: true })
   for (const [name, count] of Object.entries({
     Header: 15,
-    Content: 254,
+    Content: 264,
     Footer: 12,
     "Menu Bar": 38,
     Access: 78,
@@ -80,6 +80,16 @@ for (const part of new Set(catalog.map((p) => p.part))) {
   })
 }
 const mapping: Record<string, string> = {
+  "Agent Circuit": "AgentCircuit",
+  "Lantern House": "LanternHouse",
+  "Apex Garage": "ApexGarage",
+  "Counter Club": "CounterClub",
+  "Team Weave": "TeamWeave",
+  "Card Current": "CardCurrent",
+  "Rack Signal": "RackSignal",
+  "Harbor Dispatch": "HarborDispatch",
+  "Pulse Studio": "PulseStudio",
+  "Visitor Tides": "VisitorTides",
   "Ion Helix": "IonHelix",
   "Synth Mesa": "SynthMesa",
   "Silicon Pulse": "SiliconPulse",

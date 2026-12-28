@@ -26,9 +26,23 @@
 
 ![1.0.0 · React 19 · TypeScript · MIT](../badges.svg) [![CI](https://github.com/minh-kendo25/Fragma-UI/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/minh-kendo25/Fragma-UI/actions/workflows/verify.yml)
 
-React와 TypeScript로 만든 UI 예제 510개를 직접 사용해 보세요. 다양한 화면 크기에서 탐색 메뉴, 폼, 로딩 화면, 404 페이지와 애니메이션을 확인할 수 있습니다. 움직임을 조절한 뒤 코드를 복사하거나 다른 프레임워크용 프롬프트를 만들 수 있습니다.
+React와 TypeScript로 만든 UI 예제 520개를 직접 사용해 보세요. 다양한 화면 크기에서 탐색 메뉴, 폼, 로딩 화면, 404 페이지와 애니메이션을 확인할 수 있습니다. 움직임을 조절한 뒤 코드를 복사하거나 다른 프레임워크용 프롬프트를 만들 수 있습니다.
 
 **[Fragma UI 열기](https://fragmaui.io.vn/)** · 제작자 [Pham Hoang Bao Minh](https://github.com/minh-kendo25) · 소속 [The Ocean Dev](https://theoceandev.com/)
+
+## 테마, 아이콘, 모션
+
+상단 메뉴에서 글꼴, 모서리, 그림자를 조절할 수 있는 테마 32개, [Lucide](https://lucide.dev/) 아이콘 320개, 모션 25개를 살펴보세요. 각 라이브러리에서 검색, 필터, 북마크를 사용할 수 있습니다.
+
+**조합** 을 눌러 지원되는 컴포넌트 8개 중 하나에 적용하고 React 코드나 AI 프롬프트를 복사하세요. 조합은 새로 고침 전까지 유지되고 북마크는 브라우저에 저장됩니다.
+
+[신규](https://fragmaui.io.vn/?part=new)에서는 최근 추가된 컴포넌트 중 엄선한 작품이 두 줄로 흘러갑니다. 각 줄을 드래그하거나 일시 정지하고 그리드로 전환할 수 있습니다. 기본 화면은 전체 목록입니다.
+
+`/` 키를 누르고 `이력서`, `포트폴리오`, `랜딩 페이지`처럼 용도를 입력해 보세요. 선택한 필터를 유지한 채 기기에서 검색합니다. 정확한 이름이나 ID로도 검색할 수 있습니다.
+
+## [새로운 대시보드 10종](https://fragmaui.io.vn/?part=dashboard)
+
+로컬 샘플 데이터로 AI 흐름 실행, 방 조명 조절, 차량 회전, 주문 포장을 체험하세요.
 
 ## 업무 앱을 위한 새 컴포넌트 77개
 

@@ -11,7 +11,7 @@ const previews = new WeakMap<Element, Preview>()
 const cold = new Set<Element>()
 let preload: IntersectionObserver
 let viewport: IntersectionObserver
-function limitedDevice() {
+export function limitedDevice() {
   const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory
   return (memory ?? Infinity) <= 4 || (navigator.hardwareConcurrency || Infinity) <= 4
 }

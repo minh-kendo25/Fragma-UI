@@ -26,9 +26,23 @@
 
 ![1.0.0 · React 19 · TypeScript · MIT](../badges.svg) [![CI](https://github.com/minh-kendo25/Fragma-UI/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/minh-kendo25/Fragma-UI/actions/workflows/verify.yml)
 
-Khám phá 510 mẫu giao diện React và TypeScript. Thử thanh điều hướng, biểu mẫu, màn hình chờ, trang 404 và cảnh động trên nhiều kích thước màn hình. Bạn có thể chỉnh chuyển động, sao chép mã hoặc tạo prompt cho framework khác.
+Khám phá 520 mẫu giao diện React và TypeScript. Thử thanh điều hướng, biểu mẫu, màn hình chờ, trang 404 và cảnh động trên nhiều kích thước màn hình. Bạn có thể chỉnh chuyển động, sao chép mã hoặc tạo prompt cho framework khác.
 
 **[Mở Fragma UI](https://fragmaui.io.vn/)** · Tác giả [Pham Hoang Bao Minh](https://github.com/minh-kendo25) · tại [The Ocean Dev](https://theoceandev.com/)
+
+## Chủ đề, biểu tượng và chuyển động
+
+Chọn thư viện trên thanh điều hướng để thử 32 bộ màu kèm phông chữ, bo góc và bóng đổ, 320 biểu tượng [Lucide](https://lucide.dev/) hoặc 25 hiệu ứng. Mỗi mục có tìm kiếm, bộ lọc và dấu trang riêng. Bạn có thể lấy biến CSS, cấu hình Tailwind v4, SVG tĩnh hoặc động tùy loại tài nguyên.
+
+Bấm **Phối thử** để ghép chủ đề, biểu tượng và chuyển động trên một trong 8 mẫu tương thích, rồi sao chép mã React hoặc prompt AI. Bản phối được giữ đến khi tải lại trang. Dấu trang được lưu trong trình duyệt. Hiệu ứng chuyển mục tôn trọng cài đặt giảm chuyển động.
+
+[Mới](https://fragmaui.io.vn/?part=new) giới thiệu các mẫu nổi bật được chọn từ những đợt ra mắt gần đây, chia thành hai hàng cuộn. Kéo từng hàng, tạm dừng hoặc chuyển sang dạng lưới để xem kỹ. Khi mở thư viện, bạn sẽ thấy **Tất cả**.
+
+Nhấn `/` rồi gõ theo ý tưởng như `CV`, `trang cá nhân`, `portfolio lập trình viên` hoặc `web bán giày`. Tìm kiếm chạy ngay trên máy và giữ các bộ lọc đang chọn. Nếu biết tên hay ID chính xác, bạn vẫn có thể tìm riêng mẫu đó.
+
+## [10 bảng điều khiển tương tác mới](https://fragmaui.io.vn/?part=dashboard)
+
+Thử chạy luồng AI, chỉnh đèn từng phòng, xoay xe hoặc đóng gói đơn hàng. Cả 10 mẫu dùng dữ liệu mô phỏng trên máy.
 
 ## [30 thẻ sản phẩm tương tác](https://fragmaui.io.vn/?q=product-cards)
 

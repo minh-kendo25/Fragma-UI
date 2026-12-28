@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { Heart } from "lucide-react"
 
-export default function PulseLike({ onChange }: { onChange?: (liked: boolean) => void } = {}) {
+export default function PulseLike({ glyph, onChange }: { glyph?: React.ReactNode; onChange?: (liked: boolean) => void } = {}) {
   const [liked, set] = useState(false)
   return (
     <div className="fg-pulselike">
@@ -14,7 +14,7 @@ export default function PulseLike({ onChange }: { onChange?: (liked: boolean) =>
           onChange?.(!liked)
         }}
       >
-        <Heart fill={liked ? "currentColor" : "none"} />
+        {glyph ?? <Heart fill={liked ? "currentColor" : "none"} />}
         <b aria-live="polite">{liked ? 129 : 128}</b>
       </button>
       <style>{`

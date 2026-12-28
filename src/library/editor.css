@@ -1,0 +1,351 @@
+.frEditor {
+  width: min(1090px, 95vw);
+  max-height: 92dvh;
+  overflow: hidden;
+  background: var(--base);
+  color: var(--text);
+  font: 500 14px/1.4 var(--ui);
+}
+.frShell {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(92dvh - 2px);
+}
+.frTitle,
+.frTitle button,
+.frTabs,
+.frTools,
+.frTools button,
+.frCheck,
+.frSwatch span,
+.frReset {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.frMixHint {
+  flex:none;
+  margin:0;
+  padding:10px 22px;
+  color:var(--secondary);
+  font-size:13px;
+  line-height:1.45;
+  background:var(--surface);
+  border-bottom:1px solid var(--line);
+}
+.frTitle {
+  flex: none;
+  padding: 16px 20px 16px 24px;
+  border-bottom: 1px solid var(--line);
+}
+.frTitle h2 {
+  font: 550 32px/1.25 var(--heading);
+  margin-right: auto;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+.frTitle button,
+.frTools button,
+.frTabs button,
+.frReset {
+  color: var(--secondary);
+  padding: 0 12px;
+  justify-content: center;
+  border-radius: 9px;
+  min-height: 36px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.frTitle button:hover,
+.frTools button:hover,
+.frReset:hover,
+.frTabs button:hover,
+.frTabs button[aria-pressed="true"],
+.frTools button[aria-pressed="true"] {
+  color: var(--text);
+  background: var(--hover);
+}
+.frTitle .frCombine,
+.frTools button:last-child {
+  color: var(--base);
+  background: var(--accent);
+  font-weight: 650;
+}
+.frTitle .frCombine:hover,
+.frTools button:last-child:hover {
+  filter: brightness(0.91);
+  color: var(--base);
+  background: var(--accent);
+}
+.frTitle button:last-child {
+  padding: 0;
+  width: 36px;
+  flex-shrink: 0;
+}
+.frLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 308px;
+  min-height: 0;
+  height: min(630px, 78dvh);
+  overflow: hidden;
+}
+.frMain {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 20px;
+  gap: 14px;
+}
+.frTabs {
+  flex-wrap: wrap;
+  gap: 2px;
+  flex: none;
+}
+.frPreview,
+.frSource {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  background-color: var(--surface);
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  overscroll-behavior: contain;
+}
+.frPreview {
+  display: flex;
+  background-image: radial-gradient(var(--line) 0.85px, transparent 0.85px);
+  background-size: 16px 16px;
+}
+.frRunner {
+  width: 100%;
+  margin: auto;
+  isolation: isolate;
+  flex-shrink: 0;
+}
+.frRunner.frNarrow {
+  max-width: 350px;
+}
+.frRunner > .frThemeSample,
+.frRunner > [class^="frMix"] {
+  min-height: 320px;
+}
+.frRunner .frIconTest {
+  display: grid;
+  place-items: center;
+  min-height: 250px;
+  width: 100%;
+}
+.frRunner > .fr-frame {
+  margin: auto;
+  width: min(90%, 420px);
+}
+.frTools {
+  flex: none;
+  gap: 5px;
+  color: var(--secondary);
+}
+.frTools button:last-child {
+  margin-left: auto;
+}
+.frTools small {
+  font-size: 12px;
+  min-width: 0;
+}
+.frSource {
+  font: 450 12px/1.7 var(--mono);
+  color: var(--text);
+  padding: 18px;
+  resize: none;
+  width: 100%;
+  white-space: pre;
+}
+.frControls {
+  padding: 21px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 0;
+  overflow: auto;
+  border-left: 1px solid var(--line);
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.frControls label {
+  color: var(--secondary);
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.frControls .frTabs {
+  border-block: 1px solid var(--line);
+  padding: 8px 0;
+}
+.frControls .frTabs button {
+  font-size: 12px;
+  padding: 0 7px;
+  flex: auto;
+}
+.frControls select {
+  color: var(--text);
+  font: 520 13px var(--ui);
+  background: var(--surface);
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  max-width: 65%;
+  min-width: 54%;
+}
+.frControls .frSwatch {
+  padding: 3px 0;
+}
+.frSwatch span,
+.frRange output {
+  font: 500 12px var(--mono);
+  color: var(--text);
+}
+.frSwatch input {
+  width: 46px;
+  height: 32px;
+  cursor: pointer;
+  padding: 0;
+  border-radius: 6px;
+}
+.frSwatch input::-webkit-color-swatch {
+  border: 1px solid #9995;
+  border-radius: 5px;
+}
+.frControls .frRange {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+}
+.frControls .frRange span {
+  gap: 12px;
+}
+.frRange span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.frControls input {
+  accent-color: var(--accent);
+}
+.frRange input {
+  width: 100%;
+  margin: 0;
+  height: 20px;
+  cursor: pointer;
+}
+.frControls .frCheck {
+  justify-content: start;
+}
+.frCheck input {
+  margin: 0;
+  width: 17px;
+  height: 17px;
+}
+.frReset {
+  border: 1px solid var(--line);
+  margin-top: auto;
+  flex: none;
+}
+.app .frControls svg.frCurve {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  background: var(--surface);
+}
+@media (max-width: 810px) {
+  .frTitle {
+    padding: 12px;
+  }
+  .frTitle h2 {
+    font-size: clamp(18px, 5.5vw, 27px);
+  }
+  .frLayout {
+    display: block;
+    overflow: auto;
+    overscroll-behavior: contain;
+    height: auto;
+  }
+  .frMain {
+    padding: 10px;
+    gap: 10px;
+    min-width: 0;
+  }
+  .frControls {
+    border: 0;
+    border-top: 1px solid var(--line);
+    overflow: visible;
+    padding: 16px;
+  }
+  .frPreview,
+  .frSource {
+    flex: none;
+    min-height: 260px;
+    max-height: 55dvh;
+    overscroll-behavior: auto;
+  }
+  .frSource {
+    height: 42dvh;
+    padding: 10px;
+  }
+  .frRunner > .frThemeSample,
+  .frRunner > [class^="frMix"] {
+    min-height: 260px;
+  }
+  .frTitle .frCombine,
+  .frTools button,
+  .frTabs button {
+    font-size: 12px;
+    padding: 0 8px;
+  }
+  .frTools small {
+    font-size: 11px;
+  }
+  .frTools button {
+    gap: 3px;
+  }
+  .frTabs {
+    gap: 0;
+  }
+  .frControls .frCurve {
+    max-height: 120px;
+  }
+}
+@media (max-height: 560px) and (min-width: 811px) {
+  .frLayout {
+    height: auto;
+    overflow: auto;
+  }
+  .frControls {
+    overflow: visible;
+  }
+  .frMain {
+    position: sticky;
+    top: 0;
+    height: 66dvh;
+    padding: 5px 10px;
+    gap: 5px;
+  }
+  .frPreview {
+    overscroll-behavior: auto;
+  }
+}
+.frRunner .frIconTest {
+  position: relative;
+  height: 320px;
+}
+.frIconLarge {
+  display: flex;
+}
+.frIconActual {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  position: absolute;
+  bottom: 12px;
+  font: 500 12px var(--mono);
+}
