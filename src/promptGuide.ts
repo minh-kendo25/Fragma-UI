@@ -1,5 +1,23 @@
 import type { Language } from "./siteText"
 
+// Keep the cart contract in the brief even when the React reference is omitted.
+const productNotes = {
+  en: "Call onAdd(name, variant, price) with the selected options and the unit price in VND. Show local feedback when no handler is supplied. Do not place a real order.",
+  vi: "Gọi onAdd(name, variant, price) với lựa chọn hiện tại và đơn giá bằng VND. Khi chưa nối giỏ hàng, chỉ hiển thị phản hồi tại chỗ. Không tạo đơn hàng thật.",
+  ja: "選択中の仕様とベトナムドンの単価で onAdd(name, variant, price) を呼び出します。未接続の場合は画面上の反応だけにし、実際の注文は行いません。",
+  ko: "현재 옵션과 VND 단가로 onAdd(name, variant, price)를 호출하세요. 핸들러가 없으면 화면에만 반영하며 실제 주문은 생성하지 마세요.",
+  "zh-Hans": "用当前选项和越南盾单价调用 onAdd(name, variant, price)。未绑定回调时只在界面上反馈，不创建真实订单。",
+  "zh-Hant": "以目前選項和越南盾單價呼叫 onAdd(name, variant, price)。未綁定回呼時只顯示畫面回饋，不建立實際訂單。",
+} satisfies Record<Language, string>
+
+export function productBrief(source: string, lang: Language, layout: boolean, integration: boolean) {
+  const asset = source.match(/["'](?:https:\/\/fragmaui\.io\.vn)?(\/products\/[\w-]+\.webp)["']/)?.[1]
+  return [
+    layout && asset && 'image = "https://fragmaui.io.vn' + asset + '"',
+    integration && productNotes[lang],
+  ].filter(Boolean).join("\n")
+}
+
 export const guidance = {
   vi: {
     ask: "Trước khi viết mã, hỏi tôi một câu: “Bạn muốn làm sát mẫu gốc, chỉ lấy phong cách (vibe), hay để Auto?” Nếu đang trò chuyện, hãy chờ tôi chọn. Nếu tôi đã chọn, yêu cầu tự làm, không phản hồi khi hết thời gian chờ hoặc bạn không thể nhận phản hồi, dùng lựa chọn đã có hoặc Auto.",

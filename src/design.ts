@@ -1,4 +1,4 @@
-import { guidance, visualBrief } from "./promptGuide"
+import { guidance, productBrief, visualBrief } from "./promptGuide"
 import { deviceName, translator, type Language } from "./siteText"
 import { description } from "./descriptions"
 import type { LoadedPiece as Piece } from "./catalog"
@@ -31,21 +31,23 @@ export function design(piece: Piece, settings: Settings, lang: Language) {
       ),
     ),
   ].slice(0, 7)
-  const dimensions = [
-    ...new Set(
-      Array.from(
-        source.matchAll(/(?:padding|gap|border-radius)\s*:\s*([\d.]+px(?: [\d.]+px)*)/g),
-        (m) => m[0],
-      ),
-    ),
-  ].slice(0, 8)
+  // Read complete declarations so fluid units, shorthands and clamp() survive export.
+  const dimensions = new Set<string>()
+  for (const [, css] of source.matchAll(/<style>\{\x60([\s\S]*?)\x60\}<\/style>/g)) {
+    for (const [, prop, value] of css.matchAll(
+      /(?:^|[;{])\s*((?:min-|max-)?(?:width|height)|aspect-ratio|padding(?:-[a-z-]+)?|(?:row-|column-)?gap|border-radius)\s*:\s*([^;{}]+)/g,
+    )) {
+      if (value.length <= 140) dimensions.add(prop + ": " + value.trim())
+      if (dimensions.size >= 8) break
+    }
+  }
   return {
     name: piece.name,
     devices: piece.devices,
     reference: piece.size,
     behavior: description(piece, lang),
     palette,
-    dimensions,
+    dimensions: [...dimensions],
     ...(accent ? { accent: settings.accent || accent } : {}),
     ...(controls(piece).bend ? { refraction: settings.bend } : {}),
     ...(controls(piece).frost ? { glassBlur: settings.frost + "px" } : {}),
@@ -84,6 +86,7 @@ export function prompt(
       .replace("{name}", piece.name)
       .replace("{stack}", stack),
     spec.behavior,
+    piece.features.includes("product-cards") && productBrief(source, lang, include[0], include[3]),
     source.match(/const defaultLabels = \{[^}]+\}/)?.[0],
     g.inspect +
       "\nDemo · https://fragmaui.io.vn/components/" +
