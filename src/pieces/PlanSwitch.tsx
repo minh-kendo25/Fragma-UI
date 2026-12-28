@@ -22,7 +22,7 @@ export default function PlanSwitch() {
                   {name}
                 </b>
                 <div>
-                  <strong>${(i + 1) * (annual ? 12 : 15)}</strong> / mo
+                  <strong key={String(annual)}>${(i + 1) * (annual ? 12 : 15)}</strong> / mo
                 </div>
                 <small>{annual ? "$" + (i + 1) * 144 + " billed yearly" : "Billed monthly"}</small>
                 <span className="row">
@@ -69,7 +69,10 @@ export default function PlanSwitch() {
 & small{font-size:.8em;opacity:.78}
 
 }
-@media(prefers-reduced-motion:reduce){.fg-planswitch *{animation:none!important;transition:none!important}}
+.fg-planswitch .plan strong {display:inline-block;animation:PlanSwitchPrice calc(320ms / var(--fg-rate,1)) ease-out}
+.fg-planswitch .plan:nth-child(2) strong {animation-delay:calc(55ms / var(--fg-rate,1));animation-fill-mode:backwards}
+@keyframes PlanSwitchPrice {from{opacity:.35;transform:perspective(120px) rotateX(-48deg) translateY(.15em)}}
+@media(prefers-reduced-motion:reduce){.fg-planswitch *,.fg-planswitch *::before,.fg-planswitch *::after{animation:none!important;transition:none!important}}
 
 .fg-planswitch .plan:first-child button:not([aria-pressed=true]){background:#332069;color:white}
 .fg-planswitch .plan:has(button[aria-pressed=true]){outline:2px solid #35225e;outline-offset:2px}

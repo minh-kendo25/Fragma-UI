@@ -58,6 +58,9 @@ export default function BubbleNav({ onChange }: { onChange?: (value: string) => 
   & span { position:absolute; font-size:10px; opacity:0; color:#482a83; transition:calc(.3s / var(--fg-rate,1)) }
   & [aria-pressed=true] span { opacity:1; transform:translateY(44px) }
 }
+.fg-bubblenav button {transition-timing-function:cubic-bezier(.23,1.35,.36,1)}
+.fg-bubblenav [aria-pressed=true] svg {animation:BubbleNavFloat calc(390ms / var(--fg-rate,1)) ease-in-out}
+@keyframes BubbleNavFloat {25%{scale:1.09 .8}64%{scale:.92 1.13;translate:0 -3px}}
 @media(prefers-reduced-motion:reduce){ .fg-bubblenav * { transition:none!important; animation:none!important } }
 
 .fg-bubblenav button[aria-pressed=true] span{font-weight:700;color:#362451}

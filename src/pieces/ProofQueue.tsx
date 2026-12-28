@@ -30,7 +30,9 @@ export default function ProofQueue() {
               </label>
             ),
           )}
-          <output>{count === 3 ? "Ready to publish" : count + " of 3 done"}</output>
+          <output>
+            <span key={count}>{count === 3 ? "Ready to publish" : count + " of 3 done"}</span>
+          </output>
         </section>
       </div>
       <style>{`
@@ -45,6 +47,10 @@ export default function ProofQueue() {
 & small{font-size:.81em;letter-spacing:.04em}& .row{display:flex;align-items:center;gap:.65em}& .spread{display:flex;align-items:center;justify-content:space-between;gap:.5em}
 & section{background:white;padding:1.2em;width:20em;box-shadow:-.5em .5em var(--tone);border:1px solid;border-radius:.25em}& b{font:bold 1.32em var(--fg-serif,Georgia)}& button{background:#f3effa;font-size:.85em;color:var(--tone)}& label{min-height:2.35em;cursor:pointer}& input{width:1.3em;height:1.3em}& label:has(:checked){text-decoration:line-through;color:#696573}& progress{accent-color:var(--tone);width:100%;height:.6em}& output{display:block;color:var(--tone);margin-top:.45em}
 }
+.fg-proofqueue output>span {display:inline-block;animation:ProofQueueValue calc(260ms / var(--fg-rate,1)) cubic-bezier(.16,.84,.35,1)}
+@keyframes ProofQueueValue {from{opacity:.35;transform:perspective(200px) translateY(.18em) rotateX(-35deg)}}
+.fg-proofqueue input:checked {animation:ProofQueueTick calc(320ms / var(--fg-rate,1)) ease-out}
+@keyframes ProofQueueTick {40%{scale:1.18;rotate:-8deg}}
 @media(prefers-reduced-motion:reduce){.fg-proofqueue *,.fg-proofqueue *::before,.fg-proofqueue *::after{animation:none!important;transition:none!important}}
 `}</style>
     </div>

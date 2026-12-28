@@ -17,18 +17,21 @@ export default function FolderTree() {
               <Folder size={16} />
               {name}
             </button>
-            {active === name &&
-              ["Brief", "Notes"].map((file) => (
-                <a
-                  key={file}
-                  aria-current={selected === name + file ? "page" : undefined}
-                  onClick={() => choose(name + file)}
-                  href={"#" + name + "-" + file}
-                >
-                  <File size={14} />
-                  {file}
-                </a>
-              ))}
+            <div className="fold" inert={active !== name}>
+              <div>
+                {["Brief", "Notes"].map((file) => (
+                  <a
+                    key={file}
+                    aria-current={selected === name + file ? "page" : undefined}
+                    onClick={() => choose(name + file)}
+                    href={"#" + name + "-" + file}
+                  >
+                    <File size={14} />
+                    {file}
+                  </a>
+                ))}
+              </div>
+            </div>
           </div>
         ))}
       </aside>
@@ -46,6 +49,15 @@ export default function FolderTree() {
   & [aria-expanded=true] svg:first-child { transform:rotate(90deg) }
   & [aria-expanded=true] { color:var(--fg-accent,#b1f5cc) }
 }
+.fg-foldertree .fold {display:grid;grid-template-rows:1fr;transition:grid-template-rows calc(280ms / var(--fg-rate,1)) cubic-bezier(.25,.8,.32,1)}
+.fg-foldertree .fold[inert] {grid-template-rows:0fr}
+.fg-foldertree .fold>div {min-height:0;overflow:clip}
+.fg-foldertree .fold a {transition:opacity calc(160ms / var(--fg-rate,1)),translate calc(240ms / var(--fg-rate,1)) ease-out}
+.fg-foldertree .fold:not([inert]) a:nth-child(2) {transition-delay:calc(60ms / var(--fg-rate,1))}
+.fg-foldertree .fold[inert] a {opacity:0;translate:-12px 0}
+.fg-foldertree button svg {transition:transform calc(260ms / var(--fg-rate,1)) cubic-bezier(.3,1.32,.5,1)}
+.fg-foldertree .fold a:focus-visible {outline:2px solid currentColor;outline-offset:-2px}
+.fg-foldertree [aria-expanded=true] svg:nth-child(2){transform:perspective(50px) rotateX(-23deg);transform-origin:bottom}
 @media(prefers-reduced-motion:reduce){ .fg-foldertree * { transition:none!important; animation:none!important } }
 
 .fg-foldertree a[aria-current]{background:#395245;color:#fff}

@@ -32,7 +32,15 @@ test("Touch changes the sliding lens and a keyboard can dismiss the fan", async 
     await expect(dock.locator("feDisplacementMap").first()).toHaveAttribute("scale", "32")
     await dock.getByLabel("Saved").tap()
     await expect(dock.locator("strong")).toHaveText("Saved")
-    await expect(dock.locator("nav i")).toHaveAttribute("style", /200%/)
+    const saved = dock.getByLabel("Saved")
+    await expect(saved).toHaveAttribute("aria-pressed", "true")
+    await expect
+      .poll(async () => {
+        const lens = (await dock.locator("nav i").boundingBox())!
+        const target = (await saved.boundingBox())!
+        return Math.abs(lens.x - target.x) + Math.abs(lens.width - target.width)
+      })
+      .toBeLessThan(1)
     await page.goto("/?piece=petal-fan")
     const fan = page.locator("dialog .fg-petalfan")
     await fan.getByLabel("Music").press("Escape")

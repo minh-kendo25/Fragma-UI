@@ -13,8 +13,8 @@ export default function SignoffQueue() {
           </small>
         </header>
         <div className="ticket" aria-live="polite">
-          <strong>{records[index]}</strong>
-          <div>{answers[index] || "Pending"}</div>
+          <strong key={index}>{records[index]}</strong>
+          <div key={index + "-" + answers[index]}>{answers[index] || "Pending"}</div>
         </div>
         <div className="row">
           {["Approve", "Return"].map((x) => (
@@ -52,7 +52,12 @@ export default function SignoffQueue() {
 & .on,& button[aria-pressed=true]{background:var(--accent);color:var(--ink)}
 & .ticket{padding:1.4em .8em;background:var(--tile);border-left:.28em solid var(--accent);margin-bottom:.85em}& .ticket div{color:var(--accent);margin-top:.45em}& .row button{flex:1;padding-inline:.3em}
 }
-@media(prefers-reduced-motion:reduce){.fg-signoffqueue *{transition:none!important;animation:none!important}}`}</style>
+.fg-signoffqueue .ticket strong {display:block;animation:SignoffQueueNext calc(280ms / var(--fg-rate,1)) ease-out}
+.fg-signoffqueue .ticket div {transform-origin:left;animation:SignoffQueueDecision calc(290ms / var(--fg-rate,1)) cubic-bezier(.19,1.38,.44,1)}
+@keyframes SignoffQueueNext {from{opacity:0;translate:0 -10px}}
+@keyframes SignoffQueueDecision {from{opacity:0;transform:scale(1.18) rotate(-3deg)}}
+@media(prefers-reduced-motion:reduce){.fg-signoffqueue *{transition:none!important;animation:none!important}}
+`}</style>
     </div>
   )
 }

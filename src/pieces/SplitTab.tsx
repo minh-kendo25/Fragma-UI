@@ -21,8 +21,10 @@ export default function SplitTab() {
             </label>
           </div>
           <output>
-            ${((96 * (1 + tip / 100)) / n).toFixed(2)}
-            <small> each</small>
+            <span key={n + "-" + tip}>
+              ${((96 * (1 + tip / 100)) / n).toFixed(2)}
+              <small> each</small>
+            </span>
           </output>
           <div className="spread">
             Tip{" "}
@@ -46,6 +48,9 @@ export default function SplitTab() {
 & small{font-size:.81em;letter-spacing:.04em}& .row{display:flex;align-items:center;gap:.65em}& .spread{display:flex;align-items:center;justify-content:space-between;gap:.5em}
 & section{font-family:monospace;width:20em}& select{padding:.45em;border:1px solid #ffffff50;border-radius:.5em;background:#17251e}& output{display:block;font-size:3.5em;letter-spacing:-.07em;color:var(--tone);margin:.35em 0;border-bottom:1px dashed #fff7}& output small{font-size:.28em}& button{background:#ffffff20}& [aria-pressed=true]{background:var(--tone);color:#17251e}
 }
+.fg-splittab output>span {display:inline-block;animation:SplitTabValue calc(260ms / var(--fg-rate,1)) cubic-bezier(.16,.84,.35,1)}
+@keyframes SplitTabValue {from{opacity:.35;transform:perspective(200px) translateY(.18em) rotateX(-35deg)}}
+
 @media(prefers-reduced-motion:reduce){.fg-splittab *,.fg-splittab *::before,.fg-splittab *::after{animation:none!important;transition:none!important}}
 `}</style>
     </div>

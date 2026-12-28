@@ -69,6 +69,11 @@ export default function StudioRail({ onChange }: { onChange?: (tab: string) => v
   & button:hover { background:#f6f6f9 }
   & [aria-pressed=true] { color:var(--fg-accent,#5842df); background:#efedff }
 }
+.fg-studiorail span {white-space:nowrap}
+.fg-studiorail [data-open=true] span {animation:StudioRailLabel calc(230ms / var(--fg-rate,1)) calc(90ms / var(--fg-rate,1)) ease-out backwards}
+.fg-studiorail button svg:first-child {transition:translate calc(250ms / var(--fg-rate,1)) cubic-bezier(.2,1.6,.4,1)}
+.fg-studiorail [aria-pressed=true] svg:first-child {translate:3px 0}
+@keyframes StudioRailLabel {from{opacity:0;translate:-8px 0}}
 @media(prefers-reduced-motion:reduce){ .fg-studiorail * { transition:none!important; animation:none!important } }
 
 .fg-studiorail button[aria-pressed=true]{box-shadow:inset 3px 0 #6247d8;font-weight:650}

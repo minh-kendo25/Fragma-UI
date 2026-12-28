@@ -27,6 +27,11 @@ export default function ShopHeader({ items = [] }: { items?: string[] } = {}) {
   & button { display:flex; gap:7px; align-items:center; margin-left:auto; font:13px var(--fg-sans, system-ui); border:1px solid; border-radius:40px; padding:8px 12px }
   & section { width:100%; padding-top:14px; font:14px var(--fg-sans, system-ui); border-top:1px solid #0002 }
 }
+.fg-shopheader button {transition:background-color calc(180ms / var(--fg-rate,1)),color calc(180ms / var(--fg-rate,1))}
+.fg-shopheader button svg {transition:rotate calc(280ms / var(--fg-rate,1)) cubic-bezier(.2,1.65,.5,1);transform-origin:50% 10%}
+.fg-shopheader [aria-expanded=true] svg {rotate:-14deg}
+.fg-shopheader section {transform-origin:90% 0;animation:ShopHeaderDrop calc(320ms / var(--fg-rate,1)) cubic-bezier(.25,1.25,.35,1)}
+@keyframes ShopHeaderDrop {from{opacity:0;transform:perspective(320px) rotateX(-50deg) translateY(-8px)}}
 @media(prefers-reduced-motion:reduce){ .fg-shopheader * { transition:none!important; animation:none!important } }
 
 .fg-shopheader section{overflow-wrap:anywhere;max-height:8em;overflow:auto}

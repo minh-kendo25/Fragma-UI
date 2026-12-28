@@ -13,8 +13,8 @@ export default function InboxZero() {
           </small>
         </header>
         <div className="ticket" aria-live="polite">
-          <strong>{records[index]}</strong>
-          <div>{answers[index] || "Pending"}</div>
+          <strong key={index}>{records[index]}</strong>
+          <div key={index + "-" + answers[index]}>{answers[index] || "Pending"}</div>
         </div>
         <div className="row">
           {["Now", "Later"].map((x) => (
@@ -52,7 +52,12 @@ export default function InboxZero() {
 & .on,& button[aria-pressed=true]{background:var(--accent);color:var(--ink)}
 & .ticket{padding:1.4em .8em;background:var(--tile);border-left:.28em solid var(--accent);margin-bottom:.85em}& .ticket div{color:var(--accent);margin-top:.45em}& .row button{flex:1;padding-inline:.3em}
 }
-@media(prefers-reduced-motion:reduce){.fg-inboxzero *{transition:none!important;animation:none!important}}`}</style>
+.fg-inboxzero .ticket strong {display:block;animation:InboxZeroNext calc(280ms / var(--fg-rate,1)) ease-out}
+.fg-inboxzero .ticket div {transform-origin:left;animation:InboxZeroDecision calc(290ms / var(--fg-rate,1)) cubic-bezier(.19,1.38,.44,1)}
+@keyframes InboxZeroNext {from{opacity:0;translate:18px 0}}
+@keyframes InboxZeroDecision {from{opacity:0;transform:skew(-12deg) translateX(12px)}}
+@media(prefers-reduced-motion:reduce){.fg-inboxzero *{transition:none!important;animation:none!important}}
+`}</style>
     </div>
   )
 }

@@ -27,8 +27,8 @@ export default function MetricBrief() {
           ))}
         </div>
         <div className="tile" role="status">
-          <strong>{rows[n].split(" · ")[0]}</strong>
-          <span>{rows[n].split(" · ")[1]}</span>
+          <strong key={n}>{rows[n].split(" · ")[0]}</strong>
+          <span key={rows[n]}>{rows[n].split(" · ")[1]}</span>
         </div>
       </section>
       <style>{`.fg-metricbrief{width:100%;height:100%;container-type:size;isolation:isolate;display:grid;place-items:center;overflow:hidden;position:relative;color:#162421;background:#f9f8f4;--accent:var(--fg-accent,#00735e);--tile:#e2ebe5;--ink:#ffffff;
@@ -49,7 +49,12 @@ export default function MetricBrief() {
 & .row>*{flex:1;text-align:center}& .steps{display:flex;gap:.3em;margin:.8em 0}& .steps i{height:.34em;border-radius:1em;flex:1;background:var(--tile)}& .steps i.on{background:var(--accent)}
 & .tile{display:flex;align-items:center;justify-content:space-between}& .tile strong{font-size:2em;color:var(--accent)}
 }
-@media(prefers-reduced-motion:reduce){.fg-metricbrief *{transition:none!important;animation:none!important}}`}</style>
+.fg-metricbrief .tile>* {display:inline-block;animation:MetricBriefRead calc(280ms / var(--fg-rate,1)) ease-out backwards}
+.fg-metricbrief .tile span {animation-delay:calc(55ms / var(--fg-rate,1))}
+.fg-metricbrief .steps i {transition:background-color calc(210ms / var(--fg-rate,1))}
+@keyframes MetricBriefRead {from{opacity:0;translate:0 .3em}}
+@media(prefers-reduced-motion:reduce){.fg-metricbrief *{transition:none!important;animation:none!important}}
+`}</style>
     </div>
   )
 }

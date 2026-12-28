@@ -31,8 +31,12 @@ export default function ContactFooter({
   & a:hover { text-decoration:underline }
   & small { display:block; margin-top:18px }
 }
+.fg-contactfooter a svg {transition:transform calc(280ms / var(--fg-rate,1)) cubic-bezier(.24,1.5,.4,1)}
+.fg-contactfooter a:is(:hover,:focus-visible) svg:first-child {transform:rotate(-14deg) scale(1.14)}
+.fg-contactfooter a:is(:hover,:focus-visible) svg:last-child {transform:translate(4px,-4px)}
+.fg-contactfooter a:active svg:last-child {transform:translate(-2px,2px)}
 @media(prefers-reduced-motion:reduce){ .fg-contactfooter * { transition:none!important; animation:none!important } }
-      `}</style>
+`}</style>
     </div>
   )
 }

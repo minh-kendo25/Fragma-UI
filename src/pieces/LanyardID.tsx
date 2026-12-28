@@ -181,40 +181,37 @@ export default function LanyardID({ profile }: { profile?: Record<string, string
             }}
           >
             <span className="clip" />
-            <span key={String(back)} className="card">
-              {back ? (
-                <>
-                  <small>STUDIO / 01</small>
-                  <b>{email}</b>
-                  <i />
-                </>
-              ) : (
-                <>
-                  <span className="face">
-                    {photo ? (
-                      <img alt="" src={photo} />
-                    ) : (
-                      <svg aria-hidden="true" viewBox="0 0 100 100">
-                        <rect width="100" height="100" fill="#ffc391" />
-                        <circle cx="70" cy="30" r="23" fill="#fff0bf" />
-                        <path fill="#242032" d="M13 85Q25 63 22 37C19 3 77 -4 78 34L87 86Z" />
-                        <path fill="#cb583a" d="M0 100Q6 73 42 71L58 71Q94 75 100 100" />
-                        <path fill="#f59974" d="M41 57V76Q52 89 59 76V56" />
-                        <path fill="#ffb38c" d="M31 40Q49 35 58 23L71 37Q74 67 54 68Q33 68 31 40" />
-                        <g fill="#242032">
-                          <circle cx="43" cy="44" r="2" />
-                          <circle cx="62" cy="44" r="2" />
-                        </g>
-                        <path d="M49 56Q54 59 59 54" stroke="#782f29" strokeWidth="2" fill="none" />
-                        <circle fill="#ffeb94" cx="29" cy="54" r="4" />
-                      </svg>
-                    )}
-                  </span>
-                  <strong>{name}</strong>
-                  <span>{role}</span>
-                  <small>✳ &nbsp; CREW / 026</small>
-                </>
-              )}
+            <span className="rotor">
+              <span className="card" aria-hidden={back}>
+                <span className="face">
+                  {photo ? (
+                    <img alt="" src={photo} />
+                  ) : (
+                    <svg aria-hidden="true" viewBox="0 0 100 100">
+                      <rect width="100" height="100" fill="#ffc391" />
+                      <circle cx="70" cy="30" r="23" fill="#fff0bf" />
+                      <path fill="#242032" d="M13 85Q25 63 22 37C19 3 77 -4 78 34L87 86Z" />
+                      <path fill="#cb583a" d="M0 100Q6 73 42 71L58 71Q94 75 100 100" />
+                      <path fill="#f59974" d="M41 57V76Q52 89 59 76V56" />
+                      <path fill="#ffb38c" d="M31 40Q49 35 58 23L71 37Q74 67 54 68Q33 68 31 40" />
+                      <g fill="#242032">
+                        <circle cx="43" cy="44" r="2" />
+                        <circle cx="62" cy="44" r="2" />
+                      </g>
+                      <path d="M49 56Q54 59 59 54" stroke="#782f29" strokeWidth="2" fill="none" />
+                      <circle fill="#ffeb94" cx="29" cy="54" r="4" />
+                    </svg>
+                  )}
+                </span>
+                <strong>{name}</strong>
+                <span>{role}</span>
+                <small>✳ &nbsp; CREW / 026</small>
+              </span>
+              <span className="card reverse" aria-hidden={!back}>
+                <small>STUDIO / 01</small>
+                <b>{email}</b>
+                <i />
+              </span>
             </span>
           </button>
         </div>
@@ -240,15 +237,19 @@ background:repeating-linear-gradient(45deg,#171719 0 2px,#202023 2px 4px);
 & button{display:block;width:100%;user-select:none;touch-action:none;cursor:grab;border-radius:.8em}
 & button:active{cursor:grabbing}
 & .clip{position:absolute;top:-.65em;left:4.48em;width:1.64em;height:1.2em;background:linear-gradient(#888,#fff 32%,#999 50%,#ddd);border-radius:.2em;z-index:1}
-& .card{display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;text-align:center;padding:.35em;height:12.7em;border:.25em solid #bababa;border-radius:.8em;background:linear-gradient(135deg,#fff,#dedbd5);box-shadow:.6em .75em 1em #0006;color:#171719;animation:LanyardIDFlip calc(480ms / var(--fg-rate,1)) var(--fg-curve,cubic-bezier(.2,.76,.19,1))}
+& .card{display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;text-align:center;padding:.35em;height:12.7em;border:.25em solid #bababa;border-radius:.8em;background:linear-gradient(135deg,#fff,#dedbd5);box-shadow:.6em .75em 1em #0006;color:#171719}
 & .face{width:5.4em;border-radius:.3em}
 & strong{font-size:1.45em}
 & .card>span:not(.face){font-size:.9em}
 & .card b{max-width:100%}
 & i{width:80%;height:2em;background:repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 5px,#111 5px 9px)}
 
+& button{perspective:50em}
+& .rotor{display:grid;transform-style:preserve-3d;transition:transform calc(520ms / var(--fg-rate,1)) var(--fg-curve,cubic-bezier(.33,.04,.22,1))}
+& .rotor>.card{grid-area:1/1;backface-visibility:hidden;pointer-events:none}
+& .reverse{transform:rotateY(180deg)}
+& button[aria-pressed=true] .rotor{transform:rotateY(-180deg)}
 }
-@keyframes LanyardIDFlip{from{transform:rotateY(-90deg)}70%{transform:rotateY(9deg)}}
 @keyframes LanyardIDPulse{to{stroke-dashoffset:-458}}
 @media(prefers-reduced-motion:reduce){.fg-lanyardid *,.fg-lanyardid *::before,.fg-lanyardid *::after{animation:none!important;transition:none!important}}
 `}</style>

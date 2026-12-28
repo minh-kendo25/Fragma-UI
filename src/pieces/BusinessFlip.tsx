@@ -14,11 +14,18 @@ export default function BusinessFlip({ profile }: { profile?: Record<string, str
         <i />
       </div>
       <section>
-        <button type="button" onClick={() => set(1 - n)}>
-          <span key={n} className="fx">
-            <small>{n ? "CONTACT" : "ATELIER"} ✳</small>
-            <strong>{n ? "Write me" : name}</strong>
-            {n ? email : role} ↻
+        <button type="button" aria-pressed={n === 1} onClick={() => set(1 - n)}>
+          <span className="rotor">
+            <span className="fx" aria-hidden={n === 1}>
+              <small>ATELIER ✳</small>
+              <strong>{name}</strong>
+              {role} ↻
+            </span>
+            <span className="fx reverse" aria-hidden={n === 0}>
+              <small>CONTACT ✳</small>
+              <strong>Write me</strong>
+              {email} ↻
+            </span>
           </span>
         </button>
       </section>
@@ -35,12 +42,16 @@ export default function BusinessFlip({ profile }: { profile?: Record<string, str
 & :focus-visible{outline:2px solid currentColor;outline-offset:-3px;box-shadow:inset 0 0 0 4px #888}
 & strong{display:block;font:bold 2.5em/1.05 var(--fg-sans,system-ui,sans-serif);letter-spacing:-.065em;overflow-wrap:anywhere}
 & small{font:700 .82em/1.24 monospace;text-transform:uppercase;letter-spacing:.04em}
-& .fx{animation:BusinessFlipReveal calc(560ms / var(--fg-rate,1)) var(--fg-curve,cubic-bezier(.18,.8,.22,1)) both}
 & section{justify-items:center}
-& .fx{width:22em;height:12em;display:flex;flex-direction:column;justify-content:space-between;background:var(--ink);color:var(--paper);padding:1.4em;box-shadow:1em 1em #281411;rotate:-5deg}
+& .fx{width:22em;height:12em;display:flex;flex-direction:column;justify-content:space-between;background:var(--ink);color:var(--paper);padding:1.4em;box-shadow:1em 1em #281411}
 & strong{font:italic 3em Georgia}
+& .fx.reverse{background:#fff0cf;color:#482922;box-shadow:-1em 1em #281411}
+& button{perspective:50em;rotate:-5deg}
+& .rotor{display:grid;transform-style:preserve-3d;transition:transform calc(650ms / var(--fg-rate,1)) var(--fg-curve,cubic-bezier(.33,.04,.22,1))}
+& .rotor>.fx{grid-area:1/1;backface-visibility:hidden;pointer-events:none}
+& .reverse{transform:rotateY(180deg)}
+& button[aria-pressed=true] .rotor{transform:rotateY(180deg)}
 }
-@keyframes BusinessFlipReveal{from{opacity:0;transform:rotateY(-85deg) scale(.78)}65%{transform:rotateY(9deg)}}
 @keyframes BusinessFlipSun{to{transform:translate3d(6%,7%,0)}}
 @media(prefers-reduced-motion:reduce){.fg-businessflip *, .fg-businessflip *::before, .fg-businessflip *::after{animation:none!important;transition:none!important}}
 `}</style>

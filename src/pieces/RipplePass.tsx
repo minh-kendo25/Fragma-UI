@@ -19,16 +19,22 @@ export default function RipplePass({ bend }: { bend?: number } = {}) {
         }}
         onPointerLeave={(e) => e.currentTarget.style.removeProperty("--tilt")}
       >
-        <Optic power={bend} tint="#ffffff30" blur={1} />
-        <section>
-          <b>
-            <AudioLines size={21} /> STUDIO 09 <span>ADMIT 01</span>
-          </b>
-          <strong>{flip ? "A—24" : "Ripple"}</strong>
-          <small>
-            {flip ? "NORTH GATE  •  21:00" : "LIVE  /  08.24"} <ScanLine size={22} />
-          </small>
-        </section>
+        <div className="rotor">
+          {[false, true].map((back) => (
+            <div className="foil" key={String(back)} aria-hidden={flip !== back}>
+              <Optic power={bend} tint="#ffffff30" blur={1} />
+              <section>
+                <b>
+                  <AudioLines size={21} /> STUDIO 09 <span>ADMIT 01</span>
+                </b>
+                <strong>{back ? "A—24" : "Ripple"}</strong>
+                <small>
+                  {back ? "NORTH GATE  •  21:00" : "LIVE  /  08.24"} <ScanLine size={22} />
+                </small>
+              </section>
+            </div>
+          ))}
+        </div>
       </button>
       <style>{`
 .fg-ripplepass{
@@ -37,14 +43,18 @@ position:relative;isolation:isolate;display:grid;place-items:center;overflow:hid
 
 background:linear-gradient(130deg,#f5f7fb,#969da6);perspective:820px;color:#120e30;
 &:before{content:"";position:absolute;width:30%;height:160%;background:linear-gradient(90deg,#eeff00,#fdabfc,#5f56ff 78%,#40deff);rotate:35deg;filter:blur(14px)}
-& button{position:relative;isolation:isolate;border-radius:23px;width:min(71cqw,119cqh,405px);aspect-ratio:1.7;overflow:hidden;rotate:-8deg;transform:rotateY(var(--tilt,0deg));transition:transform .23s,rotate calc(.52s / var(--fg-rate,1)) var(--fg-curve,cubic-bezier(.22,1.33,.35,1));box-shadow:0 21px 38px -11px #2a254d70}
-& button:before{content:"";position:absolute;inset:1px;border-radius:inherit;background:repeating-linear-gradient(90deg,#fff6,#fff0 2px,#33174322 4px,#fff0 5px),linear-gradient(115deg,#bbffff66,#f0b9ff 18%,#ffecaa 30%,#8effef 44%,#c5c0ff 58%,#f5a7dc 70%,#b6ffeb 87%);background-size:100% 100%,230% 100%;background-position:center,var(--lit,54%) center;opacity:.83}
+& button{position:relative;isolation:isolate;border-radius:23px;width:min(71cqw,119cqh,405px);aspect-ratio:1.7;perspective:820px;rotate:-8deg;transform:rotateY(var(--tilt,0deg));transition:transform .23s,rotate calc(.52s / var(--fg-rate,1)) var(--fg-curve,cubic-bezier(.22,1.33,.35,1))}
+& .rotor{position:absolute;inset:0;transform-style:preserve-3d;transition:transform calc(.68s / var(--fg-rate,1)) cubic-bezier(.39,.02,.21,1);pointer-events:none}
+& .foil{position:absolute;inset:0;isolation:isolate;overflow:hidden;border-radius:23px;backface-visibility:hidden;box-shadow:0 21px 38px -11px #2a254d70}
+& .foil+ .foil{transform:rotateY(180deg)}
+& button[aria-pressed=true] .rotor{transform:rotateY(180deg)}
+& .foil:before{content:"";position:absolute;inset:1px;border-radius:inherit;background:repeating-linear-gradient(90deg,#fff6,#fff0 2px,#33174322 4px,#fff0 5px),linear-gradient(115deg,#bbffff66,#f0b9ff 18%,#ffecaa 30%,#8effef 44%,#c5c0ff 58%,#f5a7dc 70%,#b6ffeb 87%);background-size:100% 100%,230% 100%;background-position:center,var(--lit,54%) center;opacity:.83}
 & section{position:absolute;inset:10% 8%;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between}
 & strong{font:italic bold min(13cqw,21cqh,70px)/.93 var(--fg-serif, Georgia);letter-spacing:-.08em}
 & b,& small{width:100%;display:flex;align-items:center;gap:5px;font:700 clamp(9px,2.7cqw,15px) var(--fg-mono, monospace);letter-spacing:.045em}
 & span:not([aria-hidden]), & small svg{margin-left:auto}
 & button[aria-pressed=true]{rotate:5deg}
-& button[aria-pressed=true]:before{filter:hue-rotate(135deg);background-position:center,10% center}
+& .foil+.foil:before{filter:hue-rotate(135deg);background-position:center,10% center}
 @media(prefers-reduced-motion:reduce){& button{transform:none}}
 
 }

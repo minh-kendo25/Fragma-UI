@@ -13,8 +13,8 @@ export default function BlockerDesk() {
           </small>
         </header>
         <div className="ticket" aria-live="polite">
-          <strong>{records[index]}</strong>
-          <div>{answers[index] || "Pending"}</div>
+          <strong key={index}>{records[index]}</strong>
+          <div key={index + "-" + answers[index]}>{answers[index] || "Pending"}</div>
         </div>
         <div className="row">
           {["Block", "Release"].map((x) => (
@@ -52,7 +52,12 @@ export default function BlockerDesk() {
 & .on,& button[aria-pressed=true]{background:var(--accent);color:var(--ink)}
 & .ticket{padding:1.4em .8em;background:var(--tile);border-left:.28em solid var(--accent);margin-bottom:.85em}& .ticket div{color:var(--accent);margin-top:.45em}& .row button{flex:1;padding-inline:.3em}
 }
-@media(prefers-reduced-motion:reduce){.fg-blockerdesk *{transition:none!important;animation:none!important}}`}</style>
+.fg-blockerdesk .ticket strong {display:block;animation:BlockerDeskNext calc(280ms / var(--fg-rate,1)) ease-out}
+.fg-blockerdesk .ticket div {transform-origin:left;animation:BlockerDeskDecision calc(290ms / var(--fg-rate,1)) cubic-bezier(.19,1.38,.44,1)}
+@keyframes BlockerDeskNext {from{opacity:0;translate:0 8px}}
+@keyframes BlockerDeskDecision {from{opacity:0;transform:translateX(-9px)}}
+@media(prefers-reduced-motion:reduce){.fg-blockerdesk *{transition:none!important;animation:none!important}}
+`}</style>
     </div>
   )
 }

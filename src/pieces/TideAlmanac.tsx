@@ -26,6 +26,15 @@ export default function TideAlmanac() {
             />
           ))}
           <path stroke="#fff9" strokeDasharray="3 3" d={"M" + hour * 15 + " 0v130"} />
+          <circle
+            key={hour}
+            className="ripple"
+            cx={hour * 15}
+            cy={y(hour)}
+            r="5"
+            fill="none"
+            stroke="#79f4dc"
+          />
           <circle cx={hour * 15} cy={y(hour)} r="5" fill="white" />
         </svg>
         <input
@@ -63,6 +72,9 @@ export default function TideAlmanac() {
 & button:hover,& button[aria-pressed=true]{color:#092552;background:#79f4dc}
 }
 
+.fg-tidealmanac .ripple {transform-box:fill-box;transform-origin:center;opacity:0;animation:TideAlmanacRing calc(510ms / var(--fg-rate,1)) ease-out}
+.fg-tidealmanac button {transition:background-color calc(150ms / var(--fg-rate,1))}
+@keyframes TideAlmanacRing {from{opacity:.9;scale:1}to{opacity:0;scale:3}}
 @media(prefers-reduced-motion:reduce){.fg-tidealmanac *{transition:none!important;animation:none!important}}
 `}</style>
     </div>

@@ -248,8 +248,8 @@
     ],
     "edition": 20,
     "background": "immersive",
-    "behavior": "A wave moves along a row of sound bars as audio buffers.",
-    "vi": "Sóng chạy qua hàng cột âm thanh trong lúc chờ phát nhạc.",
+    "behavior": "A silent wave travels through the bars of an audio loading indicator.",
+    "vi": "Sóng chạy qua các cột của hiệu ứng chờ tải nhạc. Không phát âm thanh.",
     "size": "600 × 400",
     "devices": [
       "Web",
@@ -522,7 +522,7 @@
     "edition": 20,
     "background": "immersive",
     "behavior": "Look for the missing page above the rocky dunes of Mars.",
-    "vi": "Tìm lại trang bị mất giữa cao nguyên đá trên sao Hỏa.",
+    "vi": "Tìm kiếm từ trang lỗi 404 giữa địa hình sao Hỏa.",
     "size": "600 × 400",
     "devices": [
       "Web",
@@ -1143,8 +1143,8 @@
     ],
     "edition": 17,
     "background": "immersive",
-    "behavior": "Download a file in chunks or pass a percentage to move the pixel ship along the progress bar.",
-    "vi": "Tải từng phần tệp hoặc truyền phần trăm để đưa tàu chạy trên thanh tiến độ.",
+    "behavior": "Advance a simulated transfer one chunk at a time, or pass progress to move the pixel ship.",
+    "vi": "Bấm để mô phỏng chuyển từng phần tệp hoặc truyền giá trị progress để tàu pixel di chuyển.",
     "size": "600 × 400",
     "devices": [
       "Web",
@@ -1540,7 +1540,7 @@
     ],
     "edition": 16,
     "background": "immersive",
-    "behavior": "Choose a festival section to ring and light up its ornament under a snowy garland.",
+    "behavior": "Choose a section to make its ornament swing and glow beneath a snowy garland. The animation is silent.",
     "vi": "Chọn mục để quả châu lắc nhẹ và sáng lên dưới dây đèn phủ tuyết.",
     "size": "600 × 400",
     "devices": [
@@ -1847,8 +1847,8 @@
     ],
     "edition": 14,
     "background": "immersive",
-    "behavior": "Hold with a pointer, Enter or Space until the progress fills. Release early to cancel. Demo only.",
-    "vi": "Nhấn giữ hoặc dùng Enter hay phím cách để xác nhận. Thả sớm để hủy. Chỉ mô phỏng.",
+    "behavior": "Hold the lock with a pointer, Enter or Space to fill the ring. Release early to cancel. Demo only.",
+    "vi": "Nhấn giữ nút khóa bằng chuột, Enter hoặc phím cách để vòng tiến độ đầy. Thả sớm để hủy. Chỉ mô phỏng.",
     "size": "600 × 400",
     "devices": [
       "Web",
@@ -2041,8 +2041,8 @@
     ],
     "edition": 14,
     "background": "immersive",
-    "behavior": "Turn pages in a reading window. Collapse or maximize the window while keeping the reading position.",
-    "vi": "Đổi trang sách. Thu nhỏ hoặc phóng to cửa sổ mà vẫn giữ vị trí đọc.",
+    "behavior": "Slide in the next page. Minimize or enlarge the reading window without losing your place.",
+    "vi": "Chuyển sang trang tiếp theo bằng hiệu ứng trượt ngang. Thu nhỏ hoặc phóng to cửa sổ mà vẫn giữ vị trí đọc.",
     "size": "600 × 400",
     "devices": [
       "Web",
@@ -2069,8 +2069,8 @@
     ],
     "edition": 14,
     "background": "immersive",
-    "behavior": "Hold with a pointer, Enter or Space until the progress fills. Release early to cancel. Demo only.",
-    "vi": "Nhấn giữ hoặc dùng Enter hay phím cách để xác nhận. Thả sớm để hủy. Chỉ mô phỏng.",
+    "behavior": "Hold the charge button with a pointer, Enter or Space. Release early to cancel the simulated charge.",
+    "vi": "Giữ nút sạc bằng chuột, Enter hoặc phím cách. Thả sớm để hủy mô phỏng sạc.",
     "size": "600 × 400",
     "devices": [
       "Web",
@@ -2123,8 +2123,8 @@
     ],
     "edition": 14,
     "background": "immersive",
-    "behavior": "Toggle a notification subscription with expanding sound rings. This sample only updates local state.",
-    "vi": "Bật tắt thông báo mô phỏng với sóng âm và chuông rung.",
+    "behavior": "Toggle demo notifications. The bell swings and ripples spread out without sound.",
+    "vi": "Bật tắt thông báo mô phỏng. Chuông lắc và các vòng sóng lan ra, không phát âm thanh.",
     "size": "600 × 400",
     "devices": [
       "Web",
@@ -2369,8 +2369,8 @@
     ],
     "edition": 14,
     "background": "immersive",
-    "behavior": "Play or pause a simulated voice waveform. Pick a pitch pattern to bend the ribbons. No microphone.",
-    "vi": "Chạy hoặc dừng sóng giọng nói mô phỏng và đổi cao độ. Không dùng micro.",
+    "behavior": "Start or pause a simulated waveform and change its pitch pattern. No sound or microphone input.",
+    "vi": "Chạy hoặc dừng sóng giọng nói mô phỏng và đổi cao độ. Không phát âm thanh hay dùng micro.",
     "size": "600 × 400",
     "devices": [
       "Web",
@@ -2424,8 +2424,8 @@
     ],
     "edition": 14,
     "background": "immersive",
-    "behavior": "Trim a synthetic waveform with two range controls. Toggle a looping playhead between the cut points.",
-    "vi": "Cắt dải sóng mô phỏng bằng hai thanh trượt và chạy thử đoạn lặp.",
+    "behavior": "Set the loop boundaries with two sliders. Start or pause the playhead on a simulated waveform. No audio plays.",
+    "vi": "Chỉnh hai thanh trượt để đặt điểm đầu và cuối. Chạy hoặc dừng vạch phát trên sóng mô phỏng. Không có âm thanh.",
     "size": "600 × 400",
     "devices": [
       "Web",
@@ -2894,8 +2894,8 @@
     ],
     "edition": 11,
     "background": "immersive",
-    "behavior": "Edit a sample postcard. Send it as a folding paper plane or undo the launch. Local preview only.",
-    "vi": "Viết bưu thiếp, gấp thành máy bay giấy rồi phóng đi. Có thể hoàn tác. Chỉ mô phỏng cục bộ.",
+    "behavior": "Edit a postcard and launch the paper plane. Watch the two corners fold in, then the wings lift. Undo during flight. Local demo only.",
+    "vi": "Viết bưu thiếp rồi nhấn gửi thử. Hai góc giấy gập vào, cánh nâng lên và máy bay cất cánh. Có thể hoàn tác khi đang bay. Không gửi thư thật.",
     "size": "600 × 400",
     "devices": [
       "Mobile",
@@ -3752,7 +3752,7 @@
     ],
     "edition": 9,
     "background": "immersive",
-    "behavior": "Start a one-minute timer, fold the status strip into a compact display, pause or restart.",
+    "behavior": "Start a one-minute timer. Collapse the status strip, pause the timer or restart it.",
     "vi": "Bắt đầu bộ đếm một phút, thu gọn thanh trạng thái, tạm dừng hoặc đặt lại.",
     "size": "600 × 400",
     "devices": [
@@ -3778,8 +3778,8 @@
     ],
     "edition": 9,
     "background": "immersive",
-    "behavior": "Navigate chapters, fold the contents away or change the reading theme.",
-    "vi": "Chuyển chương, thu gọn mục lục và đổi nền đọc sách.",
+    "behavior": "Drag a corner or use the arrows to turn a page. The fold reveals the back of the paper and casts a moving shadow. Release early to spring back. Toggle contents or night reading.",
+    "vi": "Kéo góc giấy hoặc dùng mũi tên để lật trang. Nếp gấp để lộ mặt sau và đổ bóng theo chuyển động. Thả sớm để trang bật về. Có thể ẩn mục lục và bật chế độ đọc đêm.",
     "size": "600 × 400",
     "devices": [
       "Desktop",
@@ -3856,7 +3856,7 @@
     "edition": 9,
     "background": "immersive",
     "behavior": "Scrub a four-chapter timeline with arrow keys or jump to a chapter marker.",
-    "vi": "Kéo thanh thời gian bằng phím mũi tên hoặc nhảy đến mốc chương.",
+    "vi": "Dùng phím mũi tên để di chuyển trên dòng thời gian hoặc chạm một trong bốn mốc chương.",
     "size": "600 × 400",
     "devices": [
       "Desktop",
@@ -4287,7 +4287,7 @@
     ],
     "background": "immersive",
     "behavior": "Start, pause or reset a glass hourglass countdown. Switch between 30, 60 and 180 seconds. Sand follows elapsed time.",
-    "vi": "Bắt đầu, tạm dừng hoặc lật lại đồng hồ cát. Chọn 30, 60 hoặc 180 giây. Mực cát thay đổi theo thời gian đã trôi.",
+    "vi": "Bắt đầu, tạm dừng hoặc đặt lại đồng hồ cát. Chọn 30, 60 hoặc 180 giây. Mực cát thay đổi theo thời gian đã trôi.",
     "size": "420 × 300",
     "devices": [
       "Mobile",
@@ -5167,8 +5167,8 @@
       "minimal"
     ],
     "background": "immersive",
-    "behavior": "Expand a flight capsule to see a route, gate and seat. Flip between departure and arrival details.",
-    "vi": "Mở viên kính chuyến bay để xem hành trình, cửa lên máy bay và số ghế. Đổi thông tin đi và đến.",
+    "behavior": "Expand the flight capsule to see the route, gate and seat. Switch between departure and arrival details.",
+    "vi": "Mở thẻ chuyến bay để xem hành trình, cửa lên máy bay và ghế. Chuyển giữa thông tin khởi hành và đến nơi.",
     "size": "290 × 138",
     "devices": [
       "Mobile",
@@ -5270,8 +5270,8 @@
       "editorial"
     ],
     "background": "immersive",
-    "behavior": "Tilt a ribbed holographic entry pass with the pointer. Flip to reveal ticket details.",
-    "vi": "Nghiêng vé kính vân nổi theo con trỏ. Chạm để lật mặt sau và xem thông tin vé.",
+    "behavior": "Tilt the holographic ticket with the pointer. Tap to flip it over and read the seat, gate and time.",
+    "vi": "Rê con trỏ để nghiêng vé ánh kim. Chạm để lật mặt sau xem ghế, cổng và giờ vào.",
     "size": "294 × 166",
     "devices": [
       "Mobile",
@@ -6076,8 +6076,8 @@
       "minimal"
     ],
     "background": "dot",
-    "behavior": "Slide the lime pill and expand only the active label. Connect each destination to the existing router.",
-    "vi": "Thanh điều hướng năm mục. Mở rộng nhãn đang chọn, nối mỗi mục vào bộ định tuyến.",
+    "behavior": "Select a tab to slide the highlight and expand its label. A dot orbits the new selection once.",
+    "vi": "Chọn một mục để dải sáng trượt tới và hiện tên. Một chấm nhỏ chạy một vòng quanh mục vừa chọn.",
     "size": "290 × 57 · 7px",
     "devices": [
       "Mobile"
@@ -6198,8 +6198,8 @@
       "minimal"
     ],
     "background": "violet",
-    "behavior": "Open a dark rounded header into a vertical list of internal links and close it on selection.",
-    "vi": "Mở danh sách liên kết dọc, tự đóng sau khi chọn. Hiển thị ngang từ 650px.",
+    "behavior": "Unfold the menu and bring in links in order. Close it when a link is selected.",
+    "vi": "Mở rộng menu, hiện lần lượt các liên kết và đóng khi chọn.",
     "size": "306→500px",
     "devices": [
       "Mobile",
@@ -6223,8 +6223,8 @@
     ],
     "rust": "sliding_tabs.rs",
     "background": "sand",
-    "behavior": "Select a time range with a click or the arrow keys. The white indicator follows the selection.",
-    "vi": "Chọn khoảng thời gian bằng chuột hoặc phím mũi tên. Nền trắng trượt theo lựa chọn.",
+    "behavior": "Select a time range with a click or arrow keys. Stretch the leading edge of the indicator and let the trailing edge catch up.",
+    "vi": "Chọn khoảng thời gian bằng chuột hoặc phím mũi tên. Mép trước của nền trắng trượt trước, mép sau đuổi theo.",
     "size": "262 × 46 · 5px",
     "devices": [
       "Mobile",
@@ -6298,8 +6298,8 @@
       "nature"
     ],
     "background": "sky",
-    "behavior": "Reveal flight details on demand. Show a dashed divider, gate, boarding time and seat.",
-    "vi": "Chạm mở chi tiết chuyến bay, hiện cửa khởi hành, ghế, giờ và đường đứt nét.",
+    "behavior": "Unfold the boarding pass along its perforation to reveal the gate, seat and departure time.",
+    "vi": "Mở phần vé gấp dọc đường đứt nét để xem cửa, ghế và giờ bay.",
     "size": "258px · 24px",
     "devices": [
       "Mobile"
@@ -6344,8 +6344,8 @@
       "minimal"
     ],
     "background": "paper",
-    "behavior": "Replace the header brand with a focused inline search field. Connect submission to the project's search and support closing.",
-    "vi": "Mở ô tìm kiếm ngay trong thanh đầu, tự đặt tiêu điểm và gửi truy vấn bằng Enter.",
+    "behavior": "Reveal the focused search field from the search button. Submit with Enter or close with Escape to return focus.",
+    "vi": "Mở ô nhập từ nút tìm kiếm. Nhấn Enter để tìm hoặc Escape để đóng và đưa tiêu điểm về nút.",
     "size": "300px · 16px",
     "devices": [
       "Mobile",
@@ -6489,8 +6489,8 @@
       "minimal"
     ],
     "background": "sage",
-    "behavior": "Expand one project folder at a time and link the file rows to the corresponding documents.",
-    "vi": "Mở một thư mục mỗi lần. Nối các hàng tệp với tài liệu tương ứng.",
+    "behavior": "Unfold one folder at a time. Reveal the files in order and link each to its document.",
+    "vi": "Mở từng thư mục, hiện lần lượt các tệp và liên kết tới tài liệu tương ứng.",
     "size": "217px · 12px",
     "devices": [
       "Desktop"
@@ -6706,7 +6706,7 @@
     "edition": 22,
     "background": "immersive",
     "behavior": "Ha Long · Vietnam. Toggle the sky between daylight and a starry night.",
-    "vi": "Vịnh Hạ Long · Vietnam. Chạm biểu tượng để đổi cảnh ngày và đêm.",
+    "vi": "Vịnh Hạ Long · Việt Nam. Chạm biểu tượng để đổi cảnh ngày và đêm.",
     "size": "600 × 400",
     "devices": [
       "Web",
@@ -6734,7 +6734,7 @@
     "edition": 22,
     "background": "immersive",
     "behavior": "Fuji Dawn · Japan. Toggle the sky between daylight and a starry night.",
-    "vi": "Núi Phú Sĩ · Japan. Chạm biểu tượng để đổi cảnh ngày và đêm.",
+    "vi": "Núi Phú Sĩ · Nhật Bản. Chạm biểu tượng để đổi cảnh ngày và đêm.",
     "size": "600 × 400",
     "devices": [
       "Web",
@@ -6762,7 +6762,7 @@
     "edition": 22,
     "background": "immersive",
     "behavior": "Paris Blue · France. Toggle the sky between daylight and a starry night.",
-    "vi": "Tháp Eiffel · France. Chạm biểu tượng để đổi cảnh ngày và đêm.",
+    "vi": "Tháp Eiffel · Pháp. Chạm biểu tượng để đổi cảnh ngày và đêm.",
     "size": "600 × 400",
     "devices": [
       "Web",
@@ -6790,7 +6790,7 @@
     "edition": 22,
     "background": "immersive",
     "behavior": "Giza Mirage · Egypt. Toggle the sky between daylight and a starry night.",
-    "vi": "Kim tự tháp Giza · Egypt. Chạm biểu tượng để đổi cảnh ngày và đêm.",
+    "vi": "Kim tự tháp Giza · Ai Cập. Chạm biểu tượng để đổi cảnh ngày và đêm.",
     "size": "600 × 400",
     "devices": [
       "Web",
@@ -6817,7 +6817,7 @@
     "edition": 22,
     "background": "immersive",
     "behavior": "London Chimes · United Kingdom. Toggle the sky between daylight and a starry night.",
-    "vi": "Tháp đồng hồ Big Ben · United Kingdom. Chạm biểu tượng để đổi cảnh ngày và đêm.",
+    "vi": "Tháp đồng hồ Big Ben · Vương quốc Anh. Chạm biểu tượng để đổi cảnh ngày và đêm.",
     "size": "600 × 400",
     "devices": [
       "Web",
@@ -6846,7 +6846,7 @@
     "edition": 22,
     "background": "immersive",
     "behavior": "Sydney Sails · Australia. Toggle the sky between daylight and a starry night.",
-    "vi": "Nhà hát Opera Sydney · Australia. Chạm biểu tượng để đổi cảnh ngày và đêm.",
+    "vi": "Nhà hát Opera Sydney · Úc. Chạm biểu tượng để đổi cảnh ngày và đêm.",
     "size": "600 × 400",
     "devices": [
       "Web",
@@ -6873,7 +6873,7 @@
     "edition": 22,
     "background": "immersive",
     "behavior": "Liberty Harbor · United States. Toggle the sky between daylight and a starry night.",
-    "vi": "Tượng Nữ thần Tự do · United States. Chạm biểu tượng để đổi cảnh ngày và đêm.",
+    "vi": "Tượng Nữ thần Tự do · Hoa Kỳ. Chạm biểu tượng để đổi cảnh ngày và đêm.",
     "size": "600 × 400",
     "devices": [
       "Web",
@@ -6901,7 +6901,7 @@
     "edition": 22,
     "background": "immersive",
     "behavior": "Cappadocia · Türkiye. Toggle the sky between daylight and a starry night.",
-    "vi": "Thung lũng Cappadocia · Türkiye. Chạm biểu tượng để đổi cảnh ngày và đêm.",
+    "vi": "Thung lũng Cappadocia · Thổ Nhĩ Kỳ. Chạm biểu tượng để đổi cảnh ngày và đêm.",
     "size": "600 × 400",
     "devices": [
       "Web",
@@ -6928,7 +6928,7 @@
     "edition": 22,
     "background": "immersive",
     "behavior": "Santorini Steps · Greece. Toggle the sky between daylight and a starry night.",
-    "vi": "Làng Oia · Greece. Chạm biểu tượng để đổi cảnh ngày và đêm.",
+    "vi": "Làng Oia · Hy Lạp. Chạm biểu tượng để đổi cảnh ngày và đêm.",
     "size": "600 × 400",
     "devices": [
       "Web",
@@ -6955,7 +6955,7 @@
     "edition": 22,
     "background": "immersive",
     "behavior": "Alpine Rail · Switzerland. Toggle the sky between daylight and a starry night.",
-    "vi": "Đỉnh Matterhorn · Switzerland. Chạm biểu tượng để đổi cảnh ngày và đêm.",
+    "vi": "Đỉnh Matterhorn · Thụy Sĩ. Chạm biểu tượng để đổi cảnh ngày và đêm.",
     "size": "600 × 400",
     "devices": [
       "Web",
@@ -6982,7 +6982,7 @@
     "edition": 22,
     "background": "immersive",
     "behavior": "Taj Reflection · India. Toggle the sky between daylight and a starry night.",
-    "vi": "Đền Taj Mahal · India. Chạm biểu tượng để đổi cảnh ngày và đêm.",
+    "vi": "Đền Taj Mahal · Ấn Độ. Chạm biểu tượng để đổi cảnh ngày và đêm.",
     "size": "600 × 400",
     "devices": [
       "Web",
@@ -7010,7 +7010,7 @@
     "edition": 22,
     "background": "immersive",
     "behavior": "Sahara Gate · Morocco. Toggle the sky between daylight and a starry night.",
-    "vi": "Cổng Bab Agnaou · Morocco. Chạm biểu tượng để đổi cảnh ngày và đêm.",
+    "vi": "Cổng Bab Agnaou · Ma Rốc. Chạm biểu tượng để đổi cảnh ngày và đêm.",
     "size": "600 × 400",
     "devices": [
       "Web",
@@ -7066,7 +7066,7 @@
     "edition": 22,
     "background": "immersive",
     "behavior": "Dubai Spire · United Arab Emirates. Toggle the sky between daylight and a starry night.",
-    "vi": "Tháp Burj Khalifa · United Arab Emirates. Chạm biểu tượng để đổi cảnh ngày và đêm.",
+    "vi": "Tháp Burj Khalifa · Các Tiểu vương quốc Ả Rập Thống nhất. Chạm biểu tượng để đổi cảnh ngày và đêm.",
     "size": "600 × 400",
     "devices": [
       "Web",
@@ -7094,7 +7094,7 @@
     "edition": 22,
     "background": "immersive",
     "behavior": "Angkor Lotus · Cambodia. Toggle the sky between daylight and a starry night.",
-    "vi": "Đền Angkor Wat · Cambodia. Chạm biểu tượng để đổi cảnh ngày và đêm.",
+    "vi": "Đền Angkor Wat · Campuchia. Chạm biểu tượng để đổi cảnh ngày và đêm.",
     "size": "600 × 400",
     "devices": [
       "Web",
@@ -7176,8 +7176,8 @@
     ],
     "edition": 22,
     "background": "immersive",
-    "behavior": "Workspace notifications. Open the bell, toggle each read state or mark all read. Escape closes the panel and returns focus.",
-    "vi": "Thông báo dự án. Mở chuông, đánh dấu từng mục hoặc tất cả đã đọc. Escape đóng bảng và đưa tiêu điểm về chuông.",
+    "behavior": "Open workspace notifications. Toggle a read state or mark all as read. Escape closes the panel and returns focus.",
+    "vi": "Mở thông báo công việc, đổi trạng thái đã đọc từng tin hoặc đánh dấu tất cả. Nhấn Escape để đóng và trở về nút chuông.",
     "size": "600 × 400",
     "devices": [
       "Web",
@@ -7202,8 +7202,8 @@
     ],
     "edition": 22,
     "background": "immersive",
-    "behavior": "Orders notifications. Open the bell, toggle each read state or mark all read. Escape closes the panel and returns focus.",
-    "vi": "Thông báo đơn hàng. Mở chuông, đánh dấu từng mục hoặc tất cả đã đọc. Escape đóng bảng và đưa tiêu điểm về chuông.",
+    "behavior": "Open order notifications. Toggle a read state or mark all as read. Escape closes the panel and returns focus.",
+    "vi": "Mở thông báo đơn hàng, đổi trạng thái đã đọc từng tin hoặc đánh dấu tất cả. Nhấn Escape để đóng và trở về nút chuông.",
     "size": "600 × 400",
     "devices": [
       "Web",
@@ -7228,8 +7228,8 @@
     ],
     "edition": 22,
     "background": "immersive",
-    "behavior": "Journal notifications. Open the bell, toggle each read state or mark all read. Escape closes the panel and returns focus.",
-    "vi": "Thông báo hành trình. Mở chuông, đánh dấu từng mục hoặc tất cả đã đọc. Escape đóng bảng và đưa tiêu điểm về chuông.",
+    "behavior": "Open journal notifications. Toggle a read state or mark all as read. Escape closes the panel and returns focus.",
+    "vi": "Mở thông báo nhật ký, đổi trạng thái đã đọc từng tin hoặc đánh dấu tất cả. Nhấn Escape để đóng và trở về nút chuông.",
     "size": "600 × 400",
     "devices": [
       "Web",
@@ -7386,8 +7386,8 @@
     ],
     "edition": 23,
     "background": "immersive",
-    "behavior": "Drag vertically or use arrows to change the liquid volume meter.",
-    "vi": "Kéo dọc hoặc nhấn mũi tên để đổi mức âm lượng mô phỏng.",
+    "behavior": "Drag vertically or use arrow keys to adjust a simulated volume level. Device volume stays unchanged.",
+    "vi": "Kéo dọc hoặc dùng phím mũi tên để chỉnh mức âm lượng mô phỏng. Âm lượng thiết bị giữ nguyên.",
     "size": "600 × 400",
     "devices": [
       "Web",
@@ -7517,8 +7517,8 @@
     ],
     "edition": 23,
     "background": "immersive",
-    "behavior": "Select a destination to stretch the sliding glass bubble across the dock.",
-    "vi": "Chọn mục để bong bóng kính trượt dọc thanh điều hướng.",
+    "behavior": "Select a destination. The leading edge of the glass stretches toward the icon before the trailing edge settles around it.",
+    "vi": "Chọn điểm đến. Mép trước của kính vươn tới biểu tượng rồi mép sau thu lại ôm sát biểu tượng.",
     "size": "600 × 400",
     "devices": [
       "Web",
@@ -7621,8 +7621,8 @@
     ],
     "edition": 23,
     "background": "immersive",
-    "behavior": "Pick a shape, sketch a curve or clear the mini canvas.",
-    "vi": "Chọn hình, hiện nét vẽ hoặc xóa bảng nhỏ.",
+    "behavior": "Choose a preset shape or curve, or clear the mini canvas.",
+    "vi": "Chọn hình hoặc đường cong có sẵn, hoặc xóa bảng vẽ nhỏ.",
     "size": "600 × 400",
     "devices": [
       "Web",
@@ -7803,8 +7803,8 @@
     ],
     "edition": 23,
     "background": "immersive",
-    "behavior": "Browse three postcards behind a fixed optical caption.",
-    "vi": "Lật ba bưu thiếp dưới bảng tên bằng kính.",
+    "behavior": "Use the arrows to slide three postcards behind a fixed glass caption.",
+    "vi": "Dùng mũi tên để trượt qua ba bưu thiếp phía sau bảng chú thích bằng kính.",
     "size": "600 × 400",
     "devices": [
       "Web",
@@ -9396,8 +9396,8 @@
     ],
     "edition": 26,
     "background": "immersive",
-    "behavior": "Drag candidates between recruitment stages or tap to move.",
-    "vi": "Kéo ứng viên qua từng vòng tuyển dụng hoặc bấm để chuyển.",
+    "behavior": "Drag candidates between hiring stages or tap to advance. Undo a move.",
+    "vi": "Kéo thẻ ứng viên giữa các vòng tuyển dụng hoặc chạm để qua vòng tiếp theo. Có thể hoàn tác.",
     "size": "600 × 400",
     "devices": [
       "Web",
@@ -9500,8 +9500,8 @@
     ],
     "edition": 26,
     "background": "immersive",
-    "behavior": "Move sales leads from contact through negotiation to won.",
-    "vi": "Kéo khách hàng qua các giai đoạn bán hàng.",
+    "behavior": "Drag or tap sales leads to move them through the pipeline. Undo a move.",
+    "vi": "Kéo hoặc chạm thẻ khách hàng để đổi giai đoạn bán hàng. Có thể hoàn tác.",
     "size": "600 × 400",
     "devices": [
       "Web",
@@ -9552,8 +9552,8 @@
     ],
     "edition": 26,
     "background": "immersive",
-    "behavior": "Score prospects by fit budget and intent.",
-    "vi": "Chấm khách hàng theo nhu cầu ngân sách và ý định mua.",
+    "behavior": "Rate fit, budget and intent to see a prospect’s average score.",
+    "vi": "Chấm mức phù hợp, ngân sách và ý định mua để xem điểm trung bình của khách hàng tiềm năng.",
     "size": "600 × 400",
     "devices": [
       "Web",
@@ -9864,8 +9864,8 @@
     ],
     "edition": 26,
     "background": "immersive",
-    "behavior": "Switch reporting periods to see active users and conversions.",
-    "vi": "Đổi kỳ báo cáo để xem người dùng và chuyển đổi.",
+    "behavior": "Switch between today, week and month to compare active users and sales counts.",
+    "vi": "Chọn hôm nay, tuần hoặc tháng để xem số người dùng hoạt động và số lượt bán.",
     "size": "600 × 400",
     "devices": [
       "Web",
@@ -10517,7 +10517,7 @@
     "edition": 26,
     "background": "immersive",
     "behavior": "Adjust the service tip to divide a sixty dollar bill among three people.",
-    "vi": "Chỉnh phần trăm tiền tip để chia hóa đơn cho ba người.",
+    "vi": "Chọn tỷ lệ tiền tip để chia đều hóa đơn 60 USD cho ba người.",
     "size": "600 × 400",
     "devices": [
       "Web",
@@ -10837,8 +10837,8 @@
     ],
     "edition": 27,
     "background": "immersive",
-    "behavior": "Turn magazine covers to change the headline.",
-    "vi": "Đổi bìa tạp chí và tiêu đề.",
+    "behavior": "Advance to the next magazine cover. The new headline and artwork appear from the bottom up.",
+    "vi": "Nhấn chuyển bìa tạp chí để ảnh và tiêu đề mới hiện dần từ dưới lên.",
     "size": "600 × 400",
     "devices": [
       "Web",
@@ -11485,8 +11485,8 @@
     ],
     "edition": 27,
     "background": "immersive",
-    "behavior": "Dial a language to see fluency and a greeting.",
-    "vi": "Xoay núm chọn ngôn ngữ để xem lời chào.",
+    "behavior": "Tap the dial to cycle through three languages, greetings and proficiency levels.",
+    "vi": "Chạm mặt số để chuyển giữa ba ngôn ngữ, xem lời chào và trình độ.",
     "size": "600 × 400",
     "devices": [
       "Web",
@@ -11701,8 +11701,8 @@
     ],
     "edition": 27,
     "background": "immersive",
-    "behavior": "Flip the business card for contact details.",
-    "vi": "Lật danh thiếp xem liên hệ.",
+    "behavior": "Flip the business card over to read the email address. Tap again to return to the front.",
+    "vi": "Lật danh thiếp để xem email ở mặt sau. Chạm lần nữa để trở về mặt trước.",
     "size": "600 × 400",
     "devices": [
       "Web",
@@ -12893,7 +12893,7 @@
     "edition": 29,
     "background": "immersive",
     "behavior": "Use the handheld console controls to switch pixel landscapes.",
-    "vi": "Bấm phím điều hướng để chơi thử.",
+    "vi": "Dùng các nút trên máy cầm tay để đổi cảnh đồ họa pixel.",
     "size": "320 × 400",
     "devices": [
       "Web",

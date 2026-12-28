@@ -13,17 +13,19 @@ export default function StudioTicket({ profile }: { profile?: Record<string, str
       <div className="scenery" aria-hidden="true">
         <i />
       </div>
-      <section>
+      <section data-torn={n === 1}>
         <div>
           <small>✳ ADMIT ONE / 008</small>
           <strong>{name}</strong>
           {role}
           <hr />
-          {n ? email : "GUEST · FRONT ROW"}
+          <span className="address" key={n} aria-live="polite">
+            {n ? email : "GUEST · FRONT ROW"}
+          </span>
         </div>
-        <button type="button" onClick={() => set(1 - n)}>
-          <span key={n} className="fx">
-            {n ? "Reset ↺" : "Tear ↗"}
+        <button type="button" aria-pressed={n === 1} onClick={() => set(1 - n)}>
+          <span className="stub">
+            <span>{n ? "Reset ↺" : "Tear ↗"}</span>
           </span>
         </button>
       </section>
@@ -40,14 +42,21 @@ export default function StudioTicket({ profile }: { profile?: Record<string, str
 & :focus-visible{outline:2px solid currentColor;outline-offset:-3px;box-shadow:inset 0 0 0 4px #888}
 & strong{display:block;font:bold 2.5em/1.05 var(--fg-sans,system-ui,sans-serif);letter-spacing:-.065em;overflow-wrap:anywhere}
 & small{font:700 .82em/1.24 monospace;text-transform:uppercase;letter-spacing:.04em}
-& .fx{animation:StudioTicketReveal calc(560ms / var(--fg-rate,1)) var(--fg-curve,cubic-bezier(.18,.8,.22,1)) both}
 & section{grid-template-columns:3fr 1fr;gap:0;rotate:-5deg;width:25em}
 & section>div{padding:1.6em;background:white;border:2px solid}
 & strong{margin:.4em 0}
-& button{background:#111;color:white;text-align:center;border-left:2px dashed white}
-& .fx{display:block;writing-mode:vertical-rl;font-size:1.65em;margin:auto}
+& button{position:relative;z-index:1}
+& button:focus-visible{outline:2px solid #1973f8;outline-offset:4px}
+& button:hover{scale:1}
+& .stub{position:absolute;inset:0;display:grid;place-items:center;transform-origin:0 96%;background:#111;color:white;transition:transform calc(.42s / var(--fg-rate,1)) ease-out}
+& .stub:before{content:"";position:absolute;inset:0 auto 0 0;width:2px;background:repeating-linear-gradient(white 0 .38em,transparent .38em .63em)}
+& .stub span{writing-mode:vertical-rl;font-size:1.48em}
+& [data-torn=true] .stub{transform:translate(.86em,.68em) rotate(4deg);animation:StudioTicketRip calc(.68s / var(--fg-rate,1)) both}
+& [data-torn=true] .stub:before{width:.23em;background:linear-gradient(135deg,#ffda43 50%,transparent 51%) 0 0/.23em .46em}
+& [data-torn=true] .address{display:block;animation:StudioTicketInk calc(.34s / var(--fg-rate,1)) calc(.32s / var(--fg-rate,1)) both}
 }
-@keyframes StudioTicketReveal{from{transform:translateX(26%) rotateY(-22deg);opacity:0}}
+@keyframes StudioTicketRip{0%{transform:none}42%{transform:rotate(8deg) skewY(-7deg)}66%{transform:translate(1em,1em) rotate(5deg)}100%{transform:translate(.86em,.68em) rotate(4deg)}}
+@keyframes StudioTicketInk{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 @keyframes StudioTicketSun{to{transform:translate3d(6%,7%,0)}}
 @media(prefers-reduced-motion:reduce){.fg-studioticket *, .fg-studioticket *::before, .fg-studioticket *::after{animation:none!important;transition:none!important}}
 `}</style>

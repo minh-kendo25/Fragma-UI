@@ -22,7 +22,9 @@ export default function UsageLedger() {
             </button>
           </div>
           <output>
-            {values[n]} <small>· {dates[n]}</small>
+            <span key={dates[n]}>
+              {values[n]} <small>· {dates[n]}</small>
+            </span>
           </output>
           <div className="bars">
             {values.map((v, i) => (
@@ -64,6 +66,10 @@ export default function UsageLedger() {
 & [aria-pressed=true] i{background:var(--tone)}
 & [aria-pressed=true] small{color:var(--tone);font-weight:750}
 }
+.fg-usageledger output>span {display:flex;gap:inherit;align-items:inherit;animation:UsageLedgerValue calc(260ms / var(--fg-rate,1)) cubic-bezier(.16,.84,.35,1)}
+@keyframes UsageLedgerValue {from{opacity:.35;transform:perspective(200px) translateY(.18em) rotateX(-35deg)}}
+.fg-usageledger .bars [aria-pressed=true] .track i{animation:UsageLedgerBar calc(300ms / var(--fg-rate,1)) ease-out;transform-origin:bottom}
+@keyframes UsageLedgerBar {35%{scale:1 .88}70%{scale:1 1.02}}
 @media(prefers-reduced-motion:reduce){.fg-usageledger *,.fg-usageledger *::before,.fg-usageledger *::after{animation:none!important;transition:none!important}}
 `}</style>
     </div>

@@ -33,6 +33,11 @@ export default function DuskRelay({ bend }: { bend?: number } = {}) {
 & .pane{position:relative;isolation:isolate;text-shadow:0 1px 4px #09173355}
 & .sky{position:absolute;inset:0;background:radial-gradient(circle at 76% 19%,#fff 0 4%,transparent 4.3%),linear-gradient(#0b1755ed,#32175097);transition:opacity calc(670ms / var(--fg-rate,1))}& button.pane{width:11em;height:5.45em;padding:0 1.985em;justify-content:space-between;font-size:1.27em}& i{isolation:isolate;pointer-events:none;position:absolute;top:.3em;left:.3em;z-index:-1;width:4.85em;height:4.85em;border-radius:50%;box-shadow:inset 1px 2px 4px white,inset 0 -.25em .5em #fff7,0 .4em 1em #12073266;background:linear-gradient(145deg,#fff5,transparent 50%,#fff2) #ffdc724a;transition:translate calc(480ms / var(--fg-rate,1)) cubic-bezier(.32,1.15,.48,1),background-color calc(370ms / var(--fg-rate,1)),scale calc(130ms / var(--fg-rate,1))}& button:active i{scale:1.1 .94}& [aria-checked=true] i{translate:5.55em;background-color:#9698ff56}
 }
+.fg-duskrelay .lucide-sun,.fg-duskrelay .lucide-moon {transition:rotate calc(540ms / var(--fg-rate,1)) cubic-bezier(.25,1.32,.37,1),scale calc(400ms / var(--fg-rate,1)),opacity calc(300ms / var(--fg-rate,1))}
+.fg-duskrelay [aria-checked=true] .lucide-sun {rotate:100deg;scale:.78;opacity:.76}
+.fg-duskrelay [aria-checked=false] .lucide-moon {rotate:-35deg;scale:.78;opacity:.76}
+.fg-duskrelay .sky {transform-origin:76% 19%;transition:opacity calc(670ms / var(--fg-rate,1)),scale calc(680ms / var(--fg-rate,1)) ease-out}
+.fg-duskrelay .world:has([aria-checked=false]) .sky {scale:1.15}
 @media(prefers-reduced-motion:reduce){.fg-duskrelay *,.fg-duskrelay *::before,.fg-duskrelay *::after{animation:none!important;transition:none!important}}
 `}</style>
     </div>

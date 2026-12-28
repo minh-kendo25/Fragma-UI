@@ -15,7 +15,11 @@ export default function PassCard() {
         <small>
           Ho Chi Minh City <span>Tokyo</span>
         </small>
-        {open && <section>Gate 04 · Seat 12A · 09:30</section>}
+        <span className="stub" inert={!open}>
+          <span>
+            <span>Gate 04 · Seat 12A · 09:30</span>
+          </span>
+        </span>
       </button>
       <style>{`
 .fg-passcard {
@@ -30,10 +34,18 @@ export default function PassCard() {
   & small { color:#647088 }
   & svg { color:var(--fg-accent,#397aff) }
   & [aria-expanded=true] small svg { transform:rotate(180deg) }
-  & section { margin-top:14px; border-top:2px dashed #ccc; padding-top:14px }
+  & .stub>span>span { display:block; margin-top:14px; border-top:2px dashed #ccc; padding-top:14px }
 }
+.fg-passcard .stub {display:grid;grid-template-rows:1fr;transition:grid-template-rows calc(350ms / var(--fg-rate,1)) ease}
+.fg-passcard .stub[inert] {grid-template-rows:0fr}
+.fg-passcard .stub>span {min-height:0;overflow:clip;perspective:280px}
+.fg-passcard .stub>span>span {transform-origin:top;transition:transform calc(350ms / var(--fg-rate,1)) ease,opacity calc(200ms / var(--fg-rate,1))}
+.fg-passcard .stub[inert]>span>span {transform:rotateX(-85deg);opacity:0}
+.fg-passcard small svg {transition:transform calc(300ms / var(--fg-rate,1))}
+.fg-passcard [aria-expanded=true] strong svg {animation:PassCardTakeoff calc(490ms / var(--fg-rate,1)) ease-in-out}
+@keyframes PassCardTakeoff {25%{transform:translate(-3px,2px) rotate(14deg)}65%{transform:translate(9px,-7px) rotate(-7deg)}}
 @media(prefers-reduced-motion:reduce){ .fg-passcard * { transition:none!important; animation:none!important } }
-      `}</style>
+`}</style>
     </div>
   )
 }

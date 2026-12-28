@@ -25,8 +25,12 @@ export default function LaunchButton({
   & span { display:grid; place-items:center; width:40px; height:40px; border-radius:100%; background:#151811; color:white; transition:calc(.3s / var(--fg-rate,1)) }
   & a:hover span { transform:rotate(45deg) scale(.9) }
 }
+.fg-launchbutton span {overflow:hidden}
+.fg-launchbutton a:is(:hover,:focus-visible) svg {animation:LaunchButtonFly calc(410ms / var(--fg-rate,1)) ease-in-out}
+.fg-launchbutton a:active span {scale:.84}
+@keyframes LaunchButtonFly {44%{translate:26px -26px;opacity:0}45%{translate:-26px 26px;opacity:0}100%{translate:0 0;opacity:1}}
 @media(prefers-reduced-motion:reduce){ .fg-launchbutton * { transition:none!important; animation:none!important } }
-      `}</style>
+`}</style>
     </div>
   )
 }

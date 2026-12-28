@@ -121,6 +121,7 @@ const headlines = {
     night: line("Đọc ban đêm", "夜間読書", "야간 독서", "夜间阅读", "夜間閱讀"),
     chapter: line("CHƯƠNG", "章", "장", "章节", "章節"),
     next: line("Tiếp", "次へ", "다음", "下一章", "下一章"),
+    previousChapter: line("Chương trước", "前の章", "이전 장", "上一章", "上一章"),
     nextChapter: line("Chương tiếp", "次の章", "다음 장", "下一章", "下一章"),
   },
   PrintCarousel: {
