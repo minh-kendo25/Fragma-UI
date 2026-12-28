@@ -14,3 +14,7 @@ The gallery includes the applicable library and font notices in `NOTICE.txt`. So
 - [Dunes](https://images.unsplash.com/photo-1500534314209-a25ddb2bd429)
 - [Sunrise](https://images.unsplash.com/photo-1470252649378-9c29740c9fa8)
 - [Mountain](https://images.unsplash.com/photo-1464822759023-fed622ff2c3b)
+
+## Product card illustrations
+
+The nine WebP examples in `public/products/` were created using ImageGen for the product card demos. They depict fictional products and are separate from the Unsplash collection. Replace the default `image` prop with your product photo when integrating a card.

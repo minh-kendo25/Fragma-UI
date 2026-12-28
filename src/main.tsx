@@ -137,6 +137,7 @@ const themeIcons = {
 }
 const colorIds = Object.keys(colors) as Color[]
 const themeIds = Object.keys(themes) as Theme[]
+const shareableSearches = new Set(["bigtype", "product-cards"])
 const featureIds = Object.keys(features) as Feature[]
 const kindIds = Object.keys(kinds) as Kind[]
 const keywords = new Map(
@@ -469,15 +470,16 @@ function App() {
     else url.searchParams.delete("theme")
     history.replaceState(history.state, "", url)
   }
-  // Only the curated shortcut is shareable. Never put free-form searches in the URL.
-  const [query, setQuery] = useState(() =>
-    new URL(location.href).searchParams.get("q") === "bigtype" ? "bigtype" : "",
-  )
+  // Only curated shortcuts are shareable. Never put free-form searches in the URL.
+  const [query, setQuery] = useState(() => {
+    const shortcut = new URL(location.href).searchParams.get("q") ?? ""
+    return shareableSearches.has(shortcut) ? shortcut : ""
+  })
   function search(next: string) {
     setQuery(next)
-    if (offline || (next !== "bigtype" && query !== "bigtype")) return
+    if (offline || (!shareableSearches.has(next) && !shareableSearches.has(query))) return
     const url = new URL(location.href)
-    if (next === "bigtype") url.searchParams.set("q", next)
+    if (shareableSearches.has(next)) url.searchParams.set("q", next)
     else url.searchParams.delete("q")
     history.replaceState(history.state, "", url)
   }
@@ -948,7 +950,7 @@ function App() {
               empty={t("No matching components")}
             />
           )}
-          <div className="grid">
+          <div className="grid" data-products={visible.every(p => p.features.includes("product-cards")) || undefined}>
             <GalleryPaused.Provider value={!!detail}>
               {visible.map((piece) => (
                 <GalleryCard

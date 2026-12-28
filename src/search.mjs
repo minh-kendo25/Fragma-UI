@@ -15,6 +15,7 @@ export const normalizeSearch = (text) =>
 // Multiword aliases are parsed longest first. Use the same vocabulary for
 // the query and the catalog, including Vietnamese without diacritics.
 const concepts = {
+  productcards: "product cards|product card|the san pham|card san pham|the card san pham|the mua hang|ecommerce cards|rc29",
   background:
     "hinh nen dong|nen dong|anh nen|phong nen|hinh nen|nen|backgrounds|animated backgrounds|animated background|wallpaper|backdrop|bg",
   technology:
@@ -46,7 +47,7 @@ const concepts = {
   avatar: "anh dai dien|hinh dai dien|profile picture|profile photo",
   cart: "gio hang|shopping cart|bag",
   sheet: "popup|pop up|modal|bottom sheet|dialog",
-  product: "the san pham|san pham|product card",
+  product: "san pham",
   transitions: "chuyen trang|chuyen canh|page transition|transition",
   chat: "nhan tin|tro chuyen|hop chat",
   files: "tep tin|tap tin|quan ly file|file manager",
@@ -257,6 +258,7 @@ export function searchPieces(pieces, query, taxonomy, extras) {
     const [key] = requested
     if (["loading", "background", "header", "footer"].includes(key))
       return pieces.filter((p) => p.part === key)
+    if (key === "productcards") return pieces.filter((p) => p.features.includes("product-cards"))
     if (key === "portfolio")
       return pieces.filter(
         (p) => p.features.includes("portfolio") || p.features.includes("portfolio-scenes"),

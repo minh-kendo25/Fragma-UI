@@ -201,6 +201,7 @@ export function Stage({
       onBlurCapture={() => setEditingLang(undefined)}
       data-resting={resting ? "" : undefined}
       className={"stage " + piece.background}
+      data-product={piece.features.includes("product-cards") || undefined}
       onClick={(e) => {
         const link = (e.target as Element).closest("a")
         if (link && !(piece.id === "ResumeFold" && link.hasAttribute("download"))) {

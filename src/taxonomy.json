@@ -358,6 +358,15 @@
     }
   },
   "features": {
+    "product-cards": {
+      "part": "content",
+      "en": "Product cards",
+      "vi": "Thẻ sản phẩm",
+      "ja": "商品カード",
+      "ko": "상품 카드",
+      "zh-Hans": "商品卡片",
+      "zh-Hant": "商品卡片"
+    },
     "portfolio-scenes": {
       "part": "background",
       "en": "Portfolio",

@@ -26,9 +26,13 @@
 
 ![Version 1.0.0, React 19, TypeScript, MIT](docs/badges.svg) [![CI](https://github.com/minh-kendo25/Fragma-UI/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/minh-kendo25/Fragma-UI/actions/workflows/verify.yml)
 
-480 interactive interface examples for React and TypeScript. Preview headers, docks, forms, [loading states](https://fragmaui.io.vn/?part=loading), [404 pages](https://fragmaui.io.vn/?part=not-found) and animated scenes at different screen sizes. Tune the motion, copy the code or generate a prompt for another framework. The gallery supports English, Vietnamese, Japanese, Korean, Simplified Chinese and Traditional Chinese.
+510 interactive interface examples for React and TypeScript. Preview headers, docks, forms, [loading states](https://fragmaui.io.vn/?part=loading), [404 pages](https://fragmaui.io.vn/?part=not-found) and animated scenes at different screen sizes. Tune the motion, copy the code or generate a prompt for another framework. The gallery supports English, Vietnamese, Japanese, Korean, Simplified Chinese and Traditional Chinese.
 
 **[Open Fragma UI](https://fragmaui.io.vn/)** · Built by [Pham Hoang Bao Minh](https://github.com/minh-kendo25) at [The Ocean Dev](https://theoceandev.com/).
+
+## [30 interactive product cards](https://fragmaui.io.vn/?q=product-cards)
+
+Try a pearl necklace at three lengths, angle a flashlight or turn the pages of a book. Each card has a simulated add-to-cart action. Pass `onAdd(name, variant, price)` to connect your own cart. Prices are examples in Vietnamese đồng.
 
 ## 77 new components for work apps
 

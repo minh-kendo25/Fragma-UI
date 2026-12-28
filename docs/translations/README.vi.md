@@ -26,9 +26,13 @@
 
 ![1.0.0 · React 19 · TypeScript · MIT](../badges.svg) [![CI](https://github.com/minh-kendo25/Fragma-UI/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/minh-kendo25/Fragma-UI/actions/workflows/verify.yml)
 
-Khám phá 480 mẫu giao diện React và TypeScript. Thử thanh điều hướng, biểu mẫu, màn hình chờ, trang 404 và cảnh động trên nhiều kích thước màn hình. Bạn có thể chỉnh chuyển động, sao chép mã hoặc tạo prompt cho framework khác.
+Khám phá 510 mẫu giao diện React và TypeScript. Thử thanh điều hướng, biểu mẫu, màn hình chờ, trang 404 và cảnh động trên nhiều kích thước màn hình. Bạn có thể chỉnh chuyển động, sao chép mã hoặc tạo prompt cho framework khác.
 
 **[Mở Fragma UI](https://fragmaui.io.vn/)** · Tác giả [Pham Hoang Bao Minh](https://github.com/minh-kendo25) · tại [The Ocean Dev](https://theoceandev.com/)
+
+## [30 thẻ sản phẩm tương tác](https://fragmaui.io.vn/?q=product-cards)
+
+Dán tem lên vali, chọn màu son hoặc thử áo khoác dưới mưa. Truyền hàm `onAdd(name, variant, price)` để nối thẻ với giỏ hàng của bạn. Giá minh họa tính bằng đồng Việt Nam.
 
 ## 77 mẫu mới cho ứng dụng quản lý
 

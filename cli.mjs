@@ -101,6 +101,7 @@ async function exportPiece(piece, values) {
         /\/images\/([\w-]+)\.webp/g,
         "https://images.unsplash.com/photo-$1?w=900&q=85&fit=crop&fm=jpg",
       )
+  code = code.replaceAll('"/products/', '"https://fragmaui.io.vn/products/')
   if (code.includes("../fx/Snowfall")) {
     const snow = await read("./src/fx/Snowfall.tsx")
     code = code.replace(/^import .* from ["']\.\.\/fx\/Snowfall["']$/m, () => snow)

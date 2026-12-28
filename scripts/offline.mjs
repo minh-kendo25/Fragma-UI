@@ -7,7 +7,7 @@ function embed(path) {
 }
 function images(text) {
   return text.replace(
-    /\/images\/[\w-]+\.webp|\/mark\.svg|\/(?:favicon|apple-touch-icon)\.png/g,
+    /\/(?:images|products)\/[\w-]+\.webp|\/mark\.svg|\/(?:favicon|apple-touch-icon)\.png/g,
     embed,
   )
 }

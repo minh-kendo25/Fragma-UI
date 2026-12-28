@@ -40,6 +40,7 @@ export async function loadPiece(piece: Piece) {
     /\/images\/([\w-]+)\.webp/g,
     "https://images.unsplash.com/photo-$1?w=900&q=85&fit=crop&fm=jpg",
   )
+  source = source.replaceAll('"/products/', '"https://fragmaui.io.vn/products/')
   const withNotice = (text: string) =>
     ("/*\n" + license.trim() + "\n*/\n" + text).replaceAll("\r\n", "\n")
   return {

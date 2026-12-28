@@ -327,6 +327,22 @@ kbd {
 .immersive {
   container-type: size;
 }
+/* Portrait products stay full size in the collection and fit mixed rows or device previews. */
+.stage[data-product] {
+  background: var(--surface, #171719);
+}
+.stage[data-product] > .demo {
+  width: min(100cqw, 80cqh, 560px);
+  height: auto;
+  aspect-ratio: 4 / 5;
+  font-weight: 400;
+}
+.grid[data-products] .frame {
+  aspect-ratio: 4 / 5;
+}
+.grid[data-products] .stage > .demo {
+  width: 100%;
+}
 .grid .stage[data-resting] .demo *,
 .grid .stage[data-resting] .demo *::before,
 .grid .stage[data-resting] .demo *::after {
